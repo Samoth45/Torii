@@ -177,7 +177,8 @@ Chaque vérification produit une note `docs/verifications/V-xx.md` (constat, sou
 - **CA** :
   - `pnpm install`, `pnpm build`, `pnpm lint`, `pnpm test` fonctionnent à la racine ; `engines.node: "26.x"` ; versions vérifiées sur le registre et épinglées ;
   - fichiers d'instructions mis en place selon [[claude-md]] (CLAUDE.md racine et par zone, `.claude/rules/`, skills `start-task`, `new-ui-component`, `new-migration`) ; chargement conditionnel des règles vérifié avec `/memory` (une règle `paths` doit apparaître seulement après lecture d'un fichier correspondant) ;
-  - commande `pnpm check` (lint + règles de dépendances + types + tests unitaires + traçabilité).
+  - commande `pnpm check` (lint + règles de dépendances + types + tests unitaires + traçabilité) ;
+  - **`.gitattributes`** à la racine : `* text=auto eol=lf`, et binaires déclarés (`*.png`, `*.jpg`, `*.webp`, `*.ico`, `*.woff2`, `*.zst` en `binary`). Cela donne des fins de ligne LF partout, y compris sur un poste Windows, et les scripts `.sh` restent exécutables par bash. Prettier est réglé sur `endOfLine: "lf"`. Les fichiers déjà commités sont renormalisés (`git add --renormalize .`) dans un commit séparé, et `git status` est propre après un nouveau clone sous Windows.
 - **Tests** : un test trivial par package, exécuté par `turbo test`.
 - **Dépend de** : T-100, V-10
 - **Taille** : M
