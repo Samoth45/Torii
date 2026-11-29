@@ -26,6 +26,11 @@ create function app.normalize(t text) returns text
   language sql immutable parallel safe
   as $$ select lower(public.unaccent('public.unaccent'::regdictionary, t)) $$;
 
+-- même normalisation appliquée à chaque élément d'une liste (index des studios du socle, 2.4, V-01)
+create function app.normalize_array(t text[]) returns text[]
+  language sql immutable parallel safe
+  as $$ select array(select app.normalize(x) from unnest(t) x) $$;
+
 -- utilisateur courant, posé par l'API au début de chaque transaction
 create function app.current_app_user() returns uuid
   language sql stable
@@ -67,38 +72,46 @@ create policy jobs_read  on app.works for select to app_jobs using (true);
 ```
 - Le **pornographique n'est jamais une valeur** : une œuvre pornographique du socle reçoit `state = 'excluded'` (SRC-05) ; un manga pornographique n'est jamais demandé à MangaDex.
 
-**Socle anime (copie non modifiée, ADR-016)** — écrit uniquement par `app_import` :
+**Socle anime (copie non modifiée, ADR-016)** — écrit uniquement par `app_import`. Les champs viennent d'une ligne de la release cedya77 (schéma réel relevé par V-01, `docs/verifications/V-01.md` § 3). Les listes du socle sont des **colonnes `text[]`** et non des tables filles : c'est 145 Mo de moins (D-38).
 ```sql
 create table app.anime_dataset_entries (
   work_id          uuid primary key references app.works(id),
-  default_title    text not null,
-  type             text,             -- TV, MOVIE, OVA, ONA, SPECIAL, UNKNOWN
-  episodes         int,
-  status           text,             -- FINISHED, ONGOING, UPCOMING, UNKNOWN
-  season           text,             -- WINTER, SPRING, SUMMER, FALL, UNDEFINED
-  year             int,
-  picture_url      text,
-  thumbnail_url    text,
-  duration_seconds int,
-  score            numeric(5,2),     -- moyenne arithmético-géométrique (à confirmer, V-01)
-  sources          text[] not null,  -- URLs des bases d'origine
-  fingerprint      text not null,    -- SHA-256 de la ligne JSONL d'origine
-  release          text not null     -- release où l'entrée a été écrite pour la dernière fois (ex. '2026-48')
+  default_title    text not null,                -- title
+  type             text,                         -- type : TV, MOVIE, OVA, ONA, SPECIAL, UNKNOWN
+  episodes         int,                          -- episodes : jamais absent ; 0 = total inconnu (voir ci-dessous)
+  status           text,                         -- status : FINISHED, ONGOING, UPCOMING, UNKNOWN
+  season           text,                         -- animeSeason.season : WINTER, SPRING, SUMMER, FALL, UNDEFINED
+  year             int,                          -- animeSeason.year : facultatif
+  picture_url      text,                         -- picture : jamais absent, peut être une image par défaut
+  thumbnail_url    text,                         -- thumbnail
+  duration_seconds int,                          -- duration.value (unité toujours SECONDS) ; facultatif
+  sources          text[] not null,              -- sources : URLs des bases d'origine
+  synonyms         text[] not null default '{}', -- synonyms : sans langue
+  tags             text[] not null default '{}', -- tags
+  studios          text[] not null default '{}', -- studios (minuscules)
+  producers        text[] not null default '{}', -- producers (minuscules)
+  related_urls     text[] not null default '{}', -- relatedAnime : URLs telles quelles
+  fingerprint      text not null,                -- SHA-256 de la ligne JSONL d'origine SANS le champ score (D-38)
+  release          text not null                 -- release où l'entrée a été écrite pour la dernière fois (ex. '2026-48')
 );
 create index on app.anime_dataset_entries (year, season);
 create index on app.anime_dataset_entries (type);
 create index on app.anime_dataset_entries (status);
-create index on app.anime_dataset_entries (score desc nulls last);
+create index on app.anime_dataset_entries using gin (tags);                          -- filtres, candidats des recos
+create index on app.anime_dataset_entries using gin (app.normalize_array(studios));  -- filtre studio
 
-create table app.anime_dataset_synonyms  (work_id uuid references app.anime_dataset_entries(work_id) on delete cascade, synonym  text not null, primary key (work_id, synonym));
-create table app.anime_dataset_tags      (work_id uuid references app.anime_dataset_entries(work_id) on delete cascade, tag      text not null, primary key (work_id, tag));
-create table app.anime_dataset_studios   (work_id uuid references app.anime_dataset_entries(work_id) on delete cascade, studio   text not null, primary key (work_id, studio));
-create table app.anime_dataset_producers (work_id uuid references app.anime_dataset_entries(work_id) on delete cascade, producer text not null, primary key (work_id, producer));
-create table app.anime_dataset_relations (work_id uuid references app.anime_dataset_entries(work_id) on delete cascade, url      text not null, primary key (work_id, url));
-create index on app.anime_dataset_tags (tag);
-create index on app.anime_dataset_studios (app.normalize(studio));
+-- score du socle, séparé de l'entrée car il change chaque semaine (D-38)
+create table app.anime_dataset_scores (
+  work_id uuid primary key references app.anime_dataset_entries(work_id) on delete cascade,
+  score   numeric(4,2) not null      -- score.arithmeticGeometricMean arrondi à 2 décimales (bornes 1–10)
+);
+create index on app.anime_dataset_scores (score desc);
 ```
-- Les relations du socle sont des **URLs** sans type : elles sont résolues vers des œuvres via `external_ids`. Le **type** de relation (suite, préquelle…) vient de Jikan quand il est en cache ; sinon « œuvre liée ».
+- **Score** : `score` est un objet `{arithmeticGeometricMean, arithmeticMean, median}`. Il **n'est pas documenté** dans le schéma JSON de cedya77, qui ne donne que `scoreRange` (1–10) dans la ligne de métadonnées, et il manque pour environ 25 % des entrées. On garde la moyenne arithmético-géométrique arrondie. Une entrée sans score n'a pas de ligne dans `anime_dataset_scores`. L'import doit supporter la disparition du champ.
+- **`episodes = 0`** signifie « total inconnu » (705 entrées, dont 389 `UPCOMING`) : la valeur reste telle quelle (ADR-016). Le **domaine** la traite comme une absence de total : pas de borne de progression (2.1), pas d'affichage « 0 épisode ».
+- **Images par défaut** : quand le socle n'a pas d'image, `picture_url` et `thumbnail_url` pointent vers une image par défaut. Les URL connues sont listées en 7.6 ; le front les remplace par notre propre visuel.
+- Les relations du socle sont des **URLs** sans type : elles sont résolues vers des œuvres via `external_ids`, par la même table de motifs que `sources`. Le **type** de relation (suite, préquelle…) vient de Jikan quand il est en cache ; sinon « œuvre liée ».
+- **Budget d'espace** (V-01, mesuré sur 4 imports réels) : environ 212 Mo en régime établi et 323 Mo au pic d'un import, en local. Cela fait environ 245–265 Mo et 355–375 Mo sur Supabase, pour un quota de 500 Mo. La taille de la base est notée à chaque import dans `job_runs` (6.5).
 
 **Tables de travail de l'import (D-29)** — `unlogged`, vidées au début et à la fin de chaque import, écrites uniquement par `app_import` :
 ```sql
@@ -106,18 +119,36 @@ create unlogged table app.anime_dataset_load_entries (
   line_no     int primary key,
   sources     text[] not null,       -- URLs d'origine, telles quelles
   source_ids  text[] not null,       -- mêmes sources converties en 'source:valeur' (ex. 'mal:5114', 'anidb:6107')
-  mal_id      text,                  -- identifiant MAL s'il existe (règle de scission, 6.5)
-  fingerprint text not null,
+  mal_ids     text[] not null,       -- identifiants MAL de la ligne (souvent 0 ou 1, parfois 2 : règle de scission, 6.5)
+  fingerprint text not null,         -- sans le champ score (D-38)
   payload     jsonb not null         -- ligne JSONL d'origine
 );
 create index on app.anime_dataset_load_entries using gin (source_ids);
 create unlogged table app.anime_dataset_load_dead (
-  raw       text primary key,        -- valeur telle que fournie par le fichier « dead entries » (format relevé par V-01)
-  source_id text                     -- même valeur convertie en 'source:valeur' quand c'est possible
+  source    text not null,           -- déduite du nom du fichier « dead entries » (table ci-dessous)
+  raw       text not null,           -- identifiant tel que fourni (chaîne, ex. '10002')
+  source_id text not null,           -- source || ':' || raw
+  primary key (source, raw)          -- raw seul n'est pas unique : le même identifiant peut être mort chez plusieurs fournisseurs
 );
 ```
-- La conversion URL → `source:valeur` se fait au chargement, par une table de motifs d'URL par source (myanimelist.net, anidb.net, kitsu.app…) établie par V-01. Les identifiants `dataset` de `external_ids` sont stockés sous la même forme (`source`, `value`), ce qui permet le rattachement par égalité (6.5).
-- Elles doublent temporairement l'espace occupé par le socle pendant l'import : V-01 vérifie que le pic tient dans les 500 Mo de l'offre gratuite.
+- La conversion URL → `source:valeur` se fait au chargement, par la **table de motifs d'URL** de V-01 (`docs/verifications/V-01.md` § 5). Elle couvre les 10 fournisseurs du socle et 100 % des URL de `sources` et de `relatedAnime` de la release `2026-47`. Les motifs sont **ancrés** :
+
+| `source` | Motif |
+|---|---|
+| `mal` | `^https://myanimelist\.net/anime/(\d+)$` |
+| `anilist` | `^https://anilist\.co/anime/(\d+)$` |
+| `anidb` | `^https://anidb\.net/anime/(\d+)$` |
+| `kitsu` | `^https://kitsu\.app/anime/(\d+)$` |
+| `anime_planet` | `^https://anime-planet\.com/anime/([a-z0-9-]+)$` (slug, et non un nombre) |
+| `anisearch` | `^https://anisearch\.com/anime/(\d+)$` |
+| `livechart` | `^https://livechart\.me/anime/(\d+)$` |
+| `simkl` | `^https://simkl\.com/anime/(\d+)$` |
+| `ann` | `^https://animenewsnetwork\.com/encyclopedia/anime\.php\?id=(\d+)$` (identifiant dans la query string) |
+| `animecountdown` | `^https://animecountdown\.com/(\d+)$` |
+
+- Une URL qui ne correspond à aucun motif (par exemple un fournisseur qui change de domaine) est **comptée et signalée** dans `job_runs`, jamais ignorée en silence (6.5). Les identifiants `dataset` de `external_ids` sont stockés sous la même forme (`source`, `value`), ce qui permet le rattachement par égalité (6.5).
+- **Dead entries** : il y a un fichier par fournisseur, `<fournisseur>-minified.json`, à la racine de la release. L'objet a la forme `{"$schema", "license", "repository", "lastUpdate", "deadEntries": ["10002", …]}`, où `deadEntries` contient des identifiants nus. Seuls 5 fournisseurs en publient : `anidb-` → `anidb`, `anilist-` → `anilist`, `animenewsnetwork-` → `ann`, `kitsu-` → `kitsu`, `myanimelist-` → `mal`. D'après le schéma cedya77, un identifiant y figure s'il n'existe plus **ou** s'il mène à un contenu adulte non public.
+- Les tables de travail pleines pèsent environ 100 Mo (`load_entries` 78 Mo, `load_dead` 23 Mo). Le pic mesuré par V-01 tient dans les 500 Mo de l'offre gratuite (D-38).
 
 **Index de recherche (dérivé, reconstruit par l'import)** :
 ```sql
@@ -131,7 +162,8 @@ create table app.anime_title_search (
 create index anime_title_trgm on app.anime_title_search using gin (title_norm gin_trgm_ops);
 create index anime_title_fts  on app.anime_title_search using gin (to_tsvector('simple', title_norm));
 ```
-- Reconstruit **uniquement pour les œuvres ajoutées ou modifiées** par l'import (et supprimé pour les œuvres retirées).
+- Reconstruit **uniquement pour les œuvres ajoutées ou modifiées** par l'import (et supprimé pour les œuvres retirées ou fusionnées).
+- Le titre par défaut est inséré **en premier** (`is_default = true`), puis les synonymes avec `on conflict do nothing`. Après `app.normalize`, environ 19 000 synonymes se confondent avec un autre titre de la même œuvre (accents, casse) : la clé `(work_id, title_norm)` les absorbe, et `is_default` reste sur le titre.
 
 **Tags (nos ajouts)** :
 ```sql
@@ -321,7 +353,8 @@ create table app.job_runs (
   started_at  timestamptz not null default now(),
   finished_at timestamptz,
   status      text not null default 'running' check (status in ('running','succeeded','failed')),
-  counters    jsonb not null default '{}',   -- ex. import : release, added, changed, retired, merged, unchanged
+  counters    jsonb not null default '{}',   -- ex. import : release, added, changed, retired, merged, unchanged,
+                                             -- scores_updated, unmatched_urls, unknown_image_hosts, db_size_bytes, skipped (6.5)
   error       text
 );
 create index on app.job_runs (job, started_at desc);

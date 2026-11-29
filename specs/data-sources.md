@@ -35,7 +35,8 @@ Le back appelle l'API externe à la demande et ne garde les réponses qu'en cach
   - Licence **ODbL 1.0 + DbCL 1.0**. L'attribution doit citer **ce projet et manami-project**.
   - Releases **hebdomadaires** `<année>-<semaine>` + `latest`. Dernière release vue : 2026-47, le 22/11/2026.
   - Sources agrégées : MAL, Anime-Planet, Kitsu, aniSearch, AniList, AniDB, Simkl, AnimeCountdown, ANN, LiveChart. **Pas d'identifiants TMDB.**
-  - Champs (**schéma à vérifier, V-01**) : sources, titres et synonymes, type, épisodes, **durée**, statut (FINISHED / ONGOING / **UPCOMING**), saison, image, **studios, producteurs**, tags, relations, score agrégé.
+  - Champs (**schéma vérifié par V-01**, `docs/verifications/V-01.md`) : sources, titre et synonymes (sans langue), type, épisodes, **durée** (en secondes), statut (FINISHED / ONGOING / **UPCOMING** / UNKNOWN), saison et année, image et miniature, **studios, producteurs**, tags, relations (URL sans type), score agrégé (trois mesures, **non documenté** par cedya77, absent pour environ 25 % des entrées). Aucun indicateur de contenu adulte. Release `2026-47` : 38 519 entrées, 61,4 Mo.
+  - « Dead entries » : un fichier par fournisseur (5 sur 10), qui contient des identifiants nus (specs 2.4).
 - **Plan B** : athanasso/anime-offline-database (ODbL, hebdomadaire, revendique TMDB, récent et sans relecture humaine).
 - **Mapping vers TMDB** : piste Fribb/anime-lists (licence et couverture **à vérifier**, V-03), repli par recherche TMDB titre + année (ADR-017).
 
