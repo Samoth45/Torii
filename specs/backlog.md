@@ -160,6 +160,9 @@ Chaque vérification produit une note `docs/verifications/V-xx.md` (constat, sou
 - **Objectif** : relire les conditions de l'API TMDB (attribution, cache, usage non commercial) et les conditions développeur de Discord (stockage des données reçues avec `identify`, URLs de redirection autorisées).
 - **Exigences** : prépare DISPO-01, ACC-03, LEG-04 (PO-12, PO-15).
 - **Réf.** : ADR-007, ADR-015, D-28.
+- **Note (V-03, 29/11)** :
+  - déjà relevé : cache de 6 mois au plus (API ToU 1.C), logo et mention obligatoires (§ 3), usage non commercial gratuit, attribution JustWatch ;
+  - reste à trancher : un identifiant TMDB nu est-il du « TMDB Content » soumis aux 6 mois ? Quelle mention retenir (API ToU ou FAQ) ? (V-03 § 2.4, § 9.2).
 - **CA** : obligations relevées (texte d'attribution, logo, durée de cache) ; incompatibilités éventuelles signalées.
 - **Tests** : —
 - **Dépend de** : —
@@ -403,19 +406,19 @@ Avant toute tâche de ce jalon : lire le README du design system ([[design-front
 ## M3 — Catalogue
 
 ### T-301 — Tables du catalogue
-- **Objectif** : migrations des tables de la section 2.4 (`media_types`, `works` et ses politiques RLS, `anime_dataset_*`, tables de travail `anime_dataset_load_*`, `anime_title_search`, `tag_classifications`, `tag_frequencies`, `tag_corpus`, `manga_snapshots`, `external_ids`, `catalog_corrections`) et de `job_runs` (2.7), schéma Drizzle dans `packages/db`.
+- **Objectif** : migrations des tables de la section 2.4 (`media_types`, `works` et ses politiques RLS, `anime_dataset_*`, tables de travail `anime_dataset_load_*`, `anime_title_search`, `tag_classifications`, `tag_frequencies`, `tag_corpus`, `manga_snapshots`, `external_ids`, `anime_tmdb_links`, `catalog_corrections`) et de `job_runs` (2.7), schéma Drizzle dans `packages/db`.
 - **Exigences** : CAT-09
-- **Réf.** : ADR-013, ADR-016, D-29, D-30, D-38, specs 2.4, V-01.
-- **CA** : contraintes et index de la section 2.4, dont `anime_dataset_scores`, les listes `text[]` du socle et leurs index GIN, et `app.normalize_array` ; pas de colonne `last_seen_at` ; tables de travail `unlogged` ; `app_import` seul écrit dans les tables du socle et les tables de travail ; données de référence `media_types` (anime, manga).
+- **Réf.** : ADR-013, ADR-016, D-29, D-30, D-38, D-41, specs 2.4, V-01, V-03.
+- **CA** : contraintes et index de la section 2.4, dont `anime_dataset_scores`, `anime_tmdb_links` (index non unique sur `(tmdb_kind, tmdb_id)`, politiques de 2.2 : `app_api` n'écrit que les lignes `search` et la conversion de saison), les listes `text[]` du socle et leurs index GIN, et `app.normalize_array` ; pas de colonne `last_seen_at` ; tables de travail `unlogged` ; `app_import` seul écrit dans les tables du socle et les tables de travail ; données de référence `media_types` (anime, manga).
 - **Tests** : `[CAT-09] adding a media type requires no change to list tables` (test qui insère un type fictif et une entrée) ; test des droits de `app_api` (lecture seule sur le socle, aucun accès aux tables de travail, écriture dans `works` limitée aux manga).
 - **Dépend de** : T-106, V-01
 - **Taille** : M
 
 ### T-302 — Import hebdomadaire du socle
-- **Objectif** : import du socle **dans `apps/jobs/dataset-import`** (cas d'usage et adapters propres, sans NestJS, sur `packages/db`) : chargement en flux dans les tables de travail, calcul des différences en SQL, application en une seule transaction, reconstruction ciblée de l'index de recherche et des fréquences de tags, `job_runs`, workflow hebdomadaire.
+- **Objectif** : import du socle **dans `apps/jobs/dataset-import`** (cas d'usage et adapters propres, sans NestJS, sur `packages/db`) : chargement en flux dans les tables de travail, calcul des différences en SQL, application en une seule transaction, reconstruction ciblée de l'index de recherche et des fréquences de tags, **correspondances anime → TMDB** (Wikidata et Anime-Lists, 6.5 étape 6, D-41), `job_runs`, workflow hebdomadaire.
 - **Exigences** : SRC-01, NFR-OPS-01
-- **Réf.** : ADR-013, ADR-024, D-29, D-30, D-38, specs 2.4, 6.5, 8.1, V-01.
-- **CA** : release lue dans la ligne de métadonnées, SHA-256 vérifié, release déjà importée → aucune écriture ; conversion des URLs `sources` et `relatedAnime` en paires `source:valeur` (motifs de 2.4), URL non reconnues comptées et seuil d'échec fixé ; empreinte calculée sans le score, score mis à jour sur place ; rattachement, fusion (avec transfert des identifiants `dataset`) et scission selon specs 6.5 ; dead entries chargées depuis les 5 fichiers par fournisseur ; taille de la base notée dans `job_runs` ; **WAL du premier import mesuré sur la recette** (V-01 : environ 620 Mo en local) : s'il menace le disque de 2 Go, premier import par lots (catalogue encore vide) ; `tag_corpus` recalculé ; import complet de la release réelle en moins de 10 min sur GitHub Actions ; réimport sans changement → **aucune ligne du socle réécrite** ; échec à n'importe quelle étape → catalogue précédent intact ; exécution tracée avec ses compteurs (release, nouvelles, modifiées, inchangées, retirées, fusionnées) ; pic d'espace conforme à l'estimation de V-01.
+- **Réf.** : ADR-013, ADR-024, D-29, D-30, D-38, D-41, specs 2.4, 6.5, 8.1, V-01, V-03 (§ 13.2, § 14.4, § 15.3 ; `scripts/v03_wikidata.py` pour les requêtes SPARQL, `scripts/v03_anime_lists.py` pour la lecture d'Anime-Lists).
+- **CA** : release lue dans la ligne de métadonnées, SHA-256 vérifié, release déjà importée → aucune écriture dans le socle ; conversion des URLs `sources` et `relatedAnime` en paires `source:valeur` (motifs de 2.4), URL non reconnues comptées et seuil d'échec fixé ; empreinte calculée sans le score, score mis à jour sur place ; rattachement, fusion (avec transfert des identifiants `dataset`) et scission selon specs 6.5 ; dead entries chargées depuis les 5 fichiers par fournisseur ; taille de la base notée dans `job_runs` ; **WAL du premier import mesuré sur la recette** (V-01 : environ 620 Mo en local) : s'il menace le disque de 2 Go, premier import par lots (catalogue encore vide) ; `tag_corpus` recalculé ; import complet de la release réelle en moins de 10 min sur GitHub Actions ; réimport sans changement → **aucune ligne du socle réécrite** ; échec à n'importe quelle étape → catalogue précédent intact ; exécution tracée avec ses compteurs (release, nouvelles, modifiées, inchangées, retirées, fusionnées) ; pic d'espace conforme à l'estimation de V-01 ; **correspondances TMDB** : étape exécutée même sans nouvelle release ; une source en échec ne supprime aucune de ses lignes ; priorité `manual` > `wikidata` > `mapping` > `search` respectée ; `TMDB_MAPPING_ANIME_LISTS = disabled` supprime les lignes `mapping` ; le fichier d'Anime-Lists n'est jamais écrit dans le dépôt ni dans un artefact publié, et les fixtures sont synthétiques.
 - **Tests** : `[SRC-01] removed dataset entry is marked retired and kept for lists` ; `[SRC-01] dataset merge keeps list entries on the surviving work` ; `[SRC-01] dataset split keeps the work on the line with the same MAL id` ; `[SRC-01] unchanged entry is not rewritten` (vérifie que la ligne n'a pas de nouvelle version, ex. `xmin` inchangé) ; `[SRC-01] score-only change updates the score without rewriting the entry` ; `[SRC-01] merged work hands its dataset ids to the surviving work` ; `[SRC-01] failed import leaves the previous catalog intact` ; `[NFR-OPS-01] import run is recorded in job_runs` (intégration, fixture de quelques lignes).
 - **Dépend de** : T-301
 - **Taille** : L (découper : chargement et différences, puis application et retraits/fusions, puis index et workflow)
@@ -466,12 +469,20 @@ Avant toute tâche de ce jalon : lire le README du design system ([[design-front
 - **Taille** : M
 
 ### T-308 — TMDB : disponibilités et correspondances
-- **Objectif** : adaptateur TMDB (disponibilités par pays, synopsis FR, bannière) et correspondance anime → TMDB (source retenue par V-03, repli par recherche titre + année).
+- **Objectif** : adaptateur TMDB (disponibilités par pays, synopsis FR, bannière) et correspondance anime → TMDB : lecture de `anime_tmdb_links`, chargée par T-302, recherche titre + année à la demande quand elle est vide (D-41).
 - **Exigences** : DISPO-01, LANG-03, UI-09
-- **Réf.** : ADR-015, ADR-017, V-03, V-09.
-- **CA** : plateformes du pays demandé ; attribution JustWatch fournie ; anime sans correspondance → « disponibilité inconnue » ; correspondance trouvée par recherche mémorisée dans `external_ids`.
-- **Tests** : `[DISPO-01] platforms are listed for the selected country` ; `[DISPO-01] unmapped anime reports unknown availability` ; `[UI-09] banner url is returned when TMDB has one` ; `[LANG-03] French synopsis comes from TMDB`.
-- **Dépend de** : T-305, V-03, V-09
+- **Réf.** : ADR-015, ADR-017, D-41, specs 2.4, V-03 (§ 5.3, § 6.2, § 7.3, § 14.4), V-09.
+- **CA** :
+  - plateformes du pays demandé, et attribution JustWatch fournie ;
+  - anime sans correspondance → « disponibilité inconnue » ;
+  - plateformes de la saison si elles existent, sinon celles de la série avec « disponibilités de la série » (DISPO-01 CA4) ;
+  - film rattaché à `tv:… S0` → recherche `movie` (DISPO-01 CA5) ;
+  - recherche selon la règle de V-03 § 7.3 : titre ou synonyme normalisé, année ±1, `original_language = ja`, autre endpoint seulement si le premier ne donne rien, aucun candidat `movie` pour une œuvre `TV`. Le résultat est mémorisé dans `anime_tmdb_links` (`search`, `verified = false`), et un échec reste en cache 7 j ;
+  - `tmdb_season_id` converti en numéro de saison par `/tv/{id}` au premier usage ;
+  - correspondance `search` de plus de 6 mois revalidée ;
+  - synopsis de la saison pour une suite, jamais celui de la série (LANG-03 CA1).
+- **Tests** : `[DISPO-01] platforms are listed for the selected country` ; `[DISPO-01] unmapped anime reports unknown availability` ; `[UI-09] banner url is returned when TMDB has one` ; `[LANG-03] French synopsis comes from TMDB` ; `[DISPO-01] season providers are used when the season has some` ; `[DISPO-01] series providers are labelled when the season has none` ; `[DISPO-01] movie attached to season 0 is searched as a movie` ; `[DISPO-01] search rejects a movie candidate for a TV work` ; `[LANG-03] sequel shows the season synopsis, never the series one`.
+- **Dépend de** : T-302, T-305, V-03, V-09
 - **Taille** : M
 
 ### T-309 — Fiche anime

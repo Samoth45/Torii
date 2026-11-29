@@ -1,0 +1,688 @@
+{
+ "season_items": 31,
+ "parent_tmdb_tv": 31,
+ "parent_tmdb_tv_and_ordinal": 31,
+ "detail": {
+  "Q100268955": [
+   [
+    "Q24861591",
+    "62564",
+    "2"
+   ]
+  ],
+  "Q100332172": [
+   [
+    "Q22126305",
+    "1429",
+    "4"
+   ]
+  ],
+  "Q105081756": [
+   [
+    "Q22341674",
+    "63926",
+    "1"
+   ]
+  ],
+  "Q105847067": [
+   [
+    "Q63350570",
+    "85937",
+    "2"
+   ]
+  ],
+  "Q105847391": [
+   [
+    "Q63350570",
+    "85937",
+    "1"
+   ]
+  ],
+  "Q112231626": [
+   [
+    "Q24861591",
+    "62564",
+    "3"
+   ]
+  ],
+  "Q113468556": [
+   [
+    "Q63686324",
+    "65930",
+    "6"
+   ]
+  ],
+  "Q114009808": [
+   [
+    "Q66313196",
+    "67075",
+    "1"
+   ]
+  ],
+  "Q114011046": [
+   [
+    "Q66313196",
+    "67075",
+    "2"
+   ]
+  ],
+  "Q114012814": [
+   [
+    "Q66313196",
+    "67075",
+    "3"
+   ]
+  ],
+  "Q117113126": [
+   [
+    "Q63350570",
+    "85937",
+    "3"
+   ]
+  ],
+  "Q117455980": [
+   [
+    "Q109333365",
+    "120089",
+    "1"
+   ]
+  ],
+  "Q120122299": [
+   [
+    "Q112305523",
+    "203737",
+    "2"
+   ]
+  ],
+  "Q120141834": [
+   [
+    "Q120141279",
+    "69500",
+    "2"
+   ]
+  ],
+  "Q120141835": [
+   [
+    "Q120141279",
+    "69500",
+    "3"
+   ]
+  ],
+  "Q120141836": [
+   [
+    "Q120141279",
+    "69500",
+    "4"
+   ]
+  ],
+  "Q120141837": [
+   [
+    "Q120141279",
+    "69500",
+    "5"
+   ]
+  ],
+  "Q120141838": [
+   [
+    "Q120141279",
+    "69500",
+    "6"
+   ]
+  ],
+  "Q120141839": [
+   [
+    "Q120141279",
+    "69500",
+    "7"
+   ]
+  ],
+  "Q125116391": [
+   [
+    "Q116787865",
+    "220542",
+    "1"
+   ]
+  ],
+  "Q125116392": [
+   [
+    "Q116787865",
+    "220542",
+    "2"
+   ]
+  ],
+  "Q125221707": [
+   [
+    "Q112898063",
+    "127532",
+    "2"
+   ]
+  ],
+  "Q131391836": [
+   [
+    "Q62583787",
+    "90937",
+    "3"
+   ]
+  ],
+  "Q133859292": [
+   [
+    "Q28930028",
+    "45790",
+    "6"
+   ]
+  ],
+  "Q135277876": [
+   [
+    "Q112573940",
+    "65336",
+    "2"
+   ]
+  ],
+  "Q135497547": [
+   [
+    "Q63686324",
+    "65930",
+    "8"
+   ]
+  ],
+  "Q22674161": [
+   [
+    "Q28930028",
+    "45790",
+    "3"
+   ]
+  ],
+  "Q47388300": [
+   [
+    "Q22126305",
+    "1429",
+    "2"
+   ]
+  ],
+  "Q55615102": [
+   [
+    "Q28930028",
+    "45790",
+    "4"
+   ]
+  ],
+  "Q56276223": [
+   [
+    "Q63686324",
+    "65930",
+    "3"
+   ]
+  ],
+  "Q60518750": [
+   [
+    "Q22126305",
+    "1429",
+    "3"
+   ]
+  ]
+ },
+ "resolved_against_tmdb": [
+  {
+   "title": "Kusuriya no Hitorigoto 2nd Season",
+   "wd_series": 220542,
+   "wd_ordinal": 2,
+   "tmdb_season_numbers": [
+    null
+   ],
+   "fribb": [
+    220542,
+    1
+   ],
+   "agree_fribb": false
+  },
+  {
+   "title": "Shingeki no Kyojin Season 3 Part 2",
+   "wd_series": 1429,
+   "wd_ordinal": 3,
+   "tmdb_season_numbers": [
+    3
+   ],
+   "fribb": [
+    1429,
+    3
+   ],
+   "agree_fribb": true
+  },
+  {
+   "title": "Kusuriya no Hitorigoto",
+   "wd_series": 220542,
+   "wd_ordinal": 1,
+   "tmdb_season_numbers": [
+    1
+   ],
+   "fribb": [
+    220542,
+    1
+   ],
+   "agree_fribb": true
+  },
+  {
+   "title": "Shingeki no Kyojin: The Final Season",
+   "wd_series": 1429,
+   "wd_ordinal": 4,
+   "tmdb_season_numbers": [
+    4
+   ],
+   "fribb": [
+    1429,
+    4
+   ],
+   "agree_fribb": true
+  },
+  {
+   "title": "Shingeki no Kyojin: The Final Season - Kanketsu-hen",
+   "wd_series": 1429,
+   "wd_ordinal": 4,
+   "tmdb_season_numbers": [
+    4
+   ],
+   "fribb": [
+    1429,
+    4
+   ],
+   "agree_fribb": true
+  },
+  {
+   "title": "Steel Ball Run: JoJo no Kimyou na Bouken",
+   "wd_series": 45790,
+   "wd_ordinal": 6,
+   "tmdb_season_numbers": [
+    6
+   ],
+   "fribb": [
+    45790,
+    6
+   ],
+   "agree_fribb": true
+  },
+  {
+   "title": "Kimetsu no Yaiba: Yuukaku-hen",
+   "wd_series": 85937,
+   "wd_ordinal": 2,
+   "tmdb_season_numbers": [
+    2,
+    3
+   ],
+   "fribb": [
+    85937,
+    3
+   ],
+   "agree_fribb": true
+  },
+  {
+   "title": "3-gatsu no Lion 2nd Season",
+   "wd_series": 65336,
+   "wd_ordinal": 2,
+   "tmdb_season_numbers": [
+    2
+   ],
+   "fribb": [
+    65336,
+    2
+   ],
+   "agree_fribb": true
+  },
+  {
+   "title": "Ore dake Level Up na Ken Season 2: Arise from the Shadow",
+   "wd_series": 127532,
+   "wd_ordinal": 2,
+   "tmdb_season_numbers": [
+    null
+   ],
+   "fribb": [
+    127532,
+    2
+   ],
+   "agree_fribb": false
+  },
+  {
+   "title": "Mob Psycho 100 II",
+   "wd_series": 67075,
+   "wd_ordinal": 2,
+   "tmdb_season_numbers": [
+    2
+   ],
+   "fribb": [
+    67075,
+    2
+   ],
+   "agree_fribb": true
+  },
+  {
+   "title": "Shingeki no Kyojin: The Final Season Part 2",
+   "wd_series": 1429,
+   "wd_ordinal": 4,
+   "tmdb_season_numbers": [
+    4
+   ],
+   "fribb": [
+    1429,
+    4
+   ],
+   "agree_fribb": true
+  },
+  {
+   "title": "Shingeki no Kyojin Season 3",
+   "wd_series": 1429,
+   "wd_ordinal": 3,
+   "tmdb_season_numbers": [
+    3
+   ],
+   "fribb": [
+    1429,
+    3
+   ],
+   "agree_fribb": true
+  },
+  {
+   "title": "Boku no Hero Academia: Final Season",
+   "wd_series": 65930,
+   "wd_ordinal": 8,
+   "tmdb_season_numbers": [
+    8
+   ],
+   "fribb": [
+    65930,
+    8
+   ],
+   "agree_fribb": true
+  },
+  {
+   "title": "Shingeki no Kyojin Season 2",
+   "wd_series": 1429,
+   "wd_ordinal": 2,
+   "tmdb_season_numbers": [
+    2
+   ],
+   "fribb": [
+    1429,
+    2
+   ],
+   "agree_fribb": true
+  },
+  {
+   "title": "Mob Psycho 100 III",
+   "wd_series": 67075,
+   "wd_ordinal": 3,
+   "tmdb_season_numbers": [
+    3
+   ],
+   "fribb": [
+    67075,
+    3
+   ],
+   "agree_fribb": true
+  },
+  {
+   "title": "[Oshi no Ko] 2nd Season",
+   "wd_series": 203737,
+   "wd_ordinal": 2,
+   "tmdb_season_numbers": [
+    null
+   ],
+   "fribb": [
+    203737,
+    1
+   ],
+   "agree_fribb": false
+  },
+  {
+   "title": "One Punch Man",
+   "wd_series": 63926,
+   "wd_ordinal": 1,
+   "tmdb_season_numbers": [
+    1
+   ],
+   "fribb": [
+    63926,
+    1
+   ],
+   "agree_fribb": true
+  },
+  {
+   "title": "Natsume Yuujinchou Shi",
+   "wd_series": 69500,
+   "wd_ordinal": 4,
+   "tmdb_season_numbers": [
+    4
+   ],
+   "fribb": [
+    69500,
+    4
+   ],
+   "agree_fribb": true
+  },
+  {
+   "title": "Kimetsu no Yaiba",
+   "wd_series": 85937,
+   "wd_ordinal": 1,
+   "tmdb_season_numbers": [
+    1
+   ],
+   "fribb": [
+    85937,
+    1
+   ],
+   "agree_fribb": true
+  },
+  {
+   "title": "Hibike! Euphonium 3",
+   "wd_series": 62564,
+   "wd_ordinal": 3,
+   "tmdb_season_numbers": [
+    3
+   ],
+   "fribb": [
+    62564,
+    3
+   ],
+   "agree_fribb": true
+  },
+  {
+   "title": "Natsume Yuujinchou San",
+   "wd_series": 69500,
+   "wd_ordinal": 3,
+   "tmdb_season_numbers": [
+    3
+   ],
+   "fribb": [
+    69500,
+    3
+   ],
+   "agree_fribb": true
+  },
+  {
+   "title": "Spy x Family",
+   "wd_series": 120089,
+   "wd_ordinal": 1,
+   "tmdb_season_numbers": [
+    1
+   ],
+   "fribb": [
+    120089,
+    1
+   ],
+   "agree_fribb": true
+  },
+  {
+   "title": "Natsume Yuujinchou Roku",
+   "wd_series": 69500,
+   "wd_ordinal": 6,
+   "tmdb_season_numbers": [
+    6
+   ],
+   "fribb": [
+    69500,
+    6
+   ],
+   "agree_fribb": true
+  },
+  {
+   "title": "Natsume Yuujinchou Shichi",
+   "wd_series": 69500,
+   "wd_ordinal": 7,
+   "tmdb_season_numbers": [
+    7
+   ],
+   "fribb": [
+    69500,
+    7
+   ],
+   "agree_fribb": true
+  },
+  {
+   "title": "Zoku Natsume Yuujinchou",
+   "wd_series": 69500,
+   "wd_ordinal": 2,
+   "tmdb_season_numbers": [
+    2
+   ],
+   "fribb": [
+    69500,
+    2
+   ],
+   "agree_fribb": true
+  },
+  {
+   "title": "Kimetsu no Yaiba: Mugen Ressha-hen",
+   "wd_series": 85937,
+   "wd_ordinal": 2,
+   "tmdb_season_numbers": [
+    2,
+    3
+   ],
+   "fribb": [
+    85937,
+    2
+   ],
+   "agree_fribb": true
+  },
+  {
+   "title": "Natsume Yuujinchou Go",
+   "wd_series": 69500,
+   "wd_ordinal": 5,
+   "tmdb_season_numbers": [
+    5
+   ],
+   "fribb": [
+    69500,
+    5
+   ],
+   "agree_fribb": true
+  },
+  {
+   "title": "Mob Psycho 100",
+   "wd_series": 67075,
+   "wd_ordinal": 1,
+   "tmdb_season_numbers": [
+    1
+   ],
+   "fribb": [
+    67075,
+    1
+   ],
+   "agree_fribb": true
+  },
+  {
+   "title": "JoJo no Kimyou na Bouken Part 5: Ougon no Kaze",
+   "wd_series": 45790,
+   "wd_ordinal": 4,
+   "tmdb_season_numbers": [
+    4
+   ],
+   "fribb": [
+    45790,
+    4
+   ],
+   "agree_fribb": true
+  },
+  {
+   "title": "JoJo no Kimyou na Bouken Part 4: Diamond wa Kudakenai",
+   "wd_series": 45790,
+   "wd_ordinal": 3,
+   "tmdb_season_numbers": [
+    3
+   ],
+   "fribb": [
+    45790,
+    3
+   ],
+   "agree_fribb": true
+  },
+  {
+   "title": "Kimetsu no Yaiba: Katanakaji no Sato-hen",
+   "wd_series": 85937,
+   "wd_ordinal": 3,
+   "tmdb_season_numbers": [
+    4
+   ],
+   "fribb": [
+    85937,
+    4
+   ],
+   "agree_fribb": true
+  },
+  {
+   "title": "Hibike! Euphonium 2",
+   "wd_series": 62564,
+   "wd_ordinal": 2,
+   "tmdb_season_numbers": [
+    2
+   ],
+   "fribb": [
+    62564,
+    2
+   ],
+   "agree_fribb": true
+  },
+  {
+   "title": "Boku no Hero Academia 6th Season",
+   "wd_series": 65930,
+   "wd_ordinal": 6,
+   "tmdb_season_numbers": [
+    6
+   ],
+   "fribb": [
+    65930,
+    6
+   ],
+   "agree_fribb": true
+  },
+  {
+   "title": "Boku no Hero Academia 3rd Season",
+   "wd_series": 65930,
+   "wd_ordinal": 3,
+   "tmdb_season_numbers": [
+    3
+   ],
+   "fribb": [
+    65930,
+    3
+   ],
+   "agree_fribb": true
+  },
+  {
+   "title": "Beastars Final Season Part 2",
+   "wd_series": 90937,
+   "wd_ordinal": 3,
+   "tmdb_season_numbers": [
+    3
+   ],
+   "fribb": [
+    90937,
+    3
+   ],
+   "agree_fribb": true
+  }
+ ],
+ "resolved_counts": {
+  "season_id_resolved": 32,
+  "ordinal_equals_tmdb": 31,
+  "agree_fribb": 32
+ }
+}

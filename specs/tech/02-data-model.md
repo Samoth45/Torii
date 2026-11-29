@@ -13,9 +13,9 @@
 | Rôle | Utilisé par | Droits |
 |---|---|---|
 | `postgres` (propriétaire) | migrations (CI) | tout ; jamais utilisé par l'app |
-| `app_api` | API (requêtes utilisateur) | `SELECT` catalogue ; CRUD tables utilisateur **sous RLS** ; `INSERT/UPDATE` `works` **sous RLS limitée aux manga** (`origin = 'mangadex'`, 2.4), `manga_snapshots`, `external_ids` ; `INSERT` `server_errors` ; `EXECUTE` `app.auth_*` |
+| `app_api` | API (requêtes utilisateur) | `SELECT` catalogue ; CRUD tables utilisateur **sous RLS** ; `INSERT/UPDATE` `works` **sous RLS limitée aux manga** (`origin = 'mangadex'`, 2.4), `manga_snapshots`, `external_ids` ; `INSERT/UPDATE` `anime_tmdb_links` **sous RLS** : lignes `search` seulement, plus la conversion `tmdb_season_id` → `tmdb_season` sur toutes les lignes (D-41, politiques écrites par T-301) ; `INSERT` `server_errors` ; `EXECUTE` `app.auth_*` |
 | `app_jobs` | API, `/api/internal/cleanup` | suppressions et mises à jour sur les tables utilisateur via des politiques `TO app_jobs` ; `SELECT/DELETE` `manga_snapshots` et `server_errors` ; `INSERT/UPDATE/DELETE` `job_runs` |
-| `app_import` | `apps/jobs` via GitHub Actions (import du socle, contrôle) | écriture tables du socle et tables de travail `anime_dataset_load_*`, `works`, `external_ids`, `anime_title_search`, `tag_classifications`, `adult_overrides`, `tag_frequencies`, `tag_corpus`, `job_runs` ; lecture `catalog_corrections` ; **aucun accès** aux tables utilisateur |
+| `app_import` | `apps/jobs` via GitHub Actions (import du socle, contrôle) | écriture tables du socle et tables de travail `anime_dataset_load_*`, `works`, `external_ids`, `anime_tmdb_links` (lignes `wikidata` et `mapping`), `anime_title_search`, `tag_classifications`, `adult_overrides`, `tag_frequencies`, `tag_corpus`, `job_runs` ; lecture `catalog_corrections` ; **aucun accès** aux tables utilisateur |
 | `app_backup` *(lancement public)* | `pg_dump` depuis le dépôt privé `backups` | lecture seule du schéma `app` |
 
 Aucun rôle n'a `BYPASSRLS`. `REVOKE ALL ON SCHEMA public, app FROM anon, authenticated`.
@@ -227,15 +227,37 @@ create table app.external_ids (
   work_id    uuid not null references app.works(id) on delete cascade,
   media_type text not null references app.media_types(code),   -- les id MAL anime et manga se chevauchent
   source     text not null check (source in ('mal','anilist','anidb','kitsu','anime_planet','anisearch',
-                  'livechart','simkl','ann','animecountdown','mangadex','mangaupdates','tmdb','wikidata')),
-  value      text not null,             -- tmdb : 'tv:1234' ou 'movie:5678'
-  origin     text not null check (origin in ('dataset','mangadex','import','mapping','search','manual')),
+                  'livechart','simkl','ann','animecountdown','mangadex','mangaupdates','wikidata')),
+  value      text not null,             -- TMDB n'est plus ici : table anime_tmdb_links (D-41)
+  origin     text not null check (origin in ('dataset','mangadex','import','search','manual')),
   verified   boolean not null default true,
   created_at timestamptz not null default now(),
   unique (media_type, source, value)
 );
 create index on app.external_ids (work_id);
 ```
+
+**Correspondance anime → TMDB (D-41, V-03)** : une ligne par œuvre. TMDB regroupe les saisons sous une seule série, donc plusieurs œuvres peuvent pointer vers la même fiche TMDB, d'où un index **non unique**.
+```sql
+create table app.anime_tmdb_links (
+  work_id         uuid primary key references app.works(id) on delete cascade,
+  tmdb_kind       text not null check (tmdb_kind in ('tv','movie')),
+  tmdb_id         int  not null,
+  tmdb_season     int,                 -- numéro de saison TMDB ; null = série entière, ou film
+  tmdb_season_id  int,                 -- identifiant de saison TMDB (Wikidata P12558), converti en numéro au premier usage
+  episode_offset  int,                 -- décalage d'épisodes dans la saison (Anime-Lists seulement)
+  origin          text not null check (origin in ('manual','wikidata','mapping','search')),
+  verified        boolean not null,    -- false pour une correspondance trouvée par recherche, tant qu'elle n'est pas confirmée
+  mapping_ref     text,                -- 'wikidata:Q…' ; 'anime-lists:<sha du fichier>' ; null pour search et manual
+  checked_at      timestamptz not null,
+  check (tmdb_kind = 'tv' or (tmdb_season is null and tmdb_season_id is null and episode_offset is null))
+);
+create index on app.anime_tmdb_links (tmdb_kind, tmdb_id);
+```
+- **Priorité** : `manual` > `wikidata` > `mapping` > `search`. Une ligne n'est remplacée que par une origine de rang supérieur, ou par la même origine quand la valeur change. Le job supprime une ligne `wikidata` ou `mapping` dont la source ne donne plus rien. Il ne le fait que si cette source a été lue avec succès (6.5, étape 6).
+- **`mapping` = Anime-Lists/anime-lists, lu directement, sans licence** (V-03 § 14, § 15). Ces lignes ne sont **jamais republiées** : ni dans `modifications.jsonl`, ni dans un export, ni dans le dépôt. Elles disparaissent en une requête (`delete … where origin = 'mapping'`) si leur retrait est demandé ou si `TMDB_MAPPING_ANIME_LISTS = disabled`.
+- **Wikidata** est sous CC0 et ne donne pas de décalage. Le décalage d'Anime-Lists n'est repris que si Anime-Lists désigne la même série et la même saison.
+- **`search`** : `checked_at` de plus de 6 mois → revalidation à la prochaine consultation (conditions TMDB, ADR-015 amendé).
 - Les lignes `works` d'un manga ne sont **jamais supprimées** par les purges (seuls les `manga_snapshots` non référencés le sont), pour que les correspondances MAL → MangaDex restent mémorisées (ADR-017).
 
 **Corrections manuelles (fichier de modifications ODbL, ADR-016)** :

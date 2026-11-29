@@ -14,6 +14,7 @@
 - **Validé** : **MangaDex = source principale du manga**, en proxy + cache. Ses conditions d'usage sont compatibles avec le projet (voir plus bas).
 - **Validé** : « Où lire » au MVP = **liens officiels non localisés**. La version par pays passe en « plus tard ».
 - **Validé (28/11)** : **Wikidata reporté en « plus tard »** : aucun besoin du MVP ne l'utilise (specs D-33).
+- **Validé (29/11, V-03)** : **exception pour la correspondance anime → TMDB**. L'ordre est Wikidata (CC0), puis Anime-Lists/anime-lists (la source de Fribb), lu directement et utilisé **sans licence** (risque jugé faible, conditions de V-03 § 14.4), puis la recherche TMDB vérifiée (specs D-41).
 - **Principe d'architecture** : toutes les sources (datasets comme API) passent par des **adaptateurs interchangeables**.
 - **Engagements** : aucune pub, aucun service payant. Seuls des **dons éventuels** pour couvrir serveur et domaine.
 
@@ -37,8 +38,13 @@ Le back appelle l'API externe à la demande et ne garde les réponses qu'en cach
   - Sources agrégées : MAL, Anime-Planet, Kitsu, aniSearch, AniList, AniDB, Simkl, AnimeCountdown, ANN, LiveChart. **Pas d'identifiants TMDB.**
   - Champs (**schéma vérifié par V-01**, `docs/verifications/V-01.md`) : sources, titre et synonymes (sans langue), type, épisodes, **durée** (en secondes), statut (FINISHED / ONGOING / **UPCOMING** / UNKNOWN), saison et année, image et miniature, **studios, producteurs**, tags, relations (URL sans type), score agrégé (trois mesures, **non documenté** par cedya77, absent pour environ 25 % des entrées). Aucun indicateur de contenu adulte. Release `2026-47` : 38 519 entrées, 61,4 Mo.
   - « Dead entries » : un fichier par fournisseur (5 sur 10), qui contient des identifiants nus (specs 2.4).
-- **Plan B** : athanasso/anime-offline-database (ODbL, hebdomadaire, revendique TMDB, récent et sans relecture humaine).
-- **Mapping vers TMDB** : piste Fribb/anime-lists (licence et couverture **à vérifier**, V-03), repli par recherche TMDB titre + année (ADR-017).
+- **Plan B** : athanasso/anime-offline-database (ODbL, hebdomadaire, récent et sans relecture humaine). Les identifiants TMDB qu'il revendique sont une **copie de ceux de Fribb, sans la saison** (V-03 § 2.2). Il ne sert pas pour la correspondance TMDB.
+- **Mapping vers TMDB** (vérifié par V-03, ADR-017 amendé, specs D-41) :
+  - **Wikidata** (CC0) : identifiants TMDB série `P4983`, film `P4947` et saison `P12558`, relevés par les identifiants MAL, AniList et AniDB. Couvre 48,5 % des populaires, plus 34 œuvres par leur saison, et 17,5 % du hasard. Juste sur les films. Pas de décalage d'épisodes ;
+  - **Anime-Lists/anime-lists** (`anime-list-master.xml`, lu directement) : **aucune licence**. Utilisé quand même, car le risque est jugé faible : rien dans le dépôt, jamais republié, désactivable (`TMDB_MAPPING_ANIME_LISTS`), crédité et retiré sur demande (V-03 § 14, § 15). Couvre 99,5 % des populaires et 24 % du hasard. Donne la saison et le décalage d'épisodes. 12,5 % d'erreurs de fiche, surtout des films rattachés à la saison 0 ;
+  - **Fribb/anime-lists n'est plus utilisé** : il reprend Anime-Lists (99,2 % de ses valeurs TMDB) et n'ajoute que 71 valeurs trouvées par l'API TMDB (V-03 § 15) ;
+  - **recherche TMDB** titre + année avec vérification (règle de V-03 § 7.3) ;
+  - **écartés** : athanasso (copie de Fribb), Kometa-Team/Anime-IDs (aucun identifiant TMDB), notseteve/AnimeAggregations (conditions d'AniDB non lues) et les plateformes de streaming (aucune API ouverte ; Anime-Sama est illégal).
 
 ### Mise à jour
 - **Job planifié hebdomadaire** : téléchargement de `latest`, chargement dans des tables de travail, application des seules différences en une transaction, gestion des entrées supprimées et des fusions (ADR-013, specs 6.5). Retard d'environ une semaine au maximum, souvent déjà en statut UPCOMING.
@@ -88,11 +94,11 @@ Le back appelle l'API externe à la demande et ne garde les réponses qu'en cach
 - Les fiches doivent tolérer des **données partielles**.
 - **Personnages et staff** : via Jikan (optionnel), **non bloquants**.
 - **Recommandations** : listes de nos utilisateurs + métadonnées (tags du socle anime, tags MangaDex mis en cache).
-- Page **« Sources et attributions »** obligatoire (ODbL cedya77 + manami, TMDB/JustWatch, Jikan/MAL, MangaDex).
+- Page **« Sources et attributions »** obligatoire (ODbL cedya77 + manami, TMDB/JustWatch, Jikan/MAL, MangaDex, Wikidata, Anime-Lists et ScudLee/anime-lists).
 
 ## À vérifier (tâches du jalon M0)
 - Schéma exact du fork cedya77 (V-01).
-- Fribb/anime-lists (licence, mapping vers TMDB, V-03).
+- Fribb/anime-lists (licence, mapping vers TMDB) : **fait** (V-03).
 - Conditions de l'API TMDB (V-09).
 - Limites de débit MangaDex et valeur par défaut de `contentRating` : **fait** (V-02). Tri, liens et images : V-07.
 - Remplaçant de l'API publique Jikan, ses limites et ses conditions (V-08).

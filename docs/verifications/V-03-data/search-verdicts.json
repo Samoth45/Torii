@@ -1,0 +1,404 @@
+{
+ "method": "jugement manuel le 29/11/2026 à partir de search.json (V-03 § 7)",
+ "cases": [
+  {
+   "n": 1,
+   "title": "Match Shoujo PV",
+   "type": "SPECIAL",
+   "year": 2016,
+   "verdict": "not_found",
+   "note": "",
+   "title_year_top1": {
+    "tv": null,
+    "movie": null
+   },
+   "auto_accept": []
+  },
+  {
+   "n": 2,
+   "title": "Shucai Baobao Yao Hui Jia",
+   "type": "TV",
+   "year": null,
+   "verdict": "not_found",
+   "note": "",
+   "title_year_top1": {
+    "tv": null,
+    "movie": null
+   },
+   "auto_accept": []
+  },
+  {
+   "n": 3,
+   "title": "Tamayura: Sotsugyou Shashin Part 2 - Hibiki",
+   "type": "MOVIE",
+   "year": 2015,
+   "verdict": "found",
+   "note": "347181",
+   "title_year_top1": {
+    "movie": 347181,
+    "tv": null
+   },
+   "auto_accept": [
+    "movie:347181"
+   ]
+  },
+  {
+   "n": 4,
+   "title": "Lego Elves: Secrets of Elvendale",
+   "type": "ONA",
+   "year": 2017,
+   "verdict": "found",
+   "note": "tv:73673",
+   "title_year_top1": {
+    "tv": 73673,
+    "movie": null
+   },
+   "auto_accept": []
+  },
+  {
+   "n": 5,
+   "title": "Tower of Etruria",
+   "type": "OVA",
+   "year": 2003,
+   "verdict": "not_found",
+   "note": "",
+   "title_year_top1": {
+    "tv": null,
+    "movie": null
+   },
+   "auto_accept": []
+  },
+  {
+   "n": 6,
+   "title": "Ku Jie de Kexue Zhi Lu: Konglong Da Zuozhan",
+   "type": "TV",
+   "year": 2019,
+   "verdict": "not_found",
+   "note": "",
+   "title_year_top1": {
+    "tv": null,
+    "movie": null
+   },
+   "auto_accept": []
+  },
+  {
+   "n": 7,
+   "title": "Himitsukessha Taka no Tsume GT",
+   "type": "ONA",
+   "year": 2016,
+   "verdict": "not_found",
+   "note": "",
+   "title_year_top1": {
+    "tv": null,
+    "movie": null
+   },
+   "auto_accept": []
+  },
+  {
+   "n": 8,
+   "title": "Xian Yu Ge Specials",
+   "type": "ONA",
+   "year": 2022,
+   "verdict": "not_found",
+   "note": "",
+   "title_year_top1": {
+    "tv": null,
+    "movie": null
+   },
+   "auto_accept": []
+  },
+  {
+   "n": 9,
+   "title": "Amai Koibito",
+   "type": "SPECIAL",
+   "year": 2002,
+   "verdict": "not_found",
+   "note": "",
+   "title_year_top1": {
+    "tv": null,
+    "movie": null
+   },
+   "auto_accept": []
+  },
+  {
+   "n": 10,
+   "title": "Hot Minute: Gudetama",
+   "type": "ONA",
+   "year": 2015,
+   "verdict": "not_found",
+   "note": "",
+   "title_year_top1": {
+    "tv": null,
+    "movie": null
+   },
+   "auto_accept": []
+  },
+  {
+   "n": 11,
+   "title": "Ten",
+   "type": "MOVIE",
+   "year": 1971,
+   "verdict": "wrong_top1",
+   "note": "1er résultat movie:26234, sans rapport ; la bonne fiche movie:388648 est 2e et la règle automatique la retient",
+   "title_year_top1": {
+    "movie": 26234,
+    "tv": 292678
+   },
+   "auto_accept": [
+    "movie:388648",
+    "tv:132920"
+   ]
+  },
+  {
+   "n": 12,
+   "title": "20001-nen Chikyuu no Tabi (Pilot)",
+   "type": "ONA",
+   "year": 2026,
+   "verdict": "not_found",
+   "note": "",
+   "title_year_top1": {
+    "tv": null,
+    "movie": null
+   },
+   "auto_accept": []
+  },
+  {
+   "n": 13,
+   "title": "Seireitsukai no Blade Dance Specials",
+   "type": "SPECIAL",
+   "year": 2014,
+   "verdict": "not_found",
+   "note": "",
+   "title_year_top1": {
+    "tv": null,
+    "movie": null
+   },
+   "auto_accept": []
+  },
+  {
+   "n": 14,
+   "title": "40meterP: Kokoro＊Palette",
+   "type": "SPECIAL",
+   "year": 2013,
+   "verdict": "not_found",
+   "note": "",
+   "title_year_top1": {
+    "tv": null,
+    "movie": null
+   },
+   "auto_accept": []
+  },
+  {
+   "n": 15,
+   "title": "Injutsu no Yakata The Animation",
+   "type": "OVA",
+   "year": 2014,
+   "verdict": "not_found",
+   "note": "",
+   "title_year_top1": {
+    "tv": null,
+    "movie": null
+   },
+   "auto_accept": []
+  },
+  {
+   "n": 16,
+   "title": "Kobayashi-san Chi no Maid Dragon S: Nippon no Omotenashi - Attend wa Dragon desu",
+   "type": "SPECIAL",
+   "year": 2022,
+   "verdict": "not_found",
+   "note": "",
+   "title_year_top1": {
+    "tv": null,
+    "movie": null
+   },
+   "auto_accept": []
+  },
+  {
+   "n": 17,
+   "title": "Jijii: Owari no Hajimari",
+   "type": "SPECIAL",
+   "year": 2014,
+   "verdict": "not_found",
+   "note": "",
+   "title_year_top1": {
+    "tv": null,
+    "movie": null
+   },
+   "auto_accept": []
+  },
+  {
+   "n": 18,
+   "title": "Baby",
+   "type": "ONA",
+   "year": 2019,
+   "verdict": "wrong_top1",
+   "note": "résultats sans rapport, aucun ne correspond ; la règle automatique n'en retient aucun",
+   "title_year_top1": {
+    "tv": 92306,
+    "movie": 1292993
+   },
+   "auto_accept": []
+  },
+  {
+   "n": 19,
+   "title": "Animeka",
+   "type": "OVA",
+   "year": 2012,
+   "verdict": "not_found",
+   "note": "",
+   "title_year_top1": {
+    "tv": null,
+    "movie": null
+   },
+   "auto_accept": []
+  },
+  {
+   "n": 20,
+   "title": "Succubus Yondara Gibo ga Kita!?",
+   "type": "OVA",
+   "year": 2022,
+   "verdict": "not_found",
+   "note": "",
+   "title_year_top1": {
+    "tv": null,
+    "movie": null
+   },
+   "auto_accept": []
+  },
+  {
+   "n": 21,
+   "title": "Annyeong Jadoo: Eondeo Deo Ssi",
+   "type": "SPECIAL",
+   "year": 2019,
+   "verdict": "not_found_exists",
+   "note": "trouvée seulement par le synonyme « Hello Jadoo: Under the Sea » (movie:900014)",
+   "title_year_top1": {
+    "tv": null,
+    "movie": null
+   },
+   "auto_accept": []
+  },
+  {
+   "n": 22,
+   "title": "Wan Jie Shen Zhu",
+   "type": "ONA",
+   "year": 2019,
+   "verdict": "found",
+   "note": "tv:89338",
+   "title_year_top1": {
+    "tv": 89338,
+    "movie": null
+   },
+   "auto_accept": []
+  },
+  {
+   "n": 23,
+   "title": "Kenda Master Ken",
+   "type": "MOVIE",
+   "year": 2021,
+   "verdict": "not_found_exists",
+   "note": "trouvée seulement par le synonyme japonais (tv:201495, 2022, alors que le socle dit MOVIE 2021)",
+   "title_year_top1": {
+    "movie": null,
+    "tv": null
+   },
+   "auto_accept": []
+  },
+  {
+   "n": 24,
+   "title": "Kyonyuu Hitozuma Onna Kyoushi Saimin",
+   "type": "OVA",
+   "year": 2016,
+   "verdict": "not_found",
+   "note": "",
+   "title_year_top1": {
+    "tv": null,
+    "movie": null
+   },
+   "auto_accept": []
+  },
+  {
+   "n": 25,
+   "title": "Kin’iro no Corda Starlight Orchestra",
+   "type": "SPECIAL",
+   "year": 2021,
+   "verdict": "not_found",
+   "note": "",
+   "title_year_top1": {
+    "tv": null,
+    "movie": null
+   },
+   "auto_accept": []
+  },
+  {
+   "n": 26,
+   "title": "Bangongshi Na Dian Shi er",
+   "type": "ONA",
+   "year": 2019,
+   "verdict": "not_found",
+   "note": "",
+   "title_year_top1": {
+    "tv": null,
+    "movie": null
+   },
+   "auto_accept": []
+  },
+  {
+   "n": 27,
+   "title": "A Place Further Than the Universe: Yokoku",
+   "type": "ONA",
+   "year": 2018,
+   "verdict": "not_found",
+   "note": "",
+   "title_year_top1": {
+    "tv": null,
+    "movie": null
+   },
+   "auto_accept": []
+  },
+  {
+   "n": 28,
+   "title": "Final Fantasy XIV x Taka no Tsume Dan: Futari no Yoshida-san",
+   "type": "ONA",
+   "year": 2017,
+   "verdict": "not_found",
+   "note": "",
+   "title_year_top1": {
+    "tv": null,
+    "movie": null
+   },
+   "auto_accept": []
+  },
+  {
+   "n": 29,
+   "title": "Xiao Tianshi Yu Boss Zhang",
+   "type": "ONA",
+   "year": 2013,
+   "verdict": "not_found",
+   "note": "",
+   "title_year_top1": {
+    "tv": null,
+    "movie": null
+   },
+   "auto_accept": []
+  },
+  {
+   "n": 30,
+   "title": "Tabisuru Nuigurumi: Traveling Daru",
+   "type": "MOVIE",
+   "year": 2012,
+   "verdict": "found",
+   "note": "movie:132037",
+   "title_year_top1": {
+    "movie": 132037,
+    "tv": null
+   },
+   "auto_accept": [
+    "movie:132037"
+   ]
+  }
+ ],
+ "seed": 20261129,
+ "pool_size": 152
+}

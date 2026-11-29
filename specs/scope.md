@@ -89,7 +89,7 @@
 - Publicité et services payants.
 
 ## Points à creuser (pour l'architecture)
-1. **Correspondance des identifiants** : manga MAL → MangaDex (import) ; anime → TMDB (« Où regarder », piste Fribb/anime-lists).
+1. **Correspondance des identifiants** : manga MAL → MangaDex (import) ; anime → TMDB (« Où regarder ») : Wikidata, puis Anime-Lists/anime-lists, puis recherche vérifiée (V-03, specs D-41).
 2. **Synchronisation multi-appareils** pour les comptes : stratégie de fusion fine (par entrée ou par champ) et choix de la techno local-first.
 3. **Authentification** : un ou plusieurs fournisseurs OAuth, passkeys.
 4. **Bases de données** : Supabase et/ou MongoDB (chaque fournisseur est un sous-traitant de plus à déclarer).

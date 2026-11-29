@@ -1,0 +1,42 @@
+{
+ "anime_lists": {
+  "entries": 17153,
+  "tmdbtv": 7101,
+  "tmdbid(movie)": 1373,
+  "tmdbtv_and_tmdbid": 0,
+  "any_tmdb": 8474,
+  "tmdbseason_set": 7101,
+  "tmdbseason_0": 1551,
+  "tmdboffset_set": 526,
+  "tmdb_mapping_list": 11,
+  "tvdb_numeric": 7525,
+  "imdb": 1660,
+  "multi_movie": 30
+ },
+ "fribb_vs_anime_lists": {
+  "fribb_with_tmdb": 8546,
+  "same_as_al": 8474,
+  "season_compared": 7101,
+  "season_same": 7031,
+  "added_by_fribb": 71,
+  "added_by_fribb_with_tvdb": 69,
+  "added_by_fribb_with_imdb": 24,
+  "no_anidb_or_not_in_al": 1
+ },
+ "popular": {
+  "direct_al": 199,
+  "fribb": 199,
+  "fribb_only": 0,
+  "al_only": 0,
+  "has_anidb": 200,
+  "n": 200
+ },
+ "random": {
+  "direct_al": 48,
+  "fribb": 49,
+  "fribb_only": 1,
+  "al_only": 0,
+  "has_anidb": 80,
+  "n": 200
+ }
+}

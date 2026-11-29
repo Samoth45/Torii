@@ -1,0 +1,7 @@
+pool 10 fournisseurs + sorties + score : 8398
+synonymes (sorties)                              dans top 200 AniList :  29 · top 500 :  48 · types {'ONA': 2, 'TV': 73, 'MOVIE': 115, 'OVA': 4, 'SPECIAL': 6}
+synonymes (10 fournisseurs)                      dans top 200 AniList :  31 · top 500 :  51 · types {'TV': 74, 'MOVIE': 115, 'OVA': 4, 'SPECIAL': 6, 'ONA': 1}
+score (sorties, tous)                            dans top 200 AniList :  47 · top 500 :  79 · types {'TV': 98, 'ONA': 43, 'SPECIAL': 17, 'MOVIE': 32, 'OVA': 10}
+score (10 fournisseurs) [retenu]                 dans top 200 AniList :  76 · top 500 : 127 · types {'TV': 148, 'MOVIE': 39, 'SPECIAL': 4, 'ONA': 5, 'OVA': 4}
+rang synonymes + rang score (10 fournisseurs)    dans top 200 AniList :  73 · top 500 : 123 · types {'TV': 133, 'MOVIE': 56, 'SPECIAL': 4, 'OVA': 5, 'ONA': 2}
+nombre de relatedAnime (10 fournisseurs)         dans top 200 AniList :   2 · top 500 :   4 · types {'ONA': 6, 'TV': 56, 'MOVIE': 89, 'SPECIAL': 22, 'OVA': 27}
