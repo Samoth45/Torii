@@ -1,0 +1,5032 @@
+{
+ "date": "2026-11-29",
+ "requested": {
+  "anidb": 280,
+  "anilist": 312,
+  "mal": 366
+ },
+ "popular": {
+  "with_item": 186,
+  "tmdb_matched": 97,
+  "with_tmdb_season": 35,
+  "n": 200,
+  "by_type(item/tmdb/season/n)": {
+   "TV": "138/54/33/148",
+   "MOVIE": "36/36/0/39",
+   "SPECIAL": "4/1/1/4",
+   "ONA": "5/3/1/5",
+   "OVA": "3/3/0/4"
+  },
+  "vs_fribb": {
+   "fribb_only": 103,
+   "has_crunchyroll": 32,
+   "has_netflix": 63,
+   "same": 83,
+   "disagree": 13,
+   "wikidata_only": 1
+  },
+  "detail": [
+   {
+    "title": "Sousou no Frieren",
+    "type": "TV",
+    "items": [
+     "Q130377145"
+    ],
+    "tmdb": [],
+    "tmdb_season": [],
+    "fribb": [
+     "tv:209867"
+    ],
+    "crunchyroll": []
+   },
+   {
+    "title": "Fullmetal Alchemist: Brotherhood",
+    "type": "TV",
+    "items": [
+     "Q437808"
+    ],
+    "tmdb": [
+     "tv:31911"
+    ],
+    "tmdb_season": [],
+    "fribb": [
+     "tv:31911"
+    ],
+    "crunchyroll": [
+     "GRGGPG93R"
+    ]
+   },
+   {
+    "title": "Steins;Gate",
+    "type": "TV",
+    "items": [
+     "Q20590069"
+    ],
+    "tmdb": [
+     "tv:42509"
+    ],
+    "tmdb_season": [],
+    "fribb": [
+     "tv:42509"
+    ],
+    "crunchyroll": []
+   },
+   {
+    "title": "Kusuriya no Hitorigoto 2nd Season",
+    "type": "TV",
+    "items": [
+     "Q125116392"
+    ],
+    "tmdb": [],
+    "tmdb_season": [
+     "385159"
+    ],
+    "fribb": [
+     "tv:220542"
+    ],
+    "crunchyroll": []
+   },
+   {
+    "title": "Shingeki no Kyojin Season 3 Part 2",
+    "type": "TV",
+    "items": [
+     "Q60518750"
+    ],
+    "tmdb": [],
+    "tmdb_season": [
+     "98013"
+    ],
+    "fribb": [
+     "tv:1429"
+    ],
+    "crunchyroll": []
+   },
+   {
+    "title": "Koe no Katachi",
+    "type": "MOVIE",
+    "items": [
+     "Q23925035"
+    ],
+    "tmdb": [
+     "movie:378064"
+    ],
+    "tmdb_season": [],
+    "fribb": [
+     "movie:378064"
+    ],
+    "crunchyroll": []
+   },
+   {
+    "title": "Code Geass: Hangyaku no Lelouch R2",
+    "type": "TV",
+    "items": [
+     "Q4384067"
+    ],
+    "tmdb": [
+     "tv:31724"
+    ],
+    "tmdb_season": [],
+    "fribb": [
+     "tv:31724"
+    ],
+    "crunchyroll": [
+     "GY2P9ED0Y"
+    ]
+   },
+   {
+    "title": "Kusuriya no Hitorigoto",
+    "type": "TV",
+    "items": [
+     "Q125116391"
+    ],
+    "tmdb": [],
+    "tmdb_season": [
+     "329141"
+    ],
+    "fribb": [
+     "tv:220542"
+    ],
+    "crunchyroll": []
+   },
+   {
+    "title": "Sousou no Frieren 2nd Season",
+    "type": "TV",
+    "items": [
+     "Q130377146"
+    ],
+    "tmdb": [],
+    "tmdb_season": [],
+    "fribb": [
+     "tv:209867"
+    ],
+    "crunchyroll": []
+   },
+   {
+    "title": "Hunter x Hunter (2011)",
+    "type": "TV",
+    "items": [
+     "Q70209136"
+    ],
+    "tmdb": [
+     "tv:46298"
+    ],
+    "tmdb_season": [],
+    "fribb": [
+     "tv:46298"
+    ],
+    "crunchyroll": [
+     "GY3VKX1MR"
+    ]
+   },
+   {
+    "title": "Gintama°",
+    "type": "TV",
+    "items": [
+     "Q21067924"
+    ],
+    "tmdb": [],
+    "tmdb_season": [],
+    "fribb": [
+     "tv:57041"
+    ],
+    "crunchyroll": []
+   },
+   {
+    "title": "Kimi no Na wa.",
+    "type": "MOVIE",
+    "items": [
+     "Q21697406"
+    ],
+    "tmdb": [
+     "movie:372058"
+    ],
+    "tmdb_season": [],
+    "fribb": [
+     "movie:372058"
+    ],
+    "crunchyroll": []
+   },
+   {
+    "title": "Clannad: After Story",
+    "type": "TV",
+    "items": [
+     "Q1095040"
+    ],
+    "tmdb": [],
+    "tmdb_season": [],
+    "fribb": [
+     "tv:24835"
+    ],
+    "crunchyroll": []
+   },
+   {
+    "title": "Chainsaw Man Movie: Reze-hen",
+    "type": "MOVIE",
+    "items": [
+     "Q123906765"
+    ],
+    "tmdb": [
+     "movie:1218925"
+    ],
+    "tmdb_season": [],
+    "fribb": [
+     "movie:1218925"
+    ],
+    "crunchyroll": [
+     "GNVHKN92K"
+    ]
+   },
+   {
+    "title": "Gintama'",
+    "type": "TV",
+    "items": [
+     "Q1703892"
+    ],
+    "tmdb": [],
+    "tmdb_season": [],
+    "fribb": [
+     "tv:57041"
+    ],
+    "crunchyroll": []
+   },
+   {
+    "title": "Re:Zero kara Hajimeru Isekai Seikatsu 4th Season",
+    "type": "TV",
+    "items": [
+     "Q133542280"
+    ],
+    "tmdb": [],
+    "tmdb_season": [],
+    "fribb": [
+     "tv:65942"
+    ],
+    "crunchyroll": []
+   },
+   {
+    "title": "Shingeki no Kyojin: The Final Season",
+    "type": "TV",
+    "items": [
+     "Q100332172"
+    ],
+    "tmdb": [],
+    "tmdb_season": [
+     "126952"
+    ],
+    "fribb": [
+     "tv:1429"
+    ],
+    "crunchyroll": []
+   },
+   {
+    "title": "Gintama': Enchousen",
+    "type": "TV",
+    "items": [
+     "Q17002838"
+    ],
+    "tmdb": [],
+    "tmdb_season": [],
+    "fribb": [
+     "tv:57041"
+    ],
+    "crunchyroll": []
+   },
+   {
+    "title": "Kaguya-sama wa Kokurasetai: Ultra Romantic",
+    "type": "TV",
+    "items": [
+     "Q109229216"
+    ],
+    "tmdb": [],
+    "tmdb_season": [],
+    "fribb": [
+     "tv:83121"
+    ],
+    "crunchyroll": []
+   },
+   {
+    "title": "Fruits Basket: The Final",
+    "type": "TV",
+    "items": [
+     "Q90394739"
+    ],
+    "tmdb": [
+     "tv:85991"
+    ],
+    "tmdb_season": [],
+    "fribb": [
+     "tv:85991"
+    ],
+    "crunchyroll": [
+     "G6ZJMGEXY"
+    ]
+   },
+   {
+    "title": "Gintama Movie 3: Yoshiwara Daienjou",
+    "type": "MOVIE",
+    "items": [
+     "Q136691895"
+    ],
+    "tmdb": [
+     "movie:1530941"
+    ],
+    "tmdb_season": [],
+    "fribb": [
+     "movie:1530941"
+    ],
+    "crunchyroll": []
+   },
+   {
+    "title": "Violet Evergarden Movie",
+    "type": "MOVIE",
+    "items": [
+     "Q106434135"
+    ],
+    "tmdb": [
+     "movie:533514"
+    ],
+    "tmdb_season": [],
+    "fribb": [
+     "movie:533514"
+    ],
+    "crunchyroll": []
+   },
+   {
+    "title": "Sen to Chihiro no Kamikakushi",
+    "type": "MOVIE",
+    "items": [
+     "Q155653"
+    ],
+    "tmdb": [
+     "movie:129"
+    ],
+    "tmdb_season": [],
+    "fribb": [
+     "movie:129"
+    ],
+    "crunchyroll": []
+   },
+   {
+    "title": "Shingeki no Kyojin: The Final Season - Kanketsu-hen",
+    "type": "SPECIAL",
+    "items": [
+     "Q100332172"
+    ],
+    "tmdb": [],
+    "tmdb_season": [
+     "126952"
+    ],
+    "fribb": [
+     "tv:1429"
+    ],
+    "crunchyroll": []
+   },
+   {
+    "title": "Death Note",
+    "type": "TV",
+    "items": [
+     "Q718624"
+    ],
+    "tmdb": [
+     "tv:13916"
+    ],
+    "tmdb_season": [],
+    "fribb": [
+     "tv:13916"
+    ],
+    "crunchyroll": [
+     "G6QWD3EE6"
+    ]
+   },
+   {
+    "title": "Hajime no Ippo",
+    "type": "TV",
+    "items": [
+     "Q115019882"
+    ],
+    "tmdb": [
+     "tv:42705"
+    ],
+    "tmdb_season": [],
+    "fribb": [
+     "tv:42705"
+    ],
+    "crunchyroll": [
+     "GW4HM7N7X"
+    ]
+   },
+   {
+    "title": "Haikyuu!! Karasuno Koukou vs. Shiratorizawa Gakuen Koukou",
+    "type": "TV",
+    "items": [
+     "Q97304395"
+    ],
+    "tmdb": [],
+    "tmdb_season": [],
+    "fribb": [
+     "tv:60863"
+    ],
+    "crunchyroll": []
+   },
+   {
+    "title": "Gintama.",
+    "type": "TV",
+    "items": [
+     "Q28454679"
+    ],
+    "tmdb": [],
+    "tmdb_season": [],
+    "fribb": [
+     "tv:57041"
+    ],
+    "crunchyroll": []
+   },
+   {
+    "title": "Code Geass: Hangyaku no Lelouch",
+    "type": "TV",
+    "items": [
+     "Q4384067"
+    ],
+    "tmdb": [
+     "tv:31724"
+    ],
+    "tmdb_season": [],
+    "fribb": [
+     "tv:31724"
+    ],
+    "crunchyroll": [
+     "GY2P9ED0Y"
+    ]
+   },
+   {
+    "title": "One Piece",
+    "type": "TV",
+    "items": [
+     "Q710324"
+    ],
+    "tmdb": [
+     "tv:37854"
+    ],
+    "tmdb_season": [],
+    "fribb": [
+     "tv:37854"
+    ],
+    "crunchyroll": [
+     "GRMG8ZQZR"
+    ]
+   },
+   {
+    "title": "Steel Ball Run: JoJo no Kimyou na Bouken",
+    "type": "ONA",
+    "items": [
+     "Q133859292"
+    ],
+    "tmdb": [],
+    "tmdb_season": [
+     "451151"
+    ],
+    "fribb": [
+     "tv:45790"
+    ],
+    "crunchyroll": []
+   },
+   {
+    "title": "Gintama Movie 2: Kanketsu-hen - Yorozuya yo Eien Nare",
+    "type": "MOVIE",
+    "items": [
+     "Q14542320"
+    ],
+    "tmdb": [
+     "movie:245917"
+    ],
+    "tmdb_season": [],
+    "fribb": [
+     "tv:57041"
+    ],
+    "crunchyroll": []
+   },
+   {
+    "title": "Kimetsu no Yaiba: Yuukaku-hen",
+    "type": "TV",
+    "items": [
+     "Q105847067"
+    ],
+    "tmdb": [],
+    "tmdb_season": [
+     "181846",
+     "215073"
+    ],
+    "fribb": [
+     "tv:85937"
+    ],
+    "crunchyroll": []
+   },
+   {
+    "title": "3-gatsu no Lion 2nd Season",
+    "type": "TV",
+    "items": [
+     "Q135277876"
+    ],
+    "tmdb": [],
+    "tmdb_season": [
+     "86416"
+    ],
+    "fribb": [
+     "tv:65336"
+    ],
+    "crunchyroll": []
+   },
+   {
+    "title": "Gintama: The Final",
+    "type": "MOVIE",
+    "items": [
+     "Q100595898"
+    ],
+    "tmdb": [
+     "movie:732203"
+    ],
+    "tmdb_season": [],
+    "fribb": [
+     "movie:732203"
+    ],
+    "crunchyroll": []
+   },
+   {
+    "title": "Bleach: Sennen Kessen-hen",
+    "type": "TV",
+    "items": [
+     "Q112631839"
+    ],
+    "tmdb": [
+     "tv:332002"
+    ],
+    "tmdb_season": [],
+    "fribb": [
+     "tv:30984"
+    ],
+    "crunchyroll": []
+   },
+   {
+    "title": "Ore dake Level Up na Ken Season 2: Arise from the Shadow",
+    "type": "TV",
+    "items": [
+     "Q125221707"
+    ],
+    "tmdb": [],
+    "tmdb_season": [
+     "401227"
+    ],
+    "fribb": [
+     "tv:127532"
+    ],
+    "crunchyroll": []
+   },
+   {
+    "title": "Monster",
+    "type": "TV",
+    "items": [
+     "Q100944081"
+    ],
+    "tmdb": [
+     "tv:30981"
+    ],
+    "tmdb_season": [],
+    "fribb": [
+     "tv:30981"
+    ],
+    "crunchyroll": []
+   },
+   {
+    "title": "[Oshi no Ko] 3rd Season",
+    "type": "TV",
+    "items": [
+     "Q130442335"
+    ],
+    "tmdb": [],
+    "tmdb_season": [],
+    "fribb": [
+     "tv:203737"
+    ],
+    "crunchyroll": []
+   },
+   {
+    "title": "Vinland Saga",
+    "type": "TV",
+    "items": [
+     "Q111677557",
+     "Q64063188"
+    ],
+    "tmdb": [
+     "tv:88803"
+    ],
+    "tmdb_season": [],
+    "fribb": [
+     "tv:88803"
+    ],
+    "crunchyroll": []
+   },
+   {
+    "title": "Mushoku Tensei III: Isekai Ittara Honki Dasu",
+    "type": "TV",
+    "items": [
+     "Q126947894"
+    ],
+    "tmdb": [],
+    "tmdb_season": [],
+    "fribb": [
+     "tv:94664"
+    ],
+    "crunchyroll": []
+   },
+   {
+    "title": "Owarimonogatari 2nd Season",
+    "type": "SPECIAL",
+    "items": [
+     "Q124310041"
+    ],
+    "tmdb": [],
+    "tmdb_season": [],
+    "fribb": [
+     "tv:46195"
+    ],
+    "crunchyroll": []
+   },
+   {
+    "title": "Kimetsu no Yaiba Movie 1: Mugenjou-hen - Akaza Sairai",
+    "type": "MOVIE",
+    "items": [
+     "Q126948105",
+     "Q133249620"
+    ],
+    "tmdb": [
+     "movie:1311031"
+    ],
+    "tmdb_season": [],
+    "fribb": [
+     "movie:1311031"
+    ],
+    "crunchyroll": [
+     "G8DHV7809"
+    ]
+   },
+   {
+    "title": "Ginga Eiyuu Densetsu",
+    "type": "OVA",
+    "items": [
+     "Q20038487"
+    ],
+    "tmdb": [
+     "tv:27660"
+    ],
+    "tmdb_season": [],
+    "fribb": [
+     "tv:27660"
+    ],
+    "crunchyroll": []
+   },
+   {
+    "title": "Boku no Kokoro no Yabai Yatsu 2nd Season",
+    "type": "TV",
+    "items": [
+     "Q120142534"
+    ],
+    "tmdb": [],
+    "tmdb_season": [],
+    "fribb": [
+     "tv:207250"
+    ],
+    "crunchyroll": []
+   },
+   {
+    "title": "Mononoke Hime",
+    "type": "MOVIE",
+    "items": [
+     "Q186572"
+    ],
+    "tmdb": [
+     "movie:128"
+    ],
+    "tmdb_season": [],
+    "fribb": [
+     "movie:128"
+    ],
+    "crunchyroll": []
+   },
+   {
+    "title": "Vinland Saga Season 2",
+    "type": "TV",
+    "items": [
+     "Q115730093"
+    ],
+    "tmdb": [],
+    "tmdb_season": [],
+    "fribb": [
+     "tv:88803"
+    ],
+    "crunchyroll": []
+   },
+   {
+    "title": "Mob Psycho 100 II",
+    "type": "TV",
+    "items": [
+     "Q114011046"
+    ],
+    "tmdb": [],
+    "tmdb_season": [
+     "110805"
+    ],
+    "fribb": [
+     "tv:67075"
+    ],
+    "crunchyroll": []
+   },
+   {
+    "title": "Great Teacher Onizuka",
+    "type": "TV",
+    "items": [
+     "Q120653495"
+    ],
+    "tmdb": [
+     "tv:43017"
+    ],
+    "tmdb_season": [],
+    "fribb": [
+     "tv:43017"
+    ],
+    "crunchyroll": [
+     "GRQ4QG4GY"
+    ]
+   },
+   {
+    "title": "Mushishi Zoku Shou",
+    "type": "TV",
+    "items": [
+     "Q132181137"
+    ],
+    "tmdb": [],
+    "tmdb_season": [],
+    "fribb": [
+     "tv:26867"
+    ],
+    "crunchyroll": []
+   },
+   {
+    "title": "Haikyuu!! Second Season",
+    "type": "TV",
+    "items": [
+     "Q97304394"
+    ],
+    "tmdb": [],
+    "tmdb_season": [],
+    "fribb": [
+     "tv:60863"
+    ],
+    "crunchyroll": []
+   },
+   {
+    "title": "Hajime no Ippo: New Challenger",
+    "type": "TV",
+    "items": [
+     "Q115019889"
+    ],
+    "tmdb": [],
+    "tmdb_season": [],
+    "fribb": [
+     "tv:42705"
+    ],
+    "crunchyroll": []
+   },
+   {
+    "title": "Suzumiya Haruhi no Shoushitsu",
+    "type": "MOVIE",
+    "items": [
+     "Q1193324"
+    ],
+    "tmdb": [
+     "movie:36865"
+    ],
+    "tmdb_season": [],
+    "fribb": [
+     "tv:42511"
+    ],
+    "crunchyroll": []
+   },
+   {
+    "title": "Shingeki no Kyojin: The Final Season Part 2",
+    "type": "TV",
+    "items": [
+     "Q100332172"
+    ],
+    "tmdb": [],
+    "tmdb_season": [
+     "126952"
+    ],
+    "fribb": [
+     "tv:1429"
+    ],
+    "crunchyroll": []
+   },
+   {
+    "title": "Cowboy Bebop",
+    "type": "TV",
+    "items": [
+     "Q101244908"
+    ],
+    "tmdb": [
+     "tv:30991"
+    ],
+    "tmdb_season": [],
+    "fribb": [
+     "tv:30991"
+    ],
+    "crunchyroll": [
+     "GYVNXMVP6"
+    ]
+   },
+   {
+    "title": "Black Clover 2nd Season",
+    "type": "TV",
+    "items": [],
+    "tmdb": [],
+    "tmdb_season": [],
+    "fribb": [
+     "tv:73223"
+    ],
+    "crunchyroll": []
+   },
+   {
+    "title": "Monogatari Series: Second Season",
+    "type": "TV",
+    "items": [
+     "Q13664680"
+    ],
+    "tmdb": [],
+    "tmdb_season": [],
+    "fribb": [
+     "tv:46195"
+    ],
+    "crunchyroll": [
+     "GYWEMJ1GY"
+    ]
+   },
+   {
+    "title": "Violet Evergarden",
+    "type": "TV",
+    "items": [
+     "Q57390937"
+    ],
+    "tmdb": [
+     "tv:75214"
+    ],
+    "tmdb_season": [],
+    "fribb": [
+     "tv:75214"
+    ],
+    "crunchyroll": []
+   },
+   {
+    "title": "Kaguya-sama wa Kokurasetai: First Kiss wa Owaranai",
+    "type": "MOVIE",
+    "items": [
+     "Q121354029"
+    ],
+    "tmdb": [
+     "movie:997317"
+    ],
+    "tmdb_season": [],
+    "fribb": [
+     "movie:997317"
+    ],
+    "crunchyroll": [
+     "GRJ0J828Y"
+    ]
+   },
+   {
+    "title": "Shingeki no Kyojin Season 3",
+    "type": "TV",
+    "items": [
+     "Q60518750"
+    ],
+    "tmdb": [],
+    "tmdb_season": [
+     "98013"
+    ],
+    "fribb": [
+     "tv:1429"
+    ],
+    "crunchyroll": []
+   },
+   {
+    "title": "Rurouni Kenshin: Meiji Kenkaku Romantan - Tsuioku-hen",
+    "type": "OVA",
+    "items": [
+     "Q960246"
+    ],
+    "tmdb": [
+     "tv:317885"
+    ],
+    "tmdb_season": [],
+    "fribb": [
+     "tv:28136"
+    ],
+    "crunchyroll": []
+   },
+   {
+    "title": "Bocchi the Rock!",
+    "type": "TV",
+    "items": [
+     "Q132396815"
+    ],
+    "tmdb": [],
+    "tmdb_season": [],
+    "fribb": [
+     "tv:119100"
+    ],
+    "crunchyroll": []
+   },
+   {
+    "title": "Shingeki no Kyojin",
+    "type": "TV",
+    "items": [
+     "Q22126305",
+     "Q47388290"
+    ],
+    "tmdb": [
+     "tv:1429"
+    ],
+    "tmdb_season": [
+     "3788"
+    ],
+    "fribb": [
+     "tv:1429"
+    ],
+    "crunchyroll": [
+     "GR751KNZY"
+    ]
+   },
+   {
+    "title": "Boku no Hero Academia: Final Season",
+    "type": "TV",
+    "items": [
+     "Q135497547"
+    ],
+    "tmdb": [],
+    "tmdb_season": [
+     "423035"
+    ],
+    "fribb": [
+     "tv:65930"
+    ],
+    "crunchyroll": []
+   },
+   {
+    "title": "Gintama. Shirogane no Tamashii-hen - Kouhan-sen",
+    "type": "TV",
+    "items": [],
+    "tmdb": [],
+    "tmdb_season": [],
+    "fribb": [
+     "tv:57041"
+    ],
+    "crunchyroll": []
+   },
+   {
+    "title": "Made in Abyss",
+    "type": "TV",
+    "items": [
+     "Q61853333"
+    ],
+    "tmdb": [
+     "tv:72636"
+    ],
+    "tmdb_season": [],
+    "fribb": [
+     "tv:72636"
+    ],
+    "crunchyroll": []
+   },
+   {
+    "title": "Mushishi",
+    "type": "TV",
+    "items": [
+     "Q132181136"
+    ],
+    "tmdb": [],
+    "tmdb_season": [],
+    "fribb": [
+     "tv:26867"
+    ],
+    "crunchyroll": []
+   },
+   {
+    "title": "Ikoku Nikki",
+    "type": "TV",
+    "items": [
+     "Q125760077"
+    ],
+    "tmdb": [
+     "tv:253476"
+    ],
+    "tmdb_season": [],
+    "fribb": [
+     "tv:253476"
+    ],
+    "crunchyroll": []
+   },
+   {
+    "title": "Kimetsu no Yaiba Movie: Mugen Ressha-hen",
+    "type": "MOVIE",
+    "items": [
+     "Q96376192"
+    ],
+    "tmdb": [
+     "movie:635302"
+    ],
+    "tmdb_season": [],
+    "fribb": [
+     "movie:635302"
+    ],
+    "crunchyroll": []
+   },
+   {
+    "title": "86 Part 2",
+    "type": "TV",
+    "items": [
+     "Q88295102"
+    ],
+    "tmdb": [
+     "tv:100565"
+    ],
+    "tmdb_season": [],
+    "fribb": [
+     "tv:100565"
+    ],
+    "crunchyroll": []
+   },
+   {
+    "title": "Shingeki no Kyojin Season 2",
+    "type": "TV",
+    "items": [
+     "Q47388300"
+    ],
+    "tmdb": [],
+    "tmdb_season": [
+     "84756"
+    ],
+    "fribb": [
+     "tv:1429"
+    ],
+    "crunchyroll": []
+   },
+   {
+    "title": "Haikyuu!! To the Top Part 2",
+    "type": "TV",
+    "items": [
+     "Q97304396"
+    ],
+    "tmdb": [],
+    "tmdb_season": [],
+    "fribb": [
+     "tv:60863"
+    ],
+    "crunchyroll": []
+   },
+   {
+    "title": "Mob Psycho 100 III",
+    "type": "TV",
+    "items": [
+     "Q114012814"
+    ],
+    "tmdb": [],
+    "tmdb_season": [
+     "216245"
+    ],
+    "fribb": [
+     "tv:67075"
+    ],
+    "crunchyroll": []
+   },
+   {
+    "title": "Made in Abyss: Retsujitsu no Ougonkyou",
+    "type": "TV",
+    "items": [
+     "Q112586540"
+    ],
+    "tmdb": [],
+    "tmdb_season": [],
+    "fribb": [
+     "tv:72636"
+    ],
+    "crunchyroll": []
+   },
+   {
+    "title": "Tengen Toppa Gurren Lagann",
+    "type": "TV",
+    "items": [
+     "Q4277"
+    ],
+    "tmdb": [
+     "tv:21729"
+    ],
+    "tmdb_season": [],
+    "fribb": [
+     "tv:21729"
+    ],
+    "crunchyroll": [
+     "GR097JN7R"
+    ]
+   },
+   {
+    "title": "[Oshi no Ko] 2nd Season",
+    "type": "TV",
+    "items": [
+     "Q120122299"
+    ],
+    "tmdb": [],
+    "tmdb_season": [
+     "347040"
+    ],
+    "fribb": [
+     "tv:203737"
+    ],
+    "crunchyroll": []
+   },
+   {
+    "title": "Shigatsu wa Kimi no Uso",
+    "type": "TV",
+    "items": [
+     "Q91333870"
+    ],
+    "tmdb": [
+     "tv:61663"
+    ],
+    "tmdb_season": [],
+    "fribb": [
+     "tv:61663"
+    ],
+    "crunchyroll": [
+     "G63V7KN9Y"
+    ]
+   },
+   {
+    "title": "One Punch Man",
+    "type": "TV",
+    "items": [
+     "Q105081756"
+    ],
+    "tmdb": [],
+    "tmdb_season": [
+     "70631"
+    ],
+    "fribb": [
+     "tv:63926"
+    ],
+    "crunchyroll": []
+   },
+   {
+    "title": "Made in Abyss Movie 3: Fukaki Tamashii no Reimei",
+    "type": "MOVIE",
+    "items": [
+     "Q100156151"
+    ],
+    "tmdb": [
+     "movie:573730"
+    ],
+    "tmdb_season": [],
+    "fribb": [
+     "movie:573730"
+    ],
+    "crunchyroll": []
+   },
+   {
+    "title": "Bleach: Sennen Kessen-hen - Kashin-tan",
+    "type": "TV",
+    "items": [],
+    "tmdb": [],
+    "tmdb_season": [],
+    "fribb": [
+     "tv:30984"
+    ],
+    "crunchyroll": []
+   },
+   {
+    "title": "Jujutsu Kaisen",
+    "type": "TV",
+    "items": [
+     "Q110897082"
+    ],
+    "tmdb": [],
+    "tmdb_season": [],
+    "fribb": [
+     "tv:95479"
+    ],
+    "crunchyroll": []
+   },
+   {
+    "title": "Mushoku Tensei: Isekai Ittara Honki Dasu Part 2",
+    "type": "TV",
+    "items": [
+     "Q111549837"
+    ],
+    "tmdb": [],
+    "tmdb_season": [],
+    "fribb": [
+     "tv:94664"
+    ],
+    "crunchyroll": []
+   },
+   {
+    "title": "Natsume Yuujinchou Shi",
+    "type": "TV",
+    "items": [
+     "Q120141836"
+    ],
+    "tmdb": [],
+    "tmdb_season": [
+     "83626"
+    ],
+    "fribb": [
+     "tv:69500"
+    ],
+    "crunchyroll": []
+   },
+   {
+    "title": "Kaguya-sama wa Kokurasetai? Tensai-tachi no Renai Zunousen",
+    "type": "TV",
+    "items": [
+     "Q102364905"
+    ],
+    "tmdb": [],
+    "tmdb_season": [],
+    "fribb": [
+     "tv:83121"
+    ],
+    "crunchyroll": []
+   },
+   {
+    "title": "Howl no Ugoku Shiro",
+    "type": "MOVIE",
+    "items": [
+     "Q29011"
+    ],
+    "tmdb": [
+     "movie:4935"
+    ],
+    "tmdb_season": [],
+    "fribb": [
+     "movie:4935"
+    ],
+    "crunchyroll": []
+   },
+   {
+    "title": "Takopii no Genzai",
+    "type": "ONA",
+    "items": [
+     "Q131414367"
+    ],
+    "tmdb": [
+     "tv:284445"
+    ],
+    "tmdb_season": [],
+    "fribb": [
+     "tv:284445"
+    ],
+    "crunchyroll": [
+     "GKEH2G0X4"
+    ]
+   },
+   {
+    "title": "Kimi no Suizou wo Tabetai",
+    "type": "MOVIE",
+    "items": [
+     "Q56421709"
+    ],
+    "tmdb": [
+     "movie:504253"
+    ],
+    "tmdb_season": [],
+    "fribb": [
+     "movie:504253"
+    ],
+    "crunchyroll": []
+   },
+   {
+    "title": "Haikyuu!! Movie: Gomisuteba no Kessen",
+    "type": "MOVIE",
+    "items": [
+     "Q123354229"
+    ],
+    "tmdb": [
+     "movie:1012201"
+    ],
+    "tmdb_season": [],
+    "fribb": [
+     "tv:60863"
+    ],
+    "crunchyroll": []
+   },
+   {
+    "title": "Ookami Kodomo no Ame to Yuki",
+    "type": "MOVIE",
+    "items": [
+     "Q1371768"
+    ],
+    "tmdb": [
+     "movie:110420"
+    ],
+    "tmdb_season": [],
+    "fribb": [
+     "movie:110420"
+    ],
+    "crunchyroll": []
+   },
+   {
+    "title": "Mushishi Zoku Shou: Suzu no Shizuku",
+    "type": "MOVIE",
+    "items": [
+     "Q135195579"
+    ],
+    "tmdb": [
+     "movie:312966"
+    ],
+    "tmdb_season": [],
+    "fribb": [
+     "tv:26867"
+    ],
+    "crunchyroll": []
+   },
+   {
+    "title": "Jujutsu Kaisen 2nd Season",
+    "type": "TV",
+    "items": [
+     "Q110897083"
+    ],
+    "tmdb": [],
+    "tmdb_season": [],
+    "fribb": [
+     "tv:95479"
+    ],
+    "crunchyroll": []
+   },
+   {
+    "title": "Kingdom 3rd Season",
+    "type": "TV",
+    "items": [
+     "Q104870254"
+    ],
+    "tmdb": [],
+    "tmdb_season": [],
+    "fribb": [
+     "tv:46437"
+    ],
+    "crunchyroll": []
+   },
+   {
+    "title": "Fate/Zero 2nd Season",
+    "type": "TV",
+    "items": [
+     "Q96500220"
+    ],
+    "tmdb": [
+     "tv:45845"
+    ],
+    "tmdb_season": [],
+    "fribb": [
+     "tv:45845"
+    ],
+    "crunchyroll": [
+     "GRJQ04Z3Y"
+    ]
+   },
+   {
+    "title": "Koukaku Kidoutai: Stand Alone Complex 2nd GIG",
+    "type": "TV",
+    "items": [
+     "Q375526"
+    ],
+    "tmdb": [],
+    "tmdb_season": [],
+    "fribb": [
+     "tv:1095"
+    ],
+    "crunchyroll": []
+   },
+   {
+    "title": "Gintama",
+    "type": "TV",
+    "items": [
+     "Q709716"
+    ],
+    "tmdb": [
+     "tv:57041"
+    ],
+    "tmdb_season": [],
+    "fribb": [
+     "tv:57041"
+    ],
+    "crunchyroll": [
+     "GYQ4MKDZ6"
+    ]
+   },
+   {
+    "title": "Hajime no Ippo: Rising",
+    "type": "TV",
+    "items": [
+     "Q115019957"
+    ],
+    "tmdb": [
+     "tv:315288"
+    ],
+    "tmdb_season": [],
+    "fribb": [
+     "tv:42705"
+    ],
+    "crunchyroll": []
+   },
+   {
+    "title": "Mushishi: Hihamukage",
+    "type": "SPECIAL",
+    "items": [
+     "Q135195361"
+    ],
+    "tmdb": [
+     "movie:1593368"
+    ],
+    "tmdb_season": [],
+    "fribb": [
+     "tv:26867"
+    ],
+    "crunchyroll": []
+   },
+   {
+    "title": "Kimetsu no Yaiba",
+    "type": "TV",
+    "items": [
+     "Q105847391"
+    ],
+    "tmdb": [],
+    "tmdb_season": [
+     "116882"
+    ],
+    "fribb": [
+     "tv:85937"
+    ],
+    "crunchyroll": []
+   },
+   {
+    "title": "[Oshi no Ko]",
+    "type": "TV",
+    "items": [
+     "Q112305523"
+    ],
+    "tmdb": [
+     "tv:203737"
+    ],
+    "tmdb_season": [],
+    "fribb": [
+     "tv:203737"
+    ],
+    "crunchyroll": []
+   },
+   {
+    "title": "Kusuriya no Hitorigoto 3rd Season",
+    "type": "TV",
+    "items": [],
+    "tmdb": [],
+    "tmdb_season": [],
+    "fribb": [
+     "tv:220542"
+    ],
+    "crunchyroll": []
+   },
+   {
+    "title": "Hibike! Euphonium 3",
+    "type": "TV",
+    "items": [
+     "Q112231626"
+    ],
+    "tmdb": [],
+    "tmdb_season": [
+     "351352"
+    ],
+    "fribb": [
+     "tv:62564"
+    ],
+    "crunchyroll": []
+   },
+   {
+    "title": "Fruits Basket 2nd Season",
+    "type": "TV",
+    "items": [
+     "Q90394739"
+    ],
+    "tmdb": [
+     "tv:85991"
+    ],
+    "tmdb_season": [],
+    "fribb": [
+     "tv:85991"
+    ],
+    "crunchyroll": [
+     "G6ZJMGEXY"
+    ]
+   },
+   {
+    "title": "Natsume Yuujinchou San",
+    "type": "TV",
+    "items": [
+     "Q120141835"
+    ],
+    "tmdb": [],
+    "tmdb_season": [
+     "83625"
+    ],
+    "fribb": [
+     "tv:69500"
+    ],
+    "crunchyroll": []
+   },
+   {
+    "title": "Shouwa Genroku Rakugo Shinjuu: Sukeroku Futatabi-hen",
+    "type": "TV",
+    "items": [
+     "Q120333711"
+    ],
+    "tmdb": [
+     "tv:66862"
+    ],
+    "tmdb_season": [],
+    "fribb": [
+     "tv:66862"
+    ],
+    "crunchyroll": [
+     "GY190579R"
+    ]
+   },
+   {
+    "title": "Seishun Buta Yarou wa Dear Friend no Yume wo Minai",
+    "type": "MOVIE",
+    "items": [],
+    "tmdb": [],
+    "tmdb_season": [],
+    "fribb": [
+     "movie:1553200"
+    ],
+    "crunchyroll": []
+   },
+   {
+    "title": "Odd Taxi",
+    "type": "TV",
+    "items": [
+     "Q105965081"
+    ],
+    "tmdb": [
+     "tv:116727"
+    ],
+    "tmdb_season": [],
+    "fribb": [
+     "tv:116727"
+    ],
+    "crunchyroll": []
+   },
+   {
+    "title": "Spy x Family",
+    "type": "TV",
+    "items": [
+     "Q117455980"
+    ],
+    "tmdb": [],
+    "tmdb_season": [
+     "184428"
+    ],
+    "fribb": [
+     "tv:120089"
+    ],
+    "crunchyroll": []
+   },
+   {
+    "title": "Seishun Buta Yarou wa Yumemiru Shoujo no Yume wo Minai",
+    "type": "MOVIE",
+    "items": [
+     "Q66788914"
+    ],
+    "tmdb": [
+     "movie:572154"
+    ],
+    "tmdb_season": [],
+    "fribb": [
+     "tv:82739"
+    ],
+    "crunchyroll": []
+   },
+   {
+    "title": "Usagi Drop",
+    "type": "TV",
+    "items": [
+     "Q108906893"
+    ],
+    "tmdb": [
+     "tv:45213"
+    ],
+    "tmdb_season": [],
+    "fribb": [
+     "tv:45213"
+    ],
+    "crunchyroll": [
+     "G63VK38ZY"
+    ]
+   },
+   {
+    "title": "Natsume Yuujinchou Roku",
+    "type": "TV",
+    "items": [
+     "Q120141838"
+    ],
+    "tmdb": [],
+    "tmdb_season": [
+     "87385"
+    ],
+    "fribb": [
+     "tv:69500"
+    ],
+    "crunchyroll": []
+   },
+   {
+    "title": "Haikyuu!!",
+    "type": "TV",
+    "items": [
+     "Q97182002"
+    ],
+    "tmdb": [],
+    "tmdb_season": [],
+    "fribb": [
+     "tv:60863"
+    ],
+    "crunchyroll": []
+   },
+   {
+    "title": "Cyberpunk: Edgerunners",
+    "type": "ONA",
+    "items": [
+     "Q96677963"
+    ],
+    "tmdb": [
+     "tv:105248"
+    ],
+    "tmdb_season": [],
+    "fribb": [
+     "tv:105248"
+    ],
+    "crunchyroll": []
+   },
+   {
+    "title": "Bakuman. 3rd Season",
+    "type": "TV",
+    "items": [
+     "Q11327594"
+    ],
+    "tmdb": [
+     "tv:36041"
+    ],
+    "tmdb_season": [],
+    "fribb": [
+     "tv:36041"
+    ],
+    "crunchyroll": []
+   },
+   {
+    "title": "Hotaru no Haka",
+    "type": "MOVIE",
+    "items": [
+     "Q274520"
+    ],
+    "tmdb": [
+     "movie:12477"
+    ],
+    "tmdb_season": [],
+    "fribb": [
+     "movie:12477"
+    ],
+    "crunchyroll": []
+   },
+   {
+    "title": "Kingdom 6th Season",
+    "type": "TV",
+    "items": [
+     "Q136442641"
+    ],
+    "tmdb": [],
+    "tmdb_season": [],
+    "fribb": [
+     "tv:46437"
+    ],
+    "crunchyroll": []
+   },
+   {
+    "title": "Ashita no Joe 2",
+    "type": "TV",
+    "items": [
+     "Q124154026"
+    ],
+    "tmdb": [],
+    "tmdb_season": [],
+    "fribb": [
+     "tv:25117"
+    ],
+    "crunchyroll": []
+   },
+   {
+    "title": "Nana",
+    "type": "TV",
+    "items": [
+     "Q89343467"
+    ],
+    "tmdb": [
+     "tv:56568"
+    ],
+    "tmdb_season": [],
+    "fribb": [
+     "tv:56568"
+    ],
+    "crunchyroll": []
+   },
+   {
+    "title": "Natsume Yuujinchou Shichi",
+    "type": "TV",
+    "items": [
+     "Q120141839"
+    ],
+    "tmdb": [],
+    "tmdb_season": [
+     "385781"
+    ],
+    "fribb": [
+     "tv:69500"
+    ],
+    "crunchyroll": []
+   },
+   {
+    "title": "Samurai Champloo",
+    "type": "TV",
+    "items": [
+     "Q143276"
+    ],
+    "tmdb": [
+     "tv:1063"
+    ],
+    "tmdb_season": [],
+    "fribb": [
+     "tv:1063"
+    ],
+    "crunchyroll": [
+     "G6WEK0026"
+    ]
+   },
+   {
+    "title": "Kaguya-sama wa Kokurasetai: Otona e no Kaidan",
+    "type": "SPECIAL",
+    "items": [
+     "Q135010800"
+    ],
+    "tmdb": [],
+    "tmdb_season": [],
+    "fribb": [
+     "tv:83121"
+    ],
+    "crunchyroll": []
+   },
+   {
+    "title": "Seihantai na Kimi to Boku 2nd Season",
+    "type": "TV",
+    "items": [
+     "Q138821500"
+    ],
+    "tmdb": [],
+    "tmdb_season": [],
+    "fribb": [
+     "tv:278043"
+    ],
+    "crunchyroll": []
+   },
+   {
+    "title": "Zoku Natsume Yuujinchou",
+    "type": "TV",
+    "items": [
+     "Q120141834"
+    ],
+    "tmdb": [],
+    "tmdb_season": [
+     "83624"
+    ],
+    "fribb": [
+     "tv:69500"
+    ],
+    "crunchyroll": []
+   },
+   {
+    "title": "Yakusoku no Neverland",
+    "type": "TV",
+    "items": [
+     "Q97354628"
+    ],
+    "tmdb": [],
+    "tmdb_season": [],
+    "fribb": [
+     "tv:83097"
+    ],
+    "crunchyroll": []
+   },
+   {
+    "title": "Ousama Ranking",
+    "type": "TV",
+    "items": [
+     "Q101230845"
+    ],
+    "tmdb": [
+     "tv:112613"
+    ],
+    "tmdb_season": [],
+    "fribb": [
+     "tv:112613"
+    ],
+    "crunchyroll": []
+   },
+   {
+    "title": "Violet Evergarden Gaiden: Eien to Jidou Shuki Ningyou",
+    "type": "MOVIE",
+    "items": [
+     "Q73896191"
+    ],
+    "tmdb": [
+     "movie:610892"
+    ],
+    "tmdb_season": [],
+    "fribb": [
+     "movie:610892"
+    ],
+    "crunchyroll": []
+   },
+   {
+    "title": "Kenpuu Denki Berserk",
+    "type": "TV",
+    "items": [
+     "Q18559016"
+    ],
+    "tmdb": [
+     "tv:35935"
+    ],
+    "tmdb_season": [],
+    "fribb": [
+     "tv:35935"
+    ],
+    "crunchyroll": []
+   },
+   {
+    "title": "Bleach: Sennen Kessen-hen - Soukoku-tan",
+    "type": "TV",
+    "items": [],
+    "tmdb": [],
+    "tmdb_season": [],
+    "fribb": [
+     "tv:30984"
+    ],
+    "crunchyroll": []
+   },
+   {
+    "title": "Look Back",
+    "type": "MOVIE",
+    "items": [
+     "Q127526724"
+    ],
+    "tmdb": [
+     "movie:1244492"
+    ],
+    "tmdb_season": [],
+    "fribb": [
+     "movie:1244492"
+    ],
+    "crunchyroll": []
+   },
+   {
+    "title": "Kimetsu no Yaiba: Mugen Ressha-hen",
+    "type": "TV",
+    "items": [
+     "Q105847067"
+    ],
+    "tmdb": [],
+    "tmdb_season": [
+     "181846",
+     "215073"
+    ],
+    "fribb": [
+     "tv:85937"
+    ],
+    "crunchyroll": []
+   },
+   {
+    "title": "Tengen Toppa Gurren Lagann Movie 2: Lagann-hen",
+    "type": "MOVIE",
+    "items": [],
+    "tmdb": [],
+    "tmdb_season": [],
+    "fribb": [
+     "tv:21729"
+    ],
+    "crunchyroll": []
+   },
+   {
+    "title": "Bleach: Sennen Kessen-hen - Ketsubetsu-tan",
+    "type": "TV",
+    "items": [],
+    "tmdb": [],
+    "tmdb_season": [],
+    "fribb": [
+     "tv:30984"
+    ],
+    "crunchyroll": []
+   },
+   {
+    "title": "Natsume Yuujinchou Go",
+    "type": "TV",
+    "items": [
+     "Q120141837"
+    ],
+    "tmdb": [],
+    "tmdb_season": [
+     "83627"
+    ],
+    "fribb": [
+     "tv:69500"
+    ],
+    "crunchyroll": []
+   },
+   {
+    "title": "Dandadan 2nd Season",
+    "type": "TV",
+    "items": [
+     "Q131472106"
+    ],
+    "tmdb": [],
+    "tmdb_season": [],
+    "fribb": [
+     "tv:240411"
+    ],
+    "crunchyroll": []
+   },
+   {
+    "title": "Ansatsu Kyoushitsu 2nd Season",
+    "type": "TV",
+    "items": [],
+    "tmdb": [],
+    "tmdb_season": [],
+    "fribb": [
+     "tv:62110"
+    ],
+    "crunchyroll": []
+   },
+   {
+    "title": "Hunter x Hunter",
+    "type": "TV",
+    "items": [
+     "Q21232458"
+    ],
+    "tmdb": [
+     "tv:45952"
+    ],
+    "tmdb_season": [],
+    "fribb": [
+     "tv:45952"
+    ],
+    "crunchyroll": []
+   },
+   {
+    "title": "Kaoru Hana wa Rin to Saku",
+    "type": "TV",
+    "items": [
+     "Q130305455"
+    ],
+    "tmdb": [
+     "tv:271607"
+    ],
+    "tmdb_season": [],
+    "fribb": [
+     "tv:271607"
+    ],
+    "crunchyroll": []
+   },
+   {
+    "title": "Sora yori mo Tooi Basho",
+    "type": "TV",
+    "items": [
+     "Q42895115"
+    ],
+    "tmdb": [
+     "tv:76059"
+    ],
+    "tmdb_season": [],
+    "fribb": [
+     "tv:76059"
+    ],
+    "crunchyroll": [
+     "GYK541EPR"
+    ]
+   },
+   {
+    "title": "Mob Psycho 100",
+    "type": "TV",
+    "items": [
+     "Q114009808"
+    ],
+    "tmdb": [],
+    "tmdb_season": [
+     "78421"
+    ],
+    "fribb": [
+     "tv:67075"
+    ],
+    "crunchyroll": []
+   },
+   {
+    "title": "Dungeon Meshi",
+    "type": "TV",
+    "items": [
+     "Q126598644"
+    ],
+    "tmdb": [],
+    "tmdb_season": [],
+    "fribb": [
+     "tv:207784"
+    ],
+    "crunchyroll": []
+   },
+   {
+    "title": "Tensei shitara Slime Datta Ken 2nd Season",
+    "type": "TV",
+    "items": [
+     "Q96408047"
+    ],
+    "tmdb": [],
+    "tmdb_season": [],
+    "fribb": [
+     "tv:82684"
+    ],
+    "crunchyroll": []
+   },
+   {
+    "title": "JoJo no Kimyou na Bouken Part 5: Ougon no Kaze",
+    "type": "TV",
+    "items": [
+     "Q55615102"
+    ],
+    "tmdb": [],
+    "tmdb_season": [
+     "105428"
+    ],
+    "fribb": [
+     "tv:45790"
+    ],
+    "crunchyroll": []
+   },
+   {
+    "title": "Yuru Camp△ Season 2",
+    "type": "TV",
+    "items": [
+     "Q106315847"
+    ],
+    "tmdb": [],
+    "tmdb_season": [],
+    "fribb": [
+     "tv:76075"
+    ],
+    "crunchyroll": []
+   },
+   {
+    "title": "JoJo no Kimyou na Bouken Part 4: Diamond wa Kudakenai",
+    "type": "TV",
+    "items": [
+     "Q22674161"
+    ],
+    "tmdb": [],
+    "tmdb_season": [
+     "64407"
+    ],
+    "fribb": [
+     "tv:45790"
+    ],
+    "crunchyroll": []
+   },
+   {
+    "title": "Tongari Boushi no Atelier",
+    "type": "TV",
+    "items": [
+     "Q140381355"
+    ],
+    "tmdb": [],
+    "tmdb_season": [],
+    "fribb": [
+     "tv:196950"
+    ],
+    "crunchyroll": []
+   },
+   {
+    "title": "Steins;Gate Movie: Fuka Ryouiki no Déjà vu",
+    "type": "MOVIE",
+    "items": [
+     "Q7606919"
+    ],
+    "tmdb": [
+     "movie:225745"
+    ],
+    "tmdb_season": [],
+    "fribb": [
+     "movie:225745"
+    ],
+    "crunchyroll": []
+   },
+   {
+    "title": "Steins;Gate 0",
+    "type": "TV",
+    "items": [
+     "Q48835532"
+    ],
+    "tmdb": [
+     "tv:78102"
+    ],
+    "tmdb_season": [],
+    "fribb": [
+     "tv:78102"
+    ],
+    "crunchyroll": []
+   },
+   {
+    "title": "Haikyuu!! To the Top",
+    "type": "TV",
+    "items": [
+     "Q97304396"
+    ],
+    "tmdb": [],
+    "tmdb_season": [],
+    "fribb": [
+     "tv:60863"
+    ],
+    "crunchyroll": []
+   },
+   {
+    "title": "Chi. Chikyuu no Undou ni Tsuite",
+    "type": "TV",
+    "items": [
+     "Q128199315"
+    ],
+    "tmdb": [
+     "tv:204635"
+    ],
+    "tmdb_season": [],
+    "fribb": [
+     "tv:204635"
+    ],
+    "crunchyroll": []
+   },
+   {
+    "title": "Mahou Shoujo Madoka☆Magica",
+    "type": "TV",
+    "items": [
+     "Q53353"
+    ],
+    "tmdb": [
+     "tv:39218"
+    ],
+    "tmdb_season": [],
+    "fribb": [
+     "tv:39218"
+    ],
+    "crunchyroll": [
+     "GRDQK39GY"
+    ]
+   },
+   {
+    "title": "Boku dake ga Inai Machi",
+    "type": "TV",
+    "items": [
+     "Q59958500"
+    ],
+    "tmdb": [
+     "tv:65249"
+    ],
+    "tmdb_season": [],
+    "fribb": [
+     "tv:65249"
+    ],
+    "crunchyroll": [
+     "GYGG92K7Y"
+    ]
+   },
+   {
+    "title": "Evangelion Movie 2: Ha",
+    "type": "MOVIE",
+    "items": [
+     "Q614200"
+    ],
+    "tmdb": [
+     "movie:22843"
+    ],
+    "tmdb_season": [],
+    "fribb": [
+     "tv:890"
+    ],
+    "crunchyroll": []
+   },
+   {
+    "title": "Cross Game",
+    "type": "TV",
+    "items": [
+     "Q5485210"
+    ],
+    "tmdb": [
+     "tv:46337"
+    ],
+    "tmdb_season": [],
+    "fribb": [
+     "tv:46337"
+    ],
+    "crunchyroll": []
+   },
+   {
+    "title": "The First Slam Dunk",
+    "type": "MOVIE",
+    "items": [
+     "Q112897629"
+    ],
+    "tmdb": [
+     "movie:783675"
+    ],
+    "tmdb_season": [],
+    "fribb": [],
+    "crunchyroll": []
+   },
+   {
+    "title": "Chainsaw Man",
+    "type": "TV",
+    "items": [
+     "Q104211858"
+    ],
+    "tmdb": [
+     "tv:114410"
+    ],
+    "tmdb_season": [],
+    "fribb": [
+     "tv:114410"
+    ],
+    "crunchyroll": []
+   },
+   {
+    "title": "Ano Hi Mita Hana no Namae wo Bokutachi wa Mada Shiranai.",
+    "type": "TV",
+    "items": [
+     "Q483943"
+    ],
+    "tmdb": [
+     "tv:39434"
+    ],
+    "tmdb_season": [],
+    "fribb": [
+     "tv:39434"
+    ],
+    "crunchyroll": [
+     "GR19X2G26"
+    ]
+   },
+   {
+    "title": "Chihayafuru 3",
+    "type": "TV",
+    "items": [
+     "Q127115931"
+    ],
+    "tmdb": [],
+    "tmdb_season": [],
+    "fribb": [
+     "tv:45247"
+    ],
+    "crunchyroll": []
+   },
+   {
+    "title": "Uma Musume: Cinderella Gray Part 2",
+    "type": "TV",
+    "items": [
+     "Q129652334"
+    ],
+    "tmdb": [
+     "tv:262700"
+    ],
+    "tmdb_season": [],
+    "fribb": [
+     "tv:262700"
+    ],
+    "crunchyroll": []
+   },
+   {
+    "title": "Kono Subarashii Sekai ni Shukufuku wo! Movie: Kurenai Densetsu",
+    "type": "MOVIE",
+    "items": [
+     "Q60068163"
+    ],
+    "tmdb": [
+     "movie:532067"
+    ],
+    "tmdb_season": [],
+    "fribb": [
+     "movie:532067"
+    ],
+    "crunchyroll": []
+   },
+   {
+    "title": "Kono Oto Tomare! Part 2",
+    "type": "TV",
+    "items": [
+     "Q101219747"
+    ],
+    "tmdb": [],
+    "tmdb_season": [],
+    "fribb": [
+     "tv:85843"
+    ],
+    "crunchyroll": []
+   },
+   {
+    "title": "Ping Pong the Animation",
+    "type": "TV",
+    "items": [
+     "Q115221233"
+    ],
+    "tmdb": [
+     "tv:60811"
+    ],
+    "tmdb_season": [],
+    "fribb": [
+     "tv:60811"
+    ],
+    "crunchyroll": [
+     "GRJQV0N3Y"
+    ]
+   },
+   {
+    "title": "Ookami to Koushinryou II",
+    "type": "TV",
+    "items": [
+     "Q89304509"
+    ],
+    "tmdb": [
+     "tv:26707"
+    ],
+    "tmdb_season": [],
+    "fribb": [
+     "tv:26707"
+    ],
+    "crunchyroll": []
+   },
+   {
+    "title": "Uma Musume: Pretty Derby - Shin Jidai no Tobira",
+    "type": "MOVIE",
+    "items": [],
+    "tmdb": [],
+    "tmdb_season": [],
+    "fribb": [
+     "movie:1223178"
+    ],
+    "crunchyroll": []
+   },
+   {
+    "title": "Dr. Stone: Science Future Part 2",
+    "type": "TV",
+    "items": [
+     "Q131304519"
+    ],
+    "tmdb": [],
+    "tmdb_season": [],
+    "fribb": [
+     "tv:86031"
+    ],
+    "crunchyroll": []
+   },
+   {
+    "title": "Jujutsu Kaisen: Shimetsu Kaiyuu - Zenpen",
+    "type": "TV",
+    "items": [
+     "Q136030307"
+    ],
+    "tmdb": [],
+    "tmdb_season": [],
+    "fribb": [
+     "tv:95479"
+    ],
+    "crunchyroll": []
+   },
+   {
+    "title": "Kiseijuu: Sei no Kakuritsu",
+    "type": "TV",
+    "items": [
+     "Q137808011"
+    ],
+    "tmdb": [
+     "tv:61459"
+    ],
+    "tmdb_season": [],
+    "fribb": [
+     "tv:61459"
+    ],
+    "crunchyroll": [
+     "G6K53VGGY"
+    ]
+   },
+   {
+    "title": "Saiki Kusuo no Ψ-nan 2",
+    "type": "TV",
+    "items": [],
+    "tmdb": [],
+    "tmdb_season": [],
+    "fribb": [
+     "tv:67676"
+    ],
+    "crunchyroll": []
+   },
+   {
+    "title": "Jujutsu Kaisen 0 Movie",
+    "type": "MOVIE",
+    "items": [
+     "Q109914608"
+    ],
+    "tmdb": [
+     "movie:810693"
+    ],
+    "tmdb_season": [],
+    "fribb": [
+     "movie:810693"
+    ],
+    "crunchyroll": []
+   },
+   {
+    "title": "Shinseiki Evangelion Movie: Air/Magokoro wo, Kimi ni",
+    "type": "MOVIE",
+    "items": [
+     "Q1151814"
+    ],
+    "tmdb": [
+     "movie:18491"
+    ],
+    "tmdb_season": [],
+    "fribb": [
+     "tv:890"
+    ],
+    "crunchyroll": []
+   },
+   {
+    "title": "Bungou Stray Dogs 5th Season",
+    "type": "TV",
+    "items": [
+     "Q119644411"
+    ],
+    "tmdb": [],
+    "tmdb_season": [],
+    "fribb": [
+     "tv:65931"
+    ],
+    "crunchyroll": []
+   },
+   {
+    "title": "Re:Zero kara Hajimeru Isekai Seikatsu 2nd Season Part 2",
+    "type": "TV",
+    "items": [
+     "Q96401324"
+    ],
+    "tmdb": [],
+    "tmdb_season": [],
+    "fribb": [
+     "tv:65942"
+    ],
+    "crunchyroll": []
+   },
+   {
+    "title": "Shin Evangelion Movie:||",
+    "type": "MOVIE",
+    "items": [
+     "Q6434144"
+    ],
+    "tmdb": [
+     "movie:283566"
+    ],
+    "tmdb_season": [],
+    "fribb": [
+     "tv:890"
+    ],
+    "crunchyroll": []
+   },
+   {
+    "title": "Josee to Tora to Sakana-tachi",
+    "type": "MOVIE",
+    "items": [
+     "Q106452140"
+    ],
+    "tmdb": [
+     "movie:652837"
+    ],
+    "tmdb_season": [],
+    "fribb": [
+     "movie:652837"
+    ],
+    "crunchyroll": []
+   },
+   {
+    "title": "Hellsing Ultimate",
+    "type": "OVA",
+    "items": [
+     "Q2750339"
+    ],
+    "tmdb": [
+     "tv:61752"
+    ],
+    "tmdb_season": [],
+    "fribb": [
+     "tv:61752"
+    ],
+    "crunchyroll": []
+   },
+   {
+    "title": "Uma Musume: Cinderella Gray",
+    "type": "TV",
+    "items": [
+     "Q129652334"
+    ],
+    "tmdb": [
+     "tv:262700"
+    ],
+    "tmdb_season": [],
+    "fribb": [
+     "tv:262700"
+    ],
+    "crunchyroll": []
+   },
+   {
+    "title": "Owarimonogatari",
+    "type": "TV",
+    "items": [
+     "Q124310040"
+    ],
+    "tmdb": [],
+    "tmdb_season": [],
+    "fribb": [
+     "tv:46195"
+    ],
+    "crunchyroll": []
+   },
+   {
+    "title": "JoJo no Kimyou na Bouken Part 3: Stardust Crusaders - Egypt-hen",
+    "type": "TV",
+    "items": [],
+    "tmdb": [],
+    "tmdb_season": [],
+    "fribb": [
+     "tv:45790"
+    ],
+    "crunchyroll": []
+   },
+   {
+    "title": "Mushoku Tensei II: Isekai Ittara Honki Dasu Part 2",
+    "type": "TV",
+    "items": [
+     "Q112892604"
+    ],
+    "tmdb": [],
+    "tmdb_season": [],
+    "fribb": [
+     "tv:94664"
+    ],
+    "crunchyroll": []
+   },
+   {
+    "title": "Kaguya-sama wa Kokurasetai: Tensai-tachi no Renai Zunousen",
+    "type": "TV",
+    "items": [
+     "Q102364866"
+    ],
+    "tmdb": [],
+    "tmdb_season": [],
+    "fribb": [
+     "tv:83121"
+    ],
+    "crunchyroll": []
+   },
+   {
+    "title": "Tensei shitara Slime Datta Ken 2nd Season Part 2",
+    "type": "TV",
+    "items": [
+     "Q96408047"
+    ],
+    "tmdb": [],
+    "tmdb_season": [],
+    "fribb": [
+     "tv:82684"
+    ],
+    "crunchyroll": []
+   },
+   {
+    "title": "Tu Bian Yingxiong X",
+    "type": "ONA",
+    "items": [
+     "Q133866311"
+    ],
+    "tmdb": [
+     "tv:272059"
+    ],
+    "tmdb_season": [],
+    "fribb": [
+     "tv:272059"
+    ],
+    "crunchyroll": [
+     "GQWH0M1J3"
+    ]
+   },
+   {
+    "title": "Kaze no Tani no Nausicaä",
+    "type": "MOVIE",
+    "items": [
+     "Q8885676"
+    ],
+    "tmdb": [
+     "movie:81"
+    ],
+    "tmdb_season": [],
+    "fribb": [
+     "movie:81"
+    ],
+    "crunchyroll": []
+   },
+   {
+    "title": "Koukaku Kidoutai: Stand Alone Complex",
+    "type": "TV",
+    "items": [
+     "Q1776982"
+    ],
+    "tmdb": [
+     "tv:1095"
+    ],
+    "tmdb_season": [],
+    "fribb": [
+     "tv:1095"
+    ],
+    "crunchyroll": []
+   },
+   {
+    "title": "Sayonara no Asa ni Yakusoku no Hana wo Kazarou",
+    "type": "MOVIE",
+    "items": [
+     "Q35236709"
+    ],
+    "tmdb": [
+     "movie:476292"
+    ],
+    "tmdb_season": [],
+    "fribb": [
+     "movie:476292"
+    ],
+    "crunchyroll": []
+   },
+   {
+    "title": "Mushoku Tensei: Isekai Ittara Honki Dasu",
+    "type": "TV",
+    "items": [
+     "Q111549837"
+    ],
+    "tmdb": [],
+    "tmdb_season": [],
+    "fribb": [
+     "tv:94664"
+    ],
+    "crunchyroll": []
+   },
+   {
+    "title": "Bakuman. 2nd Season",
+    "type": "TV",
+    "items": [
+     "Q11327594"
+    ],
+    "tmdb": [
+     "tv:36041"
+    ],
+    "tmdb_season": [],
+    "fribb": [
+     "tv:36041"
+    ],
+    "crunchyroll": []
+   },
+   {
+    "title": "Kimetsu no Yaiba: Katanakaji no Sato-hen",
+    "type": "TV",
+    "items": [
+     "Q117113126"
+    ],
+    "tmdb": [],
+    "tmdb_season": [
+     "243774"
+    ],
+    "fribb": [
+     "tv:85937"
+    ],
+    "crunchyroll": []
+   },
+   {
+    "title": "Hunter x Hunter: Original Video Animation",
+    "type": "OVA",
+    "items": [],
+    "tmdb": [],
+    "tmdb_season": [],
+    "fribb": [
+     "tv:45952"
+    ],
+    "crunchyroll": []
+   },
+   {
+    "title": "Tenki no Ko",
+    "type": "MOVIE",
+    "items": [
+     "Q59692464"
+    ],
+    "tmdb": [
+     "movie:568160"
+    ],
+    "tmdb_season": [],
+    "fribb": [
+     "movie:568160"
+    ],
+    "crunchyroll": []
+   },
+   {
+    "title": "Aria the Origination",
+    "type": "TV",
+    "items": [
+     "Q90570316"
+    ],
+    "tmdb": [
+     "tv:53787"
+    ],
+    "tmdb_season": [],
+    "fribb": [
+     "tv:53787"
+    ],
+    "crunchyroll": []
+   },
+   {
+    "title": "Hibike! Euphonium 2",
+    "type": "TV",
+    "items": [
+     "Q100268955"
+    ],
+    "tmdb": [],
+    "tmdb_season": [
+     "80717"
+    ],
+    "fribb": [
+     "tv:62564"
+    ],
+    "crunchyroll": []
+   },
+   {
+    "title": "Medalist 2nd Season",
+    "type": "TV",
+    "items": [
+     "Q133697984"
+    ],
+    "tmdb": [],
+    "tmdb_season": [],
+    "fribb": [
+     "tv:237529"
+    ],
+    "crunchyroll": []
+   },
+   {
+    "title": "Kage no Jitsuryokusha ni Naritakute! 2nd Season",
+    "type": "TV",
+    "items": [
+     "Q120128640"
+    ],
+    "tmdb": [],
+    "tmdb_season": [],
+    "fribb": [
+     "tv:119495"
+    ],
+    "crunchyroll": []
+   },
+   {
+    "title": "Monogatari Series: Off & Monster Season",
+    "type": "ONA",
+    "items": [
+     "Q124310059"
+    ],
+    "tmdb": [],
+    "tmdb_season": [],
+    "fribb": [
+     "tv:46195"
+    ],
+    "crunchyroll": []
+   },
+   {
+    "title": "Baccano!",
+    "type": "TV",
+    "items": [
+     "Q112153666"
+    ],
+    "tmdb": [
+     "tv:34121"
+    ],
+    "tmdb_season": [],
+    "fribb": [
+     "tv:34121"
+    ],
+    "crunchyroll": []
+   },
+   {
+    "title": "NHK ni Youkoso!",
+    "type": "TV",
+    "items": [
+     "Q112205769"
+    ],
+    "tmdb": [
+     "tv:42821"
+    ],
+    "tmdb_season": [],
+    "fribb": [
+     "tv:42821"
+    ],
+    "crunchyroll": [
+     "G6MGNDGW6"
+    ]
+   },
+   {
+    "title": "Boku no Hero Academia 6th Season",
+    "type": "TV",
+    "items": [
+     "Q113468556"
+    ],
+    "tmdb": [],
+    "tmdb_season": [
+     "236472"
+    ],
+    "fribb": [
+     "tv:65930"
+    ],
+    "crunchyroll": []
+   },
+   {
+    "title": "Boku no Hero Academia 3rd Season",
+    "type": "TV",
+    "items": [
+     "Q56276223"
+    ],
+    "tmdb": [],
+    "tmdb_season": [
+     "100397"
+    ],
+    "fribb": [
+     "tv:65930"
+    ],
+    "crunchyroll": []
+   },
+   {
+    "title": "K-On! Movie",
+    "type": "MOVIE",
+    "items": [
+     "Q6888619"
+    ],
+    "tmdb": [
+     "movie:120811"
+    ],
+    "tmdb_season": [],
+    "fribb": [
+     "tv:42253"
+    ],
+    "crunchyroll": []
+   },
+   {
+    "title": "Golden Kamuy 3rd Season",
+    "type": "TV",
+    "items": [],
+    "tmdb": [],
+    "tmdb_season": [],
+    "fribb": [
+     "tv:76757"
+    ],
+    "crunchyroll": []
+   },
+   {
+    "title": "Tonari no Totoro",
+    "type": "MOVIE",
+    "items": [
+     "Q39571"
+    ],
+    "tmdb": [
+     "movie:8392"
+    ],
+    "tmdb_season": [],
+    "fribb": [
+     "movie:8392"
+    ],
+    "crunchyroll": []
+   }
+  ]
+ },
+ "random": {
+  "with_item": 46,
+  "tmdb_matched": 35,
+  "with_tmdb_season": 1,
+  "n": 200,
+  "by_type(item/tmdb/season/n)": {
+   "SPECIAL": "3/3/0/59",
+   "MOVIE": "11/9/0/32",
+   "OVA": "4/0/0/18",
+   "ONA": "1/0/1/38",
+   "TV": "27/23/0/52",
+   "UNKNOWN": "0/0/0/1"
+  },
+  "vs_fribb": {
+   "neither": 146,
+   "has_crunchyroll": 4,
+   "has_netflix": 2,
+   "same": 25,
+   "fribb_only": 19,
+   "disagree": 5,
+   "wikidata_only": 5
+  },
+  "detail": [
+   {
+    "title": "Annyeong Jadoo: Eondeo Deo Ssi",
+    "type": "SPECIAL",
+    "items": [],
+    "tmdb": [],
+    "tmdb_season": [],
+    "fribb": [],
+    "crunchyroll": []
+   },
+   {
+    "title": "Sand Land",
+    "type": "MOVIE",
+    "items": [
+     "Q119953660"
+    ],
+    "tmdb": [
+     "movie:1062372"
+    ],
+    "tmdb_season": [],
+    "fribb": [
+     "movie:1062372"
+    ],
+    "crunchyroll": []
+   },
+   {
+    "title": "Mahou Shoujo Liese Prettia",
+    "type": "SPECIAL",
+    "items": [],
+    "tmdb": [],
+    "tmdb_season": [],
+    "fribb": [],
+    "crunchyroll": []
+   },
+   {
+    "title": "Golden Kamuy: Barato no Youjinbou/Kaiki! Nazo no Kyodai Tori",
+    "type": "OVA",
+    "items": [],
+    "tmdb": [],
+    "tmdb_season": [],
+    "fribb": [],
+    "crunchyroll": []
+   },
+   {
+    "title": "Beastars Final Season Part 2",
+    "type": "ONA",
+    "items": [
+     "Q131391836"
+    ],
+    "tmdb": [],
+    "tmdb_season": [
+     "385068"
+    ],
+    "fribb": [
+     "tv:90937"
+    ],
+    "crunchyroll": []
+   },
+   {
+    "title": "Prince of Tennis: THE BAND OF PRINCES FILM KICK THE FUTURE",
+    "type": "SPECIAL",
+    "items": [],
+    "tmdb": [],
+    "tmdb_season": [],
+    "fribb": [],
+    "crunchyroll": []
+   },
+   {
+    "title": "Match Shoujo PV",
+    "type": "SPECIAL",
+    "items": [],
+    "tmdb": [],
+    "tmdb_season": [],
+    "fribb": [],
+    "crunchyroll": []
+   },
+   {
+    "title": "Granblue Fantasy The Animation",
+    "type": "TV",
+    "items": [
+     "Q135105190"
+    ],
+    "tmdb": [],
+    "tmdb_season": [],
+    "fribb": [
+     "tv:69820"
+    ],
+    "crunchyroll": []
+   },
+   {
+    "title": "Hot Minute: Gudetama",
+    "type": "ONA",
+    "items": [],
+    "tmdb": [],
+    "tmdb_season": [],
+    "fribb": [],
+    "crunchyroll": []
+   },
+   {
+    "title": "Appleseed Saga Ex Machina",
+    "type": "MOVIE",
+    "items": [
+     "Q2704502"
+    ],
+    "tmdb": [
+     "movie:13981"
+    ],
+    "tmdb_season": [],
+    "fribb": [
+     "tv:45348"
+    ],
+    "crunchyroll": []
+   },
+   {
+    "title": "Choujigen Kakumei Anime: Dimension High School",
+    "type": "TV",
+    "items": [
+     "Q60677925"
+    ],
+    "tmdb": [
+     "tv:84662"
+    ],
+    "tmdb_season": [],
+    "fribb": [
+     "tv:84662"
+    ],
+    "crunchyroll": [
+     "G6QW5X836"
+    ]
+   },
+   {
+    "title": "Tabisuru Nuigurumi: Traveling Daru",
+    "type": "MOVIE",
+    "items": [],
+    "tmdb": [],
+    "tmdb_season": [],
+    "fribb": [],
+    "crunchyroll": []
+   },
+   {
+    "title": "Gasaraki",
+    "type": "TV",
+    "items": [
+     "Q1495051"
+    ],
+    "tmdb": [
+     "tv:34782"
+    ],
+    "tmdb_season": [],
+    "fribb": [
+     "tv:34782"
+    ],
+    "crunchyroll": [
+     "GRNQ5322R"
+    ]
+   },
+   {
+    "title": "BLUE LOCK Additional Time! (2024)",
+    "type": "ONA",
+    "items": [],
+    "tmdb": [],
+    "tmdb_season": [],
+    "fribb": [],
+    "crunchyroll": []
+   },
+   {
+    "title": "Kashi no Ki Mokku",
+    "type": "TV",
+    "items": [
+     "Q1204125"
+    ],
+    "tmdb": [
+     "tv:11520"
+    ],
+    "tmdb_season": [],
+    "fribb": [
+     "tv:11520"
+    ],
+    "crunchyroll": []
+   },
+   {
+    "title": "Pacusi no Uta",
+    "type": "SPECIAL",
+    "items": [],
+    "tmdb": [],
+    "tmdb_season": [],
+    "fribb": [],
+    "crunchyroll": []
+   },
+   {
+    "title": "Urineun Beat Monster",
+    "type": "TV",
+    "items": [],
+    "tmdb": [],
+    "tmdb_season": [],
+    "fribb": [],
+    "crunchyroll": []
+   },
+   {
+    "title": "Tower of Etruria",
+    "type": "OVA",
+    "items": [
+     "Q7829762"
+    ],
+    "tmdb": [],
+    "tmdb_season": [],
+    "fribb": [],
+    "crunchyroll": []
+   },
+   {
+    "title": "Crazy for It",
+    "type": "MOVIE",
+    "items": [],
+    "tmdb": [],
+    "tmdb_season": [],
+    "fribb": [],
+    "crunchyroll": []
+   },
+   {
+    "title": "Sangokushi: Dai Ni Bu - Choukou Moyu!",
+    "type": "MOVIE",
+    "items": [],
+    "tmdb": [],
+    "tmdb_season": [],
+    "fribb": [
+     "movie:473200"
+    ],
+    "crunchyroll": []
+   },
+   {
+    "title": "40meterP: Kokoro＊Palette",
+    "type": "SPECIAL",
+    "items": [],
+    "tmdb": [],
+    "tmdb_season": [],
+    "fribb": [],
+    "crunchyroll": []
+   },
+   {
+    "title": "Yaoguai Mingdan",
+    "type": "ONA",
+    "items": [],
+    "tmdb": [],
+    "tmdb_season": [],
+    "fribb": [],
+    "crunchyroll": []
+   },
+   {
+    "title": "Blue Gale Xabungle Side L",
+    "type": "SPECIAL",
+    "items": [],
+    "tmdb": [],
+    "tmdb_season": [],
+    "fribb": [],
+    "crunchyroll": []
+   },
+   {
+    "title": "kcg.edu × Gainax: Kyocotan CM",
+    "type": "SPECIAL",
+    "items": [],
+    "tmdb": [],
+    "tmdb_season": [],
+    "fribb": [],
+    "crunchyroll": []
+   },
+   {
+    "title": "Shen Shou Jin Gang",
+    "type": "TV",
+    "items": [],
+    "tmdb": [],
+    "tmdb_season": [],
+    "fribb": [],
+    "crunchyroll": []
+   },
+   {
+    "title": "90's Love (SQUAR Remix)",
+    "type": "SPECIAL",
+    "items": [],
+    "tmdb": [],
+    "tmdb_season": [],
+    "fribb": [],
+    "crunchyroll": []
+   },
+   {
+    "title": "Kara no Kyoukai Movie 3: Tsuukaku Zanryuu",
+    "type": "MOVIE",
+    "items": [
+     "Q16839672"
+    ],
+    "tmdb": [
+     "movie:23153"
+    ],
+    "tmdb_season": [],
+    "fribb": [],
+    "crunchyroll": []
+   },
+   {
+    "title": "Ten",
+    "type": "MOVIE",
+    "items": [],
+    "tmdb": [],
+    "tmdb_season": [],
+    "fribb": [],
+    "crunchyroll": []
+   },
+   {
+    "title": "Poltergeist",
+    "type": "SPECIAL",
+    "items": [],
+    "tmdb": [],
+    "tmdb_season": [],
+    "fribb": [],
+    "crunchyroll": []
+   },
+   {
+    "title": "Bokutachi wa Benkyou ga Dekinai! Chapel no Kane wa [X] wo Shukufuku Suru",
+    "type": "OVA",
+    "items": [],
+    "tmdb": [],
+    "tmdb_season": [],
+    "fribb": [
+     "tv:87432"
+    ],
+    "crunchyroll": []
+   },
+   {
+    "title": "Animeka",
+    "type": "OVA",
+    "items": [],
+    "tmdb": [],
+    "tmdb_season": [],
+    "fribb": [],
+    "crunchyroll": []
+   },
+   {
+    "title": "Yat-chan to Shinnyuusei",
+    "type": "MOVIE",
+    "items": [],
+    "tmdb": [],
+    "tmdb_season": [],
+    "fribb": [],
+    "crunchyroll": []
+   },
+   {
+    "title": "Shadowverse Flame",
+    "type": "TV",
+    "items": [],
+    "tmdb": [],
+    "tmdb_season": [],
+    "fribb": [
+     "tv:98823"
+    ],
+    "crunchyroll": []
+   },
+   {
+    "title": "The Star Seekers: Hoshi wo Ou Shounen-tachi",
+    "type": "ONA",
+    "items": [],
+    "tmdb": [],
+    "tmdb_season": [],
+    "fribb": [],
+    "crunchyroll": []
+   },
+   {
+    "title": "'LEMONADE (Marlon Hoffstadt Remix)'",
+    "type": "SPECIAL",
+    "items": [],
+    "tmdb": [],
+    "tmdb_season": [],
+    "fribb": [],
+    "crunchyroll": []
+   },
+   {
+    "title": "Tejime",
+    "type": "SPECIAL",
+    "items": [],
+    "tmdb": [],
+    "tmdb_season": [],
+    "fribb": [],
+    "crunchyroll": []
+   },
+   {
+    "title": "Xi Xing Ji: Chongsheng Pian",
+    "type": "ONA",
+    "items": [],
+    "tmdb": [],
+    "tmdb_season": [],
+    "fribb": [],
+    "crunchyroll": []
+   },
+   {
+    "title": "Machikado no Märchen",
+    "type": "OVA",
+    "items": [
+     "Q11626267"
+    ],
+    "tmdb": [],
+    "tmdb_season": [],
+    "fribb": [],
+    "crunchyroll": []
+   },
+   {
+    "title": "Yoroiden Samurai Troopers Kikoutei Densetsu",
+    "type": "OVA",
+    "items": [],
+    "tmdb": [],
+    "tmdb_season": [],
+    "fribb": [
+     "tv:35993"
+    ],
+    "crunchyroll": []
+   },
+   {
+    "title": "Akuyaku Reijou wa Ringoku no Outaishi ni Dekiai sareru",
+    "type": "TV",
+    "items": [
+     "Q135208579"
+    ],
+    "tmdb": [
+     "tv:295483"
+    ],
+    "tmdb_season": [],
+    "fribb": [
+     "tv:295483"
+    ],
+    "crunchyroll": []
+   },
+   {
+    "title": "Jigoku Shoujo Mitsuganae",
+    "type": "TV",
+    "items": [
+     "Q107333880"
+    ],
+    "tmdb": [],
+    "tmdb_season": [],
+    "fribb": [
+     "tv:8974"
+    ],
+    "crunchyroll": []
+   },
+   {
+    "title": "Zhu Zhu Xia: Jing Qiu Xiao Yingxiong",
+    "type": "TV",
+    "items": [],
+    "tmdb": [],
+    "tmdb_season": [],
+    "fribb": [],
+    "crunchyroll": []
+   },
+   {
+    "title": "Bangongshi Na Dian Shi er",
+    "type": "ONA",
+    "items": [],
+    "tmdb": [],
+    "tmdb_season": [],
+    "fribb": [],
+    "crunchyroll": []
+   },
+   {
+    "title": "Neru: Kodama, Hekikai, Nayuta wo Misadamu Aglaophonos no Shihen",
+    "type": "SPECIAL",
+    "items": [],
+    "tmdb": [],
+    "tmdb_season": [],
+    "fribb": [],
+    "crunchyroll": []
+   },
+   {
+    "title": "Strawberry Panic",
+    "type": "TV",
+    "items": [
+     "Q100272455"
+    ],
+    "tmdb": [
+     "tv:36157"
+    ],
+    "tmdb_season": [],
+    "fribb": [
+     "tv:36157"
+    ],
+    "crunchyroll": []
+   },
+   {
+    "title": "Sengoku Basara Ni: Ryuko, Itadaki no Chikai! Atsuki Mirai e Kakeru Tamashii!!",
+    "type": "SPECIAL",
+    "items": [],
+    "tmdb": [],
+    "tmdb_season": [],
+    "fribb": [],
+    "crunchyroll": []
+   },
+   {
+    "title": "Jinpai Bang Bang Bang: Jia Yu Xiwang",
+    "type": "TV",
+    "items": [],
+    "tmdb": [],
+    "tmdb_season": [],
+    "fribb": [],
+    "crunchyroll": []
+   },
+   {
+    "title": "Bai Hua Yuan Li De Gushi",
+    "type": "ONA",
+    "items": [],
+    "tmdb": [],
+    "tmdb_season": [],
+    "fribb": [],
+    "crunchyroll": []
+   },
+   {
+    "title": "Ano Hi no Kanojo-tachi: Day 09 - Miu Takigawa",
+    "type": "ONA",
+    "items": [],
+    "tmdb": [],
+    "tmdb_season": [],
+    "fribb": [],
+    "crunchyroll": []
+   },
+   {
+    "title": "Tiger Mask",
+    "type": "TV",
+    "items": [
+     "Q1211572",
+     "Q141748218"
+    ],
+    "tmdb": [
+     "tv:25114"
+    ],
+    "tmdb_season": [],
+    "fribb": [
+     "tv:25114"
+    ],
+    "crunchyroll": []
+   },
+   {
+    "title": "GR86 x Initial D",
+    "type": "SPECIAL",
+    "items": [],
+    "tmdb": [],
+    "tmdb_season": [],
+    "fribb": [],
+    "crunchyroll": []
+   },
+   {
+    "title": "Seireitsukai no Blade Dance Specials",
+    "type": "SPECIAL",
+    "items": [],
+    "tmdb": [],
+    "tmdb_season": [],
+    "fribb": [],
+    "crunchyroll": []
+   },
+   {
+    "title": "Muv-Luv Alternative 2nd Season",
+    "type": "TV",
+    "items": [],
+    "tmdb": [],
+    "tmdb_season": [],
+    "fribb": [
+     "tv:112010"
+    ],
+    "crunchyroll": []
+   },
+   {
+    "title": "Yoshida Katsuko no Yabai wa! SDGs: Araburu! Trouble! Sustainable!",
+    "type": "TV",
+    "items": [],
+    "tmdb": [],
+    "tmdb_season": [],
+    "fribb": [],
+    "crunchyroll": []
+   },
+   {
+    "title": "Dan Jihua: Long Shou Xingqiu",
+    "type": "TV",
+    "items": [],
+    "tmdb": [],
+    "tmdb_season": [],
+    "fribb": [],
+    "crunchyroll": []
+   },
+   {
+    "title": "Princess Principal: Crown Handler",
+    "type": "MOVIE",
+    "items": [
+     "Q112151115"
+    ],
+    "tmdb": [],
+    "tmdb_season": [],
+    "fribb": [
+     "movie:542507",
+     "movie:843267",
+     "movie:893250"
+    ],
+    "crunchyroll": []
+   },
+   {
+    "title": "Lego Elves: Secrets of Elvendale",
+    "type": "ONA",
+    "items": [],
+    "tmdb": [],
+    "tmdb_season": [],
+    "fribb": [],
+    "crunchyroll": []
+   },
+   {
+    "title": "Lianai Shang Shang Qian",
+    "type": "ONA",
+    "items": [],
+    "tmdb": [],
+    "tmdb_season": [],
+    "fribb": [],
+    "crunchyroll": []
+   },
+   {
+    "title": "Lan Pi Shu Yu Da Lian Mao",
+    "type": "TV",
+    "items": [],
+    "tmdb": [],
+    "tmdb_season": [],
+    "fribb": [],
+    "crunchyroll": []
+   },
+   {
+    "title": "Ai Zai Xiyuan Qian 2nd Season",
+    "type": "ONA",
+    "items": [],
+    "tmdb": [],
+    "tmdb_season": [],
+    "fribb": [],
+    "crunchyroll": []
+   },
+   {
+    "title": "Big X Episode 0",
+    "type": "SPECIAL",
+    "items": [],
+    "tmdb": [],
+    "tmdb_season": [],
+    "fribb": [],
+    "crunchyroll": []
+   },
+   {
+    "title": "Kutsujoku 2 The Animation",
+    "type": "OVA",
+    "items": [],
+    "tmdb": [],
+    "tmdb_season": [],
+    "fribb": [],
+    "crunchyroll": []
+   },
+   {
+    "title": "Moufu no Hi",
+    "type": "SPECIAL",
+    "items": [],
+    "tmdb": [],
+    "tmdb_season": [],
+    "fribb": [],
+    "crunchyroll": []
+   },
+   {
+    "title": "Free!: FrFr - Short Movie",
+    "type": "SPECIAL",
+    "items": [],
+    "tmdb": [],
+    "tmdb_season": [],
+    "fribb": [],
+    "crunchyroll": []
+   },
+   {
+    "title": "Jewelpet Happiness",
+    "type": "TV",
+    "items": [],
+    "tmdb": [],
+    "tmdb_season": [],
+    "fribb": [],
+    "crunchyroll": []
+   },
+   {
+    "title": "Amai Koibito",
+    "type": "SPECIAL",
+    "items": [],
+    "tmdb": [],
+    "tmdb_season": [],
+    "fribb": [],
+    "crunchyroll": []
+   },
+   {
+    "title": "Xiao Tianshi Yu Boss Zhang",
+    "type": "ONA",
+    "items": [],
+    "tmdb": [],
+    "tmdb_season": [],
+    "fribb": [],
+    "crunchyroll": []
+   },
+   {
+    "title": "Shissou no Fanfare: Arima Kinen-hen",
+    "type": "SPECIAL",
+    "items": [],
+    "tmdb": [],
+    "tmdb_season": [],
+    "fribb": [],
+    "crunchyroll": []
+   },
+   {
+    "title": "Minimini Minini",
+    "type": "TV",
+    "items": [],
+    "tmdb": [],
+    "tmdb_season": [],
+    "fribb": [],
+    "crunchyroll": []
+   },
+   {
+    "title": "Tenchi Souzou Design-bu",
+    "type": "TV",
+    "items": [
+     "Q105047929"
+    ],
+    "tmdb": [
+     "tv:105044"
+    ],
+    "tmdb_season": [],
+    "fribb": [
+     "tv:105044"
+    ],
+    "crunchyroll": []
+   },
+   {
+    "title": "Hetalia: The World Twinkle",
+    "type": "ONA",
+    "items": [],
+    "tmdb": [],
+    "tmdb_season": [],
+    "fribb": [
+     "tv:35138"
+    ],
+    "crunchyroll": []
+   },
+   {
+    "title": "San Zhi Songshu: Songshu Xiao Zhen",
+    "type": "TV",
+    "items": [],
+    "tmdb": [],
+    "tmdb_season": [],
+    "fribb": [],
+    "crunchyroll": []
+   },
+   {
+    "title": "Ira Ira Shiteiru!",
+    "type": "SPECIAL",
+    "items": [],
+    "tmdb": [],
+    "tmdb_season": [],
+    "fribb": [],
+    "crunchyroll": []
+   },
+   {
+    "title": "Sore Ike! Anpanman: Anpanman to Chiisana Santa no Christmas",
+    "type": "SPECIAL",
+    "items": [],
+    "tmdb": [],
+    "tmdb_season": [],
+    "fribb": [],
+    "crunchyroll": []
+   },
+   {
+    "title": "Jue Qu Ling: Juese PVs",
+    "type": "SPECIAL",
+    "items": [],
+    "tmdb": [],
+    "tmdb_season": [],
+    "fribb": [],
+    "crunchyroll": []
+   },
+   {
+    "title": "Hun Hou Richang",
+    "type": "ONA",
+    "items": [],
+    "tmdb": [],
+    "tmdb_season": [],
+    "fribb": [],
+    "crunchyroll": []
+   },
+   {
+    "title": "Manzoku desu",
+    "type": "SPECIAL",
+    "items": [],
+    "tmdb": [],
+    "tmdb_season": [],
+    "fribb": [],
+    "crunchyroll": []
+   },
+   {
+    "title": "Eodumi Jinamyeon",
+    "type": "MOVIE",
+    "items": [],
+    "tmdb": [],
+    "tmdb_season": [],
+    "fribb": [],
+    "crunchyroll": []
+   },
+   {
+    "title": "Saint Beast: Kouin Jojishi Tenshi Tan",
+    "type": "TV",
+    "items": [
+     "Q124758638"
+    ],
+    "tmdb": [
+     "tv:206719"
+    ],
+    "tmdb_season": [],
+    "fribb": [
+     "tv:117595"
+    ],
+    "crunchyroll": []
+   },
+   {
+    "title": "Kingyo no Ohirune",
+    "type": "MOVIE",
+    "items": [],
+    "tmdb": [],
+    "tmdb_season": [],
+    "fribb": [],
+    "crunchyroll": []
+   },
+   {
+    "title": "Injutsu no Yakata The Animation",
+    "type": "OVA",
+    "items": [],
+    "tmdb": [],
+    "tmdb_season": [],
+    "fribb": [],
+    "crunchyroll": []
+   },
+   {
+    "title": "A Place Further Than the Universe: Yokoku",
+    "type": "ONA",
+    "items": [],
+    "tmdb": [],
+    "tmdb_season": [],
+    "fribb": [],
+    "crunchyroll": []
+   },
+   {
+    "title": "Hello Kitty and Friends",
+    "type": "TV",
+    "items": [],
+    "tmdb": [],
+    "tmdb_season": [],
+    "fribb": [],
+    "crunchyroll": []
+   },
+   {
+    "title": "Ninja Kamui",
+    "type": "TV",
+    "items": [
+     "Q112225652"
+    ],
+    "tmdb": [
+     "tv:202284"
+    ],
+    "tmdb_season": [],
+    "fribb": [
+     "tv:202284"
+    ],
+    "crunchyroll": []
+   },
+   {
+    "title": "Jujutsu Kaisen Movie: Shibuya Jihen Tokubetsu Henshuu-ban x Shimetsu Kaiyuu Senkou Jouei",
+    "type": "MOVIE",
+    "items": [
+     "Q136436677"
+    ],
+    "tmdb": [
+     "movie:1539104"
+    ],
+    "tmdb_season": [],
+    "fribb": [],
+    "crunchyroll": []
+   },
+   {
+    "title": "Kayoe! Chuugaku",
+    "type": "TV",
+    "items": [],
+    "tmdb": [],
+    "tmdb_season": [],
+    "fribb": [],
+    "crunchyroll": []
+   },
+   {
+    "title": "Timeless",
+    "type": "SPECIAL",
+    "items": [],
+    "tmdb": [],
+    "tmdb_season": [],
+    "fribb": [],
+    "crunchyroll": []
+   },
+   {
+    "title": "BACKSEAT",
+    "type": "SPECIAL",
+    "items": [],
+    "tmdb": [],
+    "tmdb_season": [],
+    "fribb": [],
+    "crunchyroll": []
+   },
+   {
+    "title": "Sidonia no Kishi: Daikyuu Wakusei Seneki",
+    "type": "TV",
+    "items": [
+     "Q135180145"
+    ],
+    "tmdb": [],
+    "tmdb_season": [],
+    "fribb": [
+     "tv:60831"
+    ],
+    "crunchyroll": []
+   },
+   {
+    "title": "Ming Jing Gao Xuan",
+    "type": "MOVIE",
+    "items": [],
+    "tmdb": [],
+    "tmdb_season": [],
+    "fribb": [],
+    "crunchyroll": []
+   },
+   {
+    "title": "Xiongmao Sanbao: Meng Chong Weishi 2nd Season",
+    "type": "TV",
+    "items": [],
+    "tmdb": [],
+    "tmdb_season": [],
+    "fribb": [],
+    "crunchyroll": []
+   },
+   {
+    "title": "Yuujou Complex",
+    "type": "SPECIAL",
+    "items": [],
+    "tmdb": [],
+    "tmdb_season": [],
+    "fribb": [],
+    "crunchyroll": []
+   },
+   {
+    "title": "Mu Ling Baobei",
+    "type": "TV",
+    "items": [],
+    "tmdb": [],
+    "tmdb_season": [],
+    "fribb": [],
+    "crunchyroll": []
+   },
+   {
+    "title": "Himitsukessha Taka no Tsume MAX",
+    "type": "TV",
+    "items": [],
+    "tmdb": [],
+    "tmdb_season": [],
+    "fribb": [],
+    "crunchyroll": []
+   },
+   {
+    "title": "Mahou no Yousei Persia: Kaiten Mokuba",
+    "type": "OVA",
+    "items": [],
+    "tmdb": [],
+    "tmdb_season": [],
+    "fribb": [
+     "tv:35678"
+    ],
+    "crunchyroll": []
+   },
+   {
+    "title": "Aoharu x Kikanjuu: Kemono-tachi no Senjou da na!",
+    "type": "SPECIAL",
+    "items": [],
+    "tmdb": [],
+    "tmdb_season": [],
+    "fribb": [],
+    "crunchyroll": []
+   },
+   {
+    "title": "Onegai☆Teacher: Himitsu na Futari",
+    "type": "OVA",
+    "items": [],
+    "tmdb": [],
+    "tmdb_season": [],
+    "fribb": [],
+    "crunchyroll": []
+   },
+   {
+    "title": "Tamayura: Sotsugyou Shashin Part 2 - Hibiki",
+    "type": "MOVIE",
+    "items": [
+     "Q113711311"
+    ],
+    "tmdb": [
+     "movie:347181"
+    ],
+    "tmdb_season": [],
+    "fribb": [],
+    "crunchyroll": []
+   },
+   {
+    "title": "Tsuihou sareta Cheat Fuyo Majutsushi wa Kimama na Second Life wo Ouka suru. Ore wa Buki dake ja Naku, Arayuru Mono ni \"Kyouka Point\" wo Fuyo Dekiru shi, Ore no Ishi de Itsudemo Kouka wo Kaijo Dekiru kedo, Nokotta Hitotachi Daijoubu?",
+    "type": "TV",
+    "items": [
+     "Q138023781"
+    ],
+    "tmdb": [
+     "tv:313346"
+    ],
+    "tmdb_season": [],
+    "fribb": [
+     "tv:313346"
+    ],
+    "crunchyroll": []
+   },
+   {
+    "title": "Puzzle & Dragon",
+    "type": "TV",
+    "items": [
+     "Q55224180"
+    ],
+    "tmdb": [
+     "tv:80559"
+    ],
+    "tmdb_season": [],
+    "fribb": [
+     "tv:80559"
+    ],
+    "crunchyroll": []
+   },
+   {
+    "title": "The Old Man and the Sea (2011)",
+    "type": "MOVIE",
+    "items": [],
+    "tmdb": [],
+    "tmdb_season": [],
+    "fribb": [],
+    "crunchyroll": []
+   },
+   {
+    "title": "Milkyway",
+    "type": "OVA",
+    "items": [],
+    "tmdb": [],
+    "tmdb_season": [],
+    "fribb": [],
+    "crunchyroll": []
+   },
+   {
+    "title": "Himitsukessha Taka no Tsume GT",
+    "type": "ONA",
+    "items": [],
+    "tmdb": [],
+    "tmdb_season": [],
+    "fribb": [],
+    "crunchyroll": []
+   },
+   {
+    "title": "Hokuto no Ken: Fist of the North Star Part 2",
+    "type": "TV",
+    "items": [],
+    "tmdb": [],
+    "tmdb_season": [],
+    "fribb": [],
+    "crunchyroll": []
+   },
+   {
+    "title": "Namu Amida Butsu! Rendai Utena",
+    "type": "TV",
+    "items": [
+     "Q134459486"
+    ],
+    "tmdb": [
+     "tv:87474"
+    ],
+    "tmdb_season": [],
+    "fribb": [
+     "tv:87474"
+    ],
+    "crunchyroll": [
+     "G679JN2KY"
+    ]
+   },
+   {
+    "title": "San-biki no Koguma-san",
+    "type": "MOVIE",
+    "items": [],
+    "tmdb": [],
+    "tmdb_season": [],
+    "fribb": [],
+    "crunchyroll": []
+   },
+   {
+    "title": "Mao Yu Tao Hua Yuan",
+    "type": "MOVIE",
+    "items": [
+     "Q60852813"
+    ],
+    "tmdb": [
+     "movie:513386"
+    ],
+    "tmdb_season": [],
+    "fribb": [],
+    "crunchyroll": []
+   },
+   {
+    "title": "Hato yo: Hiroshima no Sora wo",
+    "type": "OVA",
+    "items": [],
+    "tmdb": [],
+    "tmdb_season": [],
+    "fribb": [],
+    "crunchyroll": []
+   },
+   {
+    "title": "Fate/Grand Order: Cosmos in the Lostbelt - Lostbelt No. 2 Event PV",
+    "type": "ONA",
+    "items": [],
+    "tmdb": [],
+    "tmdb_season": [],
+    "fribb": [],
+    "crunchyroll": []
+   },
+   {
+    "title": "Kumi to Tulip",
+    "type": "MOVIE",
+    "items": [],
+    "tmdb": [],
+    "tmdb_season": [],
+    "fribb": [],
+    "crunchyroll": []
+   },
+   {
+    "title": "Pyunpyunmaru",
+    "type": "TV",
+    "items": [],
+    "tmdb": [],
+    "tmdb_season": [],
+    "fribb": [],
+    "crunchyroll": []
+   },
+   {
+    "title": "Gum & Drop",
+    "type": "SPECIAL",
+    "items": [],
+    "tmdb": [],
+    "tmdb_season": [],
+    "fribb": [],
+    "crunchyroll": []
+   },
+   {
+    "title": "School Days: Magical Heart Kokoro-chan",
+    "type": "OVA",
+    "items": [
+     "Q115962688"
+    ],
+    "tmdb": [],
+    "tmdb_season": [],
+    "fribb": [
+     "tv:28061"
+    ],
+    "crunchyroll": []
+   },
+   {
+    "title": "Sup Sok Gujodae Myeongtamjeong Peet 2",
+    "type": "TV",
+    "items": [],
+    "tmdb": [],
+    "tmdb_season": [],
+    "fribb": [],
+    "crunchyroll": []
+   },
+   {
+    "title": "Pokemon (2019): Harukanaru Aoi Sora",
+    "type": "SPECIAL",
+    "items": [],
+    "tmdb": [],
+    "tmdb_season": [],
+    "fribb": [],
+    "crunchyroll": []
+   },
+   {
+    "title": "Druaga no Tou: The Aegis of Uruk - Jil no Bouken",
+    "type": "SPECIAL",
+    "items": [],
+    "tmdb": [],
+    "tmdb_season": [],
+    "fribb": [],
+    "crunchyroll": []
+   },
+   {
+    "title": "Final Fantasy XIV x Taka no Tsume Dan: Futari no Yoshida-san",
+    "type": "ONA",
+    "items": [],
+    "tmdb": [],
+    "tmdb_season": [],
+    "fribb": [],
+    "crunchyroll": []
+   },
+   {
+    "title": "Blue Horizon!!",
+    "type": "SPECIAL",
+    "items": [],
+    "tmdb": [],
+    "tmdb_season": [],
+    "fribb": [],
+    "crunchyroll": []
+   },
+   {
+    "title": "Koukaku Kidoutai: Stand Alone Complex - Solid State Society",
+    "type": "SPECIAL",
+    "items": [
+     "Q764897"
+    ],
+    "tmdb": [
+     "movie:18874"
+    ],
+    "tmdb_season": [],
+    "fribb": [
+     "tv:1095"
+    ],
+    "crunchyroll": []
+   },
+   {
+    "title": "Pokemon Movie 23: Koko",
+    "type": "MOVIE",
+    "items": [
+     "Q81583691"
+    ],
+    "tmdb": [
+     "movie:662708"
+    ],
+    "tmdb_season": [],
+    "fribb": [
+     "movie:662708"
+    ],
+    "crunchyroll": []
+   },
+   {
+    "title": "Master of Torque 2",
+    "type": "ONA",
+    "items": [],
+    "tmdb": [],
+    "tmdb_season": [],
+    "fribb": [],
+    "crunchyroll": []
+   },
+   {
+    "title": "Yeluoli: Shijian Yu",
+    "type": "ONA",
+    "items": [],
+    "tmdb": [],
+    "tmdb_season": [],
+    "fribb": [],
+    "crunchyroll": []
+   },
+   {
+    "title": "Sougen Jouka",
+    "type": "SPECIAL",
+    "items": [],
+    "tmdb": [],
+    "tmdb_season": [],
+    "fribb": [],
+    "crunchyroll": []
+   },
+   {
+    "title": "Nanyou Zong Zai Xiuluochang",
+    "type": "ONA",
+    "items": [],
+    "tmdb": [],
+    "tmdb_season": [],
+    "fribb": [],
+    "crunchyroll": []
+   },
+   {
+    "title": "Kobayashi-san Chi no Maid Dragon S: Nippon no Omotenashi - Attend wa Dragon desu",
+    "type": "SPECIAL",
+    "items": [],
+    "tmdb": [],
+    "tmdb_season": [],
+    "fribb": [],
+    "crunchyroll": []
+   },
+   {
+    "title": "Long Wa",
+    "type": "TV",
+    "items": [],
+    "tmdb": [],
+    "tmdb_season": [],
+    "fribb": [],
+    "crunchyroll": []
+   },
+   {
+    "title": "Yeluoli: Mo Shui Yu",
+    "type": "ONA",
+    "items": [],
+    "tmdb": [],
+    "tmdb_season": [],
+    "fribb": [],
+    "crunchyroll": []
+   },
+   {
+    "title": "McDonald's: Yoru Mac - Potato & Nuggets",
+    "type": "ONA",
+    "items": [],
+    "tmdb": [],
+    "tmdb_season": [],
+    "fribb": [],
+    "crunchyroll": []
+   },
+   {
+    "title": "Mahou Shoujo Pretty Sammy Specials",
+    "type": "SPECIAL",
+    "items": [],
+    "tmdb": [],
+    "tmdb_season": [],
+    "fribb": [],
+    "crunchyroll": []
+   },
+   {
+    "title": "Ku Jie de Kexue Zhi Lu: Konglong Da Zuozhan",
+    "type": "TV",
+    "items": [],
+    "tmdb": [],
+    "tmdb_season": [],
+    "fribb": [],
+    "crunchyroll": []
+   },
+   {
+    "title": "Shingeki no Kyojin Season 3 Specials",
+    "type": "SPECIAL",
+    "items": [],
+    "tmdb": [],
+    "tmdb_season": [],
+    "fribb": [],
+    "crunchyroll": []
+   },
+   {
+    "title": "Maoujou de Oyasumi",
+    "type": "TV",
+    "items": [
+     "Q98844631"
+    ],
+    "tmdb": [
+     "tv:97923"
+    ],
+    "tmdb_season": [],
+    "fribb": [
+     "tv:97923"
+    ],
+    "crunchyroll": []
+   },
+   {
+    "title": "Mirai e no Kouro",
+    "type": "MOVIE",
+    "items": [],
+    "tmdb": [],
+    "tmdb_season": [],
+    "fribb": [],
+    "crunchyroll": []
+   },
+   {
+    "title": "Say My Name",
+    "type": "SPECIAL",
+    "items": [],
+    "tmdb": [],
+    "tmdb_season": [],
+    "fribb": [],
+    "crunchyroll": []
+   },
+   {
+    "title": "Yoroi Shin Den Samurai Troopers Part 2",
+    "type": "TV",
+    "items": [],
+    "tmdb": [],
+    "tmdb_season": [],
+    "fribb": [
+     "tv:293629"
+    ],
+    "crunchyroll": []
+   },
+   {
+    "title": "Full Metal Panic! The Second Raid",
+    "type": "TV",
+    "items": [
+     "Q6875529"
+    ],
+    "tmdb": [],
+    "tmdb_season": [],
+    "fribb": [
+     "tv:39379"
+    ],
+    "crunchyroll": []
+   },
+   {
+    "title": "Aria the Crepuscolo",
+    "type": "MOVIE",
+    "items": [
+     "Q112624448"
+    ],
+    "tmdb": [
+     "movie:726550"
+    ],
+    "tmdb_season": [],
+    "fribb": [
+     "movie:726550"
+    ],
+    "crunchyroll": []
+   },
+   {
+    "title": "BanG Dream! Yume∞Mita (Shinsaku Animation)",
+    "type": "UNKNOWN",
+    "items": [],
+    "tmdb": [],
+    "tmdb_season": [],
+    "fribb": [],
+    "crunchyroll": []
+   },
+   {
+    "title": "Five Vignettes",
+    "type": "MOVIE",
+    "items": [],
+    "tmdb": [],
+    "tmdb_season": [],
+    "fribb": [],
+    "crunchyroll": []
+   },
+   {
+    "title": "Futatsu no Kurumi",
+    "type": "SPECIAL",
+    "items": [
+     "Q11277119"
+    ],
+    "tmdb": [
+     "movie:467995"
+    ],
+    "tmdb_season": [],
+    "fribb": [],
+    "crunchyroll": []
+   },
+   {
+    "title": "Shucai Baobao Yao Hui Jia",
+    "type": "TV",
+    "items": [],
+    "tmdb": [],
+    "tmdb_season": [],
+    "fribb": [],
+    "crunchyroll": []
+   },
+   {
+    "title": "Nandemo Bakukai! Koyori-chan",
+    "type": "ONA",
+    "items": [],
+    "tmdb": [],
+    "tmdb_season": [],
+    "fribb": [],
+    "crunchyroll": []
+   },
+   {
+    "title": "Sore Ike! Anpanman: 12 Seiza wo Sukui Dase",
+    "type": "MOVIE",
+    "items": [],
+    "tmdb": [],
+    "tmdb_season": [],
+    "fribb": [],
+    "crunchyroll": []
+   },
+   {
+    "title": "Haruzora to Akizora",
+    "type": "MOVIE",
+    "items": [],
+    "tmdb": [],
+    "tmdb_season": [],
+    "fribb": [],
+    "crunchyroll": []
+   },
+   {
+    "title": "Kyonyuu Hitozuma Onna Kyoushi Saimin",
+    "type": "OVA",
+    "items": [],
+    "tmdb": [],
+    "tmdb_season": [],
+    "fribb": [],
+    "crunchyroll": []
+   },
+   {
+    "title": "Konoha-kun",
+    "type": "SPECIAL",
+    "items": [],
+    "tmdb": [],
+    "tmdb_season": [],
+    "fribb": [],
+    "crunchyroll": []
+   },
+   {
+    "title": "Senlin Li De Jin Yueliang",
+    "type": "MOVIE",
+    "items": [],
+    "tmdb": [],
+    "tmdb_season": [],
+    "fribb": [],
+    "crunchyroll": []
+   },
+   {
+    "title": "Fast Week",
+    "type": "ONA",
+    "items": [],
+    "tmdb": [],
+    "tmdb_season": [],
+    "fribb": [],
+    "crunchyroll": []
+   },
+   {
+    "title": "Necronomico no Cosmic Horror Show",
+    "type": "TV",
+    "items": [
+     "Q131430109"
+    ],
+    "tmdb": [
+     "tv:279993"
+    ],
+    "tmdb_season": [],
+    "fribb": [
+     "tv:279993"
+    ],
+    "crunchyroll": []
+   },
+   {
+    "title": "Seitokai Yakuindomo Movie 2",
+    "type": "MOVIE",
+    "items": [
+     "Q124749150"
+    ],
+    "tmdb": [],
+    "tmdb_season": [],
+    "fribb": [
+     "movie:653858"
+    ],
+    "crunchyroll": []
+   },
+   {
+    "title": "Sakura Kaze",
+    "type": "SPECIAL",
+    "items": [],
+    "tmdb": [],
+    "tmdb_season": [],
+    "fribb": [],
+    "crunchyroll": []
+   },
+   {
+    "title": "RideBack",
+    "type": "TV",
+    "items": [
+     "Q89270092"
+    ],
+    "tmdb": [
+     "tv:30987"
+    ],
+    "tmdb_season": [],
+    "fribb": [
+     "tv:30987"
+    ],
+    "crunchyroll": []
+   },
+   {
+    "title": "Shinchou Yuusha: Kono Yuusha ga Ore Tueee Kuse ni Shinchou Sugiru",
+    "type": "TV",
+    "items": [
+     "Q141514850"
+    ],
+    "tmdb": [
+     "tv:93256"
+    ],
+    "tmdb_season": [],
+    "fribb": [
+     "tv:93256"
+    ],
+    "crunchyroll": []
+   },
+   {
+    "title": "Re:Creators",
+    "type": "TV",
+    "items": [
+     "Q28083229"
+    ],
+    "tmdb": [
+     "tv:70592"
+    ],
+    "tmdb_season": [],
+    "fribb": [
+     "tv:70592"
+    ],
+    "crunchyroll": []
+   },
+   {
+    "title": "Hifana: Hanabeam",
+    "type": "SPECIAL",
+    "items": [],
+    "tmdb": [],
+    "tmdb_season": [],
+    "fribb": [],
+    "crunchyroll": []
+   },
+   {
+    "title": "9: Ruler's Crown",
+    "type": "TV",
+    "items": [
+     "Q126181709"
+    ],
+    "tmdb": [
+     "tv:270931"
+    ],
+    "tmdb_season": [],
+    "fribb": [
+     "tv:270931"
+    ],
+    "crunchyroll": []
+   },
+   {
+    "title": "Gundam: Mission to the Rise",
+    "type": "SPECIAL",
+    "items": [
+     "Q11221393"
+    ],
+    "tmdb": [
+     "movie:265819"
+    ],
+    "tmdb_season": [],
+    "fribb": [
+     "tv:21731"
+    ],
+    "crunchyroll": []
+   },
+   {
+    "title": "Kedamono-tachi no Sumu Ie de",
+    "type": "OVA",
+    "items": [],
+    "tmdb": [],
+    "tmdb_season": [],
+    "fribb": [],
+    "crunchyroll": []
+   },
+   {
+    "title": "Line Rangers (2018)",
+    "type": "ONA",
+    "items": [],
+    "tmdb": [],
+    "tmdb_season": [],
+    "fribb": [],
+    "crunchyroll": []
+   },
+   {
+    "title": "3-gatsu no Lion meets Bump of Chicken",
+    "type": "SPECIAL",
+    "items": [],
+    "tmdb": [],
+    "tmdb_season": [],
+    "fribb": [
+     "tv:65336"
+    ],
+    "crunchyroll": []
+   },
+   {
+    "title": "Shimajirou no Wow! Movie 5: Shimajirou to Niji no Oasis",
+    "type": "MOVIE",
+    "items": [],
+    "tmdb": [],
+    "tmdb_season": [],
+    "fribb": [],
+    "crunchyroll": []
+   },
+   {
+    "title": "Jonjae",
+    "type": "TV",
+    "items": [],
+    "tmdb": [],
+    "tmdb_season": [],
+    "fribb": [],
+    "crunchyroll": []
+   },
+   {
+    "title": "Yongheng Jian Zu",
+    "type": "ONA",
+    "items": [],
+    "tmdb": [],
+    "tmdb_season": [],
+    "fribb": [],
+    "crunchyroll": []
+   },
+   {
+    "title": "20001-nen Chikyuu no Tabi (Pilot)",
+    "type": "ONA",
+    "items": [],
+    "tmdb": [],
+    "tmdb_season": [],
+    "fribb": [],
+    "crunchyroll": []
+   },
+   {
+    "title": "Taimanin Asagi Special",
+    "type": "SPECIAL",
+    "items": [],
+    "tmdb": [],
+    "tmdb_season": [],
+    "fribb": [],
+    "crunchyroll": []
+   },
+   {
+    "title": "Tetsujin 28-gou",
+    "type": "TV",
+    "items": [
+     "Q2504201"
+    ],
+    "tmdb": [
+     "tv:6153"
+    ],
+    "tmdb_season": [],
+    "fribb": [
+     "tv:6153"
+    ],
+    "crunchyroll": []
+   },
+   {
+    "title": "Senpai wa Otokonoko",
+    "type": "TV",
+    "items": [
+     "Q117289900"
+    ],
+    "tmdb": [
+     "tv:239761"
+    ],
+    "tmdb_season": [],
+    "fribb": [
+     "tv:239761"
+    ],
+    "crunchyroll": [
+     "GW4HM7WP9"
+    ]
+   },
+   {
+    "title": "Yubisaki kara Honki no Netsujou: Osananajimi wa Shouboushi",
+    "type": "ONA",
+    "items": [],
+    "tmdb": [],
+    "tmdb_season": [],
+    "fribb": [],
+    "crunchyroll": []
+   },
+   {
+    "title": "Fushigi no Umi no Nadia: Nautilus Story",
+    "type": "OVA",
+    "items": [],
+    "tmdb": [],
+    "tmdb_season": [],
+    "fribb": [],
+    "crunchyroll": []
+   },
+   {
+    "title": "Shiawase no Kaban",
+    "type": "SPECIAL",
+    "items": [],
+    "tmdb": [],
+    "tmdb_season": [],
+    "fribb": [],
+    "crunchyroll": []
+   },
+   {
+    "title": "Akubi wo Suru ni wa Wake ga Aru",
+    "type": "SPECIAL",
+    "items": [],
+    "tmdb": [],
+    "tmdb_season": [],
+    "fribb": [],
+    "crunchyroll": []
+   },
+   {
+    "title": "Pokemon Dai Koushin!",
+    "type": "ONA",
+    "items": [],
+    "tmdb": [],
+    "tmdb_season": [],
+    "fribb": [],
+    "crunchyroll": []
+   },
+   {
+    "title": "Yakiniku-ten Sengoku",
+    "type": "ONA",
+    "items": [],
+    "tmdb": [],
+    "tmdb_season": [],
+    "fribb": [],
+    "crunchyroll": []
+   },
+   {
+    "title": "Baby",
+    "type": "ONA",
+    "items": [],
+    "tmdb": [],
+    "tmdb_season": [],
+    "fribb": [],
+    "crunchyroll": []
+   },
+   {
+    "title": "Ochou Fujin no Gensou",
+    "type": "MOVIE",
+    "items": [],
+    "tmdb": [],
+    "tmdb_season": [],
+    "fribb": [
+     "movie:388876"
+    ],
+    "crunchyroll": []
+   },
+   {
+    "title": "Soredemo Machi wa Mawatteiru",
+    "type": "TV",
+    "items": [
+     "Q127989394"
+    ],
+    "tmdb": [
+     "tv:37102"
+    ],
+    "tmdb_season": [],
+    "fribb": [
+     "tv:37102"
+    ],
+    "crunchyroll": []
+   },
+   {
+    "title": "Kagirinaku Haiiro e",
+    "type": "SPECIAL",
+    "items": [],
+    "tmdb": [],
+    "tmdb_season": [],
+    "fribb": [],
+    "crunchyroll": []
+   },
+   {
+    "title": "Easier to Love You",
+    "type": "SPECIAL",
+    "items": [],
+    "tmdb": [],
+    "tmdb_season": [],
+    "fribb": [],
+    "crunchyroll": []
+   },
+   {
+    "title": "Kin’iro no Corda Starlight Orchestra",
+    "type": "SPECIAL",
+    "items": [],
+    "tmdb": [],
+    "tmdb_season": [],
+    "fribb": [],
+    "crunchyroll": []
+   },
+   {
+    "title": "Kamen no Maid Guy",
+    "type": "TV",
+    "items": [
+     "Q100871209"
+    ],
+    "tmdb": [
+     "tv:36360"
+    ],
+    "tmdb_season": [],
+    "fribb": [
+     "tv:36360"
+    ],
+    "crunchyroll": []
+   },
+   {
+    "title": "Jijii: Owari no Hajimari",
+    "type": "SPECIAL",
+    "items": [],
+    "tmdb": [],
+    "tmdb_season": [],
+    "fribb": [],
+    "crunchyroll": []
+   },
+   {
+    "title": "Ultra Maniac OVA",
+    "type": "OVA",
+    "items": [
+     "Q136261155"
+    ],
+    "tmdb": [],
+    "tmdb_season": [],
+    "fribb": [
+     "tv:38061"
+    ],
+    "crunchyroll": []
+   },
+   {
+    "title": "A Letter to Hanako",
+    "type": "MOVIE",
+    "items": [],
+    "tmdb": [],
+    "tmdb_season": [],
+    "fribb": [],
+    "crunchyroll": []
+   },
+   {
+    "title": "Kenda Master Ken",
+    "type": "MOVIE",
+    "items": [],
+    "tmdb": [],
+    "tmdb_season": [],
+    "fribb": [],
+    "crunchyroll": []
+   },
+   {
+    "title": "Wan Jie Shen Zhu",
+    "type": "ONA",
+    "items": [],
+    "tmdb": [],
+    "tmdb_season": [],
+    "fribb": [],
+    "crunchyroll": []
+   },
+   {
+    "title": "Peter Pan to Hoshi no Kuni e Ikou!",
+    "type": "MOVIE",
+    "items": [],
+    "tmdb": [],
+    "tmdb_season": [],
+    "fribb": [],
+    "crunchyroll": []
+   },
+   {
+    "title": "Higashi no Eden Movie I: The King of Eden",
+    "type": "MOVIE",
+    "items": [
+     "Q3047401"
+    ],
+    "tmdb": [
+     "movie:35435"
+    ],
+    "tmdb_season": [],
+    "fribb": [
+     "tv:21750"
+    ],
+    "crunchyroll": []
+   },
+   {
+    "title": "Sin: Nanatsu no Taizai Zange-roku Specials",
+    "type": "SPECIAL",
+    "items": [],
+    "tmdb": [],
+    "tmdb_season": [],
+    "fribb": [],
+    "crunchyroll": []
+   },
+   {
+    "title": "Gacha wo Mawashite Nakama wo Fuyasu: Saikyou no Bishoujo Gundan wo Tsukuriagero",
+    "type": "TV",
+    "items": [
+     "Q134607217"
+    ],
+    "tmdb": [
+     "tv:327596"
+    ],
+    "tmdb_season": [],
+    "fribb": [
+     "tv:327596"
+    ],
+    "crunchyroll": []
+   },
+   {
+    "title": "Kaigo to Ikiru",
+    "type": "SPECIAL",
+    "items": [],
+    "tmdb": [],
+    "tmdb_season": [],
+    "fribb": [],
+    "crunchyroll": []
+   },
+   {
+    "title": "Pray",
+    "type": "SPECIAL",
+    "items": [],
+    "tmdb": [],
+    "tmdb_season": [],
+    "fribb": [],
+    "crunchyroll": []
+   },
+   {
+    "title": "Ququ Bucai, Zaixia Yeguai",
+    "type": "ONA",
+    "items": [],
+    "tmdb": [],
+    "tmdb_season": [],
+    "fribb": [],
+    "crunchyroll": []
+   },
+   {
+    "title": "Baltic",
+    "type": "SPECIAL",
+    "items": [],
+    "tmdb": [],
+    "tmdb_season": [],
+    "fribb": [],
+    "crunchyroll": []
+   },
+   {
+    "title": "Hokahoka Oden no Uta",
+    "type": "SPECIAL",
+    "items": [],
+    "tmdb": [],
+    "tmdb_season": [],
+    "fribb": [],
+    "crunchyroll": []
+   },
+   {
+    "title": "Xin Datou Er Zi He Xiao Tou Baba: Chuanqi Doudou",
+    "type": "SPECIAL",
+    "items": [],
+    "tmdb": [],
+    "tmdb_season": [],
+    "fribb": [],
+    "crunchyroll": []
+   },
+   {
+    "title": "Planetes Picture Drama",
+    "type": "SPECIAL",
+    "items": [],
+    "tmdb": [],
+    "tmdb_season": [],
+    "fribb": [],
+    "crunchyroll": []
+   },
+   {
+    "title": "Xian Yu Ge Specials",
+    "type": "ONA",
+    "items": [],
+    "tmdb": [],
+    "tmdb_season": [],
+    "fribb": [],
+    "crunchyroll": []
+   },
+   {
+    "title": "Kyokou Uranai",
+    "type": "ONA",
+    "items": [],
+    "tmdb": [],
+    "tmdb_season": [],
+    "fribb": [],
+    "crunchyroll": []
+   },
+   {
+    "title": "Succubus Yondara Gibo ga Kita!?",
+    "type": "OVA",
+    "items": [],
+    "tmdb": [],
+    "tmdb_season": [],
+    "fribb": [],
+    "crunchyroll": []
+   },
+   {
+    "title": "Fangkai Nage Nuwu",
+    "type": "ONA",
+    "items": [],
+    "tmdb": [],
+    "tmdb_season": [],
+    "fribb": [],
+    "crunchyroll": []
+   }
+  ]
+ }
+}

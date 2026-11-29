@@ -207,6 +207,48 @@ def search_matched(data_dir):
         json.dump({"cases": out}, f, ensure_ascii=False, indent=1)
 
 
+def clean_chain(data_dir):
+    """Option « licence claire » : Wikidata, puis recherche titre + année avec la règle automatique,
+    sur toutes les œuvres des échantillons sans valeur TMDB Wikidata (série/film ou saison).
+    Comparaison avec Fribb (référence à 95 % / 80 % d'exactitude, § 6)."""
+    wd = json.load(open(f"{data_dir}/wikidata.json", encoding="utf-8"))
+    ws = json.load(open(f"{data_dir}/wikidata-seasons.json", encoding="utf-8"))["detail"]
+    m = json.load(open(f"{data_dir}/matches.json", encoding="utf-8"))
+    out = {}
+    for name in ("popular", "random"):
+        rows = {r["title"]: r for r in m[name]}
+        res = []
+        for x in wd[name]["detail"]:
+            r = rows[x["title"]]
+            fribb = [f"{v['kind']}:{v['id']}" for v in r["fribb"]["tmdb"]]
+            if x["tmdb"]:
+                res.append({"title": x["title"], "type": x["type"], "via": "wikidata", "value": x["tmdb"][0], "fribb": fribb})
+                continue
+            if x["tmdb_season"] and x["items"] and ws.get(x["items"][0]):
+                res.append({"title": x["title"], "type": x["type"], "via": "wikidata_season",
+                            "value": f"tv:{ws[x['items'][0]][0][1]}", "fribb": fribb})
+                continue
+            kinds = ["movie", "tv"] if r["type"] == "MOVIE" else ["tv", "movie"]
+            accepted = None
+            for i, kind in enumerate(kinds):
+                ykey = "primary_release_year" if kind == "movie" else "first_air_date_year"
+                params = {"query": r["title"]}
+                if r["year"]:
+                    params[ykey] = r["year"]
+                found = get(f"/search/{kind}", **params).get("results", [])[:3]
+                hit = next((c for c in found if auto_accept(r, c, kind)), None)
+                if hit:
+                    accepted = f"{kind}:{hit['id']}"
+                if found or accepted:
+                    break  # l'endpoint secondaire seulement si le principal ne renvoie rien
+            res.append({"title": x["title"], "type": x["type"], "via": "search" if accepted else "none",
+                        "value": accepted, "fribb": fribb})
+        out[name] = res
+        print(name, len(res), flush=True)
+    with open(f"{data_dir}/clean-chain.json", "w", encoding="utf-8") as f:
+        json.dump(out, f, ensure_ascii=False, indent=1)
+
+
 def granularity(data_dir):
     """Œuvres populaires rattachées à une série TMDB autrement qu'en « saison 1 sans décalage » :
     le synopsis et les disponibilités existent-ils au niveau de la saison ?"""
@@ -247,4 +289,4 @@ def granularity(data_dir):
 if __name__ == "__main__":
     sys.stdout.reconfigure(encoding="utf-8")
     {"verify": verify, "search": search, "granularity": granularity,
-     "search-matched": search_matched}[sys.argv[1]](sys.argv[2])
+     "search-matched": search_matched, "clean-chain": clean_chain}[sys.argv[1]](sys.argv[2])
