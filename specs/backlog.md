@@ -132,18 +132,26 @@ Chaque vérification produit une note `docs/verifications/V-xx.md` (constat, sou
 
 ### V-07 — MangaDex : tri, limites et liens
 - **Objectif** : vérifier que l'API MangaDex permet de trier par note et par nombre de follows, relever les limites de débit en vigueur, la forme du champ `links` et l'URL des couvertures.
-- **Exigences** : prépare DISC-05, DISC-06, DISPO-03, IO-04 (PO-03, PO-13).
+- **Note (V-02, 29/11)** :
+  - déjà établi par V-02 : limite d'environ 5 req/s par IP, `User-Agent` obligatoire, valeurs et défaut de `contentRating` (PO-13 vérifié, D-40). Inutile de le refaire ;
+  - **nouveau point à trancher** : la page « Limitations » dit « We will serve the wrong response for any image hotlinked from our domains; you MUST proxy ». Cela contredit le chargement direct des couvertures d'ADR-018 (PO-08). Il faut vérifier le comportement réel : requête d'une URL de couverture avec un en-tête `Referer` tiers, puis sans, en comparant les en-têtes et la taille de la réponse, sans ouvrir l'image. Ensuite, décider entre chargement direct et proxy d'images. En cas de proxy : route ou CDN, quota Vercel, CSP `img-src` (7.6), destinataires RGPD, durée de cache. La décision va dans ADR-018 et doit être prise avant T-305.
+- **Exigences** : prépare DISC-05, DISC-06, DISPO-03, IO-04 (PO-03, PO-08, PO-13).
 - **Réf.** : ADR-017, ADR-018, specs 4.4.
-- **CA** : paramètres de requête exacts pour les classements ; limites relevées ; décision sur DISC-05 (maintenu ou R-05) ; exemples de réponses enregistrés dans `docs/verifications/fixtures/mangadex/` (déplacés par T-305).
+- **CA** : paramètres de requête exacts pour les classements ; limites relevées ; décision sur DISC-05 (maintenu ou R-05) ; **décision sur les images MangaDex** (chargement direct ou proxy, ADR-018 amendé) ; exemples de réponses enregistrés dans `docs/verifications/fixtures/mangadex/` (déplacés par T-305), dont **une réponse `pornographic` de `GET /manga/{id}`** pour le test de D-40.
 - **Tests** : —
 - **Dépend de** : —
 - **Taille** : S
 
-### V-08 — Jikan : limites et conditions
-- **Objectif** : relever les limites de débit et les conditions d'usage de Jikan, et la disponibilité des titres français, des relations typées et de la classification.
-- **Exigences** : prépare CAT-04, CAT-07, LANG-02, SRC-04.
-- **Réf.** : ADR-014, specs 4.4.
-- **CA** : limites et conditions notées ; exemples de réponses enregistrés dans `docs/verifications/fixtures/jikan/` (déplacés par T-307) ; mention d'attribution exigée.
+### V-08 — Jikan : choix de l'instance, limites et conditions
+- **Objectif** : **choisir l'instance** qui remplace l'API publique Jikan, arrêtée le 01/10/2026 (jikan-me/jikan-rest#613, V-02). Relever ses limites de débit et ses conditions d'usage, et la disponibilité des titres français, des relations typées et de la classification.
+- **Note (V-02, 29/11)** : candidats relevés, sans recommandation pour le produit.
+  - **Tenrai API** (`api.tenrai.org/v1`, spec OpenAPI v1.0.46) : schéma Jikan v4 en snake_case. Limites sans clé : 4 req/s et 120 req/min. Conditions (04/07/2026) : usage commercial, cache et stockage permis, aucun engagement de disponibilité. Certains endpoints exigent une clé serveur réservée aux mécènes Patreon (`/anime/ids`). Utilisé par V-02 sans incident : 337 appels.
+  - **Jikan-Edge** (`jikan.lucashdo.com`, MIT) : même surface fonctionnelle que Jikan v4, mais réponses en camelCase sous `{ data, meta }`, donc **pas le même schéma**. Lit MAL à la demande (cache de 6 h, copie périmée servie en cas de panne). Limites : 30 req/10 s et 60 req/min. Auto-hébergeable sur Cloudflare Workers (l'offre gratuite limite le CPU à 10 ms par requête, insuffisant pour les routes lourdes d'après leur documentation).
+  - **`jikan-rest` auto-hébergé** : le mainteneur annonce une version plus facile à auto-héberger. Coût et exploitation à évaluer (hébergement, Redis, relecture de MAL).
+  - Pour chaque candidat : conformité du schéma aux fixtures de T-307, attribution exigée, pérennité, et comportement en cas de panne (R-10).
+- **Exigences** : prépare CAT-04, CAT-07, LANG-02, SRC-04 (PO-17).
+- **Réf.** : ADR-014 (amendement V-02), specs 4.4, 6.3.
+- **CA** : instance choisie et justifiée dans un **nouvel ADR**, ADR-014 et ADR-015 mis à jour ; `JIKAN_BASE_URL` et limites sortantes fixées (4.4, 9.2) ; conditions notées ; exemples de réponses enregistrés dans `docs/verifications/fixtures/jikan/` (déplacés par T-307) ; mention d'attribution exigée (LEG-04, CTR-LIC-04).
 - **Tests** : —
 - **Dépend de** : —
 - **Taille** : S
@@ -413,11 +421,11 @@ Avant toute tâche de ce jalon : lire le README du design system ([[design-front
 - **Taille** : L (découper : chargement et différences, puis application et retraits/fusions, puis index et workflow)
 
 ### T-303 — Filtrage du contenu adulte à l'import
-- **Objectif** : déplacer la liste de V-02 dans `apps/jobs/data/adult-tags.json` et l'appliquer : `excluded` pour le pornographique, `erotica` pour l'érotique ; corrections manuelles prioritaires.
+- **Objectif** : déplacer la liste de V-02 dans `apps/jobs/data/adult-tags.json` et l'appliquer à chaque import, à **toutes** les œuvres du socle et dans les deux sens (D-39) : `excluded` pour le pornographique, `erotica` pour l'érotique. Priorité : correction manuelle > correction de la liste (`adult_overrides`) > tags.
 - **Exigences** : SRC-05
-- **Réf.** : ADR-018, specs 6.5.
-- **CA** : aucune œuvre pornographique n'est `active` ; une correction manuelle n'est pas écrasée par l'import suivant.
-- **Tests** : `[SRC-05] pornographic dataset entry is excluded` ; `[SRC-05] manual correction wins over tag rule`.
+- **Réf.** : ADR-018, D-39, specs 2.4, 6.5, V-02 (§ 3, § 9 : requête mesurée, à reprendre).
+- **CA** : aucune œuvre pornographique n'est `active` ; sur `2026-47`, 1 690 œuvres exclues et 140 marquées `erotica` ; une nouvelle version de la liste s'applique aux œuvres inchangées, y compris si la release est déjà importée ; une œuvre qui n'est plus classée revient à `active` / `safe` ; une correction manuelle n'est pas écrasée par l'import suivant ; seules les lignes dont le classement change sont écrites ; `job_runs` note la version de la liste, les œuvres reclassées et les corrections sans œuvre.
+- **Tests** : `[SRC-05] pornographic dataset entry is excluded` ; `[SRC-05] manual correction wins over tag rule` ; `[SRC-05] list override wins over tag rule` ; `[SRC-05] new list version reclassifies unchanged entries` ; `[SRC-05] entry no longer classified returns to active` ; `[SRC-05] unchanged classification is not rewritten`.
 - **Dépend de** : T-302, V-02
 - **Taille** : S
 
@@ -434,8 +442,8 @@ Avant toute tâche de ce jalon : lire le README du design system ([[design-front
 - **Objectif** : ports du module `sources`, adaptateur MangaDex (recherche, détail, auteurs, liens, classement de contenu explicite), adaptateurs « fixtures » et « disabled », cache et jetons sortants.
 - **Exigences** : SRC-02, SRC-04, SRC-05, SRC-06, NFR-MAINT-02, NFR-RES-03
 - **Réf.** : ADR-009, ADR-015, ADR-017, ADR-018, ADR-027, specs 6.3, V-07.
-- **CA** : `contentRating` toujours explicite, jamais `pornographic` ; une source désactivée renvoie « absent » sans erreur ; adaptateur remplaçable sans toucher aux cas d'usage ; script **`record-fixtures`** (enregistre des réponses réelles, en local uniquement, dans `apps/api/test/fixtures/<source>/`) ; fixtures de V-07 déplacées.
-- **Tests** : `[SRC-05] MangaDex requests always set content rating explicitly` ; `[SRC-02] two close requests make a single source call` ; `[SRC-04] disabled source returns empty without error` ; `[SRC-06] MangaDex adapter waits for the shared outbound token` ; `[NFR-MAINT-02] adapters run on recorded fixtures` ; `[NFR-RES-03] swapping an adapter needs no use-case change` (revue + test avec faux adaptateur).
+- **CA** : `contentRating` toujours explicite, jamais `pornographic` ; toute réponse `pornographic` rejetée comme introuvable, y compris `GET /manga/{id}`, et `erotica` rejetée sans PREF-02 (D-40, SRC-05 CA3) ; une source désactivée renvoie « absent » sans erreur ; adaptateur remplaçable sans toucher aux cas d'usage ; script **`record-fixtures`** (enregistre des réponses réelles, en local uniquement, dans `apps/api/test/fixtures/<source>/`) ; fixtures de V-07 déplacées.
+- **Tests** : `[SRC-05] MangaDex requests always set content rating explicitly` ; `[SRC-05] pornographic MangaDex response is treated as not found` ; `[SRC-02] two close requests make a single source call` ; `[SRC-04] disabled source returns empty without error` ; `[SRC-06] MangaDex adapter waits for the shared outbound token` ; `[NFR-MAINT-02] adapters run on recorded fixtures` ; `[NFR-RES-03] swapping an adapter needs no use-case change` (revue + test avec faux adaptateur).
 - **Dépend de** : T-113, V-07
 - **Taille** : L (découper : ports + fixtures, puis adaptateur HTTP)
 
@@ -449,7 +457,7 @@ Avant toute tâche de ce jalon : lire le README du design system ([[design-front
 - **Taille** : M
 
 ### T-307 — Enrichissement anime via Jikan
-- **Objectif** : adaptateur Jikan et `GET /anime/:id/enrichment` : titres EN/FR, synopsis EN, relations typées, personnages, staff ; chaque bloc peut être `null`.
+- **Objectif** : adaptateur Jikan (contrat Jikan v4, instance retenue par V-08, adresse `JIKAN_BASE_URL`) et `GET /anime/:id/enrichment` : titres EN/FR, synopsis EN, relations typées, personnages, staff ; chaque bloc peut être `null`.
 - **Exigences** : CAT-04, CAT-07, LANG-02, LANG-03, SRC-04
 - **Réf.** : ADR-014, ADR-015, V-08.
 - **CA** : fixtures de V-08 déplacées ; Jikan désactivé ou en panne → blocs `null`, fiche utilisable ; relations vers des œuvres absentes du catalogue renvoyées sans lien.

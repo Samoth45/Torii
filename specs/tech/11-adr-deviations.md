@@ -18,5 +18,9 @@
 | Wikidata en « Plus tard » (D-33) | ADR-014, ADR-015 | amendé |
 | IDF des tags manga (D-35) | ADR-019 | précisé |
 | RLS sur `works` pour l'API | ADR-005 | précisé |
+| Classement adulte du socle figé dans une liste, sans appel MAL à l'import ; reclassement complet (D-39) | ADR-018 | amendé |
+| Rejet des réponses MangaDex `pornographic` par l'adaptateur (D-40) | ADR-018 | précisé |
+| API publique Jikan arrêtée le 01/10/2026 : contrat Jikan v4, instance à choisir (V-08) | ADR-014, ADR-015 | en attente de V-08 |
+| Chargement direct des couvertures MangaDex contredit par leur documentation (« you MUST proxy ») | ADR-018 | en attente de V-07 |
 | Identifiants de code en anglais (glossaire 0.2) | ADR-028 | nouveau |
 | Tokens `status-repeating` (D-19) et `brand-*` (D-27) | [[design-front]] | appliqués dans le design system |
