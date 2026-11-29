@@ -1,0 +1,28 @@
+{
+ "old_entries": 38452,
+ "new_entries": 38519,
+ "counts": {
+  "unchanged": 25057,
+  "modified": 13380,
+  "matches_several_old (merge)": 19,
+  "new": 82,
+  "disappeared": 11
+ },
+ "modified_by_field": {
+  "score": 13007,
+  "relatedAnime": 684,
+  "tags": 551,
+  "synonyms": 340,
+  "sources": 98,
+  "studios": 74,
+  "picture": 72,
+  "thumbnail": 72,
+  "episodes": 69,
+  "producers": 51,
+  "title": 33,
+  "duration": 32,
+  "animeSeason": 28,
+  "status": 18,
+  "type": 9
+ }
+}

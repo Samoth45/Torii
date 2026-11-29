@@ -1,0 +1,561 @@
+{
+ "meta_line": {
+  "$schema": "https://raw.githubusercontent.com/cedya77/anime-offline-database/refs/tags/2026-47/schemas/anime-offline-database.jsonl.schema.json",
+  "license": {
+   "name": "Open Data Commons Open Database License (ODbL) v1.0 + Database Contents License (DbCL) v1.0",
+   "url": "https://github.com/cedya77/anime-offline-database/blob/2026-47/LICENSE"
+  },
+  "repository": "https://github.com/cedya77/anime-offline-database",
+  "scoreRange": {
+   "minInclusive": 1.0,
+   "maxInclusive": 10.0
+  },
+  "lastUpdate": "2026-11-22"
+ },
+ "entries": 38519,
+ "jsonl_bytes": 61367063,
+ "line_bytes": {
+  "min": 366,
+  "median": 981,
+  "p99": 9815,
+  "max": 32995,
+  "sum": 61328062
+ },
+ "field_presence": {
+  "sources": 38519,
+  "title": 38519,
+  "type": 38519,
+  "episodes": 38519,
+  "status": 38519,
+  "animeSeason": 38519,
+  "picture": 38519,
+  "thumbnail": 38519,
+  "duration": 36711,
+  "score": 28866,
+  "synonyms": 38519,
+  "studios": 38519,
+  "producers": 38519,
+  "relatedAnime": 38519,
+  "tags": 38519
+ },
+ "field_types": {
+  "sources": {
+   "list": 38519
+  },
+  "title": {
+   "str": 38519
+  },
+  "type": {
+   "str": 38519
+  },
+  "episodes": {
+   "int": 38519
+  },
+  "status": {
+   "str": 38519
+  },
+  "animeSeason": {
+   "dict": 38519
+  },
+  "picture": {
+   "str": 38519
+  },
+  "thumbnail": {
+   "str": 38519
+  },
+  "duration": {
+   "dict": 36711
+  },
+  "score": {
+   "dict": 28866
+  },
+  "synonyms": {
+   "list": 38519
+  },
+  "studios": {
+   "list": 38519
+  },
+  "producers": {
+   "list": 38519
+  },
+  "relatedAnime": {
+   "list": 38519
+  },
+  "tags": {
+   "list": 38519
+  },
+  "duration.value": {
+   "int": 36711
+  },
+  "score.arithmeticGeometricMean": {
+   "float": 28521,
+   "float_integral": 345
+  },
+  "score.arithmeticMean": {
+   "float": 28519,
+   "float_integral": 347
+  },
+  "score.median": {
+   "float": 28005,
+   "float_integral": 861
+  }
+ },
+ "unknown_keys": {},
+ "enums": {
+  "type": {
+   "SPECIAL": 11050,
+   "TV": 9766,
+   "MOVIE": 6516,
+   "ONA": 6391,
+   "OVA": 4678,
+   "UNKNOWN": 118
+  },
+  "status": {
+   "FINISHED": 36775,
+   "UPCOMING": 1087,
+   "ONGOING": 541,
+   "UNKNOWN": 116
+  },
+  "season": {
+   "WINTER": 9058,
+   "FALL": 8320,
+   "SUMMER": 7674,
+   "SPRING": 7654,
+   "UNDEFINED": 5813
+  }
+ },
+ "animeSeason_keys": {
+  "season|year": 37175,
+  "season": 1344
+ },
+ "year_missing": 1344,
+ "episodes_zero": 705,
+ "duration_missing": 1808,
+ "duration_units": {
+  "SECONDS": 36711
+ },
+ "score_missing": 9653,
+ "score_keys": {
+  "arithmeticGeometricMean|arithmeticMean|median": 28866
+ },
+ "stats": {
+  "year": {
+   "min": 1907,
+   "max": 2030
+  },
+  "episodes": {
+   "min": 0,
+   "max": 3000
+  },
+  "duration.value": {
+   "min": 3,
+   "max": 12780
+  },
+  "score.arithmeticGeometricMean": {
+   "min": 1.6363636363636362,
+   "max": 10.0
+  },
+  "score.arithmeticMean": {
+   "min": 1.6363636363636362,
+   "max": 10.0
+  },
+  "score.median": {
+   "min": 1.6363636363636362,
+   "max": 10.0
+  }
+ },
+ "string_max_len": {
+  "title": 232,
+  "picture": 154,
+  "thumbnail": 162,
+  "sources": 161,
+  "synonyms": 254,
+  "studios": 57,
+  "relatedAnime": 150,
+  "tags": 57,
+  "producers": 72
+ },
+ "string_empty": {},
+ "control_chars": {},
+ "lists": {
+  "sources": {
+   "total": 192520,
+   "max_per_entry": 14,
+   "entries_empty": 0,
+   "entries_with_exact_dup": 0,
+   "entries_with_casefold_dup": 0
+  },
+  "synonyms": {
+   "total": 240230,
+   "max_per_entry": 124,
+   "entries_empty": 1942,
+   "entries_with_exact_dup": 0,
+   "entries_with_casefold_dup": 4926
+  },
+  "studios": {
+   "total": 30986,
+   "max_per_entry": 15,
+   "entries_empty": 15978,
+   "entries_with_exact_dup": 0,
+   "entries_with_casefold_dup": 0
+  },
+  "producers": {
+   "total": 66400,
+   "max_per_entry": 27,
+   "entries_empty": 18082,
+   "entries_with_exact_dup": 0,
+   "entries_with_casefold_dup": 0
+  },
+  "relatedAnime": {
+   "total": 451158,
+   "max_per_entry": 893,
+   "entries_empty": 17061,
+   "entries_with_exact_dup": 0,
+   "entries_with_casefold_dup": 0
+  },
+  "tags": {
+   "total": 589684,
+   "max_per_entry": 214,
+   "entries_empty": 902,
+   "entries_with_exact_dup": 0,
+   "entries_with_casefold_dup": 0
+  }
+ },
+ "distinct": {
+  "tags": 3139,
+  "studios": 3003,
+  "producers": 5298
+ },
+ "title_in_synonyms": 0,
+ "source_shapes": {
+  "https://myanimelist.net/anime/{n}": 31050,
+  "https://anime-planet.com/anime/{s}": 26961,
+  "https://kitsu.app/anime/{n}": 22500,
+  "https://anisearch.com/anime/{n}": 21434,
+  "https://anilist.co/anime/{n}": 20958,
+  "https://anidb.net/anime/{n}": 14760,
+  "https://animecountdown.com/{n}": 14747,
+  "https://simkl.com/anime/{n}": 14747,
+  "https://animenewsnetwork.com/encyclopedia/{s}?id={n}": 12840,
+  "https://livechart.me/anime/{n}": 12515,
+  "https://anime-planet.com/anime/{n}": 8
+ },
+ "source_shape_examples": {
+  "https://anilist.co/anime/{n}": "https://anilist.co/anime/142051",
+  "https://anime-planet.com/anime/{s}": "https://anime-planet.com/anime/raise-a-suilen-nvade-show",
+  "https://kitsu.app/anime/{n}": "https://kitsu.app/anime/47450",
+  "https://myanimelist.net/anime/{n}": "https://myanimelist.net/anime/51478",
+  "https://anidb.net/anime/{n}": "https://anidb.net/anime/10143",
+  "https://animecountdown.com/{n}": "https://animecountdown.com/48858",
+  "https://anisearch.com/anime/{n}": "https://anisearch.com/anime/9010",
+  "https://simkl.com/anime/{n}": "https://simkl.com/anime/48858",
+  "https://animenewsnetwork.com/encyclopedia/{s}?id={n}": "https://animenewsnetwork.com/encyclopedia/anime.php?id=32920",
+  "https://livechart.me/anime/{n}": "https://livechart.me/anime/12932",
+  "https://anime-planet.com/anime/{n}": "https://anime-planet.com/anime/001"
+ },
+ "related_shapes": {
+  "https://animecountdown.com/{n}": 78184,
+  "https://simkl.com/anime/{n}": 78184,
+  "https://anidb.net/anime/{n}": 75437,
+  "https://anime-planet.com/anime/{s}": 53350,
+  "https://livechart.me/anime/{n}": 49967,
+  "https://myanimelist.net/anime/{n}": 31818,
+  "https://kitsu.app/anime/{n}": 23165,
+  "https://anilist.co/anime/{n}": 22960,
+  "https://anisearch.com/anime/{n}": 20166,
+  "https://animenewsnetwork.com/encyclopedia/{s}?id={n}": 17927
+ },
+ "related_shape_examples": {
+  "https://anilist.co/anime/{n}": "https://anilist.co/anime/101633",
+  "https://kitsu.app/anime/{n}": "https://kitsu.app/anime/12330",
+  "https://myanimelist.net/anime/{n}": "https://myanimelist.net/anime/37869",
+  "https://anisearch.com/anime/{n}": "https://anisearch.com/anime/18202",
+  "https://anime-planet.com/anime/{s}": "https://anime-planet.com/anime/ayaka",
+  "https://livechart.me/anime/{n}": "https://livechart.me/anime/11577",
+  "https://anidb.net/anime/{n}": "https://anidb.net/anime/6959",
+  "https://animecountdown.com/{n}": "https://animecountdown.com/38239",
+  "https://animenewsnetwork.com/encyclopedia/{s}?id={n}": "https://animenewsnetwork.com/encyclopedia/anime.php?id=10815",
+  "https://simkl.com/anime/{n}": "https://simkl.com/anime/38239"
+ },
+ "same_host_twice_in_sources": {
+  "anilist.co": 16,
+  "kitsu.app": 63,
+  "animenewsnetwork.com": 66,
+  "animecountdown.com": 17,
+  "simkl.com": 17,
+  "anime-planet.com": 55,
+  "livechart.me": 18,
+  "anisearch.com": 19,
+  "myanimelist.net": 19,
+  "anidb.net": 2
+ },
+ "same_source_url_in_several_entries": {
+  "count": 0,
+  "examples": {}
+ },
+ "entries_without_host": {
+  "anidb.net": 23761,
+  "anilist.co": 17577,
+  "kitsu.app": 16082,
+  "myanimelist.net": 7489
+ },
+ "picture_hosts": {
+  "cdn.myanimelist.net": 30789,
+  "cdn.anime-planet.com": 3126,
+  "cdn.anisearch.com": 1592,
+  "media.kitsu.app": 1450,
+  "s4.anilist.co": 495,
+  "raw.githubusercontent.com": 450,
+  "cdn.animenewsnetwork.com": 311,
+  "cdn.anidb.net": 138,
+  "simkl.in": 90,
+  "u.livechart.me": 78
+ },
+ "thumbnail_hosts": {
+  "cdn.myanimelist.net": 30789,
+  "cdn.anime-planet.com": 3126,
+  "cdn.anisearch.com": 1592,
+  "media.kitsu.app": 1450,
+  "s4.anilist.co": 495,
+  "raw.githubusercontent.com": 450,
+  "cdn.animenewsnetwork.com": 311,
+  "cdn.anidb.net": 138,
+  "simkl.in": 90,
+  "u.livechart.me": 78
+ },
+ "picture_top_values": {
+  "https://raw.githubusercontent.com/cedya77/anime-offline-database/main/pics/no_pic.png": 450,
+  "https://cdn.anime-planet.com/images/anime/default/default-anime-fall.png": 138,
+  "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/default.jpg": 14
+ },
+ "thumbnail_top_values": {
+  "https://raw.githubusercontent.com/cedya77/anime-offline-database/main/pics/no_pic_thumbnail.png": 450,
+  "https://cdn.anime-planet.com/images/anime/default/default-anime-fall.png": 138,
+  "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/default.jpg": 14
+ },
+ "examples": {
+  "dup_host:anilist.co": [
+   "https://anilist.co/anime/187479",
+   "https://anilist.co/anime/214435"
+  ],
+  "dup_host:kitsu.app": [
+   "https://anime-planet.com/anime/love-live-school-idol-project-2-recap",
+   "https://anisearch.com/anime/14986",
+   "https://kitsu.app/anime/11006",
+   "https://kitsu.app/anime/43032",
+   "https://myanimelist.net/anime/30829"
+  ],
+  "dup_host:animenewsnetwork.com": [
+   "https://anilist.co/anime/182434",
+   "https://anime-planet.com/anime/5-okunen-button-2024",
+   "https://animenewsnetwork.com/encyclopedia/anime.php?id=33570",
+   "https://animenewsnetwork.com/encyclopedia/anime.php?id=34173",
+   "https://anisearch.com/anime/19679",
+   "https://livechart.me/anime/12841",
+   "https://myanimelist.net/anime/60029"
+  ],
+  "dup_host:animecountdown.com": [
+   "https://anidb.net/anime/11396",
+   "https://anilist.co/anime/104189",
+   "https://anime-planet.com/anime/ahiru-rikusentai",
+   "https://animecountdown.com/543564",
+   "https://animecountdown.com/663249",
+   "https://anisearch.com/anime/10557",
+   "https://kitsu.app/anime/10158",
+   "https://myanimelist.net/anime/28241",
+   "https://simkl.com/anime/543564",
+   "https://simkl.com/anime/663249"
+  ],
+  "dup_host:simkl.com": [
+   "https://anidb.net/anime/11396",
+   "https://anilist.co/anime/104189",
+   "https://anime-planet.com/anime/ahiru-rikusentai",
+   "https://animecountdown.com/543564",
+   "https://animecountdown.com/663249",
+   "https://anisearch.com/anime/10557",
+   "https://kitsu.app/anime/10158",
+   "https://myanimelist.net/anime/28241",
+   "https://simkl.com/anime/543564",
+   "https://simkl.com/anime/663249"
+  ],
+  "dup_host:anime-planet.com": [
+   "https://anime-planet.com/anime/mikito-p-akaito",
+   "https://anime-planet.com/anime/rib-akaito",
+   "https://myanimelist.net/anime/41786"
+  ],
+  "dup_host:livechart.me": [
+   "https://anidb.net/anime/3081",
+   "https://anilist.co/anime/2882",
+   "https://anime-planet.com/anime/superbook",
+   "https://animecountdown.com/40453",
+   "https://animenewsnetwork.com/encyclopedia/anime.php?id=1111",
+   "https://anisearch.com/anime/335",
+   "https://kitsu.app/anime/2619",
+   "https://livechart.me/anime/12153",
+   "https://livechart.me/anime/7447",
+   "https://myanimelist.net/anime/2882",
+   "https://simkl.com/anime/40453"
+  ],
+  "dup_host:anisearch.com": [
+   "https://anidb.net/anime/11418",
+   "https://anilist.co/anime/21494",
+   "https://anime-planet.com/anime/mathru-bacterial-contamination",
+   "https://animecountdown.com/510604",
+   "https://anisearch.com/anime/11762",
+   "https://anisearch.com/anime/9834",
+   "https://kitsu.app/anime/8719",
+   "https://myanimelist.net/anime/20855",
+   "https://simkl.com/anime/510604"
+  ],
+  "dup_host:myanimelist.net": [
+   "https://myanimelist.net/anime/63893",
+   "https://myanimelist.net/anime/65501"
+  ],
+  "dup_host:anidb.net": [
+   "https://anidb.net/anime/19188",
+   "https://anidb.net/anime/19792",
+   "https://anilist.co/anime/187217",
+   "https://anime-planet.com/anime/is-the-order-a-rabbit-movie-we-are-family",
+   "https://animecountdown.com/2728474",
+   "https://animenewsnetwork.com/encyclopedia/anime.php?id=38184",
+   "https://anisearch.com/anime/20226",
+   "https://livechart.me/anime/13058",
+   "https://myanimelist.net/anime/61115",
+   "https://simkl.com/anime/2728474"
+  ]
+ },
+ "dead_entries": {
+  "anidb-minified.json": {
+   "top_level_keys": [
+    "$schema",
+    "deadEntries",
+    "lastUpdate",
+    "license",
+    "repository"
+   ],
+   "lastUpdate": "2026-11-22",
+   "count": 5060,
+   "kinds": {
+    "digits": 5060
+   },
+   "examples": [
+    "10002",
+    "10003",
+    "10004",
+    "10013",
+    "10014"
+   ],
+   "non_digit_examples": [],
+   "max_len": 5,
+   "still_present_in_live_sources": {
+    "count": 0,
+    "examples": []
+   }
+  },
+  "anilist-minified.json": {
+   "top_level_keys": [
+    "$schema",
+    "deadEntries",
+    "lastUpdate",
+    "license",
+    "repository"
+   ],
+   "lastUpdate": "2026-11-22",
+   "count": 199169,
+   "kinds": {
+    "digits": 199169
+   },
+   "examples": [
+    "10",
+    "100000",
+    "100001",
+    "100002",
+    "100003"
+   ],
+   "non_digit_examples": [],
+   "max_len": 6,
+   "still_present_in_live_sources": {
+    "count": 0,
+    "examples": []
+   }
+  },
+  "animenewsnetwork-minified.json": {
+   "top_level_keys": [
+    "$schema",
+    "deadEntries",
+    "lastUpdate",
+    "license",
+    "repository"
+   ],
+   "lastUpdate": "2026-11-22",
+   "count": 2,
+   "kinds": {
+    "digits": 2
+   },
+   "examples": [
+    "2588",
+    "40565"
+   ],
+   "non_digit_examples": [],
+   "max_len": 5,
+   "still_present_in_live_sources": {
+    "count": 0,
+    "examples": []
+   }
+  },
+  "kitsu-minified.json": {
+   "top_level_keys": [
+    "$schema",
+    "deadEntries",
+    "lastUpdate",
+    "license",
+    "repository"
+   ],
+   "lastUpdate": "2026-11-22",
+   "count": 28700,
+   "kinds": {
+    "digits": 28700
+   },
+   "examples": [
+    "10015",
+    "10022",
+    "10024",
+    "10025",
+    "10033"
+   ],
+   "non_digit_examples": [],
+   "max_len": 5,
+   "still_present_in_live_sources": {
+    "count": 0,
+    "examples": []
+   }
+  },
+  "myanimelist-minified.json": {
+   "top_level_keys": [
+    "$schema",
+    "deadEntries",
+    "lastUpdate",
+    "license",
+    "repository"
+   ],
+   "lastUpdate": "2026-11-22",
+   "count": 34460,
+   "kinds": {
+    "digits": 34460
+   },
+   "examples": [
+    "10",
+    "10001",
+    "10002",
+    "10004",
+    "10006"
+   ],
+   "non_digit_examples": [],
+   "max_len": 5,
+   "still_present_in_live_sources": {
+    "count": 0,
+    "examples": []
+   }
+  }
+ }
+}

@@ -1,0 +1,64 @@
+{
+ "sources_matched_per_source": {
+  "mal": 31050,
+  "anime_planet": 26969,
+  "kitsu": 22500,
+  "anisearch": 21434,
+  "anilist": 20958,
+  "anidb": 14760,
+  "animecountdown": 14747,
+  "simkl": 14747,
+  "ann": 12840,
+  "livechart": 12515
+ },
+ "sources_unmatched": {},
+ "sources_ambiguous": 0,
+ "values_with_leading_zero": {
+  "anime_planet": 1
+ },
+ "source_ids_shared_by_several_entries": 0,
+ "entries_with_several_mal_ids": {
+  "count": 19,
+  "examples": [
+   [
+    "mal:63893",
+    "mal:65501"
+   ],
+   [
+    "mal:65051",
+    "mal:65409"
+   ],
+   [
+    "anidb:20178",
+    "anilist:198720",
+    "anime_planet:elegy-for-the-henchmen-fist-of-the-north-star",
+    "animecountdown:3175952",
+    "ann:37840",
+    "ann:39320",
+    "anisearch:21064",
+    "kitsu:50429",
+    "livechart:13316",
+    "mal:62987",
+    "mal:64378",
+    "simkl:3175952"
+   ]
+  ]
+ },
+ "simkl_vs_animecountdown": {
+  "same_ids": 14729,
+  "different": 0
+ },
+ "related": {
+  "total": 451158,
+  "unmatched": 0,
+  "unmatched_examples": [],
+  "resolved_to_live_entry": 451158,
+  "pointing_to_itself": 0,
+  "pointing_to_dead_entry": 0
+ },
+ "dead": {
+  "total": 267391,
+  "distinct_raw_values": 203768,
+  "raw_values_in_several_source_files": 43434
+ }
+}
