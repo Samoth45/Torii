@@ -26,7 +26,7 @@
 - **Upstash** (UE) : Redis (cache des sources, cache des recos, limitation de débit entrante et sortante).
 - **GitHub Actions** : CI/CD (tests, migrations, déploiement), import hebdomadaire du socle anime (`apps/jobs`), contrôle quotidien des jobs ; sauvegardes à partir du lancement public.
 - **Sentry** (région UE) : suivi d'erreurs front et API.
-- **Sources** : cedya77/anime-offline-database (socle anime), MangaDex (manga, proxy), TMDB (« Où regarder » + synopsis FR), Jikan (titres, synopsis EN, personnages, staff). Wikidata : plus tard (specs D-33).
+- **Sources** : cedya77/anime-offline-database (socle anime), MangaDex (manga, proxy), TMDB (« Où regarder » + synopsis FR), Jikan (titres, synopsis EN, personnages, staff). Wikidata : plus tard (specs D-33), sauf pour la correspondance anime → TMDB, avec Fribb/anime-lists utilisé sans licence (ADR-017, amendement V-03, specs D-41).
 - **Discord** : fournisseur OAuth (scope `identify`).
 - **Code** : domaine pur dans `packages/domain` (partagé client/serveur), accès aux données dans `packages/db`, back hybride hexagonal / en couches, CQRS léger (ADR-027) ; identifiants en anglais (ADR-028).
 

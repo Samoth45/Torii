@@ -63,7 +63,7 @@ Application web publique de suivi d'anime et de manga, inspirée d'AniList. Proj
 - Suivi : planning de diffusion, notifications (un emplacement « Nouveaux épisodes cette semaine » est prévu sur l'accueil) — SUIVI-01, SUIVI-02.
 - Recommandations **collaboratives** (listes des autres utilisateurs, PO-06) et par **embeddings** (ADR-019).
 - Export au format XML de MAL (ADR-021).
-- Wikidata comme source complémentaire (aucun besoin du MVP ne l'utilise ; specs D-33).
+- Wikidata comme source complémentaire (aucun besoin du MVP ne l'utilise, sauf la correspondance anime → TMDB ; specs D-33, D-41).
 - Autres types de médias : light novels, manhwa/webtoons, donghua.
 - « Où lire » par pays (manga) — DISPO-04.
 - Personnages et staff complets (si une source le permet).
@@ -258,6 +258,8 @@ La fiche anime liste les plateformes légales de streaming, location ou achat **
 - CA1 : Étant donné le pays « France », quand j'ouvre la fiche d'un anime disponible sur une plateforme en France, alors cette plateforme est listée.
 - CA2 : L'attribution JustWatch est affichée à côté du bloc.
 - CA3 : Étant donné un anime sans correspondance avec la source de disponibilités, alors le bloc indique « disponibilité inconnue », sans erreur.
+- CA4 : Étant donné un anime rattaché à une saison TMDB, quand la saison a des plateformes pour le pays, alors ce sont elles qui sont listées. Sinon, ce sont celles de la série, avec la mention « disponibilités de la série » (V-03, specs D-41).
+- CA5 : Étant donné un film que la correspondance rattache aux spéciaux (saison 0) d'une série, quand une fiche film TMDB est trouvée par la recherche vérifiée, alors ce sont les plateformes du film qui sont listées (V-03 § 6.2).
 
 **DISPO-02 — Pays non défini** · **MVP**
 - CA1 : Étant donné qu'aucun pays n'est défini, quand j'ouvre le bloc « Où regarder », alors un sélecteur de pays est proposé (pré-sélection déduite de la langue du navigateur, sans géolocalisation IP).
@@ -398,6 +400,7 @@ Chaque œuvre a un **titre par défaut** fourni par la source (souvent du romaji
 
 **LANG-03 — Synopsis** · **MVP**
 Synopsis dans la langue de l'interface si disponible, sinon dans l'autre langue de l'interface, avec une mention de la langue.
+- CA1 : Étant donné un anime rattaché à une saison TMDB autre que « saison 1 sans décalage », alors le synopsis affiché est celui de la saison, puis le synopsis anglais propre à l'œuvre (Jikan), **jamais celui de la série entière** (V-03 § 5.3, specs D-41).
 
 ### 3.12 UI — Interface *(décisions de [[design-front]])*
 
@@ -452,7 +455,7 @@ Chaque écran gère quatre états en plus du nominal : **chargement**, **vide**,
 **LEG-01 — Mentions légales** · **MVP** — nom de l'éditeur, un moyen de contact, nom, adresse et téléphone de l'hébergeur (LCEN art. 1-1).
 **LEG-02 — Politique de confidentialité** · **MVP** — traitements, bases légales, durée de conservation (2 ans d'inactivité), **sous-traitants** (Vercel, Supabase, Upstash, Sentry ; GitHub à partir du lancement public), **destinataires techniques** (CDN d'images du socle anime, MangaDex, TMDB, qui reçoivent l'adresse IP), Discord comme responsable de traitement distinct, droits et adresse de contact dédiée.
 **LEG-03 — CGU** · **MVP** — CGU simples (sans contenus utilisateurs publics au MVP), mention de la purge à 2 ans.
-**LEG-04 — Sources et attributions** · **MVP** — page listant chaque source avec sa licence et l'attribution exigée : anime-offline-database (cedya77) **et** manami-project (ODbL 1.0 / DbCL 1.0, avec lien vers la publication de nos modifications, ADR-016), TMDB, JustWatch, Jikan/MAL, MangaDex.
+**LEG-04 — Sources et attributions** · **MVP** — page listant chaque source avec sa licence et l'attribution exigée : anime-offline-database (cedya77) **et** manami-project (ODbL 1.0 / DbCL 1.0, avec lien vers la publication de nos modifications, ADR-016), TMDB (**logo TMDB approuvé** et mention « This website uses TMDB and the TMDB APIs but is not endorsed, certified, or otherwise approved by TMDB. », API Terms of Use § 3, formulation finale par V-09), JustWatch, Jikan/MAL, MangaDex, **Wikidata** (CC0, citation demandée) et **Fribb/anime-lists et Anime-Lists/anime-lists** (correspondances anime → TMDB, utilisées **sans licence explicite**, retirées sur simple demande à l'adresse de contact de LEG-02 ; V-03 § 14.4).
 **LEG-05 — Accès aux pages légales** · **MVP** — accessibles depuis toutes les pages (pied de page, ou menu du compte sur mobile), en FR et EN.
 - CA commun : aucune bannière cookies n'est affichée ; aucun traceur non exempté n'est déposé (Sentry compris).
 
@@ -570,7 +573,7 @@ Les limites de débit documentées de chaque source sont respectées en toutes c
 - **CTR-TECH-03** : base **Postgres chez Supabase**, utilisée uniquement comme Postgres managé, en région UE (ADR-005, ADR-006). MongoDB abandonné.
 - **CTR-TECH-04** : authentification par **OAuth Discord** (scope `identify`) implémentée dans l'API, sessions maison (ADR-007).
 - **CTR-TECH-05** : **adaptateurs interchangeables** pour toutes les sources (ADR-027).
-- **CTR-TECH-06** : **socle anime local** (fork cedya77 ; plan B athanasso) + **enrichissement par proxy et cache** (TMDB, Jikan) (ADR-013, ADR-014). Wikidata : plus tard.
+- **CTR-TECH-06** : **socle anime local** (fork cedya77 ; plan B athanasso) + **enrichissement par proxy et cache** (TMDB, Jikan) (ADR-013, ADR-014). Wikidata : plus tard, sauf pour la correspondance anime → TMDB (Wikidata, puis Fribb sans licence, puis recherche ; ADR-017, D-41).
 - **CTR-TECH-07** : **MangaDex** comme source principale manga, en proxy + cache, sans endpoints chapitres ni MangaDex@Home.
 - **CTR-TECH-08** : aucun appel à l'API AniList.
 - **CTR-TECH-09** : cache et limitation de débit dans **Redis (Upstash)**, région UE (ADR-009).
@@ -582,7 +585,7 @@ Les limites de débit documentées de chaque source sont respectées en toutes c
 ### 5.2 CTR-LIC — Licences et attributions
 - **CTR-LIC-01** : socle anime sous ODbL 1.0 / DbCL 1.0 → attribution à cedya77 **et** manami-project ; socle stocké sans modification, nos modifications séparées et publiées sous ODbL (ADR-016).
 - **CTR-LIC-02** : MangaDex → crédit visible, aucune pub, aucun service payant, dons autorisés ; pas de lecture de chapitres.
-- **CTR-LIC-03** : TMDB → attribution, cache pour des durées raisonnables ; disponibilités → attribution JustWatch.
+- **CTR-LIC-03** : TMDB → attribution (logo et mention, LEG-04), cache **6 mois au plus** pour toute information obtenue par l'API (API Terms of Use 1.C, V-03) ; disponibilités → attribution JustWatch.
 - **CTR-LIC-04** : Jikan/MAL → crédit (MyAnimeList, et l'instance retenue par V-08 selon ses conditions). (Wikidata, CC0, attribution de courtoisie le jour où il sera utilisé.)
 - **CTR-LIC-05** : MangaBaka exclu comme source.
 
@@ -690,8 +693,8 @@ erDiagram
 | PO-08 | Affichage des images | **Résolu** (ADR-018) : chargement direct depuis les CDN, repli neutre. **À revoir pour MangaDex** : leur documentation impose un proxy pour les images (V-02, à vérifier par V-07) | SRC-02, LEG-02 |
 | PO-09 | Commentaire personnel sur une entrée | **Résolu** : MVP (LIST-09, H-08) | Modèle EntréeDeListe |
 | PO-10 | Schéma exact du socle cedya77 (durée, studios, tags, contenu adulte) | **Vérifié** : schéma relevé par V-01 ; contenu adulte classé par tags et corrections tirées de MAL (V-02, D-39) | CAT-01, STAT-01, SRC-05 |
-| PO-11 | Licences et couverture du mapping anime → TMDB (Fribb, athanasso) | À vérifier (tâche de vérification) ; repli par recherche décidé (ADR-017) | DISPO-01, LANG-03 |
-| PO-12 | Conditions de l'API TMDB | Partiellement vérifié (cache raisonnable + attribution, ADR-015) ; relecture complète à faire | DISPO-01, CTR-LIC-03 |
+| PO-11 | Licences et couverture du mapping anime → TMDB (Fribb, athanasso) | **Vérifié** (V-03, 29/11) : Fribb n'a pas de licence et athanasso en recopie les identifiants TMDB. Ordre retenu : Wikidata (CC0), puis Fribb sans licence (risque jugé faible, conditions de V-03 § 14.4), puis recherche vérifiée (ADR-017 amendé, D-41). | DISPO-01, LANG-03 |
+| PO-12 | Conditions de l'API TMDB | Partiellement vérifié (V-03 : cache de 6 mois au plus, logo et mention obligatoires, usage non commercial gratuit ; ADR-015 amendé) ; relecture complète à faire (V-09 : identifiants nus et 6 mois, formulation de la mention) | DISPO-01, CTR-LIC-03 |
 | PO-13 | Limites de débit MangaDex et `contentRating` | **Vérifié** (V-02, 29/11) : environ 5 req/s par IP, `User-Agent` obligatoire ; défaut `contentRating` = `safe`, `suggestive`, `erotica` ; `GET /manga/{id}` non filtré → rejet par l'adaptateur (D-40, SRC-05 CA3) | SRC-05, SRC-06 |
 | PO-14 | Coordonnées de Vercel Inc. ; région Paris chez Upstash | Régions décidées (ADR-022) ; Upstash Paris et coordonnées à vérifier | LEG-01, NFR-RGPD-06 |
 | PO-15 | Conditions développeur Discord (stockage des données reçues) | À vérifier | ACC-03 |
@@ -710,7 +713,7 @@ erDiagram
 | R-04 | RECO-01 (manga) | Recos manga limitées au cache | **Révision appliquée** : candidats via recherche MangaDex par tags (ADR-019) |
 | R-05 | DISC-05 | Classement par note MangaDex non faisable | En attente de PO-03 ; repli : « Plus tard » |
 | R-06 | IO-04 | Taux de correspondance MAL → MangaDex insuffisant | Approche ADR-017 ; repli : association manuelle + onboarding |
-| R-07 | DISPO-01 | Mapping anime → TMDB incomplet | Approche ADR-017 ; repli : bloc « disponibilité inconnue » |
+| R-07 | DISPO-01 | Mapping anime → TMDB incomplet, ou retrait de Fribb | Approche ADR-017 amendée (D-41). Sans Fribb, les populaires passent de 99,5 % à 74,5 % (V-03). Repli : « disponibilités de la série », sinon « disponibilité inconnue ». |
 | R-08 | SYNC-07 | Déconnexion bloquante impraticable hors-ligne | **Tranché** : déconnexion forcée possible avec export automatique (SYNC-07 CA4) |
 | R-09 | CTR-TECH-06 | Fork cedya77 non pérenne ou schéma inadapté | Plan B athanasso via changement d'adaptateur |
 | R-10 | CAT-07, LANG-02 | Jikan indisponible ou conditions incompatibles | **Réalisé pour l'instance publique** (arrêtée le 01/10/2026, V-02) ; remplaçant à choisir (PO-17, V-08). Repli inchangé : titre par défaut seul, pas de personnages/staff (ADR-014) |

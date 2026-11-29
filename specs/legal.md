@@ -82,13 +82,14 @@ Un **sous-traitant** est un prestataire qui traite des données personnelles **p
 - Mentions légales.
 - Politique de confidentialité (traitements, bases légales, durée de 2 ans sans requête authentifiée, sous-traitants, destinataires techniques, fournisseur OAuth, droits, contact).
 - CGU (simples tant qu'il n'y a pas de social).
-- Sources et attributions (socle anime cedya77 et manami-project sous ODbL, TMDB, JustWatch, Jikan/MAL, MangaDex).
+- Sources et attributions (socle anime cedya77 et manami-project sous ODbL, TMDB avec son logo et sa mention, JustWatch, Jikan/MAL, MangaDex, Wikidata, Fribb/anime-lists et Anime-Lists). Pour ces deux derniers : « utilisés sans licence explicite, retirés sur simple demande » (V-03 § 14.4).
 
 ## Check-list légale du lancement public
 - Sauvegardes en place et restauration testée (ADR-023).
 - GitHub ajouté aux sous-traitants et « sauvegardes » au registre.
 - Pages légales en ligne et à jour (mentions, confidentialité, CGU, sources).
 - DPA vérifiés (Vercel, Supabase, Upstash, Sentry, GitHub).
+- Usage de Fribb/anime-lists réévalué (V-03 § 14.4, C6) : projet toujours non commercial, aucune objection d'un mainteneur, aucune licence publiée entre-temps.
 
 ## Plus tard (phase social)
 - Les reviews et contenus publics font de l'app un **hébergeur de contenus d'utilisateurs** : il faudra un système de signalement, de la modération et des CGU renforcées (LCEN, DSA).
