@@ -1,0 +1,47 @@
+== Rang de l'œuvre attendue (vide = absente) / nombre d'œuvres renvoyées
+ id |          q           |                 what                  |          default_title           | rnk | n  | fts_prefix_rank | sim_rank | word_rank | like_rank | rnk |   n   | rnk |   n   
+----+----------------------+---------------------------------------+----------------------------------+-----+----+-----------------+----------+-----------+-----------+-----+-------+-----+-------
+  1 | death note           | titre exact                           | Death Note                       |   1 |  4 |               1 |        1 |         1 |         1 |   1 |    10 |   1 |    10
+  2 | steins gate          | ponctuation (Steins;Gate)             | Steins;Gate                      |   1 |  8 |               1 |        1 |         1 |         1 |   1 |     8 |   1 |     8
+  3 | gate steins          | mots inversés                         | Steins;Gate                      |   1 |  8 |               1 |        1 |         1 |           |   1 |     8 |   1 |     8
+  4 | attack on titan      | titre anglais (synonyme)              | Shingeki no Kyojin               |  15 | 38 |              15 |        1 |        12 |         1 |  12 |    41 |  15 |    41
+  5 | shingeki kyojin      | mot manquant (no)                     | Shingeki no Kyojin               |  14 | 38 |              14 |        2 |        14 |           |  14 |    40 |  14 |    40
+  6 | naruto shipuden      | faute (une lettre en moins)           | Naruto: Shippuuden               |     |  0 |                 |        1 |         4 |           |   4 |    17 |   4 |    17
+  7 | cowboy bebob         | faute (une lettre changée)            | Cowboy Bebop                     |     |  0 |                 |        1 |         3 |           |   3 |     4 |   3 |     4
+  8 | frieren              | un mot d'un titre long                | Sousou no Frieren                |   6 |  7 |               6 |        1 |         6 |         1 |   6 |    12 |   6 |    12
+  9 | kimets               | début de mot (saisie en cours)        | Kimetsu no Yaiba                 |     |  0 |              17 |        4 |        16 |         1 |  16 |    30 |  16 |    30
+ 10 | k                    | requête d'une lettre                  | K                                |   1 | 55 |             142 |        1 |        38 |         1 |  38 | 21775 |   1 | 21775
+ 11 | 進撃の巨人           | japonais                              | Shingeki no Kyojin               |  12 | 35 |              12 |        1 |        12 |         1 |  12 |    37 |  12 |    37
+ 12 | fullmetal alchemist  | requête qui renvoie beaucoup d'œuvres | Fullmetal Alchemist: Brotherhood |   5 | 12 |               5 |        2 |         5 |         2 |   5 |    12 |   5 |    12
+ 13 | l'attaque des titans | titre français (si synonyme)          | Shingeki no Kyojin               |   9 | 17 |              10 |        1 |         5 |         1 |   5 |    18 |   9 |    18
+ 14 | titans attaque       | mots inversés, français               | Shingeki no Kyojin               |   6 | 17 |               6 |        1 |         5 |           |   5 |    17 |   6 |    17
+
+== Synonymes présents pour les cas 4, 13, 14
+ id |           title            
+----+----------------------------
+  4 | Atacul Titanilor
+  4 | Ataque a los Titanes
+  4 | Attack on Titan
+  4 | Đại Chiến Titan
+  4 | L'Attaque des Titans
+  4 | Útok Titánů
+  4 | 進撃の巨人 attack on titan
+
+== Temps (ms, meilleur de 5) avec l'index FTS
+ id |          q          | fts | trgm | both_ 
+----+---------------------+-----+------+-------
+  1 | death note          | 0.1 |  3.9 |   4.3
+  3 | gate steins         | 0.1 |  5.1 |   6.5
+  6 | naruto shipuden     | 0.1 |  7.1 |   8.0
+  8 | frieren             | 0.1 |  3.3 |   4.1
+ 10 | k                   | 0.1 | 38.4 | 238.9
+ 12 | fullmetal alchemist | 0.1 |  6.3 |   7.7
+
+== Temps (ms) de la même recherche plein texte SANS index FTS
+ id |          q          | fts_sans_index | both_sans_index 
+----+---------------------+----------------+-----------------
+  1 | death note          |          501.3 |           502.8
+  3 | gate steins         |          495.3 |           501.9
+  8 | frieren             |          501.4 |           496.5
+ 12 | fullmetal alchemist |          496.1 |           505.6
+

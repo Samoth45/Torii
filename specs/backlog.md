@@ -177,7 +177,8 @@ Chaque vérification produit une note `docs/verifications/V-xx.md` (constat, sou
 - **CA** :
   - `pnpm install`, `pnpm build`, `pnpm lint`, `pnpm test` fonctionnent à la racine ; `engines.node: "26.x"` ; versions vérifiées sur le registre et épinglées ;
   - fichiers d'instructions mis en place selon [[claude-md]] (CLAUDE.md racine et par zone, `.claude/rules/`, skills `start-task`, `new-ui-component`, `new-migration`) ; chargement conditionnel des règles vérifié avec `/memory` (une règle `paths` doit apparaître seulement après lecture d'un fichier correspondant) ;
-  - commande `pnpm check` (lint + règles de dépendances + types + tests unitaires + traçabilité).
+  - commande `pnpm check` (lint + règles de dépendances + types + tests unitaires + traçabilité) ;
+  - **`.gitattributes`** à la racine : `* text=auto eol=lf`, et binaires déclarés (`*.png`, `*.jpg`, `*.webp`, `*.ico`, `*.woff2`, `*.zst` en `binary`). Cela donne des fins de ligne LF partout, y compris sur un poste Windows, et les scripts `.sh` restent exécutables par bash. Prettier est réglé sur `endOfLine: "lf"`. Les fichiers déjà commités sont renormalisés (`git add --renormalize .`) dans un commit séparé, et `git status` est propre après un nouveau clone sous Windows.
 - **Tests** : un test trivial par package, exécuté par `turbo test`.
 - **Dépend de** : T-100, V-10
 - **Taille** : M
@@ -288,7 +289,7 @@ Chaque vérification produit une note `docs/verifications/V-xx.md` (constat, sou
 - **Objectif** : CSP stricte, en-têtes de sécurité, `CsrfGuard` (en-tête `x-requested-with` + vérification d'`Origin`).
 - **Exigences** : NFR-SEC-06
 - **Réf.** : specs 4.1, 7.6.
-- **CA** : une requête d'écriture sans l'en-tête ou depuis une autre origine reçoit `403 ORIGIN_REJECTED` ; la CSP autorise uniquement les CDN d'images relevés par V-01.
+- **CA** : une requête d'écriture sans l'en-tête ou depuis une autre origine reçoit `403 ORIGIN_REJECTED` ; la CSP autorise uniquement les CDN d'images listés en specs 7.6 (relevés par V-01).
 - **Tests** : `[NFR-SEC-06] cross-origin write is rejected` ; `[NFR-SEC-06] security headers are present`.
 - **Dépend de** : T-107, V-01
 - **Taille** : S
@@ -396,8 +397,8 @@ Avant toute tâche de ce jalon : lire le README du design system ([[design-front
 ### T-301 — Tables du catalogue
 - **Objectif** : migrations des tables de la section 2.4 (`media_types`, `works` et ses politiques RLS, `anime_dataset_*`, tables de travail `anime_dataset_load_*`, `anime_title_search`, `tag_classifications`, `tag_frequencies`, `tag_corpus`, `manga_snapshots`, `external_ids`, `catalog_corrections`) et de `job_runs` (2.7), schéma Drizzle dans `packages/db`.
 - **Exigences** : CAT-09
-- **Réf.** : ADR-013, ADR-016, D-29, D-30, specs 2.4, V-01.
-- **CA** : contraintes et index de la section 2.4 ; pas de colonne `last_seen_at` ; tables de travail `unlogged` ; `app_import` seul écrit dans les tables du socle et les tables de travail ; données de référence `media_types` (anime, manga).
+- **Réf.** : ADR-013, ADR-016, D-29, D-30, D-38, specs 2.4, V-01.
+- **CA** : contraintes et index de la section 2.4, dont `anime_dataset_scores`, les listes `text[]` du socle et leurs index GIN, et `app.normalize_array` ; pas de colonne `last_seen_at` ; tables de travail `unlogged` ; `app_import` seul écrit dans les tables du socle et les tables de travail ; données de référence `media_types` (anime, manga).
 - **Tests** : `[CAT-09] adding a media type requires no change to list tables` (test qui insère un type fictif et une entrée) ; test des droits de `app_api` (lecture seule sur le socle, aucun accès aux tables de travail, écriture dans `works` limitée aux manga).
 - **Dépend de** : T-106, V-01
 - **Taille** : M
@@ -405,9 +406,9 @@ Avant toute tâche de ce jalon : lire le README du design system ([[design-front
 ### T-302 — Import hebdomadaire du socle
 - **Objectif** : import du socle **dans `apps/jobs/dataset-import`** (cas d'usage et adapters propres, sans NestJS, sur `packages/db`) : chargement en flux dans les tables de travail, calcul des différences en SQL, application en une seule transaction, reconstruction ciblée de l'index de recherche et des fréquences de tags, `job_runs`, workflow hebdomadaire.
 - **Exigences** : SRC-01, NFR-OPS-01
-- **Réf.** : ADR-013, ADR-024, D-29, D-30, specs 6.5, 8.1.
-- **CA** : conversion des URLs `sources` en paires `source:valeur` (motifs relevés par V-01) ; rattachement, fusion et scission selon specs 6.5 ; `tag_corpus` recalculé ; import complet de la release réelle en moins de 10 min sur GitHub Actions ; réimport sans changement → **aucune ligne du socle réécrite** ; échec à n'importe quelle étape → catalogue précédent intact ; exécution tracée avec ses compteurs (release, nouvelles, modifiées, inchangées, retirées, fusionnées) ; pic d'espace conforme à l'estimation de V-01.
-- **Tests** : `[SRC-01] removed dataset entry is marked retired and kept for lists` ; `[SRC-01] dataset merge keeps list entries on the surviving work` ; `[SRC-01] dataset split keeps the work on the line with the same MAL id` ; `[SRC-01] unchanged entry is not rewritten` (vérifie que la ligne n'a pas de nouvelle version, ex. `xmin` inchangé) ; `[SRC-01] failed import leaves the previous catalog intact` ; `[NFR-OPS-01] import run is recorded in job_runs` (intégration, fixture de quelques lignes).
+- **Réf.** : ADR-013, ADR-024, D-29, D-30, D-38, specs 2.4, 6.5, 8.1, V-01.
+- **CA** : release lue dans la ligne de métadonnées, SHA-256 vérifié, release déjà importée → aucune écriture ; conversion des URLs `sources` et `relatedAnime` en paires `source:valeur` (motifs de 2.4), URL non reconnues comptées et seuil d'échec fixé ; empreinte calculée sans le score, score mis à jour sur place ; rattachement, fusion (avec transfert des identifiants `dataset`) et scission selon specs 6.5 ; dead entries chargées depuis les 5 fichiers par fournisseur ; taille de la base notée dans `job_runs` ; **WAL du premier import mesuré sur la recette** (V-01 : environ 620 Mo en local) : s'il menace le disque de 2 Go, premier import par lots (catalogue encore vide) ; `tag_corpus` recalculé ; import complet de la release réelle en moins de 10 min sur GitHub Actions ; réimport sans changement → **aucune ligne du socle réécrite** ; échec à n'importe quelle étape → catalogue précédent intact ; exécution tracée avec ses compteurs (release, nouvelles, modifiées, inchangées, retirées, fusionnées) ; pic d'espace conforme à l'estimation de V-01.
+- **Tests** : `[SRC-01] removed dataset entry is marked retired and kept for lists` ; `[SRC-01] dataset merge keeps list entries on the surviving work` ; `[SRC-01] dataset split keeps the work on the line with the same MAL id` ; `[SRC-01] unchanged entry is not rewritten` (vérifie que la ligne n'a pas de nouvelle version, ex. `xmin` inchangé) ; `[SRC-01] score-only change updates the score without rewriting the entry` ; `[SRC-01] merged work hands its dataset ids to the surviving work` ; `[SRC-01] failed import leaves the previous catalog intact` ; `[NFR-OPS-01] import run is recorded in job_runs` (intégration, fixture de quelques lignes).
 - **Dépend de** : T-301
 - **Taille** : L (découper : chargement et différences, puis application et retraits/fusions, puis index et workflow)
 

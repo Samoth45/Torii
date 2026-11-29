@@ -1,0 +1,6 @@
+release,new_count,modified,unchanged,merged,retired,external_id_conflicts
+2026-44,38337,0,0,0,0,0
+2026-45,102,1089,37227,11,10,45
+2026-46,71,1130,37251,35,13,110
+2026-47,91,1583,36845,48,11,50
+worst-case,0,38519,0,48,0,149
