@@ -1,0 +1,30 @@
+> Copie de « specs-techniques, section 8 » (projet Claude, 29/11/2026). Depuis T-100, ce fichier du dépôt fait foi (D-32).
+
+## 8. Exploitation
+
+### 8.1 Workflows GitHub Actions
+| Fichier | Déclencheur | Étapes |
+|---|---|---|
+| `ci.yml` | PR (vers `staging` ou `main`) | install → lint (ESLint + dependency-cruiser) → types → unitaires → intégration (Testcontainers) → stories → build → Playwright (`SOURCES_MODE=fixtures`) → `pnpm traceability` (contrôle par tâche sur les branches `task/*`, D-31) → aperçu du **front seul**, branché sur l'API de recette, sans connexion (D-28) |
+| `deploy-staging.yml` | push sur `staging` | mêmes vérifications → `drizzle-kit migrate` (recette) → déploiement api puis web sur les **domaines fixes de recette** (D-28) |
+| `deploy.yml` | push sur `main` | mêmes vérifications → `drizzle-kit migrate` (prod) → `vercel deploy --prod` (api puis web) |
+| `dataset-import.yml` | hebdomadaire (lundi 04:17 UTC) + manuel | import du socle sur la prod puis la recette (`apps/jobs`) |
+| `job-check.yml` | quotidien (07:43 UTC) | échec si `cleanup` > 26 h ou `dataset_import` > 8 j sans succès, ou dernier statut `failed` ; appel `/api/health` en prod **et** en recette (cet appel maintient la base de recette active, D-28) |
+| `backup.yml` *(dans le dépôt privé `backups`, pas dans ce repo ; lancement public)* | quotidien | `pg_dump` (`app_backup`) → `age` → commit ; rotation 30 j ; restauration mensuelle sur la recette |
+
+- **Piège GitHub** : dans un dépôt public, les workflows planifiés (`dataset-import.yml` **et** `job-check.yml`) sont désactivés après 60 jours sans commit. GitHub prévient par e-mail ; un commit ou une réactivation manuelle les relance. La supervision elle-même peut donc s'arrêter : à surveiller pendant les périodes sans développement.
+- Les **cron Vercel ne s'exécutent qu'en production** : la purge quotidienne ne tourne pas en recette (d'où l'appel quotidien de `job-check.yml`).
+
+### 8.2 Purges quotidiennes (`/api/internal/cleanup`, cron Vercel `0 3 * * *`, rôle `app_jobs`)
+1. Comptes inactifs : `last_active_at < now() − 2 ans` → `delete from users` (cascade) (ACC-07).
+2. Tombstones : entrées supprimées (`isDeleted`, D-05) avec `deleted_at < now() − 90 j` → suppression physique ; `users.tombstones_purged_through = max(version purgée)`.
+3. Sessions expirées ou révoquées depuis plus de 7 j.
+4. Appareils `last_seen_at < now() − 200 j`.
+5. `server_errors` > 30 j ; `job_runs` > 180 j ; `manga_snapshots` dont `refreshed_at < now() − 30 j` **et** qu'aucune entrée visible (`not isDeleted`) ne référence (les lignes `works` et `external_ids` sont conservées).
+Par lots de 1 000, trace dans `job_runs` ; < 60 s attendu.
+
+### 8.3 `vercel.json`
+- api : `{ "regions": ["cdg1"], "crons": [{ "path": "/api/internal/cleanup", "schedule": "0 3 * * *" }] }`.
+- web : `{ "regions": ["cdg1"] }`.
+- Les deux : `engines.node: "26.x"` dans `package.json`.
+- Recette : branche `staging` associée à des domaines fixes dans les deux projets Vercel ; protection des déploiements active, contournée par le proxy avec le jeton d'automatisation (D-28).

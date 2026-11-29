@@ -1,0 +1,22 @@
+<!-- @dsCard group="Navigation" height=100 subtitle="À jour, synchronisation, hors ligne, erreur" -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+  body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--font-sans); }
+  .wrap { padding: var(--space-4); display: flex; gap: var(--space-3); flex-wrap: wrap; }
+  .sync { display: inline-flex; align-items: center; gap: var(--space-2); height: 28px; padding: 0 var(--space-3);
+    border-radius: var(--radius-full); border: 1px solid var(--border); background: var(--surface-1);
+    font-size: 12px; font-weight: 500; color: var(--text-muted); }
+  .dot { width: 8px; height: 8px; border-radius: var(--radius-full); }
+  .ok .dot { background: var(--status-completed); }
+  .pending .dot { background: var(--status-paused); }
+  .offline .dot { background: transparent; border: 2px solid var(--status-dropped); width: 6px; height: 6px; }
+  .error { border-color: var(--danger); color: var(--danger); }
+  .error .dot { background: var(--danger); }
+  .count { color: var(--text-subtle); }
+</style>
+<div class="wrap">
+  <span class="sync ok"><span class="dot"></span>À jour</span>
+  <span class="sync pending"><span class="dot"></span>Synchronisation… <span class="count">3</span></span>
+  <span class="sync offline"><span class="dot"></span>Hors ligne <span class="count">· 5 en attente</span></span>
+  <span class="sync error"><span class="dot"></span>Erreur de sync</span>
+</div>

@@ -1,0 +1,101 @@
+> Copie de « cadre-legal » (projet Claude, 29/11/2026). Depuis T-100, ce fichier du dépôt fait foi (D-32).
+
+# Cadre légal — recherche et décisions
+
+> Source : session « recherche » du 26/11/2026 ; mis à jour après les revues du 28/11/2026. Ce n'est pas un avis juridique : c'est une synthèse de sources publiques (CNIL, LCEN, documentation des fournisseurs).
+> Lié à : [[perimetre-fonctionnel]], [[sources-de-donnees]], [[decisions-architecture]]. Copié dans le repo en `specs/legal.md` par T-100 ; sert de base à la rédaction des pages légales (T-901).
+
+## Décisions
+- **Validé** : les mentions légales affichent le **nom de l'éditeur** (l'utilisateur). Pas d'anonymat, cohérent avec un projet portfolio.
+- **Validé (hébergement, voir ADR-005, ADR-008, ADR-009, ADR-022)** : front et API sur **Vercel** ; base **Postgres chez Supabase** ; **Redis chez Upstash** ; tout en **région UE** (Paris de préférence, sinon Francfort).
+- **Validé** : **connexion via Discord** (scope `identify`) pour minimiser les données personnelles stockées.
+- **Validé** : **aucun outil de mesure d'audience** au MVP. Le suivi de base passe par le tableau de bord Vercel. À reconsidérer si l'app prend de l'ampleur, avec une solution exemptée de consentement.
+- **Validé** : **suppression automatique des comptes après 2 ans sans aucune requête authentifiée** (la synchronisation automatique compte comme une activité, ACC-07).
+- **Validé (ADR-024)** : **Sentry** (suivi d'erreurs) en **région UE (Francfort)**, avec suppression des données personnelles des rapports.
+- **Validé (ADR-023)** : **aucune sauvegarde pendant le développement** ; sauvegardes quotidiennes chiffrées mises en place **avant le lancement public** (condition de lancement).
+- → **Aucun bandeau cookies nécessaire** au MVP.
+
+## Mentions légales
+- Obligatoires pour tout site public, même non professionnel. Base : LCEN, **article 1-1** depuis la loi SREN de 2024 (ce n'est plus l'article 6).
+- Contenu : identité de l'éditeur (nom ; un moyen de contact) + **nom, adresse et téléphone de l'hébergeur** (Vercel Inc., coordonnées à relever sur leur site et à dater, tâche T-901).
+
+## Cookies et traceurs
+- **Cookie de session (authentification)** : exempté de consentement selon la CNIL.
+- **Cookies `locale` et `theme`** : personnalisation de l'interface choisie par l'utilisateur → exemptés.
+- **Stockage local du mode invité / local-first** : strictement nécessaire au service demandé par l'utilisateur → exempté selon nous (interprétation à confirmer).
+- **Pas de mesure d'audience** au MVP.
+- **Sentry côté navigateur** : configuré **sans cookie ni identifiant persistant** et sans enregistrement de session (replay désactivé), pour rester dans le cadre des traceurs exemptés (à vérifier, V-05).
+- → **Pas de bandeau cookies.** À revoir si on ajoute un jour un traceur non exempté : pub (exclue de toute façon), boutons de réseaux sociaux, analytics.
+- **Si l'on ajoute de l'analytics plus tard** : choisir une solution exemptée, limitée à la mesure du site, sans recoupement ni transmission à des tiers de données non anonymes (critères CNIL ; guide de configuration Matomo disponible).
+
+## RGPD
+- **Base légale** : exécution du service (CGU) pour les comptes ; intérêt légitime pour les logs de sécurité, la limitation de débit et le suivi d'erreurs.
+- **Droits des personnes** :
+  - accès et portabilité → **export JSON** (déjà prévu) ;
+  - effacement → **bouton « supprimer mon compte »** qui efface réellement tout ;
+  - contact → une adresse dédiée dans la politique de confidentialité.
+- **Minimisation** :
+  - mode invité : rien côté serveur ;
+  - recos invité : calcul anonyme, **ne pas logger les listes reçues** ; de même pour les éléments de liste envoyés à la résolution d'un import ;
+  - connexion OAuth avec le **scope minimal** (voir plus bas) ;
+  - limitation de débit : compteurs à durée de vie très courte, **IP hachée** (IP réelle du visiteur, transmise par le proxy), identifiant d'utilisateur de préférence sur les routes authentifiées ;
+  - suivi d'erreurs : **pas d'IP, pas de contenu de liste, pas de cookie** dans les rapports Sentry.
+- **Durée de conservation** : **suppression automatique après 2 ans sans aucune requête authentifiée**, synchronisation automatique comprise (ACC-07). Elle est annoncée dans la politique de confidentialité et dans les CGU. Sans e-mail (OAuth `identify`), il n'y a pas de préavis individuel → **job planifié** de purge. Durées techniques : journal d'erreurs serveur 30 jours, exécutions des jobs 180 jours, appareils inactifs 200 jours (specs D-17).
+- **Registre des traitements** : obligatoire quelle que soit la taille de l'organisme. Ici, un fichier court dans le repo (comptes, appareils synchronisés, synchronisation, journal d'activité, logs de sécurité, limitation de débit, suivi d'erreurs, recos anonymes ; **sauvegardes ajoutées au lancement public**).
+- **Sécurité (art. 32 RGPD)** : mesures proportionnées au risque, dont la capacité à rétablir les données en cas d'incident → sauvegardes quotidiennes chiffrées, restauration testée chaque mois, **en place avant l'ouverture à de vrais utilisateurs** (ADR-023). Avant cela, la base ne contient que des données de test.
+- **Référence** : Guide RGPD du développeur de la CNIL — https://www.cnil.fr/fr/guide-rgpd-du-developpeur
+
+## Sous-traitants (à lister dans la politique de confidentialité et le registre)
+Un **sous-traitant** est un prestataire qui traite des données personnelles **pour le compte** de l'éditeur. Il faut le déclarer, s'appuyer sur son contrat de traitement (DPA) et choisir une région UE quand c'est possible.
+
+| Sous-traitant | Rôle | Données personnelles concernées | Région |
+|---|---|---|---|
+| **Vercel** | hébergement du front, de l'API et des cron jobs | requêtes, IP dans les logs, cookies de session en transit | DPA + certification EU-US DPF ; fonctions en UE (Paris ou Francfort) |
+| **Supabase** | base Postgres | comptes (identifiant Discord, pseudo), appareils synchronisés, listes, journal d'activité, sessions | UE (Paris de préférence) |
+| **Upstash** | Redis : cache + limitation de débit | compteurs de limitation de débit (identifiant d'utilisateur ou IP hachée) ; le cache ne contient que des données publiques | UE |
+| **Sentry** | suivi d'erreurs (front et API) | traces techniques d'erreurs, **nettoyées** de toute donnée personnelle (pas d'IP, pas de contenu utilisateur) | UE (Francfort) |
+| **GitHub** *(à partir du lancement public, ADR-023)* | stockage des sauvegardes **chiffrées** de la base (dépôt privé) | copie chiffrée de la base | — (données illisibles sans la clé) |
+
+- **Discord** n'est **pas** un sous-traitant : c'est un **responsable de traitement distinct** (l'utilisateur s'authentifie chez lui), à mentionner comme tel.
+- **Destinataires techniques à mentionner** : les **CDN d'images** (images du socle anime, MangaDex, TMDB) reçoivent l'adresse IP du visiteur, car les images sont chargées directement depuis leurs serveurs (ADR-018).
+
+## Hébergement : précisions
+- **Vercel** :
+  - société américaine, **certifiée EU-US Data Privacy Framework (DPF)** : c'est un mécanisme valide de transfert de données de l'UE vers les États-Unis ;
+  - publie un **DPA** (Data Processing Addendum) dans lequel elle agit comme sous-traitant ;
+  - reste soumise au droit américain (CLOUD Act) : acceptable pour des données non sensibles comme les nôtres.
+- **Services via la Vercel Marketplace** (Supabase, Upstash) : ils sont hébergés par le fournisseur lui-même, pas par Vercel. Vercel gère seulement la création, la facturation et les variables d'environnement. On **choisit la région** à la création → **région UE**.
+- **Fonctions serverless Vercel** : région d'exécution configurée en UE (possible sur l'offre gratuite, une seule région). Les logs Vercel (IP, etc.) sont couverts par le DPA et le DPF.
+
+## Connexion via Discord (et autres fournisseurs OAuth)
+- **Scope `identify` seul** : on reçoit l'identifiant Discord, le nom d'utilisateur et l'avatar. **Pas d'e-mail** (il faut le scope `email` pour l'avoir).
+- Discord recommande lui-même de ne demander que les scopes nécessaires.
+- **Avantages** : pas de mot de passe à stocker ou sécuriser, très peu de données personnelles. On stocke uniquement l'identifiant du fournisseur + un pseudo.
+- **Contrepartie de l'absence d'e-mail** :
+  - impossible de prévenir un utilisateur (suppression pour inactivité, incident de sécurité, changement des CGU) ;
+  - la récupération de compte passe entièrement par le fournisseur.
+- **Autres options à explorer** (architecture) :
+  - plusieurs fournisseurs (GitHub, Google…) liés à un même compte ;
+  - **passkeys (WebAuthn)** : connexion sans aucun tiers et sans mot de passe ; on ne stocke qu'une clé publique.
+
+## Pages à prévoir dans l'app
+- Mentions légales.
+- Politique de confidentialité (traitements, bases légales, durée de 2 ans sans requête authentifiée, sous-traitants, destinataires techniques, fournisseur OAuth, droits, contact).
+- CGU (simples tant qu'il n'y a pas de social).
+- Sources et attributions (socle anime cedya77 et manami-project sous ODbL, TMDB, JustWatch, Jikan/MAL, MangaDex).
+
+## Check-list légale du lancement public
+- Sauvegardes en place et restauration testée (ADR-023).
+- GitHub ajouté aux sous-traitants et « sauvegardes » au registre.
+- Pages légales en ligne et à jour (mentions, confidentialité, CGU, sources).
+- DPA vérifiés (Vercel, Supabase, Upstash, Sentry, GitHub).
+
+## Plus tard (phase social)
+- Les reviews et contenus publics font de l'app un **hébergeur de contenus d'utilisateurs** : il faudra un système de signalement, de la modération et des CGU renforcées (LCEN, DSA).
+
+## À vérifier
+- Coordonnées exactes de Vercel Inc. pour les mentions légales (T-901).
+- Disponibilité de la région Paris chez Upstash, sinon Francfort (V-06).
+- DPA d'Upstash et de Sentry (V-05, V-06).
+- Configuration de Sentry sans cookie ni identifiant persistant côté navigateur (V-05).
+- Conditions développeur de Discord (stockage des données utilisateur reçues, V-09).

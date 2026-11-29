@@ -1,0 +1,1096 @@
+> Copie de « backlog » (projet Claude, 29/11/2026). Depuis T-100, ce fichier du dépôt fait foi (D-32).
+
+# Backlog — Remake AniList (nom à définir)
+
+> Version 1.2 — 28/11/2026
+> Entrées : [[cahier-des-charges]] v1.3, [[specs-techniques]] v1.4, [[decisions-architecture]] (ADR-001 à 028), [[design-front]].
+> Usage : une tâche = une session Claude Code = une branche = une pull request. Les tâches d'un même jalon sans dépendance entre elles peuvent être faites dans n'importe quel ordre.
+> v1.1 (revue du 28/11) : traçabilité stricte par tâche (D-31), recette stable (D-28), `packages/db` et import du socle dans `apps/jobs` (D-30, D-29), suppression champ par champ (D-05), origine des opérations (D-25), IP derrière le proxy (D-26), tokens `brand-*` (D-27), chemins des specs (D-32), ordre des dépendances corrigé.
+> v1.2 (seconde revue du 28/11) : tâche **T-100** (dépôt et copie des docs avant M0) ; grammaire de la ligne « Exigences » et contrôle par tâche actif à partir de T-109 ; chaque identifiant contrôlé a un test **dans la tâche** ; dépendances manquantes ajoutées ; référencement des manga au push (T-506) ; onboarding, IDF manga, rattachement du socle, purge des résumés de manga.
+
+## Conventions
+
+**Format d'une tâche**
+- **Objectif** : ce que la tâche livre, en une ou deux phrases.
+- **Exigences** : identifiants du [[cahier-des-charges]] couverts, selon la grammaire ci-dessous.
+- **Réf.** : ADR et décisions D-xx des specs à lire avant de commencer (dans le repo : `specs/adr/`, `specs/tech/`).
+- **CA** : critères d'acceptation de la tâche.
+- **Tests** : tests attendus, nommés avec l'identifiant d'exigence (`[SYNC-04] latest score wins`), descriptions en anglais (ADR-028).
+- **Dépend de** : tâches à terminer avant.
+- **Taille** : S (≤ une demi-journée), M (≤ une journée), L (à découper si possible).
+
+**Grammaire de la ligne « Exigences »** (lue par `pnpm traceability`, specs section 10) :
+- `ID` seul (ex. `SYNC-04`) ou `ID (CAn)` : **contrôlé** — la PR ajoute ou modifie au moins un test dont le nom porte cet identifiant ;
+- `ID (prép.)` : la tâche prépare l'exigence ; son test arrive dans une tâche ultérieure → non contrôlé ;
+- `ID (revue)` : vérifiée en revue → non contrôlé ; l'exigence figure dans `specs/review-requirements.json` ;
+- `CTR-*` et « prépare … » (tâches V-xx) : ignorés ;
+- aucune autre forme n'est acceptée.
+
+**Branches et flux** : `task/T-xxx-<slug>` (ou `task/V-xx-<slug>`) → PR vers `staging` → PR `staging` → `main` (D-28). La CI déduit la tâche du nom de branche. Pas de contrôle de traçabilité sur `task/V-xx-…`, `dependabot/*`, `staging` et `main`.
+
+**Définition de « terminé »** (toutes les tâches)
+1. Les critères d'acceptation sont remplis et les tests attendus existent et passent.
+2. La CI est verte : lint, dependency-cruiser, types, tests, et **traçabilité de la tâche** (à partir de T-109 : chaque identifiant contrôlé de la tâche a au moins un test ajouté ou modifié par la PR).
+3. Tout nouveau composant d'interface a ses stories (tous ses états) et passe axe.
+4. Aucun texte d'interface en dur (FR et EN), aucun secret dans le code.
+5. Les specs ou le glossaire du repo sont mis à jour si la tâche a révélé un écart (la tâche le signale dans sa PR).
+6. Un test qui ne tourne pas dans `ci.yml` (release réelle, workflow mensuel, test de fumée après déploiement) est déclaré dans `specs/review-requirements.json` avec le workflow qui l'exécute.
+
+**Jalons**
+| Jalon | Contenu | Tâches |
+|---|---|---|
+| M0 | Dépôt et vérifications | T-100, V-01 → V-10 |
+| M1 | Socle technique | T-101 → T-113 |
+| M2 | Design system en code | T-201 → T-209 |
+| M3 | Catalogue | T-301 → T-315 |
+| M4 | Listes et local-first (invité) | T-401 → T-410 |
+| M5 | Comptes et synchronisation | T-501 → T-512 |
+| M6 | Import / export | T-601 → T-606 |
+| M7 | Recommandations | T-701 → T-704 |
+| M8 | Statistiques | T-801 → T-802 |
+| M9 | Légal et exploitation | T-901 → T-906 |
+| M10 | Check-list de lancement public | T-1001 → T-1004 |
+
+**Ordre conseillé** : T-100, puis le reste de M0 → M1 → M2 → M3 → M4 → M5 → M6 → M7 → M8 → M9 → M10, avec trois ajustements dus aux dépendances :
+- **T-314** (M3) se fait **après T-406** (début de M4) ;
+- **T-601 et T-602** (export, M6) se font **à la fin de M4**, avant M5 : la déconnexion (T-510) et la suppression de compte (T-512) en ont besoin. La partie « compte » de T-602 (`GET /me/export`) se termine après T-503 ;
+- M6 (reste), M7 et M8 peuvent démarrer dès la fin de M4 (en mode invité) ; leurs parties « compte » attendent M5.
+
+---
+
+## M0 — Vérifications
+
+Chaque vérification produit une note `docs/verifications/V-xx.md` (constat, sources consultées, date, conséquence) et, si nécessaire, la modification des specs du repo. Aucune ne livre de code de production ; un script jetable est permis. Les données produites (liste de tags, réponses enregistrées) sont rangées dans `docs/verifications/` et déplacées à leur place définitive par la tâche qui les utilise (T-303, T-305). Les vérifications se font sur des branches `task/V-xx-…`, sans contrôle de traçabilité.
+
+### T-100 — Dépôt et copie des documents
+- **Objectif** : créer le dépôt GitHub (public) vide de code, avec les documents de référence, pour que les vérifications et Claude Code travaillent dans le dépôt.
+- **Exigences** : NFR-MAINT-01 (prép.)
+- **Réf.** : D-32 (table de correspondance), specs 6.1.
+- **CA** :
+  - dépôt créé, branches `main` et `staging` ;
+  - **tous les documents du projet** copiés dans `specs/` selon la table de D-32 ; ADR découpés en un fichier par ADR ; specs découpées en un fichier par section ;
+  - dossier **`design/`** posé tel qu'exporté du design system (README, `tokens.json`, composants, `SOURCE.md`) ;
+  - `docs/verifications/` créé, `specs/review-requirements.json` vide ;
+  - README court (but du projet, où lire les specs) ; à partir de ce commit, le dépôt fait foi et les docs du projet Claude sont figés.
+- **Tests** : —
+- **Dépend de** : —
+- **Taille** : S
+
+### V-01 — Schéma réel du socle cedya77
+- **Objectif** : relever les champs exacts d'une ligne de la release `latest` (titres, synonymes, type, épisodes, durée et son unité, statut, saison, image et miniature, studios, producteurs, tags, relations, score) et les domaines des CDN d'images.
+- **Exigences** : prépare CAT-01, STAT-01, SRC-01 (PO-10).
+- **Réf.** : ADR-013, D-29, specs 2.4 et 6.5.
+- **CA** : tableau champ du socle → colonne `anime_dataset_entries` ; écarts avec les specs listés ; format des « dead entries » décrit ; **table des motifs d'URL par source** (URL → `source:valeur`, specs 2.4) ; liste des domaines d'images pour la CSP ; volume de la release (lignes, taille) ; **estimation de l'espace occupé en base** (socle + index + pic des tables de travail de D-29) par rapport aux 500 Mo de l'offre gratuite.
+- **Tests** : —
+- **Dépend de** : T-100
+- **Taille** : S
+
+### V-02 — Tags adultes du socle et de MangaDex
+- **Objectif** : établir la liste des tags du socle à classer `pornographic` et `erotica`, et la correspondance avec la classification MAL (via Jikan) ; vérifier le comportement de `contentRating` de MangaDex (valeur par défaut, valeurs possibles).
+- **Exigences** : prépare SRC-05, DISC-07.
+- **Réf.** : ADR-018, specs 2.4 (`tag_classifications`).
+- **CA** : liste versionnée `docs/verifications/V-02-adult-tags.json` (déplacée dans `apps/jobs/data/` par T-303) ; nombre d'œuvres exclues et marquées sur la release actuelle ; 20 cas limites examinés à la main et documentés.
+- **Tests** : —
+- **Dépend de** : V-01
+- **Taille** : S
+
+### V-03 — Licences et couverture du mapping anime → TMDB
+- **Objectif** : vérifier la licence de Fribb/anime-lists et d'athanasso/anime-offline-database, et mesurer le taux de correspondance vers TMDB sur un échantillon.
+- **Exigences** : prépare DISPO-01, LANG-03 (PO-11).
+- **Réf.** : ADR-017.
+- **CA** : licence de chaque source et compatibilité avec notre usage ; taux de correspondance sur 200 anime populaires et 200 au hasard ; source retenue (ou repli par recherche TMDB seul).
+- **Tests** : —
+- **Dépend de** : V-01
+- **Taille** : S
+
+### V-04 — Drizzle avec le pooler Supabase
+- **Objectif** : valider la connexion de Drizzle 0.45 (postgres.js) au pooler Supavisor en mode transaction (`prepare: false`) et en mode session, depuis Vercel et depuis GitHub Actions (IPv4).
+- **Exigences** : prépare NFR-PERF-02.
+- **Réf.** : ADR-005, ADR-012, specs 2.10.
+- **CA** : URLs de connexion à utiliser par contexte ; `set_config('app.user_id', …, true)` vérifié dans une transaction via le pooler ; migration appliquée depuis GitHub Actions ; latence mesurée d'une requête simple depuis `cdg1`.
+- **Tests** : —
+- **Dépend de** : —
+- **Taille** : S
+
+### V-05 — Sentry sans cookie ni identifiant persistant
+- **Objectif** : vérifier qu'une configuration du SDK Sentry navigateur ne dépose aucun cookie ni stockage local et n'envoie aucune donnée personnelle.
+- **Exigences** : prépare NFR-RGPD-07, NFR-RGPD-08 (H-09).
+- **Réf.** : ADR-024, specs 7.6.
+- **CA** : configuration exacte notée ; inspection du stockage du navigateur et des requêtes envoyées après une erreur provoquée ; région UE confirmée ; DPA relevé.
+- **Tests** : —
+- **Dépend de** : —
+- **Taille** : S
+
+### V-06 — Région Paris chez Upstash
+- **Objectif** : vérifier la disponibilité d'une base Upstash à Paris (via la Vercel Marketplace) ; sinon Francfort.
+- **Exigences** : prépare NFR-RGPD-06.
+- **Réf.** : ADR-009, ADR-022, D-01.
+- **CA** : région choisie et notée ; DPA relevé ; quota gratuit actuel relevé ; estimation du nombre de commandes par utilisateur actif et par mois (push, cache, limitations).
+- **Tests** : —
+- **Dépend de** : —
+- **Taille** : S
+
+### V-07 — MangaDex : tri, limites et liens
+- **Objectif** : vérifier que l'API MangaDex permet de trier par note et par nombre de follows, relever les limites de débit en vigueur, la forme du champ `links` et l'URL des couvertures.
+- **Exigences** : prépare DISC-05, DISC-06, DISPO-03, IO-04 (PO-03, PO-13).
+- **Réf.** : ADR-017, ADR-018, specs 4.4.
+- **CA** : paramètres de requête exacts pour les classements ; limites relevées ; décision sur DISC-05 (maintenu ou R-05) ; exemples de réponses enregistrés dans `docs/verifications/fixtures/mangadex/` (déplacés par T-305).
+- **Tests** : —
+- **Dépend de** : —
+- **Taille** : S
+
+### V-08 — Jikan : limites et conditions
+- **Objectif** : relever les limites de débit et les conditions d'usage de Jikan, et la disponibilité des titres français, des relations typées et de la classification.
+- **Exigences** : prépare CAT-04, CAT-07, LANG-02, SRC-04.
+- **Réf.** : ADR-014, specs 4.4.
+- **CA** : limites et conditions notées ; exemples de réponses enregistrés dans `docs/verifications/fixtures/jikan/` (déplacés par T-307) ; mention d'attribution exigée.
+- **Tests** : —
+- **Dépend de** : —
+- **Taille** : S
+
+### V-09 — Conditions TMDB et Discord
+- **Objectif** : relire les conditions de l'API TMDB (attribution, cache, usage non commercial) et les conditions développeur de Discord (stockage des données reçues avec `identify`, URLs de redirection autorisées).
+- **Exigences** : prépare DISPO-01, ACC-03, LEG-04 (PO-12, PO-15).
+- **Réf.** : ADR-007, ADR-015, D-28.
+- **CA** : obligations relevées (texte d'attribution, logo, durée de cache) ; incompatibilités éventuelles signalées.
+- **Tests** : —
+- **Dépend de** : —
+- **Taille** : S
+
+### V-10 — Compatibilité des outils (TypeScript 7, Storybook, Vitest)
+- **Objectif** : vérifier que TypeScript 7 fonctionne avec typescript-eslint, la CLI NestJS 12, Next.js 16 et Storybook 10.6, et que Storybook 10.6 fonctionne avec Vitest 5 (`@storybook/addon-vitest`).
+- **Exigences** : prépare NFR-MAINT-06.
+- **Réf.** : specs 0.1.
+- **CA** : versions retenues pour tout le repo (TypeScript 7 ou 6) ; versions relevées sur le registre avec `npm view <paquet> dist-tags` (attention aux lignes stables publiées sous un autre tag que `latest`, ex. pnpm 12) pour chaque outil de la section 0.1 ; mise à jour de la section 0.1 des specs.
+- **Tests** : —
+- **Dépend de** : —
+- **Taille** : S
+
+---
+
+## M1 — Socle technique
+
+### T-101 — Initialisation du monorepo
+- **Objectif** : créer le monorepo pnpm + Turborepo avec `apps/web`, `apps/api`, `apps/jobs`, `packages/shared`, `packages/domain`, `packages/db`, `packages/ui`, `packages/config`, et la configuration partagée (TypeScript, ESLint, Prettier, Vitest).
+- **Exigences** : NFR-MAINT-01 (prép.)
+- **Réf.** : ADR-001, ADR-028, D-30, D-32, specs 0.1, 6.1.
+- **CA** :
+  - `pnpm install`, `pnpm build`, `pnpm lint`, `pnpm test` fonctionnent à la racine ; `engines.node: "26.x"` ; versions vérifiées sur le registre et épinglées ;
+  - fichiers d'instructions mis en place selon [[claude-md]] (CLAUDE.md racine et par zone, `.claude/rules/`, skills `start-task`, `new-ui-component`, `new-migration`) ; chargement conditionnel des règles vérifié avec `/memory` (une règle `paths` doit apparaître seulement après lecture d'un fichier correspondant) ;
+  - commande `pnpm check` (lint + règles de dépendances + types + tests unitaires + traçabilité).
+- **Tests** : un test trivial par package, exécuté par `turbo test`.
+- **Dépend de** : T-100, V-10
+- **Taille** : M
+
+### T-102 — Règles de dépendances
+- **Objectif** : configurer dependency-cruiser avec les règles de la section 6.2 des specs et l'exécuter en lint.
+- **Exigences** : NFR-MAINT-04
+- **Réf.** : ADR-027, D-12, D-30, specs 6.2.
+- **CA** : chaque règle a un cas d'échec démontré (fichier de test qui viole la règle, exclu du build), dont « `apps/jobs` importe `apps/api` » ; `pnpm lint` échoue en cas de violation.
+- **Tests** : `[NFR-MAINT-04] domain cannot import infrastructure` ; `[NFR-MAINT-04] jobs cannot import the api app` (script qui lance dependency-cruiser sur les fixtures de violation et vérifie l'échec).
+- **Dépend de** : T-101
+- **Taille** : S
+
+### T-103 — packages/shared : Result, codes d'erreur, schémas de base
+- **Objectif** : livrer le type `Result`, la liste des codes d'erreur (4.2) avec leur statut HTTP, et les schémas Zod de base (statut, note, progression, dates, commentaire, préférences, opérations de sync avec leur `origin`).
+- **Exigences** : NFR-MAINT-05, NFR-I18N-04, LIST-02, LIST-04, LIST-05, LIST-09
+- **Réf.** : ADR-027, D-11, D-25, specs 3.2, 4.2, 5.1.
+- **CA** : schémas exportés et typés ; un code par ligne du tableau 4.2 ; test qui échoue si un code est supprimé ou change de statut HTTP (instantané).
+- **CA (types)** : définit aussi en Zod les types cités par les specs sans définition (specs 3.2), avec `ServerEntry` de même forme que `LocalEntry` (`fieldUpdatedAt`, `deletedAt`) plus `version`.
+- **Tests** : `[LIST-04] score must be an integer between 1 and 10` ; `[LIST-05] finished date before started date is rejected` ; `[LIST-09] comment longer than 2000 characters is rejected` ; `[LIST-02] unknown status is rejected` ; `[NFR-MAINT-05] error codes are stable` ; `[NFR-I18N-04] error code definitions carry no message text`.
+- **Dépend de** : T-101
+- **Taille** : S
+
+### T-104 — Squelette de l'API NestJS
+- **Objectif** : créer l'app NestJS 12 avec validation des variables d'environnement, filtre d'erreurs global, `resultToHttp`, intercepteur `NoBodyLogging` et endpoint `/health` (le déploiement Vercel se fait en T-109).
+- **Exigences** : NFR-OPS-01, NFR-I18N-04
+- **Réf.** : ADR-003, ADR-024, ADR-027, specs 4.1, 6.3, 9.2.
+- **CA** : l'API refuse de démarrer si une variable manque ; une exception inattendue renvoie `500 INTERNAL_ERROR` sans détail ; `/health` renvoie l'état de Postgres et Redis ; aucune réponse ne contient de texte en langue naturelle.
+- **Tests** : `[NFR-I18N-04] errors expose a code and no message` ; `[NFR-OPS-01] health reports database and cache status` (intégration).
+- **Dépend de** : T-103, T-105, T-106
+- **Taille** : M
+
+### T-105 — Environnement local et conteneurs de test
+- **Objectif** : `docker-compose.yml` (Postgres 17 `supabase/postgres`, Redis, `serverless-redis-http`) et helpers Testcontainers réutilisables par tous les tests d'intégration.
+- **Exigences** : NFR-MAINT-02 (prép.)
+- **Réf.** : ADR-025, D-23, specs 6.1.
+- **CA** : `docker compose up` démarre l'environnement ; un helper fournit une base migrée et un Redis vides par suite de tests ; documentation dans le README.
+- **Tests** : test d'intégration qui démarre les conteneurs, exécute une requête et une commande Redis.
+- **Dépend de** : T-101
+- **Taille** : S
+
+### T-106 — packages/db : Drizzle, schéma `app`, rôles et port Transaction
+- **Objectif** : dans `packages/db`, configurer Drizzle et drizzle-kit ; première migration : schéma `app`, extensions, fonctions `normalize` et `current_app_user`, rôles `app_api`, `app_jobs`, `app_import` ; fabrique de clients et adapter du port `Transaction` qui pose `app.user_id`, sans dépendance à NestJS.
+- **Exigences** : NFR-SEC-02, NFR-RGPD-06 (revue)
+- **Réf.** : ADR-005, ADR-006, ADR-012, D-20, D-30, specs 2.1–2.3, 2.9, 2.10.
+- **CA** : migrations (`packages/db/drizzle/`) appliquées en local, en CI et sur la recette ; `prepare: false` ; aucun droit pour `anon` / `authenticated` ; `current_app_user()` renvoie l'utilisateur posé dans la transaction et `null` hors transaction ; `packages/db` utilisable depuis l'API et depuis `apps/jobs`.
+- **Tests** : `[NFR-SEC-02] app_api cannot read rows of another user` (posé ici sur une table de test, généralisé en T-501) ; test du port Transaction (rollback sur exception).
+- **Dépend de** : T-105, V-04
+- **Taille** : M
+
+### T-107 — Squelette du front et proxy Next.js
+- **Objectif** : créer l'app Next.js 16 avec `proxy.ts` qui réécrit `/api/*` vers l'API en ajoutant `x-proxy-secret` et `x-client-ip`, et le `ProxySecretGuard` côté API.
+- **Exigences** : NFR-SEC-07, NFR-SEC-03
+- **Réf.** : ADR-002, ADR-004, D-02, D-24, D-26, specs 7.1.
+- **CA** : l'IP du visiteur est lue avec `ipAddress()` de `@vercel/functions` ; une requête passée par le front atteint l'API avec cette IP ; une requête directe à l'API sans secret reçoit `403 ORIGIN_REJECTED` ; un `x-client-ip` envoyé sans secret valide est ignoré ; `/api/internal/*` accepte seulement `Bearer CRON_SECRET`.
+- **Tests** : `[NFR-SEC-07] direct API call without proxy secret is rejected` ; `[NFR-SEC-07] internal routes require the cron secret` ; `[NFR-SEC-03] client ip is trusted only with the proxy secret`.
+- **Dépend de** : T-104
+- **Taille** : S
+
+### T-108 — Traçabilité des exigences
+- **Objectif** : script `pnpm requirements` (extraction des exigences MVP de `specs/requirements.md`) et `pnpm traceability` (contrôle par tâche + matrice globale), selon la section 10 des specs.
+- **Exigences** : NFR-MAINT-01
+- **Réf.** : ADR-026, D-31, specs 10.
+- **CA** :
+  - `requirements.json` contient toutes les exigences marquées MVP ;
+  - `pnpm traceability` déduit la tâche du nom de branche `task/T-xxx-…`, lit sa ligne « Exigences » selon la grammaire (un format inconnu fait échouer le script) et **échoue** si un identifiant contrôlé n'a pas au moins un test **ajouté ou modifié par la PR** (diff) et qui passe ;
+  - branches non contrôlées : `task/V-xx-…`, `dependabot/*`, `staging`, `main` ; toute autre branche échoue ;
+  - `review-requirements.json` accepte les exigences vérifiées en revue et les tests exécutés hors de `ci.yml` (avec le workflow concerné) ;
+  - le contrôle par tâche devient bloquant quand la CI existe (T-109) ;
+  - la matrice globale est publiée en artefact CI ; en avertissement jusqu'à M10, bloquante avec `--strict` (activé par T-1003).
+- **Tests** : `[NFR-MAINT-01] task check fails when a task requirement has no new test` ; `[NFR-MAINT-01] requirements line with an unknown form fails` ; `[NFR-MAINT-01] global matrix lists uncovered requirements` (sur des fixtures).
+- **Dépend de** : T-101
+- **Taille** : M
+
+### T-109 — CI/CD et environnements Vercel
+- **Objectif** : workflows `ci.yml`, `deploy-staging.yml` et `deploy.yml` ; deux projets Vercel (`web`, `api`) en `cdg1` ; recette stable sur la branche `staging` (projet Supabase de recette, domaines fixes, application Discord de test) ; aperçus du front par PR.
+- **Exigences** : NFR-RGPD-06 (revue), NFR-MAINT-02, NFR-SEC-03
+- **Réf.** : ADR-008, ADR-022, ADR-025, D-26, D-28, specs 8.1, 8.3, 9.
+- **CA** :
+  - flux `task/*` → `staging` → `main` ; une PR déclenche lint, types, tests, build, traçabilité de la tâche et un aperçu du **front seul**, branché sur l'API de recette, avec `AUTH_ENABLED=false` ;
+  - déploiement Vercel des deux projets en `cdg1` (déplacé depuis T-104) ;
+  - un push sur `staging` applique les migrations de recette puis déploie l'API puis le front sur les domaines fixes de recette ; la connexion Discord fonctionne en recette ; le proxy de recette passe la protection des déploiements Vercel avec le jeton d'automatisation ;
+  - un merge sur `main` applique les migrations de prod puis déploie l'API puis le front ;
+  - `SOURCES_MODE=fixtures` forcé en CI ; Dependabot, CodeQL et détection de secrets activés.
+- **Tests** : `[NFR-MAINT-02] CI refuses to run without fixtures mode` (job qui échoue si `SOURCES_MODE` n'est pas `fixtures`) ; test de fumée après `deploy-staging` : `/api/health` via le domaine de recette, et `[NFR-SEC-03] staging sees the real visitor ip and ignores a forged header` (déclaré dans `review-requirements.json`, exécuté par `deploy-staging.yml`). Si l'IP n'est pas la bonne, appliquer le repli de D-26 (`x-real-ip`).
+- **Dépend de** : T-102, T-106, T-107, T-108
+- **Taille** : M
+
+### T-110 — Sentry front et API
+- **Objectif** : intégrer Sentry (région UE) avec nettoyage des données personnelles, et la table `server_errors`.
+- **Exigences** : NFR-RGPD-07, NFR-RGPD-08, NFR-RES-04
+- **Réf.** : ADR-024, specs 2.7, 7.6.
+- **CA** : configuration conforme à V-05 ; un événement de test ne contient ni IP, ni cookie, ni corps, ni URL réelle ; aucune écriture dans le stockage du navigateur.
+- **Tests** : `[NFR-RGPD-08] error reports contain no personal data` (test unitaire du `beforeSend`) ; `[NFR-RGPD-07] browser storage stays empty after an error` (Playwright) ; `[NFR-RES-04] source errors are recorded without personal data`.
+- **Dépend de** : T-104, T-106, T-107, V-05
+- **Taille** : S
+
+### T-111 — Internationalisation
+- **Objectif** : next-intl sans préfixe d'URL, fichiers `messages/fr.json` et `en.json`, langue initiale déduite du navigateur, cookie `locale`, traduction des codes d'erreur, formatage des dates et nombres.
+- **Exigences** : LANG-01, NFR-I18N-01, NFR-I18N-02, NFR-I18N-03, PREF-03
+- **Réf.** : D-13, specs 4.2, 7.1.
+- **CA** : toutes les chaînes viennent des fichiers de messages ; un script échoue si une clé manque dans une langue ; une URL donne la même page dans les deux langues.
+- **Tests** : `[LANG-01] interface switches between French and English` ; `[NFR-I18N-01] every message key exists in both languages` ; `[NFR-I18N-02] dates are formatted per locale` ; `[NFR-I18N-03] URLs do not depend on the locale` ; `[PREF-03] chosen language persists across visits`.
+- **Dépend de** : T-107
+- **Taille** : M
+
+### T-112 — En-têtes de sécurité et CSRF
+- **Objectif** : CSP stricte, en-têtes de sécurité, `CsrfGuard` (en-tête `x-requested-with` + vérification d'`Origin`).
+- **Exigences** : NFR-SEC-06
+- **Réf.** : specs 4.1, 7.6.
+- **CA** : une requête d'écriture sans l'en-tête ou depuis une autre origine reçoit `403 ORIGIN_REJECTED` ; la CSP autorise uniquement les CDN d'images relevés par V-01.
+- **Tests** : `[NFR-SEC-06] cross-origin write is rejected` ; `[NFR-SEC-06] security headers are present`.
+- **Dépend de** : T-107, V-01
+- **Taille** : S
+
+### T-113 — Cache Redis et limitation de débit
+- **Objectif** : port `SourceCache` (frais / servable, verrou anti-ruée), guard de limitation entrante (IP via `x-client-ip`), port `OutboundTokens` (jetons sortants par source), mode dégradé si Redis est indisponible.
+- **Exigences** : NFR-SEC-03, SRC-06, NFR-RES-01, NFR-RES-02
+- **Réf.** : ADR-009, ADR-015, ADR-017, D-18, D-26, specs 4.4, 4.5.
+- **CA** : limites du tableau 4.4 configurables ; **pas de limitation sur le pull** ; IP hachée ; deux visiteurs d'IP différentes ont des quotas séparés ; Redis coupé → l'API répond sans limitation et sans cache ; un élément périmé mais servable est renvoyé quand la source échoue.
+- **Tests** : `[NFR-SEC-03] push is rate limited per user` ; `[NFR-SEC-03] guests with different ips have separate limits` ; `[SRC-06] outbound calls never exceed the source limit` ; `[NFR-RES-02] stale cache is served when the source fails` ; `[NFR-RES-01] API keeps working when Redis is down`.
+- **Dépend de** : T-104, T-105, T-107, V-06
+- **Taille** : M
+
+---
+
+## M2 — Design system en code
+
+Avant toute tâche de ce jalon : lire le README du design system ([[design-front]]). Les tokens `status-repeating` (D-19) et `brand-*` (D-27) y sont déjà appliqués.
+
+### T-201 — packages/ui : Tailwind, shadcn et tokens
+- **Objectif** : initialiser Tailwind CSS 4 et shadcn/ui dans `packages/ui` ; copier `design/tokens.json` en `packages/ui/tokens/tokens.json` et `design/README.md` en `packages/ui/README.md` ; script `pnpm tokens` qui génère `tokens.css` (deux thèmes, alias résolus) et la correspondance avec les variables shadcn.
+- **Exigences** : UI-02, NFR-A11Y-02
+- **Réf.** : D-27, specs 7.4, [[design-front]].
+- **CA** : `tokens.css` régénéré à l'identique depuis `tokens.json` ; utilitaires `bg-surface-2`, `bg-brand`, `text-brand-text`, `text-status-completed`, `text-h1`… disponibles ; la variable `--accent` reste celle de shadcn ; le script **échoue** si un token entre en collision avec une variable shadcn non mappée ; règle de lint qui interdit les couleurs et arrondis par défaut et les valeurs arbitraires.
+- **Tests** : `[UI-02] generated tokens match the design system file` ; `[UI-02] token generation fails on a shadcn name collision` ; `[NFR-A11Y-02] text tokens meet 4.5:1 contrast in both themes` (calcul sur les paires déclarées).
+- **Dépend de** : T-101
+- **Taille** : M
+
+### T-202 — Storybook
+- **Objectif** : Storybook 10 dans `packages/ui` (addons a11y et themes, viewport 360 px par défaut), tests des stories via Vitest et axe en CI.
+- **Exigences** : NFR-MAINT-06, NFR-A11Y-04
+- **Réf.** : ADR-026, specs 7.5, V-10.
+- **CA** : `pnpm storybook` et `pnpm test-storybook` fonctionnent ; une violation axe fait échouer la CI ; Storybook statique publié en artefact.
+- **Tests** : `[NFR-MAINT-06] every component has stories` (script qui vérifie qu'un `*.stories.tsx` accompagne chaque composant exporté) ; `[NFR-A11Y-04] stories pass axe checks`.
+- **Dépend de** : T-201, T-109
+- **Taille** : M
+
+### T-203 — Thème sombre par défaut et bascule
+- **Objectif** : `data-theme` posé au rendu serveur depuis le cookie `theme` ; `ThemeToggle` ; sombre par défaut sans suivre le système.
+- **Exigences** : UI-01, PREF-04
+- **Réf.** : D-14, specs 7.1.
+- **CA** : première visite → sombre, même avec un système en clair ; le choix persiste sans flash au rechargement.
+- **Tests** : `[UI-01] dark theme is the default regardless of system preference` ; `[UI-01] chosen theme persists without flash` (Playwright) ; `[PREF-04] theme toggle switches themes` (story).
+- **Dépend de** : T-201, T-107
+- **Taille** : S
+
+### T-204 — Primitives shadcn restylées
+- **Objectif** : copier et restyler les primitives listées en 7.2 (Button, Input, Select, Dialog, Sheet, Toast…) avec les tokens.
+- **Exigences** : NFR-A11Y-01, NFR-A11Y-03
+- **Réf.** : specs 7.2, design system (Button).
+- **CA** : focus visible (`focus-ring`) sur toutes les primitives interactives ; cibles tactiles ≥ 40 px sur mobile ; stories de tous les états.
+- **Tests** : `[NFR-A11Y-01] interactive primitives have a visible focus ring` ; `[NFR-A11Y-03] primitives expose accessible names and roles` ; stories avec `play` (clavier).
+- **Dépend de** : T-202
+- **Taille** : M
+
+### T-205 — StatusBadge et SyncIndicator
+- **Objectif** : composants métier du design system pour les six statuts et les quatre états de synchronisation.
+- **Exigences** : UI-02, LIST-02, SYNC-02
+- **Réf.** : D-19, design system (StatusBadge, SyncIndicator).
+- **CA** : chaque statut a pastille + libellé traduit selon le type de média (« En revisionnage » pour l'anime, « En relecture » pour le manga ; « Rewatching » / « Rereading ») ; pour ce statut, l'icône `repeat` **remplace** la pastille ; le statut n'est jamais transmis par la couleur seule (nom accessible).
+- **Tests** : `[UI-02] status is conveyed by label not only color` ; `[LIST-02] six statuses are rendered with their labels` ; `[SYNC-02] sync indicator renders the four states`.
+- **Dépend de** : T-204, T-111
+- **Taille** : S
+
+### T-206 — Composants d'œuvre
+- **Objectif** : `WorkTitle`, `CoverImage`, `WorkCard`, `WorkRow`, `WorkGrid`.
+- **Exigences** : LANG-02, CAT-03, UI-05, UI-08
+- **Réf.** : ADR-014, specs 7.2, design system (WorkCard, WorkRow).
+- **CA** : règles de LANG-02 appliquées par `WorkTitle` ; repli neutre si l'image manque ou échoue ; grille auto-fill avec `cover-min` ; deux lignes max avec ellipse.
+- **Tests** : `[LANG-02] English title is shown when no French title exists` ; `[LANG-02] default title is hidden when identical` ; `[CAT-03] missing cover shows the neutral fallback` ; `[UI-05] grid adds columns as width grows` ; `[UI-08] work row renders the compact layout` (story).
+- **Dépend de** : T-205
+- **Taille** : M
+
+### T-207 — Navigation et recherche globale
+- **Objectif** : `TopBar`, `BottomTabBar`, `SearchField` (raccourci `/`), `Footer`.
+- **Exigences** : UI-03, UI-04, LEG-05
+- **Réf.** : design system (TopBar, BottomTabBar), specs 7.1.
+- **CA** : barre du haut au-dessus de `breakpoint-md`, onglets en bas en dessous ; `/` donne le focus à la recherche sauf pendant une saisie ; liens légaux dans le pied de page (ou le menu du compte sur mobile).
+- **Tests** : `[UI-03] bottom tab bar is shown on mobile widths` ; `[UI-04] slash focuses search except while typing` ; `[LEG-05] legal links are reachable from every page`.
+- **Dépend de** : T-205, T-111
+- **Taille** : M
+
+### T-208 — États d'écran
+- **Objectif** : `EmptyState`, `ErrorState`, `OfflineState`, squelettes d'écran.
+- **Exigences** : UI-11
+- **Réf.** : specs 7.3.
+- **CA** : chaque composant accepte titre, texte, action ; textes traduits ; stories pour chacun.
+- **Tests** : `[UI-11] state components render title and action` (stories).
+- **Dépend de** : T-204
+- **Taille** : S
+
+### T-209 — Gabarit de l'application
+- **Objectif** : `app/layout.tsx` responsive (mobile d'abord, `content-max`, marges du design system), police Inter auto-hébergée, fournisseurs (i18n, TanStack Query).
+- **Exigences** : UI-05, UI-10, NFR-RGPD-09
+- **Réf.** : specs 7.1, 7.6.
+- **CA** : aucune requête vers un service de polices au runtime ; aucun défilement horizontal à 360 px ; contenu pleine largeur jusqu'à 2 000 px.
+- **Tests** : `[NFR-RGPD-09] no request is made to a font service` (Playwright, réseau) ; `[UI-10] no horizontal scroll at 360px` ; `[UI-05] content spans the full width up to 2000px`.
+- **Dépend de** : T-203, T-207
+- **Taille** : S
+
+---
+
+## M3 — Catalogue
+
+### T-301 — Tables du catalogue
+- **Objectif** : migrations des tables de la section 2.4 (`media_types`, `works` et ses politiques RLS, `anime_dataset_*`, tables de travail `anime_dataset_load_*`, `anime_title_search`, `tag_classifications`, `tag_frequencies`, `tag_corpus`, `manga_snapshots`, `external_ids`, `catalog_corrections`) et de `job_runs` (2.7), schéma Drizzle dans `packages/db`.
+- **Exigences** : CAT-09
+- **Réf.** : ADR-013, ADR-016, D-29, D-30, specs 2.4, V-01.
+- **CA** : contraintes et index de la section 2.4 ; pas de colonne `last_seen_at` ; tables de travail `unlogged` ; `app_import` seul écrit dans les tables du socle et les tables de travail ; données de référence `media_types` (anime, manga).
+- **Tests** : `[CAT-09] adding a media type requires no change to list tables` (test qui insère un type fictif et une entrée) ; test des droits de `app_api` (lecture seule sur le socle, aucun accès aux tables de travail, écriture dans `works` limitée aux manga).
+- **Dépend de** : T-106, V-01
+- **Taille** : M
+
+### T-302 — Import hebdomadaire du socle
+- **Objectif** : import du socle **dans `apps/jobs/dataset-import`** (cas d'usage et adapters propres, sans NestJS, sur `packages/db`) : chargement en flux dans les tables de travail, calcul des différences en SQL, application en une seule transaction, reconstruction ciblée de l'index de recherche et des fréquences de tags, `job_runs`, workflow hebdomadaire.
+- **Exigences** : SRC-01, NFR-OPS-01
+- **Réf.** : ADR-013, ADR-024, D-29, D-30, specs 6.5, 8.1.
+- **CA** : conversion des URLs `sources` en paires `source:valeur` (motifs relevés par V-01) ; rattachement, fusion et scission selon specs 6.5 ; `tag_corpus` recalculé ; import complet de la release réelle en moins de 10 min sur GitHub Actions ; réimport sans changement → **aucune ligne du socle réécrite** ; échec à n'importe quelle étape → catalogue précédent intact ; exécution tracée avec ses compteurs (release, nouvelles, modifiées, inchangées, retirées, fusionnées) ; pic d'espace conforme à l'estimation de V-01.
+- **Tests** : `[SRC-01] removed dataset entry is marked retired and kept for lists` ; `[SRC-01] dataset merge keeps list entries on the surviving work` ; `[SRC-01] dataset split keeps the work on the line with the same MAL id` ; `[SRC-01] unchanged entry is not rewritten` (vérifie que la ligne n'a pas de nouvelle version, ex. `xmin` inchangé) ; `[SRC-01] failed import leaves the previous catalog intact` ; `[NFR-OPS-01] import run is recorded in job_runs` (intégration, fixture de quelques lignes).
+- **Dépend de** : T-301
+- **Taille** : L (découper : chargement et différences, puis application et retraits/fusions, puis index et workflow)
+
+### T-303 — Filtrage du contenu adulte à l'import
+- **Objectif** : déplacer la liste de V-02 dans `apps/jobs/data/adult-tags.json` et l'appliquer : `excluded` pour le pornographique, `erotica` pour l'érotique ; corrections manuelles prioritaires.
+- **Exigences** : SRC-05
+- **Réf.** : ADR-018, specs 6.5.
+- **CA** : aucune œuvre pornographique n'est `active` ; une correction manuelle n'est pas écrasée par l'import suivant.
+- **Tests** : `[SRC-05] pornographic dataset entry is excluded` ; `[SRC-05] manual correction wins over tag rule`.
+- **Dépend de** : T-302, V-02
+- **Taille** : S
+
+### T-304 — Recherche anime
+- **Objectif** : requête CQRS de recherche (plein texte + trigrammes sur `anime_title_search`) et endpoint `GET /catalog/search` (partie anime, filtres de DISC-02).
+- **Exigences** : DISC-01, DISC-02, NFR-PERF-03
+- **Réf.** : ADR-013, specs 4.3.
+- **CA** : résultat en moins de 1 s sur le catalogue complet ; filtres combinables ; pagination ; contenu `erotica` filtré sans `?erotica=1`, `excluded` jamais renvoyé.
+- **Tests** : `[DISC-01] search finds a work by romaji, English or French title` ; `[DISC-01] one-letter typo still matches` ; `[DISC-02] combined filters all apply` ; `[NFR-PERF-03] search answers under one second on the full catalog` (intégration avec la release réelle, hors CI rapide).
+- **Dépend de** : T-302
+- **Taille** : M
+
+### T-305 — Module sources et adaptateur MangaDex
+- **Objectif** : ports du module `sources`, adaptateur MangaDex (recherche, détail, auteurs, liens, classement de contenu explicite), adaptateurs « fixtures » et « disabled », cache et jetons sortants.
+- **Exigences** : SRC-02, SRC-04, SRC-05, SRC-06, NFR-MAINT-02, NFR-RES-03
+- **Réf.** : ADR-009, ADR-015, ADR-017, ADR-018, ADR-027, specs 6.3, V-07.
+- **CA** : `contentRating` toujours explicite, jamais `pornographic` ; une source désactivée renvoie « absent » sans erreur ; adaptateur remplaçable sans toucher aux cas d'usage ; script **`record-fixtures`** (enregistre des réponses réelles, en local uniquement, dans `apps/api/test/fixtures/<source>/`) ; fixtures de V-07 déplacées.
+- **Tests** : `[SRC-05] MangaDex requests always set content rating explicitly` ; `[SRC-02] two close requests make a single source call` ; `[SRC-04] disabled source returns empty without error` ; `[SRC-06] MangaDex adapter waits for the shared outbound token` ; `[NFR-MAINT-02] adapters run on recorded fixtures` ; `[NFR-RES-03] swapping an adapter needs no use-case change` (revue + test avec faux adaptateur).
+- **Dépend de** : T-113, V-07
+- **Taille** : L (découper : ports + fixtures, puis adaptateur HTTP)
+
+### T-306 — Manga : recherche, fiche et snapshot
+- **Objectif** : partie manga de `/catalog/search`, `GET /manga/:mangadexId`, `GET /manga/authors/:id`, et **rafraîchissement** d'un `manga_snapshots` existant à la consultation de la fiche (la création au premier référencement se fait au push, T-506).
+- **Exigences** : CAT-02, CAT-05, SRC-03 (prép.), DISPO-03
+- **Réf.** : D-09, ADR-015, specs 2.4, 4.3.
+- **CA** : aucun lien ni information de chapitre ou de scantrad ; liens officiels non localisés ; aucune création de snapshot par la simple consultation.
+- **Tests** : `[CAT-02] manga details show authors linking to their works` ; `[CAT-02] no chapter or scanlation data is exposed` ; `[CAT-05] author endpoint lists the author's manga` ; `[DISPO-03] only official links are listed`.
+- **Dépend de** : T-305
+- **Taille** : M
+
+### T-307 — Enrichissement anime via Jikan
+- **Objectif** : adaptateur Jikan et `GET /anime/:id/enrichment` : titres EN/FR, synopsis EN, relations typées, personnages, staff ; chaque bloc peut être `null`.
+- **Exigences** : CAT-04, CAT-07, LANG-02, LANG-03, SRC-04
+- **Réf.** : ADR-014, ADR-015, V-08.
+- **CA** : fixtures de V-08 déplacées ; Jikan désactivé ou en panne → blocs `null`, fiche utilisable ; relations vers des œuvres absentes du catalogue renvoyées sans lien.
+- **Tests** : `[CAT-07][SRC-04] details render without characters when Jikan is disabled` ; `[CAT-04] relation to a work outside the catalog has no link` ; `[LANG-02] default title alone when localized titles are unavailable` ; `[LANG-03] synopsis falls back to the other interface language`.
+- **Dépend de** : T-305, V-08
+- **Taille** : M
+
+### T-308 — TMDB : disponibilités et correspondances
+- **Objectif** : adaptateur TMDB (disponibilités par pays, synopsis FR, bannière) et correspondance anime → TMDB (source retenue par V-03, repli par recherche titre + année).
+- **Exigences** : DISPO-01, LANG-03, UI-09
+- **Réf.** : ADR-015, ADR-017, V-03, V-09.
+- **CA** : plateformes du pays demandé ; attribution JustWatch fournie ; anime sans correspondance → « disponibilité inconnue » ; correspondance trouvée par recherche mémorisée dans `external_ids`.
+- **Tests** : `[DISPO-01] platforms are listed for the selected country` ; `[DISPO-01] unmapped anime reports unknown availability` ; `[UI-09] banner url is returned when TMDB has one` ; `[LANG-03] French synopsis comes from TMDB`.
+- **Dépend de** : T-305, V-03, V-09
+- **Taille** : M
+
+### T-309 — Fiche anime
+- **Objectif** : page `/anime/[id]` (Server Component) avec `WorkHeader`, champs du socle, îlot d'enrichissement, `WhereToWatch`, `RelationList`, `CharacterList`, `AttributionNote`.
+- **Exigences** : CAT-01, CAT-03, CAT-04, CAT-08, DISPO-02, UI-09, NFR-PERF-02
+- **Réf.** : specs 7.1–7.3.
+- **CA** : champs absents omis ; bannière ou fond flouté ; bloc « Où regarder » avec sélecteur de pays si non défini ; crédit des sources ; quatre états d'écran ; LCP < 2,5 s en profil mobile.
+- **Tests** : `[CAT-01] missing fields are omitted` ; `[CAT-03] details page renders a work with partial data` ; `[CAT-04] related work in the catalog links to its page` ; `[CAT-08] details show data attributions` ; `[DISPO-02] country selector appears when no country is set` ; `[UI-09] blurred cover background without banner` ; `[NFR-PERF-02] details page LCP under 2.5s` (Playwright, profil mobile).
+- **Dépend de** : T-206, T-208, T-307, T-308
+- **Taille** : M
+
+### T-310 — Fiche manga
+- **Objectif** : page `/manga/[mangadexId]` avec auteurs, `OfficialLinks`, note MangaDex et crédit.
+- **Exigences** : CAT-02, CAT-08, DISPO-03
+- **Réf.** : specs 7.1.
+- **CA** : crédit MangaDex visible ; aucun lien non officiel ; quatre états d'écran.
+- **Tests** : `[CAT-02] manga details page shows status, demographic and authors` ; `[CAT-08] manga details credit MangaDex` (Playwright) ; `[DISPO-03] official links render`.
+- **Dépend de** : T-306, T-206, T-208
+- **Taille** : S
+
+### T-311 — Page Découvrir
+- **Objectif** : `/discover` : recherche, `FilterBar`, résultats en grille, état dans l'URL, filtres réinitialisables.
+- **Exigences** : DISC-01, DISC-02, CAT-06, UI-11
+- **Réf.** : specs 7.1, 7.3.
+- **CA** : l'URL reproduit la recherche ; message explicite si aucun résultat ; clic sur un genre depuis une fiche → recherche filtrée.
+- **Tests** : `[DISC-02] search state is shareable by URL` ; `[DISC-01] empty search shows an explicit message` ; `[CAT-06] clicking a tag opens filtered search` ; `[UI-11] discover shows an explicit offline state`.
+- **Dépend de** : T-304, T-306, T-206
+- **Taille** : M
+
+### T-312 — Saisons, classements et populaire
+- **Objectif** : endpoints et pages saisons (`/discover/seasons/...`), classements anime et manga, populaire.
+- **Exigences** : DISC-03, DISC-04, DISC-05, DISC-06
+- **Réf.** : specs 4.3, 7.1, V-07, PO-02.
+- **CA** : saison courante par défaut et navigation ; classement anime par score du socle (filtres format/année) ; classement manga par note MangaDex avec mention de la source ; populaire = saison en cours + précédente (anime), follows (manga), source indiquée.
+- **Tests** : `[DISC-03] current season is shown by default` ; `[DISC-04] anime ranking is ordered by dataset score` ; `[DISC-05] manga ranking credits MangaDex` ; `[DISC-06] popular view states its source`.
+- **Dépend de** : T-304, T-306, T-206
+- **Taille** : M
+
+### T-313 — Studios, auteurs et tags
+- **Objectif** : `GET /studios/:slug`, `GET /tags`, pages `/studios/[slug]` et `/authors/[mangadexId]`.
+- **Exigences** : CAT-05, CAT-06
+- **Réf.** : specs 4.3.
+- **CA** : œuvres d'un studio triables par année ; libellés des tags en FR/EN.
+- **Tests** : `[CAT-05] studio page lists its works sortable by year` ; `[CAT-06] tags have French and English labels`.
+- **Dépend de** : T-304, T-306
+- **Taille** : S
+
+### T-314 — Filtre du contenu érotique dans la découverte
+- **Objectif** : paramètre `erotica` propagé depuis la préférence vers toutes les requêtes de découverte et de recos ; indicateur de contenu sur les cartes.
+- **Exigences** : DISC-07
+- **Réf.** : ADR-018, specs 4.3.
+- **CA** : préférence désactivée → aucune œuvre érotique, même par recherche exacte ; activée → indicateur visible.
+- **Tests** : `[DISC-07] erotica is hidden by default even on exact search` ; `[DISC-07] erotica shows an indicator when enabled`.
+- **Dépend de** : T-311, T-406 (à faire **après T-406**, voir l'ordre conseillé)
+- **Taille** : S
+
+### T-315 — Résumés d'œuvres
+- **Objectif** : `POST /works/summaries` (anime depuis la base, manga depuis les snapshots ou MangaDex) pour alimenter le cache local.
+- **Exigences** : CAT-03, NFR-RES-01
+- **Réf.** : specs 3.2, 4.3.
+- **CA** : 100 identifiants max ; identifiants inconnus ignorés ; manga indisponible → résumé partiel issu du snapshot ; les résumés de manga contiennent `mangadexId` et les tags (utilisés par les recos invité).
+- **Tests** : `[CAT-03] summaries tolerate missing fields` ; `[NFR-RES-01] summaries fall back to snapshots when MangaDex is down`.
+- **Dépend de** : T-304, T-306
+- **Taille** : S
+
+---
+
+## M4 — Listes et local-first (mode invité)
+
+### T-401 — Domaine des entrées de liste
+- **Objectif** : dans `packages/domain`, le modèle d'entrée, `validateEntry` (note, progression ≤ total connu, statut, dates, commentaire), `isDeleted` (D-05) et les règles de transition (proposition de « terminé », fin de revisionnage).
+- **Exigences** : LIST-02, LIST-03, LIST-04, LIST-05, LIST-06, LIST-09, CAT-03
+- **Réf.** : ADR-011, ADR-027, D-05, specs 3.2.
+- **CA** : fonctions pures, sans dépendance ; mêmes résultats côté client et serveur.
+- **Tests** : `[LIST-03] progress above known total is rejected` ; `[LIST-03][CAT-03] any progress is accepted when total is unknown` ; `[LIST-04] domain rejects a non-integer score` ; `[LIST-05] domain rejects a finish date before the start date` ; `[LIST-09] domain rejects a comment over 2000 characters` ; `[LIST-03] reaching the total suggests completed` ; `[LIST-06] finishing a rewatch increments the count and sets completed` ; `[LIST-02] an entry has exactly one status`.
+- **Dépend de** : T-103
+- **Taille** : M
+
+### T-402 — Base locale Dexie
+- **Objectif** : `LocalDb` (section 3.1), repositories locaux, hooks `useLiveQuery`, cache des résumés d'œuvres.
+- **Exigences** : SYNC-01, ACC-01, NFR-PERF-01
+- **Réf.** : ADR-010, specs 3.
+- **CA** : écriture et lecture typées (dont `fieldUpdatedAt` et `deletedAt`) ; une modification se voit dans l'interface en moins de 100 ms ; fonctionne sans réseau.
+- **Tests** : `[SYNC-01] local write is visible immediately` ; `[ACC-01] guest list works with no server` ; `[NFR-PERF-01] list action reflects in under 100ms` (Playwright).
+- **Dépend de** : T-401, T-315
+- **Taille** : M
+
+### T-403 — Ajouter et retirer une œuvre
+- **Objectif** : bloc « ma liste » sur les fiches (ajouter avec un statut, retirer avec confirmation).
+- **Exigences** : LIST-01, CAT-01 (CA2)
+- **Réf.** : D-05, specs 7.1.
+- **CA** : ajout immédiat ; retrait après confirmation, appliqué selon D-05 (tous les champs remis à leur valeur par défaut, entrée masquée) ; fonctionne même si l'enrichissement est indisponible.
+- **Tests** : `[LIST-01] adding a work puts it in the list with its status` ; `[LIST-01] removing asks for confirmation and deletes the entry` ; `[CAT-01] list actions work without enrichment`.
+- **Dépend de** : T-402, T-309, T-310
+- **Taille** : S
+
+### T-404 — Panneau d'édition
+- **Objectif** : `EntryEditor` dans `EntryPanel` (desktop) et `EntrySheet` (mobile), avec `StatusSelect`, `ProgressInput`, `ScoreInput`, `DateField`, rewatch, favori, commentaire.
+- **Exigences** : UI-07, LIST-03, LIST-04, LIST-05, LIST-06, LIST-07, LIST-09, NFR-A11Y-03
+- **Réf.** : specs 7.2, design system (panneau).
+- **CA** : changer d'entrée met le panneau à jour sans le fermer ; Échap ferme et rend le focus ; dates proposées au passage à « en cours » et « terminé » ; favori uniquement pour une œuvre de la liste ; champs annoncés correctement aux lecteurs d'écran.
+- **Tests** : `[UI-07] clicking another entry updates the open panel` ; `[LIST-03] progress input refuses a value above the total` ; `[LIST-04] score input offers 1 to 10 and no score` ; `[LIST-06] rewatch counter can be edited in the panel` ; `[UI-07] escape closes the panel and restores focus` ; `[LIST-05] dates are suggested on status change` ; `[LIST-07] favorite stays when status changes` ; `[LIST-09] comment is saved privately` ; `[NFR-A11Y-03] editor fields have accessible names`.
+- **Dépend de** : T-402, T-204, T-205
+- **Taille** : L (découper : champs, puis panneau et feuille)
+
+### T-405 — Page Ma liste
+- **Objectif** : `/list` : filtres par type et statut, tri, densité cartes / lignes, ouverture du panneau par `?entry=`.
+- **Exigences** : LIST-08, UI-08, PREF-05, UI-11
+- **Réf.** : specs 7.1, 7.3.
+- **CA** : tris titre, note, progression, dernière modification ; densité mémorisée ; état vide avec invitations ; fonctionne hors ligne.
+- **Tests** : `[LIST-08] list can be filtered and sorted` ; `[UI-08] density switches between cards and compact rows` ; `[PREF-05] chosen density is remembered` ; `[UI-11] list works offline`.
+- **Dépend de** : T-404, T-206, T-208
+- **Taille** : M
+
+### T-406 — Réglages et préférences
+- **Objectif** : `/settings` : pays, contenu érotique, langue, thème, densité (stockés dans Dexie, cookies `locale` et `theme`).
+- **Exigences** : PREF-01, PREF-02, PREF-03, PREF-04, PREF-05, DISPO-02
+- **Réf.** : D-13, D-14, specs 3, 7.1.
+- **CA** : contenu érotique désactivé par défaut ; pays pré-sélectionné depuis la langue du navigateur, sans géolocalisation ; changements appliqués immédiatement.
+- **Tests** : `[PREF-02] erotica is off by default` ; `[PREF-01] country can be changed at any time` ; `[PREF-03] language can be changed in settings` ; `[PREF-04] theme can be changed in settings` ; `[PREF-05] density can be changed in settings` ; `[DISPO-02] country is preselected from browser language without geolocation`.
+- **Dépend de** : T-402, T-203, T-111
+- **Taille** : M
+
+### T-407 — Journal d'activité local
+- **Objectif** : `deriveActivity` dans le domaine et alimentation de `activityDays` à chaque changement de progression ou de statut **d'origine `user`**.
+- **Exigences** : STAT-04, SYNC-08 (prép.)
+- **Réf.** : ADR-020, D-16, D-25.
+- **CA** : une ligne par œuvre et par jour local ; seules les augmentations de progression comptent ; passage à « terminé » marqué ; aucune activité pour une écriture d'origine `import` ou `migration`.
+- **Tests** : `[STAT-04] three episodes added on a day are counted for that day` ; `[STAT-04] progress decrease adds no units` ; `[STAT-04] import writes add no activity`.
+- **Dépend de** : T-401, T-402
+- **Taille** : S
+
+### T-408 — Accueil tableau de bord
+- **Objectif** : `/` : En cours avec +1, Cette saison, Populaire, emplacement « Nouveaux épisodes cette semaine », mini-stats (placeholders branchés en T-802), Pour toi (branché en T-704) ; onboarding si liste vide.
+- **Exigences** : UI-06, LIST-03
+- **Réf.** : specs 7.1, 7.3.
+- **CA** : jamais vide ; liste vide → onboarding à la place des sections perso ; +1 immédiat ; rangée en erreur masquée sans casser les autres.
+- **Tests** : `[UI-06] empty list shows onboarding instead of personal sections` ; `[UI-06][LIST-03] plus one from home updates progress immediately`.
+- **Dépend de** : T-405, T-312
+- **Taille** : M
+
+### T-409 — Avertissement invité
+- **Objectif** : `GuestWarning` visible en mode invité, avec accès à l'export.
+- **Exigences** : ACC-02
+- **Réf.** : specs 7.2.
+- **CA** : visible sur la liste et les réglages en mode invité ; absent en mode compte ; bouton vers l'export (actif après T-602).
+- **Tests** : `[ACC-02] guest sees the data loss warning with export`.
+- **Dépend de** : T-405
+- **Taille** : S
+
+### T-410 — Résilience des pages privées
+- **Objectif** : vérifier que liste, progression et stats restent utilisables quand toutes les sources et l'API sont indisponibles.
+- **Exigences** : NFR-RES-01, UI-11
+- **Réf.** : specs 7.3.
+- **CA** : parcours « ouvrir la liste, +1, changer une note » fonctionne réseau coupé.
+- **Tests** : `[NFR-RES-01][UI-11] list and progress work with all sources down` (Playwright, réseau coupé).
+- **Dépend de** : T-405
+- **Taille** : S
+
+---
+
+## M5 — Comptes et synchronisation
+
+> Prérequis : T-601 et T-602 (partie locale) faits à la fin de M4 (voir l'ordre conseillé).
+
+### T-501 — Tables des comptes et RLS
+- **Objectif** : migrations `users`, `auth_identities`, `sessions`, `devices` ; fonctions `SECURITY DEFINER` d'authentification ; politiques RLS (`app_api`, `app_jobs`).
+- **Exigences** : NFR-SEC-02, NFR-RGPD-01
+- **Réf.** : ADR-005, ADR-007, specs 2.5, 2.9.
+- **CA** : un utilisateur ne voit que ses lignes même si la requête oublie le filtre ; seules l'identité fournisseur et le pseudo sont stockés.
+- **Tests** : `[NFR-SEC-02] RLS hides other users rows even without a filter` ; `[NFR-RGPD-01] only provider id and display name are stored`.
+- **Dépend de** : T-106
+- **Taille** : M
+
+### T-502 — Connexion Discord et sessions
+- **Objectif** : flux OAuth (state, PKCE, scope `identify`), création/récupération de l'utilisateur, session hachée, cookie `__Host-sid`, `SessionGuard`, prolongation et `last_active_at`.
+- **Exigences** : ACC-03, NFR-SEC-01, NFR-SEC-05
+- **Réf.** : ADR-007, D-03, specs 4.3, V-09.
+- **CA** : URL d'autorisation avec `identify` seulement ; `state` invalide → refus ; jeton Discord jamais stocké ; cookie HttpOnly, Secure, SameSite=Lax ; session prolongée au plus une fois par 24 h, plafond 180 j ; connexion fonctionnelle en local et en recette (domaine fixe).
+- **Tests** : `[ACC-03] authorization request asks only for identify` ; `[ACC-03] invalid state is rejected` ; `[NFR-SEC-01] session cookie is HttpOnly and never in local storage` ; `[NFR-SEC-05] client secret never reaches the browser` ; tests de prolongation et d'expiration (intégration, Discord simulé).
+- **Dépend de** : T-501, T-113
+- **Taille** : L (découper : flux OAuth, puis sessions et guard)
+
+### T-503 — Compte : profil et déconnexion serveur
+- **Objectif** : `GET /me`, `POST /auth/logout` (révocation), bouton de connexion et menu du compte dans la `TopBar`.
+- **Exigences** : ACC-08, NFR-SEC-01
+- **Réf.** : specs 4.3.
+- **CA** : session révoquée inutilisable immédiatement.
+- **Tests** : `[ACC-08][NFR-SEC-01] revoked session is rejected`.
+- **Dépend de** : T-502, T-207
+- **Taille** : S
+
+### T-504 — Tables synchronisées
+- **Objectif** : migrations `list_entries`, `preferences`, `activity_days` avec colonnes `*_at` par champ, `version`, `deleted_at`, RLS ; expression `isDeleted` disponible en SQL (D-05).
+- **Exigences** : SYNC-04 (prép.), SYNC-08
+- **Réf.** : ADR-010, ADR-011, D-05, specs 2.6.
+- **CA** : contraintes de la section 2.6 ; index `(user_id, version)`.
+- **Tests** : `[SYNC-08] only private data tables are synchronized` (revue + test du périmètre des opérations).
+- **Dépend de** : T-501, T-301
+- **Taille** : S
+
+### T-505 — Domaine de la fusion
+- **Objectif** : `mergeField`, application des opérations (`entry.set`, `entry.delete` champ par champ, `preference.set`, `activity.merge`), plafonnement de l'horodatage, égalité, suppression et résurrection, règles inter-champs sur l'état fusionné, prise en compte de `origin` pour la dérivation d'activité.
+- **Exigences** : SYNC-04, SYNC-05, SYNC-06
+- **Réf.** : ADR-011, D-05, D-06, D-16, D-25, specs 5.2.
+- **CA** : fonctions pures partagées client/serveur ; couverture complète des cas de la section 5.7 ; même état final quel que soit l'ordre d'arrivée d'une suppression et d'une modification concurrentes.
+- **Tests** : `[SYNC-04] latest score wins` ; `[SYNC-04] changes to different fields are both kept` ; `[SYNC-04] offline change from yesterday loses to this morning` ; `[SYNC-04] delete and later edit converge in any arrival order` ; `[SYNC-04] delete wins over an edit at the same millisecond` ; `[SYNC-06] future timestamp is capped to server time` ; `[SYNC-05] merged state with finish before start is rejected` ; tests de résurrection et d'égalité.
+- **Dépend de** : T-401, T-407, T-504
+- **Taille** : M
+
+### T-506 — Push
+- **Objectif** : `ApplyBatchCommand` et `POST /sync/push` : verrou par utilisateur, idempotence par appareil, validation, référencement des manga inconnus (création de `works` et du premier `manga_snapshots`), dérivation de l'activité pour les seules opérations `user`, résultats par opération, invalidation du cache des recos.
+- **Exigences** : SYNC-03, SYNC-05, SYNC-06, NFR-SEC-02, NFR-SEC-03, SRC-03
+- **Réf.** : ADR-010, ADR-027, D-07, D-09, D-25, specs 5.2.
+- **CA** : même lot envoyé deux fois → appliqué une fois ; exception → lot entier annulé ; opération sur l'entrée d'un autre utilisateur rejetée ; lot trop gros → `413` ; source manga en panne → `retry` et arrêt du lot ; opérations `import` et `migration` sans activité dérivée ; suppression d'une entrée absente → `stale` ; `activity.merge` sur une œuvre introuvable → `rejected WORK_NOT_FOUND` ; aucun cas attendu ne lève d'exception.
+- **Tests** : `[SYNC-03] resent batch is applied once` ; `[SYNC-05] operation on another user entry is rejected` ; `[SYNC-05] score of 11 is rejected with a code` ; `[SYNC-05] oversized batch is refused` ; `[SYNC-05] delete of an absent entry is stale` ; `[SYNC-05] activity merge on an unknown work is rejected` ; `[SYNC-06] future client time is capped on push` ; `[NFR-SEC-02] push revalidates every operation` ; `[NFR-SEC-03] push is rate limited per user` ; `[SRC-03] first push of an unknown manga stores its snapshot` (intégration).
+- **Dépend de** : T-504, T-505, T-306
+- **Taille** : L (découper : cas d'usage avec faux ports, puis adapters Drizzle et controller)
+
+### T-507 — Pull
+- **Objectif** : `PullQuery` et `GET /sync/pull` : pagination par version, tombstones, `410 SYNC_RESYNC_REQUIRED`. Pas de limitation de débit (D-18).
+- **Exigences** : SYNC-02, SYNC-04
+- **Réf.** : ADR-010, D-04, D-05, D-07, D-18, specs 5.4.
+- **CA** : aucune ligne manquée sous écritures concurrentes ; une même version n'est jamais coupée entre deux pages ; une entrée supprimée (`isDeleted`) est renvoyée comme tombstone.
+- **Tests** : `[SYNC-02] pull returns changes since the cursor` ; `[SYNC-02] no row is skipped under concurrent writes` ; `[SYNC-04] tombstones are returned to other devices` ; test du `410` après purge (intégration).
+- **Dépend de** : T-504
+- **Taille** : M
+
+### T-508 — Moteur de synchronisation du navigateur
+- **Objectif** : file d'opérations, compactage, push par lots, pull et rebase, déclencheurs, backoff, Web Locks, `SyncIndicator` branché, resync complète.
+- **Exigences** : SYNC-01, SYNC-02, SYNC-03
+- **Réf.** : ADR-010, D-18, specs 3.2, 5.3–5.5.
+- **CA** : écriture locale + opération dans la même transaction Dexie ; lots de 200 opérations et environ 200 Ko ; `413` → lot coupé en deux (D-36) ; rejet → valeur serveur restaurée avec message traduit ; 401 → reconnexion sans vider la file ; un seul onglet synchronise.
+- **Tests** : `[SYNC-01] write and queued operation are atomic` ; `[SYNC-02] indicator shows pending then synced` ; `[SYNC-02] second tab sees changes and does not sync` ; `[SYNC-03] queued changes are sent when the network returns` ; `[SYNC-03] oversized batch is split and sent`.
+- **Dépend de** : T-402, T-506, T-507, T-205
+- **Taille** : L (découper : file et push, puis pull et rebase, puis onglets et indicateur)
+
+### T-509 — Connexion avec données locales
+- **Objectif** : page `/auth/done` : nouvel appareil, conversion des données d'invité en opérations d'origine `migration` + `activity.merge`, push, resync, passage en mode compte.
+- **Exigences** : ACC-04, ACC-05
+- **Réf.** : ADR-010, D-25, specs 5.6.
+- **CA** : inscription → toute la liste et l'activité transférées, sans activité supplémentaire le jour de la connexion ; compte existant → fusion par champ ; échec → données locales conservées et bouton réessayer.
+- **Tests** : `[ACC-04] guest list is transferred to the new account` ; `[ACC-04] signing up adds no activity for today` ; `[ACC-05] local and account lists are merged field by field`.
+- **Dépend de** : T-508
+- **Taille** : M
+
+### T-510 — Déconnexion bloquante
+- **Objectif** : `LogoutDialog` : attente de la file vide, déconnexion et vidage ; échec après 3 tentatives → choix « rester connecté » / « me déconnecter quand même » avec export automatique.
+- **Exigences** : SYNC-07, NFR-SEC-04, NFR-PERF-05
+- **Réf.** : D-15, specs 5.6.
+- **CA** : rien ne reste dans le navigateur après déconnexion ; déconnexion immédiate si la file est vide ; export téléchargé avant une déconnexion forcée.
+- **Tests** : `[SYNC-07] logout waits for pending changes then clears local data` ; `[SYNC-07] logout is immediate with no pending changes` ; `[SYNC-07] forced logout downloads a full export first` ; `[NFR-SEC-04] no private data remains after logout` ; `[NFR-PERF-05] logout with 50 pending changes completes within 5 seconds`.
+- **Dépend de** : T-508, T-602
+- **Taille** : M
+
+### T-511 — Scénarios multi-appareils de bout en bout
+- **Objectif** : suite Playwright : deux contextes = deux appareils, hors ligne puis retour, deux onglets.
+- **Exigences** : SYNC-02, SYNC-03, SYNC-04
+- **Réf.** : ADR-026, specs 5.7.
+- **CA** : scénarios stables (pas de test intermittent sur 10 exécutions).
+- **Tests** : `[SYNC-02] change on device A appears on device B` ; `[SYNC-03] offline edits sync on reconnect` ; `[SYNC-04] concurrent edits on two devices keep both fields`.
+- **Dépend de** : T-509
+- **Taille** : M
+
+### T-512 — Suppression de compte
+- **Objectif** : `DELETE /me` et parcours dans les réglages (confirmation explicite, export proposé, vidage local).
+- **Exigences** : ACC-06, NFR-RGPD-03
+- **Réf.** : specs 4.3, 5.6.
+- **CA** : toutes les données serveur supprimées (cascade) ; session fermée ; données locales vidées ; impossible sans la confirmation.
+- **Tests** : `[ACC-06] account deletion removes all server data` ; `[ACC-06] deletion requires explicit confirmation` ; `[NFR-RGPD-03] erasure leaves no user rows`.
+- **Dépend de** : T-503, T-504, T-602
+- **Taille** : S
+
+---
+
+## M6 — Import / export
+
+> T-601 et T-602 (partie locale) se font à la fin de M4 (voir l'ordre conseillé).
+
+### T-601 — Format d'export
+- **Objectif** : schéma Zod de l'export (en-tête, préférences, entrées multi-identifiants, activité, compte), publication en JSON Schema, chaîne de convertisseurs de version.
+- **Exigences** : NFR-MAINT-03, IO-06 (CA2)
+- **Réf.** : ADR-021, specs 6.1.
+- **CA** : JSON Schema généré au build ; convertisseur v1 → v1 (identité) en place pour tester la chaîne.
+- **Tests** : `[NFR-MAINT-03] export schema is published as JSON Schema` ; `[IO-06] older format versions are upgraded on import`.
+- **Dépend de** : T-103
+- **Taille** : S
+
+### T-602 — Export JSON
+- **Objectif** : export depuis Dexie (invité et compte) et `GET /me/export` (compte, depuis la base).
+- **Exigences** : IO-05, NFR-RGPD-03
+- **Réf.** : ADR-021, specs 4.3.
+- **CA** : contient entrées (commentaire compris), préférences, activité ; pour un compte, pseudo et date de création ; chaque œuvre avec plusieurs identifiants. La partie Dexie se fait en fin de M4 ; `GET /me/export` après T-503.
+- **Tests** : `[IO-05] guest can export the full list` ; `[IO-05] account export includes server account data` ; `[IO-05] each entry carries external ids` ; `[NFR-RGPD-03] account export covers every personal data table`.
+- **Dépend de** : T-601, T-402 (partie locale) ; T-503 (partie compte)
+- **Taille** : M
+
+### T-603 — Réimport JSON
+- **Objectif** : import d'un export JSON dans la liste locale : entrées en écritures d'origine `import`, activité du fichier par `activity.merge` (synchronisées en mode compte).
+- **Exigences** : IO-06
+- **Réf.** : ADR-021, D-16, D-25.
+- **CA** : aller-retour sans perte dans une liste vide, activité comprise et **sans activité ajoutée** ; fichier invalide → message traduit.
+- **Tests** : `[IO-06] export then import into an empty list is lossless`.
+- **Dépend de** : T-602
+- **Taille** : S
+
+### T-604 — Lecture du XML MAL
+- **Objectif** : parseur du XML MAL dans le navigateur (anime et manga), conversion des statuts, notes, dates, revisionnages ; volumes ignorés (H-02).
+- **Exigences** : IO-01
+- **Réf.** : D-08, specs 6.1.
+- **CA** : fichier jamais envoyé au serveur ; exports MAL et outils AniList → MAL acceptés (fixtures réelles anonymisées).
+- **Tests** : `[IO-01] MAL export fields are mapped to entries` ; `[IO-01] XML file is never uploaded` (Playwright, réseau).
+- **Dépend de** : T-401
+- **Taille** : M
+
+### T-605 — Résolution des identifiants
+- **Objectif** : `ResolveBatchCommand` et `POST /imports/resolve` : anime via `external_ids`, manga via correspondance mémorisée sinon recherche MangaDex + vérification `links.mal`, mémorisation.
+- **Exigences** : IO-04, SRC-06, NFR-RGPD-08
+- **Réf.** : ADR-017, D-08, specs 4.3.
+- **CA** : 25 éléments max ; un titre déjà résolu ne coûte aucun appel ; jetons sortants respectés ; corps des requêtes ni journalisé ni envoyé à Sentry (`NoBodyLogging`).
+- **Tests** : `[IO-04] MAL manga id is matched through title search and verified link` ; `[IO-04] resolved mapping is reused without source call` ; `[SRC-06] large import respects MangaDex limits` ; `[NFR-RGPD-08] import resolve bodies are not logged`.
+- **Dépend de** : T-305, T-301
+- **Taille** : M
+
+### T-606 — Assistant d'import
+- **Objectif** : `/import` : choix du fichier, lots successifs avec progression, reprise après fermeture, choix global en cas de conflit, rapport, association manuelle des non-reconnus. Entrées écrites avec l'origine `import`.
+- **Exigences** : IO-01, IO-02, IO-03, NFR-PERF-04, STAT-04
+- **Réf.** : D-08, D-25, specs 7.1, 7.3.
+- **CA** : navigation possible pendant l'import ; un `429` met l'import en pause jusqu'au `Retry-After` ; reprise là où il s'était arrêté ; choix « remplacer tout / garder les miennes » une seule fois ; rapport importées / ignorées / non reconnues ; l'import ne crée aucune activité (les stats d'évolution utilisent les dates des entrées).
+- **Tests** : `[IO-01] interrupted import resumes where it stopped` ; `[IO-02] report lists unrecognized titles` ; `[IO-02] unrecognized entry can be matched manually` ; `[IO-03] conflict choice applies to the whole import` ; `[NFR-PERF-04] 1000-entry import does not block the interface` ; `[STAT-04] MAL import adds no activity`.
+- **Dépend de** : T-402, T-604, T-605, T-208
+- **Taille** : L (découper : moteur de lots et reprise, puis interface et rapport)
+
+---
+
+## M7 — Recommandations
+
+### T-701 — Scoring des recommandations
+- **Objectif** : dans `packages/domain`, poids, profil TF-IDF (sans IDF pour les manga, D-35), cosinus, départage, explications, suites (section 6.4, relations non typées comprises).
+- **Exigences** : RECO-01, RECO-03
+- **Réf.** : ADR-019, D-10.
+- **CA** : fonctions pures ; résultats déterministes ; profils types testés.
+- **Tests** : `[RECO-01] works already in the list are never recommended` ; `[RECO-01] sequel of a completed work is recommended` ; `[RECO-03] each recommendation has a reason` ; `[RECO-03] untyped relation is explained as a related work` ; tests des profils types (mecha, tout noté 8, abandons).
+- **Dépend de** : T-401
+- **Taille** : M
+
+### T-702 — Candidats
+- **Objectif** : requête SQL des candidats anime, candidats manga (snapshots + recherches MangaDex par tags), lecture de `tag_frequencies` et `tag_corpus`.
+- **Exigences** : RECO-01
+- **Réf.** : ADR-019, specs 6.4.
+- **CA** : œuvres retirées, exclues et érotiques (selon la préférence) filtrées ; requête anime < 300 ms sur le catalogue complet.
+- **Tests** : `[RECO-01] retired and hidden adult works are not candidates`.
+- **Dépend de** : T-302, T-305, T-306
+- **Taille** : M
+
+### T-703 — Endpoint des recommandations
+- **Objectif** : `ComputeRecommendationsQuery` et `POST /recommendations` (invité sans trace, avec `mangadexId` et tags pour ses manga ; compte avec cache 1 h invalidé par le push).
+- **Exigences** : RECO-02, NFR-RGPD-02, RECO-01
+- **Réf.** : ADR-019, specs 4.3, 6.4.
+- **CA** : corps invité absent des logs, du cache, de la base et de Sentry ; liste vide → réponse vide sans erreur ; les manga d'un invité inconnus du serveur contribuent au profil grâce aux tags envoyés.
+- **Tests** : `[RECO-02] guest list leaves no trace after the request` ; `[NFR-RGPD-02] guest recommendation bodies are not logged` ; `[RECO-01] empty list returns no error` ; `[RECO-01] guest manga unknown to the server shape the profile`.
+- **Dépend de** : T-701, T-702, T-110
+- **Taille** : M
+
+### T-704 — Interface des recommandations et onboarding
+- **Objectif** : section « Pour toi » de l'accueil (`RecommendationCard` avec raison), page `/welcome` de notation d'un échantillon varié.
+- **Exigences** : RECO-03, RECO-04, RECO-01 (CA2)
+- **Réf.** : specs 7.1.
+- **CA** : liste vide → invitation à noter ou importer ; une œuvre notée pendant l'onboarding devient une entrée **terminée**, avec sa note, **sans date** et avec l'origine `import` (D-34) : aucune activité n'est créée.
+- **Tests** : `[RECO-04] onboarding scores become regular entries` ; `[RECO-04] onboarding entries are completed with no dates and add no activity` ; `[RECO-01] empty list invites to rate or import` ; `[RECO-03] reason is displayed on each card`.
+- **Dépend de** : T-703, T-408
+- **Taille** : M
+
+---
+
+## M8 — Statistiques
+
+### T-801 — Calcul des statistiques
+- **Objectif** : dans `packages/domain`, temps passé, chapitres lus, répartition par genre, évolution par mois/année (journal d'activité + dates des entrées importées).
+- **Exigences** : STAT-01, STAT-02, STAT-03, STAT-04
+- **Réf.** : ADR-020, D-25, specs 6.1.
+- **CA** : entrées sans durée ou sans date exclues et comptées ; revisionnages inclus ; la date de fin d'une entrée compte comme « terminée » ce mois-là si aucune ligne d'activité `completed` de cette entrée ne la couvre déjà (cas d'une entrée importée puis revisionnée).
+- **Tests** : `[STAT-01] entries without duration are excluded and counted` ; `[STAT-02] rereads count in chapters read` ; `[STAT-03] distribution by genre with mean score` ; `[STAT-04] imported entry counts as completed in its finish month` ; `[STAT-04] imported finish date still counts after a later rewatch` ; `[STAT-04] entries without history or date are excluded and counted`.
+- **Dépend de** : T-407
+- **Taille** : M
+
+### T-802 — Page Stats et mini-stats
+- **Objectif** : `/stats` (`StatTile`, `ActivityChart`, `GenreChart`) et mini-stats de l'accueil.
+- **Exigences** : STAT-01, STAT-04, UI-06, NFR-A11Y-03
+- **Réf.** : D-21, specs 7.2, 7.3.
+- **CA** : fonctionne hors ligne et en invité ; graphiques avec alternative textuelle ; état vide.
+- **Tests** : `[STAT-04] monthly chart shows episodes per month` ; `[STAT-01] stats page shows time spent and the count of excluded entries` ; `[UI-06] home mini stats show this month's activity` ; `[NFR-A11Y-03] charts have a text alternative`.
+- **Dépend de** : T-801, T-408
+- **Taille** : M
+
+---
+
+## M9 — Légal et exploitation
+
+### T-901 — Pages légales
+- **Objectif** : mentions légales, politique de confidentialité, CGU, sources et attributions (MDX FR/EN).
+- **Exigences** : LEG-01, LEG-02, LEG-03, LEG-04, ACC-07 (CA3), CTR-LEG-03
+- **Réf.** : [[cadre-legal]], ADR-016, V-09.
+- **CA** : contenu conforme à `specs/legal.md` (sous-traitants, destinataires techniques, Discord, purge après 2 ans sans requête authentifiée) ; **nom, adresse et téléphone de Vercel Inc.** relevés sur leur site et datés ; attributions ODbL avec lien vers la publication ; aucune bannière cookies.
+- **Tests** : `[LEG-01] legal notice shows publisher and host details` ; `[LEG-04] attributions page lists every source and license` ; `[LEG-02] privacy policy lists processors` (test de contenu) ; `[LEG-03] terms mention the two-year deletion` ; `[ACC-07] privacy policy announces deletion after two years without authenticated request` ; `[CTR-LEG-03] no cookie banner is shown`.
+- **Dépend de** : T-209
+- **Taille** : M
+
+### T-902 — Registre des traitements
+- **Objectif** : `docs/processing-register.md` (comptes, synchronisation, journal d'activité, logs de sécurité, limitation de débit, suivi d'erreurs, recos anonymes).
+- **Exigences** : NFR-RGPD-05 (revue), NFR-RGPD-04 (revue)
+- **Réf.** : ADR-020, ADR-024, [[cadre-legal]].
+- **CA** : finalité, base légale, données, durée, sous-traitants pour chaque traitement ; durées alignées sur D-17.
+- **Tests** : revue (inscrit dans `review-requirements.json`).
+- **Dépend de** : —
+- **Taille** : S
+
+### T-903 — Purges quotidiennes
+- **Objectif** : `/internal/cleanup` (rôle `app_jobs`) et cron Vercel : comptes inactifs, tombstones, sessions, appareils, tables techniques, snapshots non référencés.
+- **Exigences** : ACC-07, NFR-RGPD-04, NFR-OPS-01
+- **Réf.** : ADR-024, D-04, D-05, D-17, specs 8.2.
+- **CA** : compte inactif depuis plus de 2 ans supprimé ; compte actif par la seule synchro conservé ; seules les entrées supprimées au sens de `isDeleted` et plus vieilles que 90 jours sont purgées ; `tombstones_purged_through` mis à jour ; résumés de manga purgés selon specs 8.2 (non rafraîchis depuis 30 jours et sans entrée visible), lignes `works` et `external_ids` des manga conservées ; droits de `app_jobs` conformes à specs 2.2 ; exécution tracée.
+- **Tests** : `[ACC-07] account inactive for two years is deleted` ; `[ACC-07] account active through sync only is kept` ; `[NFR-RGPD-04] technical tables are purged after their retention period` ; `[NFR-OPS-01] cleanup run is recorded`.
+- **Dépend de** : T-504, T-107
+- **Taille** : M
+
+### T-904 — Contrôle quotidien des jobs
+- **Objectif** : workflow `job-check.yml` qui échoue si un job a échoué ou ne s'est pas exécuté dans le délai, et appelle `/api/health` en prod et en recette.
+- **Exigences** : NFR-OPS-01
+- **Réf.** : ADR-024, D-28, specs 8.1.
+- **CA** : alerte e-mail GitHub en cas d'échec ; délais : purges 26 h, import 8 j ; l'appel quotidien à la recette maintient sa base Supabase active ; le risque de désactivation des workflows planifiés après 60 jours sans commit est documenté dans le README.
+- **Tests** : `[NFR-OPS-01] job check fails when a job is late` (script testé sur des fixtures de `job_runs`).
+- **Dépend de** : T-302, T-903
+- **Taille** : S
+
+### T-905 — Publication ODbL
+- **Objectif** : générer `modifications.jsonl` à chaque import et le publier en artefact de release GitHub, avec le script d'import, sous ODbL.
+- **Exigences** : LEG-04, CTR-LIC-01
+- **Réf.** : ADR-016.
+- **CA** : fichier généré à partir de `works` et `catalog_corrections` ; release GitHub créée ; lien depuis la page des attributions.
+- **Tests** : `[LEG-04] modifications file lists our exclusions and corrections`.
+- **Dépend de** : T-302, T-901
+- **Taille** : S
+
+### T-906 — Passe accessibilité et performance
+- **Objectif** : axe sur toutes les pages, parcours clavier complet, vérification des budgets de performance.
+- **Exigences** : NFR-A11Y-01, NFR-A11Y-04, NFR-PERF-01, NFR-PERF-02, UI-10
+- **Réf.** : ADR-026.
+- **CA** : zéro violation axe ; tous les parcours MVP au clavier ; budgets de la section NFR-PERF respectés sur la recette.
+- **Tests** : `[NFR-A11Y-04] every page passes axe` ; `[NFR-A11Y-01] main journeys work with keyboard only` ; `[UI-10] all MVP journeys work at 360px` ; `[NFR-PERF-01] list actions stay under 100ms on staging` ; `[NFR-PERF-02] details LCP stays under 2.5s on staging` (ces deux derniers sur la recette, déclarés dans `review-requirements.json`).
+- **Dépend de** : T-802, T-606, T-512
+- **Taille** : M
+
+---
+
+## M10 — Check-list de lancement public
+
+### T-1001 — Sauvegardes et restauration
+- **Objectif** : dépôt privé `backups` (le workflow et son script y vivent, pas dans `apps/jobs`), rôle `app_backup`, workflow `backup.yml` (`pg_dump` quotidien chiffré avec `age`, rotation 30 jours), procédure et test de restauration sur la recette.
+- **Exigences** : NFR-OPS-02, CTR-LEG-06
+- **Réf.** : ADR-023, specs 8.1.
+- **CA** : une sauvegarde par jour ; restauration réussie sur la recette, documentée ; clé privée hors de GitHub.
+- **Tests** : `[NFR-OPS-02] backup can be restored on staging` (workflow mensuel du dépôt `backups`, première exécution manuelle ; déclaré dans `review-requirements.json`).
+- **Dépend de** : T-109
+- **Taille** : M
+
+### T-1002 — Mise à jour légale du lancement
+- **Objectif** : ajouter GitHub aux sous-traitants et les sauvegardes au registre ; vérifier les DPA (Vercel, Supabase, Upstash, Sentry, GitHub).
+- **Exigences** : NFR-RGPD-05 (revue), LEG-02 (revue)
+- **Réf.** : `specs/legal.md` (check-list légale).
+- **CA** : politique de confidentialité et registre à jour ; DPA notés dans `docs/`.
+- **Tests** : revue.
+- **Dépend de** : T-1001, T-901, T-902
+- **Taille** : S
+
+### T-1003 — Validation de la check-list
+- **Objectif** : passer la matrice globale de traçabilité en mode bloquant (`--strict`) et valider la check-list NFR-OPS-03.
+- **Exigences** : NFR-OPS-03 (revue), NFR-MAINT-01
+- **Réf.** : ADR-023, ADR-026, D-31.
+- **CA** : matrice complète sans exigence MVP non couverte ; check-list signée dans `docs/launch-checklist.md`.
+- **Tests** : `[NFR-MAINT-01] strict global matrix passes` (CI en mode strict) ; NFR-OPS-03 vérifiée en revue (check-list signée).
+- **Dépend de** : T-1001, T-1002, T-906
+- **Taille** : S
+
+### T-1004 — Mise en production
+- **Objectif** : domaine, application Discord de production, variables d'environnement de prod, premier import du socle en prod, vérification de bout en bout.
+- **Exigences** : NFR-RGPD-06 (revue), NFR-SEC-05
+- **Réf.** : ADR-022, ADR-025, specs 9.
+- **CA** : parcours invité et compte vérifiés en prod ; régions confirmées ; aucun secret de recette en prod.
+- **Tests** : `[NFR-SEC-05] production bundle contains no secret` ; suite Playwright de fumée contre la prod (sans écriture de données réelles hors compte de test ; déclarée dans `review-requirements.json`).
+- **Dépend de** : T-1003
+- **Taille** : S
+
+---
+
+## Matrice de couverture (exigences MVP → tâches)
+
+Générée par script à partir du cahier v1.3 : chaque exigence MVP a au moins une tâche. La matrice de la CI (T-108) la remplacera par le lien exigence → tests.
+
+| Exigence | Tâches |
+|---|---|
+| CAT-01 | T-309, T-403 |
+| CAT-02 | T-306, T-310 |
+| CAT-03 | T-206, T-309, T-315, T-401 |
+| CAT-04 | T-307, T-309 |
+| CAT-05 | T-306, T-313 |
+| CAT-06 | T-311, T-313 |
+| CAT-07 | T-307 |
+| CAT-08 | T-309, T-310 |
+| CAT-09 | T-301 |
+| DISC-01 | T-304, T-311 |
+| DISC-02 | T-304, T-311 |
+| DISC-03 | T-312 |
+| DISC-04 | T-312 |
+| DISC-05 | T-312 |
+| DISC-06 | T-312 |
+| DISC-07 | T-314 |
+| RECO-01 | T-701, T-702, T-703, T-704 |
+| RECO-02 | T-703 |
+| RECO-03 | T-701, T-704 |
+| RECO-04 | T-704 |
+| LIST-01 | T-403 |
+| LIST-02 | T-103, T-205, T-401 |
+| LIST-03 | T-401, T-404, T-408 |
+| LIST-04 | T-103, T-401, T-404 |
+| LIST-05 | T-103, T-401, T-404 |
+| LIST-06 | T-401, T-404 |
+| LIST-07 | T-404 |
+| LIST-08 | T-405 |
+| LIST-09 | T-103, T-401, T-404 |
+| STAT-01 | T-801, T-802 |
+| STAT-02 | T-801 |
+| STAT-03 | T-801 |
+| STAT-04 | T-407, T-606, T-801, T-802 |
+| DISPO-01 | T-308 |
+| DISPO-02 | T-309, T-406 |
+| DISPO-03 | T-306, T-310 |
+| IO-01 | T-604, T-606 |
+| IO-02 | T-606 |
+| IO-03 | T-606 |
+| IO-04 | T-605 |
+| IO-05 | T-602 |
+| IO-06 | T-601, T-603 |
+| ACC-01 | T-402 |
+| ACC-02 | T-409 |
+| ACC-03 | T-502 |
+| ACC-04 | T-509 |
+| ACC-05 | T-509 |
+| ACC-06 | T-512 |
+| ACC-07 | T-901, T-903 |
+| ACC-08 | T-503 |
+| SYNC-01 | T-402, T-508 |
+| SYNC-02 | T-205, T-507, T-508, T-511 |
+| SYNC-03 | T-506, T-508, T-511 |
+| SYNC-04 | T-504, T-505, T-507, T-511 |
+| SYNC-05 | T-505, T-506 |
+| SYNC-06 | T-505, T-506 |
+| SYNC-07 | T-510 |
+| SYNC-08 | T-407, T-504 |
+| PREF-01 | T-406 |
+| PREF-02 | T-406 |
+| PREF-03 | T-111, T-406 |
+| PREF-04 | T-203, T-406 |
+| PREF-05 | T-405, T-406 |
+| LANG-01 | T-111 |
+| LANG-02 | T-206, T-307 |
+| LANG-03 | T-307, T-308 |
+| UI-01 | T-203 |
+| UI-02 | T-201, T-205 |
+| UI-03 | T-207 |
+| UI-04 | T-207 |
+| UI-05 | T-206, T-209 |
+| UI-06 | T-408, T-802 |
+| UI-07 | T-404 |
+| UI-08 | T-206, T-405 |
+| UI-09 | T-308, T-309 |
+| UI-10 | T-209, T-906 |
+| UI-11 | T-208, T-311, T-405, T-410 |
+| LEG-01 | T-901 |
+| LEG-02 | T-901, T-1002 |
+| LEG-03 | T-901 |
+| LEG-04 | T-901, T-905 |
+| LEG-05 | T-207 |
+| SRC-01 | T-302 |
+| SRC-02 | T-305 |
+| SRC-03 | T-306, T-506 |
+| SRC-04 | T-305, T-307 |
+| SRC-05 | T-303, T-305 |
+| SRC-06 | T-113, T-305, T-605 |
+| NFR-SEC-01 | T-502, T-503 |
+| NFR-SEC-02 | T-106, T-501, T-506 |
+| NFR-SEC-03 | T-107, T-109, T-113, T-506 |
+| NFR-SEC-04 | T-510 |
+| NFR-SEC-05 | T-502, T-1004 |
+| NFR-SEC-06 | T-112 |
+| NFR-SEC-07 | T-107 |
+| NFR-RGPD-01 | T-501 |
+| NFR-RGPD-02 | T-703 |
+| NFR-RGPD-03 | T-512, T-602 |
+| NFR-RGPD-04 | T-902, T-903 |
+| NFR-RGPD-05 | T-902, T-1002 |
+| NFR-RGPD-06 | T-106, T-109, T-1004 |
+| NFR-RGPD-07 | T-110 |
+| NFR-RGPD-08 | T-110, T-605 |
+| NFR-RGPD-09 | T-209 |
+| NFR-PERF-01 | T-402, T-906 |
+| NFR-PERF-02 | T-309, T-906 |
+| NFR-PERF-03 | T-304 |
+| NFR-PERF-04 | T-606 |
+| NFR-PERF-05 | T-510 |
+| NFR-I18N-01 | T-111 |
+| NFR-I18N-02 | T-111 |
+| NFR-I18N-03 | T-111 |
+| NFR-I18N-04 | T-103, T-104 |
+| NFR-A11Y-01 | T-204, T-906 |
+| NFR-A11Y-02 | T-201 |
+| NFR-A11Y-03 | T-204, T-404, T-802 |
+| NFR-A11Y-04 | T-202, T-906 |
+| NFR-RES-01 | T-113, T-315, T-410 |
+| NFR-RES-02 | T-113 |
+| NFR-RES-03 | T-305 |
+| NFR-RES-04 | T-110 |
+| NFR-MAINT-01 | T-100, T-101, T-108, T-1003 |
+| NFR-MAINT-02 | T-105, T-109, T-305 |
+| NFR-MAINT-03 | T-601 |
+| NFR-MAINT-04 | T-102 |
+| NFR-MAINT-05 | T-103 |
+| NFR-MAINT-06 | T-202 |
+| NFR-OPS-01 | T-104, T-302, T-903, T-904 |
+| NFR-OPS-02 | T-1001 |
+| NFR-OPS-03 | T-1003 |

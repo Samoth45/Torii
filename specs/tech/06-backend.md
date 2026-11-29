@@ -1,0 +1,125 @@
+> Copie de « specs-techniques, section 6 » (projet Claude, 29/11/2026). Depuis T-100, ce fichier du dépôt fait foi (D-32).
+
+## 6. Code back : monorepo et modules NestJS
+
+### 6.1 Monorepo (pnpm + Turborepo)
+```
+.
+├── apps/
+│   ├── web/              Next.js — front
+│   ├── api/              NestJS — API (Vercel Functions)
+│   └── jobs/             scripts Node lancés par GitHub Actions : dataset-import (application + infrastructure
+│                         propres, D-30), job-check. Les sauvegardes vivent dans le dépôt privé `backups`, pas ici
+├── packages/
+│   ├── shared/           schémas Zod, types, codes d'erreur, Result, format d'export (+ JSON Schema)
+│   ├── domain/           logique pure : merge, deletion, validation, activity, recommendation scoring, export conversions
+│   ├── db/               schéma Drizzle, migrations, fabrique de clients, adapter Transaction (sans NestJS) — D-30
+│   ├── ui/               composants (primitives shadcn + composants métier) + Storybook + tokens
+│   └── config/           tsconfig, ESLint, Prettier, dependency-cruiser, Vitest partagés
+├── design/               export du design system (README, tokens.json, composants) — D-32
+├── specs/                D-32 : le repo fait foi après T-100 (correspondance en fin de section 1)
+│   ├── requirements.md         cahier des charges (copie ; source des identifiants d'exigences)
+│   ├── glossary.md             glossaire FR → code (section 0.2)
+│   ├── tech/                   ce document, une section par fichier (00-versions.md … 11-adr-deviations.md)
+│   ├── adr/                    un fichier par ADR (ADR-001.md … ADR-028.md)
+│   ├── backlog.md
+│   ├── design.md, legal.md, scope.md, data-sources.md
+│   ├── requirements.json       généré (`pnpm requirements`)
+│   └── review-requirements.json   exigences vérifiées en revue (10)
+├── tools/traceability/   croise requirements.json, la tâche en cours et les rapports de tests → matrice + échecs (D-31)
+├── docs/
+│   ├── processing-register.md  registre des traitements (NFR-RGPD-05)
+│   └── verifications/          notes V-xx (créé par T-100)
+├── .github/workflows/    ci.yml, deploy-staging.yml, deploy.yml, dataset-import.yml, job-check.yml (backup.yml : dépôt privé `backups`)
+├── docker-compose.yml    Postgres 17 (supabase/postgres) + Redis + serverless-redis-http
+├── CLAUDE.md
+└── turbo.json, pnpm-workspace.yaml
+```
+
+### 6.2 Règles de dépendances (dependency-cruiser, NFR-MAINT-04)
+| Depuis | Peut importer | Interdit |
+|---|---|---|
+| `packages/shared` | `zod` | tout autre package |
+| `packages/domain` | `packages/shared` | NestJS, Drizzle, Redis, clients HTTP, Dexie, React |
+| `packages/db` | `packages/shared`, `drizzle-orm`, driver Postgres | NestJS, `apps/*` |
+| `apps/api/src/*/application/**` | `packages/domain`, `packages/shared`, ports du même module | `@nestjs/*`, `drizzle-orm`, `@upstash/*`, `infrastructure/**` |
+| `apps/api/src/*/infrastructure/**` | `application/ports` du même module, `packages/*`, bibliothèques d'infra | `application/commands|queries` d'un **autre** module |
+| un module `apps/api/src/<a>/` | `common/`, `index.ts` public d'un autre module | fichiers internes d'un autre module |
+| `apps/jobs` | `packages/db`, `packages/domain`, `packages/shared`, ses propres fichiers | `apps/*`, `@nestjs/*` |
+| `apps/jobs/*/application/**` | `packages/domain`, `packages/shared`, ports du même job | `drizzle-orm`, `packages/db`, clients HTTP, `infrastructure/**` |
+| `packages/ui` | `packages/shared` | Dexie, `apps/*` |
+| `apps/web` | `packages/shared`, `packages/domain`, `packages/ui` | `apps/*`, `packages/db` |
+
+### 6.3 Modules de l'API
+```
+apps/api/src/
+├── main.ts / app.module.ts
+├── common/
+│   ├── config/          validation Zod des variables d'environnement au démarrage
+│   ├── db/              fournit les clients de packages/db (db, jobsDb) et l'adapter Transaction aux modules
+│   ├── cache/           client Upstash, SourceCache (frais / servable), verrous
+│   ├── rate-limit/      guard entrant (IP via x-client-ip, D-26), OutboundTokens (port + adapter Redis)
+│   ├── security/        ProxySecretGuard, CronGuard, CsrfGuard, SessionGuard (+ @CurrentUser())
+│   ├── errors/          filtre global, resultToHttp(), intercepteur NoBodyLogging
+│   └── observability/   Sentry (nettoyage des données personnelles), journal server_errors
+├── sync/                ── hexagonal ──
+│   ├── application/
+│   │   ├── ports/       ListEntryRepository, PreferencesRepository, ActivityRepository, DeviceRepository,
+│   │   │                CatalogReader, MangaReferencer, Clock, Transaction
+│   │   ├── commands/    apply-batch.command.ts
+│   │   └── queries/     pull.query.ts (port PullReader)
+│   ├── infrastructure/  list-entry.drizzle.ts, pull.sql.ts, system-clock.ts, …
+│   ├── sync.controller.ts, sync.module.ts, sync.providers.ts
+├── imports/             ── hexagonal ── resolve-batch.command.ts ; ports MappingRepository, MangaSource
+├── recommendations/     ── hexagonal ── compute-recommendations.query.ts ; ports AnimeCandidates, MangaCandidates, UserList, RecommendationCache
+├── sources/             ── hexagonal ── ports MangaSource, AnimeEnrichmentSource (Jikan), AvailabilitySource (TMDB) ;
+│                         adapters HTTP + « fixtures » (CI) + « disabled » ; script `record-fixtures` (T-305)
+├── catalog/             ── CQRS, sans ports ── queries SQL directes (search, details, seasons, rankings, popular, studios, authors, summaries)
+├── accounts/            ── couches ── auth.controller, me.controller, sessions.service, discord.strategy, export.service
+├── cleanup/             ── couches ── cleanup.controller (/internal/cleanup), cleanup.service
+└── health/              ── couches ──
+```
+- **Repositories = ports** aux méthodes nommées selon le besoin (ex. `findEntriesForUpdate(userId, workIds)`, `findProcessedOperations(deviceId, numbers)`) ; **pas** de repository générique.
+- **Injection** : les cas d'usage n'ont aucun décorateur NestJS ; `*.providers.ts` les relie aux adapters par `useFactory` (`{ provide: LIST_ENTRY_REPOSITORY, useFactory: (db) => new ListEntryDrizzleRepository(db), inject: [DB] }`), ce qui évite aussi les décorateurs sur les adapters.
+- **`Result`** (D-11) :
+  ```ts
+  export type Result<T, E extends ErrorCode = ErrorCode> =
+    | { ok: true; value: T } | { ok: false; error: E; details?: Record<string, unknown> };
+  export const ok = <T>(value: T) => ({ ok: true, value }) as const;
+  export const err = <E extends ErrorCode>(error: E, details?: Record<string, unknown>) => ({ ok: false, error, details }) as const;
+  ```
+  Les controllers appellent `resultToHttp(r)` (table 4.2) ; les exceptions ne servent qu'à l'inattendu.
+- **Feature flags** : `SOURCE_JIKAN=enabled|disabled`, `SOURCES_MODE=live|fixtures` (SRC-04).
+- **Démarrage à froid** : rien de lourd au démarrage ; clients Drizzle et Redis créés paresseusement.
+
+### 6.4 Recommandations : algorithme (D-10, ADR-019)
+- **Poids d'une œuvre de la liste** :
+  - notée : `w = (score − userMean) / max(1, userStdDev)`, borné à [−2, 2] ;
+  - non notée : `completed` 0,5 · `repeating` 0,6 · `current` 0,4 · `planning` 0,2 · `paused` 0,1 · `dropped` −1 ;
+  - abandonnée et notée : `min(w, −0,5)` ;
+  - moins de 3 notes : moyenne 7, écart type 1,5.
+- **Profil** : `profile[t] = Σ w × idf(t)` sur les tags (adultes exclus) et studios (× 0,5). Anime : `idf(t) = ln(N / (1 + work_count(t)))`, `N` lu dans `tag_corpus` ; manga : `idf(t) = 1` au MVP (D-35). Pour un manga d'invité inconnu du serveur, les tags viennent de la requête (4.3).
+- **Score d'un candidat** : cosinus profil / vecteur du candidat ; départage par la note agrégée normalisée (× 0,05).
+- **Candidats** : anime → 2 000 œuvres actives les mieux notées partageant un des 10 tags les plus forts ; manga → `manga_snapshots` + 1 à 2 recherches MangaDex sur les 3 tags les plus forts (cache 24 h).
+- **Suites** (`sequels`, affichées en premier) : relations des œuvres `completed`/`current`/`repeating` de poids ≥ 0, absentes de la liste. Le type de relation n'est connu que s'il est dans le cache Jikan : suite ou préquelle typée → raison « suite de X » / « préquelle de X » ; type inconnu → raison **« œuvre liée à X »**, et l'œuvre passe après les suites typées.
+- **Explication** : 3 tags les plus contributifs + œuvre de la liste la plus similaire ; pour une relation, le type s'il est connu.
+- **Volumes** : 24 `forYou` + 12 `sequels` ; cache compte 1 h (`{prefix}:recs:{userId}`), invalidé par le push.
+- **Tests** : profils types (fan de mecha, liste vide, tout noté 8, uniquement des abandons, invité avec des manga inconnus du serveur).
+
+### 6.5 Import du socle (`apps/jobs/dataset-import`, ADR-013, D-29)
+1. `job_runs` démarré ; tables de travail vidées.
+2. **Chargement** : téléchargement en flux de `latest` (JSONL) → `anime_dataset_load_entries` par lots de 1 000 (`COPY` ou insertions groupées), avec `fingerprint = sha256(ligne)` ; « dead entries » → `anime_dataset_load_dead`. Aucune table du socle n'est touchée pendant cette étape.
+3. **Différences** (SQL) : chaque ligne chargée est rattachée à une œuvre existante par **égalité d'au moins une de ses paires `source_ids`** avec un identifiant `external_ids` d'origine `dataset` (index GIN de la table de travail). Cas particuliers :
+   - **une ligne correspond à plusieurs œuvres** (le socle a fusionné deux entrées) : l'œuvre la plus ancienne (`created_at`) reçoit la ligne ; les autres passent en `merged` avec `merged_into` = cette œuvre ;
+   - **plusieurs lignes correspondent à une même œuvre** (le socle a scindé une entrée) : l'œuvre suit la ligne qui a **le même identifiant MAL** qu'elle (sinon celle qui partage le plus de `source_ids`) ; les autres lignes deviennent de nouvelles œuvres ;
+   - on obtient ensuite les ensembles **nouvelles**, **modifiées** (empreinte différente), **inchangées**, et **disparues** (œuvres du socle sans ligne correspondante) ;
+   - une œuvre disparue est **fusionnée** (`merged`) si l'un de ses identifiants apparaît dans les `source_ids` d'une ligne vivante, avec `merged_into` = l'œuvre de cette ligne ; sinon elle est **retirée** (`retired`), ce qui couvre aussi les « dead entries ». Le format exact des « dead entries » est fixé par V-01.
+4. **Application en une seule transaction** :
+   - nouvelles → `works` + `anime_dataset_entries` + tables filles + `external_ids` (`dataset`) ;
+   - modifiées → remplacement de `anime_dataset_entries`, de ses tables filles et des identifiants `dataset` ;
+   - inchangées → **aucune écriture** (SRC-01 CA3) ;
+   - disparues → `state = 'retired'` ou `merged` selon la règle de l'étape 3 ;
+   - classement du contenu des nouvelles et modifiées : tag `pornographic` → `state = 'excluded'` ; `erotica` → `content_rating = 'erotica'` (`content_rating_source = 'tag'`), sauf correction manuelle ;
+   - mise à jour de `anime_title_search` pour les œuvres concernées ; recalcul de `tag_frequencies` et de `tag_corpus` (source `anime_dataset`).
+   Un échec annule la transaction : le catalogue précédent reste intact (SRC-01 CA2).
+5. **Après la transaction** : génération de `modifications.jsonl` (ODbL), publié en artefact de release GitHub ; tables de travail vidées ; `job_runs` clos avec les compteurs (release, nouvelles, modifiées, inchangées, retirées, fusionnées).

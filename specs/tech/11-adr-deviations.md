@@ -1,0 +1,22 @@
+> Copie de « specs-techniques, section 11 » (projet Claude, 29/11/2026). Depuis T-100, ce fichier du dépôt fait foi (D-32).
+
+## 11. Écarts avec les ADR (reportés dans [[decisions-architecture]])
+| Écart | ADR | Statut |
+|---|---|---|
+| Curseur = compteur par utilisateur sous verrou (D-07) | ADR-010 | amendé |
+| État de l'import dans le navigateur, serveur sans état (D-08) | ADR-017 | amendé |
+| Égalité d'horodatage (D-06) et suppression champ par champ (D-05) | ADR-011 | amendé |
+| Origine des opérations ; activité limitée aux actions de l'utilisateur (D-16, D-25) | ADR-020 | amendé |
+| Proxy Next.js 16 avec secret et IP du visiteur (D-02, D-26) | ADR-004 | précisé |
+| Schéma `app` (D-20) | ADR-006 | précisé |
+| Pull sans limitation de débit (D-18) | ADR-009 | précisé |
+| Import du socle par tables de travail (D-29) | ADR-013 | amendé |
+| Recette stable sur la branche `staging` (D-28), domaines `vercel.app` (D-37) | ADR-025 | amendé |
+| `packages/db`, import du socle dans `apps/jobs` (D-30) | ADR-027 | précisé |
+| Traçabilité stricte par tâche, praticable (D-31) | ADR-026 | amendé (1.3, 1.4) |
+| Dépôt créé par T-100, tous les docs + `design/` copiés (D-32) | ADR-026 | précisé |
+| Wikidata en « Plus tard » (D-33) | ADR-014, ADR-015 | amendé |
+| IDF des tags manga (D-35) | ADR-019 | précisé |
+| RLS sur `works` pour l'API | ADR-005 | précisé |
+| Identifiants de code en anglais (glossaire 0.2) | ADR-028 | nouveau |
+| Tokens `status-repeating` (D-19) et `brand-*` (D-27) | [[design-front]] | appliqués dans le design system |

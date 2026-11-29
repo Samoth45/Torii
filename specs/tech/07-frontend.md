@@ -1,0 +1,114 @@
+> Copie de « specs-techniques, section 7 » (projet Claude, 29/11/2026). Depuis T-100, ce fichier du dépôt fait foi (D-32).
+
+## 7. Front (apps/web + packages/ui)
+
+### 7.1 Pages (App Router)
+| Route | Rendu | Contenu | Exigences |
+|---|---|---|---|
+| `/` | Server (sections publiques) + Client (sections perso) | tableau de bord : En cours (+1), Pour toi, Cette saison, Populaire, mini-stats, emplacement « Nouveaux épisodes » ; onboarding si liste vide | UI-06, RECO-04 |
+| `/discover` | Server | recherche + filtres (état dans l'URL) | DISC-01, DISC-02 |
+| `/discover/seasons/[year]/[season]` | Server | saison | DISC-03 |
+| `/discover/rankings/anime`, `/discover/rankings/manga` | Server | classements | DISC-04, DISC-05 |
+| `/discover/popular` | Server | populaire | DISC-06 |
+| `/anime/[id]`, `/manga/[mangadexId]` | Server + îlots Client | fiche | CAT-01…08, DISPO-* |
+| `/studios/[slug]`, `/authors/[mangadexId]` | Server | œuvres d'un studio / auteur | CAT-05 |
+| `/list` | Client (Dexie) | liste + panneau d'édition (`?entry=<workId>`) ; `?type&status&sort` | LIST-*, UI-07, UI-08 |
+| `/stats` | Client (Dexie) | stats | STAT-* |
+| `/import` | Client | import MAL (assistant, reprise) | IO-01…04 |
+| `/welcome` | Client | onboarding de notation | RECO-04 |
+| `/settings` | Client | préférences, export / import JSON, compte, suppression | PREF-*, IO-05/06, ACC-06 |
+| `/auth/done`, `/auth/error` | Client | fusion après connexion ; erreurs OAuth | ACC-04/05 |
+| `/legal/notice`, `/legal/privacy`, `/legal/terms`, `/sources` | Server (MDX FR/EN) | pages légales | LEG-* |
+
+- `proxy.ts` : réécriture `/api/*` + `x-proxy-secret` (D-02) + `x-client-ip` via `ipAddress()` (D-26) + en recette et dans les aperçus `x-vercel-protection-bypass` (D-28) ; cookies `locale` et `theme`. Avec `AUTH_ENABLED=false` (aperçus), les boutons de connexion sont masqués.
+- `app/layout.tsx` : Inter via `next/font` (auto-hébergée), `data-theme`, `NextIntlClientProvider`, `TopBar` / `BottomTabBar`, `Footer`, `SyncProvider` (démarre le moteur si `meta.mode = 'account'`).
+
+### 7.2 Composants
+**Primitives** (`packages/ui/src/primitives`, shadcn/ui restylés) : Button, Input, Textarea, Select, Combobox, Dialog, Sheet, DropdownMenu, Popover, Tabs, Tooltip, Toast (Sonner), Skeleton, Switch, Badge, Progress, Chart.
+
+**Composants métier** (`packages/ui/src/domain`) — ★ = déjà dans le design system :
+| Composant | Rôle | Exigences |
+|---|---|---|
+| ★ Button | principal, secondaire, discret, danger | — |
+| ★ StatusBadge | pastille + libellé, 6 statuts ; pour « en revisionnage / en relecture », l'icône `repeat` **remplace** la pastille, le libellé reste (D-19) | UI-02, LIST-02 |
+| ★ SyncIndicator | `synced` / `pending` / `offline` / `error` | SYNC-02 CA2 |
+| ★ WorkCard | couverture, titres, statut, progression, +1 | UI-05, LANG-02 |
+| ★ WorkRow | ligne compacte | UI-08 |
+| ★ TopBar, ★ BottomTabBar | navigation | UI-03, UI-04 |
+| WorkTitle | titre principal + titre par défaut (LANG-02) | LANG-02 |
+| CoverImage | ratio 2:3, repli neutre | CAT-03 CA2 |
+| WorkGrid | grille auto-fill `cover-min` | UI-05 |
+| EntryEditor | statut, progression, note, dates, rewatch, favori, commentaire | LIST-*, UI-07 |
+| EntryPanel / EntrySheet | panneau desktop / feuille mobile | UI-07 |
+| ScoreInput, ProgressInput, DateField, StatusSelect | champs d'édition | LIST-03…05 |
+| WorkHeader | bannière TMDB ou fond flouté + voile | UI-09 |
+| WhereToWatch, OfficialLinks | disponibilités + attribution JustWatch ; liens officiels | DISPO-* |
+| RelationList, CharacterList | relations, personnages/staff | CAT-04, CAT-07 |
+| AttributionNote | crédit de la source | CAT-08 |
+| FilterBar, SearchField | filtres ; recherche (`/`) | DISC-02, UI-04 |
+| RecommendationCard | WorkCard + raison | RECO-03 |
+| StatTile, ActivityChart, GenreChart | mini-stats et graphiques | STAT-* |
+| ImportWizard, ImportReport | assistant et rapport | IO-01…03 |
+| GuestWarning | avertissement + export | ACC-02 |
+| CountrySelect, ThemeToggle, DensityToggle | préférences | PREF-* |
+| EmptyState, ErrorState, OfflineState, ScreenSkeletons | états obligatoires | UI-11 |
+| LogoutDialog | déconnexion bloquante et échec | SYNC-07 |
+| Footer | liens légaux | LEG-05 |
+
+`packages/ui` ne connaît ni Dexie ni l'API ; les **conteneurs** (Dexie, API) sont dans `apps/web/src/features/<domain>/`.
+
+### 7.3 États obligatoires par écran (UI-11)
+| Écran | Chargement | Vide | Erreur | Hors ligne |
+|---|---|---|---|---|
+| Accueil | squelettes de rangées | onboarding à la place des sections perso | rangée en erreur masquée | sections perso depuis Dexie ; sections publiques → OfflineState |
+| Découvrir / saisons / classements | grille squelette | « aucun résultat » + réinitialiser | ErrorState + réessayer | OfflineState |
+| Fiche | en-tête + blocs squelettes ; enrichissement ensuite | — (champs absents omis) | 404 dédiée ; bloc d'enrichissement absent si source en panne | page visitée : cache du navigateur ; sinon OfflineState ; bloc « ma liste » utilisable |
+| Ma liste | squelette court | invitation : découvrir, importer, onboarding | erreur Dexie → ErrorState + export | fonctionne |
+| Panneau d'édition | — | — | rejet serveur → toast + valeur restaurée | fonctionne |
+| Stats | squelettes de tuiles | « pas encore de données » | ErrorState | fonctionne |
+| Import | progression | « rien à importer » | fichier invalide ; source en panne → pause + reprise | pause, reprise au retour du réseau |
+| Réglages | — | — | toast | préférences OK ; suppression de compte désactivée |
+| Connexion terminée | « synchronisation de vos données… » | — | push en erreur → réessayer | message + réessayer |
+
+Chaque état a sa **story Storybook** (NFR-MAINT-06).
+
+### 7.4 Tailwind CSS, shadcn/ui et tokens
+- **Tailwind CSS 4.3** (`@theme`), **shadcn/ui** dans `packages/ui` (icônes Lucide, `cssVariables: true`).
+- **Tokens** : `packages/ui/tokens/tokens.json`, **copie exacte** de `project/tokens.json` du design system ; `pnpm tokens` génère `packages/ui/src/styles/tokens.css` (jamais édité à la main) :
+  ```css
+  :root, [data-theme="dark"] { --bg: #0f0f11; --surface-1: #17171a; --brand: #d63a1f; /* … thème sombre = défaut */ }
+  [data-theme="light"] { --bg: #fafafa; --surface-1: #ffffff; /* … */ }
+  :root { --space-1: 4px; /* … */ --radius-md: 6px; --topbar-height: 56px; --panel-width: clamp(380px, 33vw, 520px); }
+  ```
+  Les alias (`{status-current}`, `{brand-text}`) sont résolus par le script.
+- **Pas de collision de noms** (D-27) : la couleur d'accent du design system s'appelle `brand` ; la variable `--accent` reste celle de shadcn (fond de survol). Le script de génération **échoue** si un token du design system porte le nom d'une variable shadcn autre que celles de la table ci-dessous (`--border`, `--ring`… sont alors mappées explicitement).
+- **Correspondance shadcn → tokens** :
+  | shadcn | token |
+  |---|---|
+  | `--background` / `--foreground` | `--bg` / `--text` |
+  | `--card` / `--card-foreground` | `--surface-1` / `--text` |
+  | `--popover` / `--popover-foreground` | `--surface-3` / `--text` |
+  | `--primary` / `--primary-foreground` | `--brand` / `--on-brand` |
+  | `--secondary`, `--muted`, `--accent` (shadcn) | `--surface-2` |
+  | `--accent-foreground`, `--secondary-foreground` | `--text` |
+  | `--muted-foreground` | `--text-muted` |
+  | `--destructive` | `--danger` |
+  | `--border` / `--input` | `--border` / `--border-strong` |
+  | `--ring` | `--focus-ring` |
+  | `--radius` | `--radius-lg` |
+- `@theme` expose aussi `--color-brand`, `--color-brand-hover`, `--color-brand-text`, `--color-brand-soft`, `--color-on-brand`, `--color-status-*`, `--spacing-*`, `--radius-*`, `--shadow-popover`, `--breakpoint-md: 768px`.
+- **Interdit** : couleurs et arrondis par défaut de Tailwind/shadcn (`bg-zinc-900`, `rounded-xl`…) et valeurs arbitraires → règle de lint + liste blanche.
+- Typographie : utilitaires générés depuis les styles du design system (`text-display`, `text-h1`, `text-body-strong`, `text-small`, `text-caption`…).
+
+### 7.5 Storybook
+- Dans `packages/ui` : **Storybook 10.6** (React + Vite), addons **a11y** et **themes** (`data-theme` dark/light), viewport mobile 360 px par défaut.
+- Une story par état (`Default`, `Loading`, `Empty`, `Error`, `Offline`, variantes) ; `*.stories.tsx` à côté de chaque composant.
+- CI : tests des stories via **`@storybook/addon-vitest`** (rendu + `play`) et **axe** sur chaque story ; échec sur violation (NFR-A11Y-04, NFR-MAINT-06). Compatibilité Storybook 10.6 ↔ Vitest 5 vérifiée par V-10.
+
+### 7.6 Images, polices, observabilité
+- `<img>` natifs (pas d'optimisation Next.js, ADR-018), `loading="lazy"`, `decoding="async"`, `referrerpolicy="no-referrer"`. CSP `img-src` : `'self' data:` + `cdn.myanimelist.net`, `uploads.mangadex.org`, `image.tmdb.org` et les autres CDN du socle relevés par V-01.
+- Inter via `next/font` (téléchargée au build, auto-hébergée) — aucun appel à Google au runtime (NFR-RGPD-09).
+- Sentry Next.js : `sendDefaultPii: false`, **pas de Replay**, pas de traces navigateur au MVP, `beforeSend` qui retire URL complète (garde le gabarit), cookies, corps et en-têtes ; aucun stockage local (V-05).
+
+### 7.7 Formulaires
+react-hook-form + `zodResolver` avec les **mêmes schémas** que la revalidation serveur ; messages traduits via les codes d'erreur.

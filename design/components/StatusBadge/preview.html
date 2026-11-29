@@ -1,0 +1,35 @@
+<!-- @dsCard group="Liste" height=110 subtitle="Pastille de couleur (ou icône repeat) + libellé, six statuts" -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+  body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--font-sans); }
+  .wrap { padding: var(--space-4); display: flex; flex-direction: column; gap: var(--space-3); }
+  .row { display: flex; gap: var(--space-2); flex-wrap: wrap; }
+  .badge { display: inline-flex; align-items: center; gap: 6px; height: 24px; padding: 0 var(--space-2);
+    border-radius: var(--radius-sm); background: var(--surface-2); color: var(--text); font-size: 12px; font-weight: 500; line-height: 16px; }
+  .dot { width: 8px; height: 8px; border-radius: var(--radius-full); }
+  .current .dot { background: var(--status-current); }
+  .completed .dot { background: var(--status-completed); }
+  .paused .dot { background: var(--status-paused); }
+  .dropped .dot { background: var(--status-dropped); }
+  .planning .dot { background: var(--status-planning); }
+  .repeat svg { width: 12px; height: 12px; stroke: var(--status-repeating); flex: none; }
+  .bare { background: transparent; padding: 0; }
+</style>
+<div class="wrap">
+  <div class="row">
+    <span class="badge current"><span class="dot"></span>En cours</span>
+    <span class="badge repeat"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg>En revisionnage</span>
+    <span class="badge completed"><span class="dot"></span>Terminé</span>
+    <span class="badge paused"><span class="dot"></span>En pause</span>
+    <span class="badge dropped"><span class="dot"></span>Abandonné</span>
+    <span class="badge planning"><span class="dot"></span>Prévu</span>
+  </div>
+  <div class="row">
+    <span class="badge bare current"><span class="dot"></span>En cours</span>
+    <span class="badge bare repeat"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg>En relecture</span>
+    <span class="badge bare completed"><span class="dot"></span>Terminé</span>
+    <span class="badge bare paused"><span class="dot"></span>En pause</span>
+    <span class="badge bare dropped"><span class="dot"></span>Abandonné</span>
+    <span class="badge bare planning"><span class="dot"></span>Prévu</span>
+  </div>
+</div>

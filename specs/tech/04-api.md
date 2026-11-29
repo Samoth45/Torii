@@ -1,0 +1,122 @@
+> Copie de « specs-techniques, section 4 » (projet Claude, 29/11/2026). Depuis T-100, ce fichier du dépôt fait foi (D-32).
+
+## 4. Contrat de l'API
+
+### 4.1 Règles générales
+- Base : `https://<origine de l'app>/api` (D-02, D-37 : `torii.vercel.app` en prod). JSON UTF-8 en `camelCase`. Dates `YYYY-MM-DD`, horodatages en **millisecondes epoch**.
+- **Authentification** : cookie `__Host-sid` ; `401 AUTH_REQUIRED` si absent ou invalide. Le guard met à jour `last_active_at` au plus une fois par 24 h.
+- **CSRF** : `SameSite=Lax` + en-tête `x-requested-with: torii` exigé sur toute requête qui modifie l'état + vérification d'`Origin` = `APP_ORIGIN`.
+- **IP du visiteur** : lue dans `x-client-ip`, posé par le proxy, et seulement si `x-proxy-secret` est valide (D-26).
+- **Format d'erreur** (aucun texte en langue naturelle, NFR-I18N-04) :
+  ```json
+  { "error": { "code": "SCORE_OUT_OF_RANGE", "details": { "field": "score" } } }
+  ```
+- **Validation** : schémas Zod de `packages/shared`, branchés sur la validation Standard Schema de NestJS 12 → `400 VALIDATION_FAILED` avec les chemins fautifs dans `details`.
+- **En-têtes de sécurité** (front et API) : CSP stricte (images depuis les CDN listés en 7.6), `X-Content-Type-Options`, `Referrer-Policy: strict-origin-when-cross-origin`, `Permissions-Policy` restrictive.
+
+### 4.2 Codes d'erreur (`packages/shared/src/errors.ts`)
+| Code | HTTP | Usage |
+|---|---|---|
+| `AUTH_REQUIRED` | 401 | pas de session valide |
+| `ORIGIN_REJECTED` | 403 | secret de proxy absent, `Origin` ou en-tête CSRF invalide |
+| `FORBIDDEN` | 403 | ressource d'un autre utilisateur |
+| `VALIDATION_FAILED` | 400 | entrée non conforme au schéma |
+| `CONFIRMATION_REQUIRED` | 400 | suppression de compte sans confirmation |
+| `NOT_FOUND` | 404 | route ou ressource absente |
+| `WORK_NOT_FOUND` | 404 / par opération | œuvre inconnue ou exclue |
+| `SCORE_OUT_OF_RANGE` | par opération | note ∉ 1–10 ou non entière |
+| `PROGRESS_INVALID` | par opération | négative ou > total connu |
+| `STATUS_INVALID` | par opération | statut inconnu |
+| `DATES_INCONSISTENT` | par opération | fin < début sur l'état fusionné |
+| `COMMENT_TOO_LONG` | par opération | > 2 000 caractères |
+| `PREFERENCE_INVALID` | par opération | pays, langue, thème ou densité inconnus |
+| `BATCH_TOO_LARGE` | 413 | trop d'opérations ou corps trop gros |
+| `RATE_LIMITED` | 429 | limitation de débit (`Retry-After`) |
+| `SYNC_RESYNC_REQUIRED` | 410 | curseur antérieur à la purge des tombstones |
+| `SOURCE_UNAVAILABLE` | 503 / par opération | source externe en panne et pas de cache servable |
+| `OAUTH_STATE_INVALID` | redirection | `state` ou PKCE invalide (ACC-03 CA2) |
+| `OAUTH_FAILED` | redirection | refus ou erreur chez Discord |
+| `INTERNAL_ERROR` | 500 | exception inattendue (filtre global + Sentry) |
+
+Un code n'est **jamais réutilisé** avec un autre sens (NFR-MAINT-05). Traductions : `apps/web/messages/{fr,en}.json`, clés `errors.<CODE>`.
+
+### 4.3 Endpoints
+
+**Authentification et compte** (module `accounts`, couches simples)
+| Méthode | Route | Auth | Entrée | Sortie |
+|---|---|---|---|---|
+| GET | `/auth/discord` | — | `?returnTo=/path` | 302 vers Discord (`scope=identify`, `state`, PKCE S256) ; cookie `__Host-oauth` signé, 10 min |
+| GET | `/auth/discord/callback` | — | `code`, `state` | crée/retrouve l'utilisateur, crée la session, pose `__Host-sid`, 302 vers `/auth/done?returnTo=…` ; erreur → 302 vers `/auth/error?code=…` |
+| POST | `/auth/logout` | oui | — | 204 ; session révoquée, cookie effacé |
+| GET | `/me` | oui | — | `{ id, displayName, createdAt }` |
+| DELETE | `/me` | oui | `{ confirmation: "DELETE" }` | 204 ; toutes les données supprimées (ACC-06) |
+| GET | `/me/export` | oui | — | export JSON complet (format ADR-021), construit depuis la base (IO-05 CA2) |
+
+**Synchronisation** (module `sync`, hexagonal) — protocole en section 5
+| Méthode | Route | Auth | Entrée | Sortie |
+|---|---|---|---|---|
+| POST | `/sync/push` | oui | `PushRequest` | `PushResponse` |
+| GET | `/sync/pull` | oui | `?cursor=<n>&limit=<1..1000>` (défaut 500) | `PullResponse` ou `410 SYNC_RESYNC_REQUIRED` |
+
+**Catalogue** (module `catalog` : requêtes CQRS en SQL direct, sans ports ; module `sources` : adaptateurs MangaDex, Jikan, TMDB)
+| Méthode | Route | Sortie |
+|---|---|---|
+| GET | `/catalog/search` `?q&type=anime|manga|all&format&status&year&season&genres&exclude&demographic&studio&sort&page` | `{ results: WorkSummary[], page, hasMore }` — anime : Postgres ; manga : MangaDex (proxy + cache) |
+| GET | `/anime/:id` | `AnimeDetails` (socle + nos décisions, sans enrichissement) |
+| GET | `/anime/:id/enrichment?locale&country` | `{ titles, synopsis, bannerUrl, typedRelations, characters, staff, availability, attributions }` — chaque bloc peut être `null` (CAT-07, DISPO-01 CA3) |
+| GET | `/anime/seasons/:year/:season` | `WorkSummary[]` (DISC-03) |
+| GET | `/anime/rankings?format&year&page` | DISC-04 |
+| GET | `/manga/:mangadexId` | `MangaDetails` (auteurs, liens officiels, note MangaDex) |
+| GET | `/manga/rankings?page` | DISC-05 (tri par note MangaDex, sous réserve de V-07) |
+| GET | `/popular?type=anime|manga` | DISC-06 |
+| GET | `/studios/:slug` | CAT-05 |
+| GET | `/manga/authors/:mangadexAuthorId` | CAT-05 |
+| GET | `/tags?source` | classification des tags (filtres, libellés FR/EN) |
+| POST | `/works/summaries` | `{ ids: string[] ≤ 100 }` → `WorkSummary[]` (alimente `works` dans Dexie) |
+
+- Paramètre `?erotica=1` seulement si la préférence est activée ; sinon le contenu `erotica` est filtré (DISC-07). Le pornographique n'est jamais renvoyé.
+- Réponses publiques : `Cache-Control: public, s-maxage=300, stale-while-revalidate=3600`.
+
+**Import** (module `imports`, hexagonal)
+| Méthode | Route | Auth | Entrée | Sortie |
+|---|---|---|---|---|
+| POST | `/imports/resolve` | facultative | `{ items: [{ rank, mediaType, malId, title }] ≤ 25 }` | `{ results: [{ rank, workId \| null, summary? }] }` — anime : `external_ids` ; manga : correspondance mémorisée, sinon recherche MangaDex par titre + vérification `links.mal` (ADR-017), mémorisée si trouvée |
+
+- Le corps (éléments d'une liste) n'est **ni journalisé, ni envoyé à Sentry** (intercepteur `NoBodyLogging`, NFR-RGPD-08).
+
+**Recommandations** (module `recommendations`, hexagonal)
+| Méthode | Route | Auth | Entrée | Sortie |
+|---|---|---|---|---|
+| POST | `/recommendations` | facultative | invité : `{ list: [{ workId, status, score?, mangadexId?, tags? }] ≤ 5 000, erotica? }` ; compte : `{ erotica? }` | `{ sequels: Recommendation[], forYou: Recommendation[] }`, `Recommendation = { work: WorkSummary, reason: { kind: 'relation'|'content', sourceWorkId?, tags? } }` |
+
+- Invité : pour un **manga**, le navigateur envoie aussi `mangadexId` et `tags` (pris dans son cache `works`), car le serveur ne connaît pas forcément ce manga (pas de snapshot hors des listes de comptes). Les tags reçus servent au profil ; ils ne sont pas stockés.
+- Invité : le corps n'est **ni journalisé, ni mis en cache, ni envoyé à Sentry** (RECO-02, NFR-RGPD-02) : intercepteur `NoBodyLogging` + `beforeSend` Sentry.
+
+**Exploitation**
+| Méthode | Route | Auth | Sortie |
+|---|---|---|---|
+| GET | `/health` | secret de proxy | `{ postgres: 'ok'|'down', redis: 'ok'|'down' }` (200 / 503) |
+| GET | `/internal/cleanup` | `Bearer CRON_SECRET` | purges (8.2), trace dans `job_runs` |
+
+### 4.4 Limitation de débit
+Entrante (`@upstash/ratelimit`, fenêtre glissante), sur les routes sensibles uniquement :
+
+| Route | Clé | Limite |
+|---|---|---|
+| `POST /sync/push` | utilisateur | 60 / min ; lot ≤ 200 opérations ; corps ≤ 256 Ko (le client vise 200 Ko, D-36) |
+| `POST /recommendations` | utilisateur, sinon IP hachée | 10 / min |
+| `POST /imports/resolve` | utilisateur, sinon IP hachée | 30 / min |
+| `GET /auth/*` | IP hachée | 10 / min |
+
+- **Pas de limitation sur `GET /sync/pull`** (D-18) : la route exige une session, et chaque pull limité coûterait plusieurs commandes Redis.
+- `POST /imports/resolve` à 30/min : un import de 1 000 entrées demande 40 appels ; un `429` met simplement l'import en pause jusqu'au `Retry-After` (T-606).
+- IP = `x-client-ip` transmis par le proxy (D-26) ; IP hachée = `HMAC-SHA256(ip, RATE_LIMIT_SALT)` tronqué à 16 octets ; durée de vie = fenêtre (1 min). Sans IP fiable, la route n'est pas limitée par IP (et l'événement est journalisé).
+- Redis indisponible → pas de limitation (mode dégradé, NFR-RES-01) + erreur Sentry.
+
+Sortante (jeton partagé par source, ADR-017) : MangaDex 4 req/s · Jikan 2 req/s et 50/min (V-08) · TMDB 20 req/s. Jeton indisponible après 2 s → cache servable si possible, sinon `SOURCE_UNAVAILABLE`.
+
+### 4.5 Cache des sources
+- Clé : `{REDIS_PREFIX}:cache:{source}:{resource}:{id}[:{params}]` ; valeur `{ data, fetchedAt }` ; TTL Redis = durée « encore servable » (ADR-015).
+- Frais → servi ; périmé mais servable → servi **et** rafraîchi si la source répond ; absent → appel à la source.
+- Anti-ruée : verrou `{prefix}:lock:{key}` (`SET NX`, 10 s).
+- Préfixes : `dev`, `ci`, `staging`, `prod`.

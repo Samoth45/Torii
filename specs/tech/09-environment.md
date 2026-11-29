@@ -1,0 +1,48 @@
+> Copie de « specs-techniques, section 9 » (projet Claude, 29/11/2026). Depuis T-100, ce fichier du dépôt fait foi (D-32).
+
+## 9. Variables d'environnement
+Validées au démarrage par un schéma Zod (`common/config`) : l'app refuse de démarrer si une variable manque.
+
+### 9.1 apps/web
+| Variable | Dev | CI | Aperçu de PR | Recette | Prod |
+|---|---|---|---|---|---|
+| `APP_ENV` | `dev` | `ci` | `preview` | `staging` | `prod` |
+| `API_ORIGIN` (destination du proxy) | `http://localhost:4000` | `http://localhost:4000` | domaine fixe de l'API de recette | domaine fixe de l'API de recette | URL `vercel.app` de l'API de prod |
+| `PROXY_SECRET` | valeur locale | valeur de test | secret recette | secret recette | secret prod |
+| `AUTH_ENABLED` | `true` | `true` | **`false`** | `true` | `true` |
+| `VERCEL_PROTECTION_BYPASS` | — | — | jeton d'automatisation du projet api de recette | jeton d'automatisation du projet api de recette | — |
+| `NEXT_PUBLIC_SENTRY_DSN` | vide | vide | vide | DSN (`staging`) | DSN (`prod`) |
+| `SENTRY_AUTH_TOKEN` (build) | — | — | — | secret | secret |
+
+### 9.2 apps/api
+| Variable | Dev | CI | Recette | Prod |
+|---|---|---|---|---|
+| `APP_ENV` | `dev` | `ci` | `staging` | `prod` |
+| `APP_ORIGIN` | `http://localhost:3000` | `http://localhost:3000` | `https://torii-staging.vercel.app` (D-37) | `https://torii.vercel.app` (D-37) |
+| `DATABASE_URL` (`app_api`, pooler transaction) | Postgres Docker | Testcontainers | Supabase recette | Supabase prod |
+| `JOBS_DATABASE_URL` (`app_jobs`) | idem | idem | idem | idem |
+| `UPSTASH_REDIS_REST_URL` / `_TOKEN` | serverless-redis-http | Testcontainers (serverless-redis-http) | Upstash (base unique) | Upstash (base unique) |
+| `REDIS_PREFIX` | `dev` | `ci` | `staging` | `prod` |
+| `DISCORD_CLIENT_ID` / `_SECRET` | appli Discord de test | factice (OAuth simulé) | appli Discord de test | appli Discord de prod |
+| `DISCORD_REDIRECT_URI` | `http://localhost:3000/api/auth/discord/callback` | — | `https://torii-staging.vercel.app/api/auth/discord/callback` | `https://torii.vercel.app/api/auth/discord/callback` |
+| `COOKIE_SECRET` | aléatoire | aléatoire | secret | secret |
+| `PROXY_SECRET` | = web | = web | = web | = web |
+| `CRON_SECRET` | aléatoire | aléatoire | secret | secret |
+| `RATE_LIMIT_SALT` | aléatoire | aléatoire | secret | secret |
+| `TMDB_API_TOKEN` | jeton perso | — | jeton | jeton |
+| `MANGADEX_USER_AGENT` | `Torii-dev/0.1 (contact)` | — | `…-staging` | `…/1.0 (contact)` |
+| `SOURCES_MODE` | `live` ou `fixtures` | **`fixtures`** (obligatoire) | `live` | `live` |
+| `SOURCE_JIKAN` | `enabled` | `enabled` | `enabled` | `enabled` |
+| `SENTRY_DSN` | vide | vide | DSN | DSN |
+
+### 9.3 apps/jobs et GitHub Actions (secrets)
+| Secret | Usage |
+|---|---|
+| `IMPORT_DATABASE_URL_PROD` / `_STAGING` | `app_import`, pooler session |
+| `MIGRATION_DATABASE_URL_PROD` / `_STAGING` | rôle propriétaire, migrations |
+| `DATASET_RELEASE_URL` | release `latest` de cedya77 |
+| `HEALTH_URL_PROD` / `_STAGING`, `PROXY_SECRET_PROD` / `_STAGING` | contrôle quotidien (et maintien en activité de la recette) |
+| `VERCEL_TOKEN`, `VERCEL_ORG_ID`, `VERCEL_PROJECT_ID_WEB`, `VERCEL_PROJECT_ID_API` | déploiements |
+| *(lancement public)* `BACKUP_DATABASE_URL`, `AGE_RECIPIENT`, `BACKUPS_REPO_TOKEN` | sauvegardes |
+
+`.env.example` par app, sans secret ; détection de secrets activée (ADR-025).
