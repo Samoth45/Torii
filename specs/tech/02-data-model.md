@@ -245,18 +245,18 @@ create table app.anime_tmdb_links (
   tmdb_id         int  not null,
   tmdb_season     int,                 -- numéro de saison TMDB ; null = série entière, ou film
   tmdb_season_id  int,                 -- identifiant de saison TMDB (Wikidata P12558), converti en numéro au premier usage
-  episode_offset  int,                 -- décalage d'épisodes dans la saison (Fribb seulement)
+  episode_offset  int,                 -- décalage d'épisodes dans la saison (Anime-Lists seulement)
   origin          text not null check (origin in ('manual','wikidata','mapping','search')),
   verified        boolean not null,    -- false pour une correspondance trouvée par recherche, tant qu'elle n'est pas confirmée
-  mapping_ref     text,                -- 'wikidata:Q…' ; 'fribb:<sha du fichier>' ; null pour search et manual
+  mapping_ref     text,                -- 'wikidata:Q…' ; 'anime-lists:<sha du fichier>' ; null pour search et manual
   checked_at      timestamptz not null,
   check (tmdb_kind = 'tv' or (tmdb_season is null and tmdb_season_id is null and episode_offset is null))
 );
 create index on app.anime_tmdb_links (tmdb_kind, tmdb_id);
 ```
 - **Priorité** : `manual` > `wikidata` > `mapping` > `search`. Une ligne n'est remplacée que par une origine de rang supérieur, ou par la même origine quand la valeur change. Le job supprime une ligne `wikidata` ou `mapping` dont la source ne donne plus rien. Il ne le fait que si cette source a été lue avec succès (6.5, étape 6).
-- **`mapping` = Fribb/anime-lists, sans licence** (V-03 § 14). Ces lignes ne sont **jamais republiées** : ni dans `modifications.jsonl`, ni dans un export, ni dans le dépôt. Elles disparaissent en une requête (`delete … where origin = 'mapping'`) si leur retrait est demandé ou si `TMDB_MAPPING_FRIBB = disabled`.
-- **Wikidata** est sous CC0 et ne donne pas de décalage. Le décalage de Fribb n'est repris que si Fribb désigne la même série et la même saison.
+- **`mapping` = Anime-Lists/anime-lists, lu directement, sans licence** (V-03 § 14, § 15). Ces lignes ne sont **jamais republiées** : ni dans `modifications.jsonl`, ni dans un export, ni dans le dépôt. Elles disparaissent en une requête (`delete … where origin = 'mapping'`) si leur retrait est demandé ou si `TMDB_MAPPING_ANIME_LISTS = disabled`.
+- **Wikidata** est sous CC0 et ne donne pas de décalage. Le décalage d'Anime-Lists n'est repris que si Anime-Lists désigne la même série et la même saison.
 - **`search`** : `checked_at` de plus de 6 mois → revalidation à la prochaine consultation (conditions TMDB, ADR-015 amendé).
 - Les lignes `works` d'un manga ne sont **jamais supprimées** par les purges (seuls les `manga_snapshots` non référencés le sont), pour que les correspondances MAL → MangaDex restent mémorisées (ADR-017).
 

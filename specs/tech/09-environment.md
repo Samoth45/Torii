@@ -42,7 +42,7 @@ Validées au démarrage par un schéma Zod (`common/config`) : l'app refuse de d
 | `IMPORT_DATABASE_URL_PROD` / `_STAGING` | `app_import`, pooler session |
 | `MIGRATION_DATABASE_URL_PROD` / `_STAGING` | rôle propriétaire, migrations |
 | `DATASET_RELEASE_URL` | release `latest` de cedya77 |
-| `TMDB_MAPPING_FRIBB` (variable, pas un secret) | `enabled` ou `disabled` : Fribb/anime-lists dans les correspondances anime → TMDB. `disabled` supprime les lignes `mapping` au passage suivant (D-41, V-03 § 14.4) |
+| `TMDB_MAPPING_ANIME_LISTS` (variable, pas un secret) | `enabled` ou `disabled` : Anime-Lists/anime-lists dans les correspondances anime → TMDB. `disabled` supprime les lignes `mapping` au passage suivant (D-41, V-03 § 14.4) |
 | `HEALTH_URL_PROD` / `_STAGING`, `PROXY_SECRET_PROD` / `_STAGING` | contrôle quotidien (et maintien en activité de la recette) |
 | `VERCEL_TOKEN`, `VERCEL_ORG_ID`, `VERCEL_PROJECT_ID_WEB`, `VERCEL_PROJECT_ID_API` | déploiements |
 | *(lancement public)* `BACKUP_DATABASE_URL`, `AGE_RECIPIENT`, `BACKUPS_REPO_TOKEN` | sauvegardes |

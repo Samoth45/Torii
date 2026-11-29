@@ -22,7 +22,7 @@
 | Rejet des réponses MangaDex `pornographic` par l'adaptateur (D-40) | ADR-018 | précisé |
 | API publique Jikan arrêtée le 01/10/2026 : contrat Jikan v4, instance à choisir (V-08) | ADR-014, ADR-015 | en attente de V-08 |
 | Chargement direct des couvertures MangaDex contredit par leur documentation (« you MUST proxy ») | ADR-018 | en attente de V-07 |
-| Correspondance anime → TMDB : table dédiée ; Wikidata, puis Fribb sans licence aux conditions de V-03 § 14, puis recherche (D-41) | ADR-017, ADR-016 | amendé |
+| Correspondance anime → TMDB : table dédiée ; Wikidata, puis Anime-Lists, lu directement et sans licence, aux conditions de V-03 § 14 et § 15, puis recherche (D-41) | ADR-017, ADR-016 | amendé |
 | Wikidata au MVP pour la seule correspondance anime → TMDB (D-33 amendé) | ADR-014 | amendé |
 | Cache TMDB : 6 mois au plus (conditions de l'API, V-03) | ADR-015 | amendé |
 | Identifiants de code en anglais (glossaire 0.2) | ADR-028 | nouveau |

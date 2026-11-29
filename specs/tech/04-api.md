@@ -113,7 +113,7 @@ Entrante (`@upstash/ratelimit`, fenêtre glissante), sur les routes sensibles un
 - IP = `x-client-ip` transmis par le proxy (D-26) ; IP hachée = `HMAC-SHA256(ip, RATE_LIMIT_SALT)` tronqué à 16 octets ; durée de vie = fenêtre (1 min). Sans IP fiable, la route n'est pas limitée par IP (et l'événement est journalisé).
 - Redis indisponible → pas de limitation (mode dégradé, NFR-RES-01) + erreur Sentry.
 
-Sortante (jeton partagé par source, ADR-017) : MangaDex 4 req/s (limite documentée : environ 5 req/s par IP, V-02) · Jikan : limites de l'instance retenue par V-08 (l'API publique est arrêtée depuis le 01/10/2026) · TMDB 20 req/s (limite documentée : environ 40 req/s, V-03). Les sources lues par le seul job hebdomadaire (Wikidata : 3 requêtes SPARQL espacées d'au moins 60 s ; Fribb : un téléchargement) ne passent pas par le jeton partagé (6.5, étape 6). Jeton indisponible après 2 s → cache servable si possible, sinon `SOURCE_UNAVAILABLE`.
+Sortante (jeton partagé par source, ADR-017) : MangaDex 4 req/s (limite documentée : environ 5 req/s par IP, V-02) · Jikan : limites de l'instance retenue par V-08 (l'API publique est arrêtée depuis le 01/10/2026) · TMDB 20 req/s (limite documentée : environ 40 req/s, V-03). Les sources lues par le seul job hebdomadaire (Wikidata : 3 requêtes SPARQL espacées d'au moins 60 s ; Anime-Lists : un téléchargement) ne passent pas par le jeton partagé (6.5, étape 6). Jeton indisponible après 2 s → cache servable si possible, sinon `SOURCE_UNAVAILABLE`.
 
 ### 4.5 Cache des sources
 - Clé : `{REDIS_PREFIX}:cache:{source}:{resource}:{id}[:{params}]` ; valeur `{ data, fetchedAt }` ; TTL Redis = durée « encore servable » (ADR-015).

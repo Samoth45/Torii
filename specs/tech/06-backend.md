@@ -130,12 +130,15 @@ apps/api/src/
    - mise à jour de `anime_title_search` pour les œuvres concernées (titre d'abord, puis synonymes, 2.4) ; recalcul de `tag_frequencies` (par `unnest(tags)` sur les œuvres actives) et de `tag_corpus` (source `anime_dataset`).
    Un échec annule la transaction : le catalogue précédent reste intact (SRC-01 CA2).
 5. **Après la transaction** : génération de `modifications.jsonl` (ODbL), publié en artefact de release GitHub ; tables de travail vidées ; `job_runs` clos avec les compteurs (release, nouvelles, modifiées, inchangées, retirées, fusionnées, scores mis à jour, URL non reconnues, domaines d'images inconnus, version de la liste adulte, œuvres reclassées, corrections sans œuvre) et la **taille de la base** (`pg_database_size`). Le contrôle quotidien alerte au-delà de **400 Mo** (D-38).
-6. **Correspondances anime → TMDB** (D-41, V-03) : étape exécutée à **chaque passage hebdomadaire**, même quand l'étape 2 s'arrête sans écrire, car Wikidata et Fribb évoluent indépendamment du socle. Elle a sa propre transaction : un échec ne touche ni le socle ni les correspondances existantes.
+6. **Correspondances anime → TMDB** (D-41, V-03) : étape exécutée à **chaque passage hebdomadaire**, même quand l'étape 2 s'arrête sans écrire, car Wikidata et Anime-Lists évoluent indépendamment du socle. Elle a sa propre transaction : un échec ne touche ni le socle ni les correspondances existantes.
    - **Wikidata** : 3 requêtes SPARQL, une par clé (MAL `P4086`, AniList `P8729`, AniDB `P5646`), qui relèvent les identifiants TMDB série `P4983`, film `P4947` et saison `P12558`. Pour un élément « saison » sans série directe, la série vient de l'élément parent (`P179`). Les requêtes sont espacées d'au moins 60 s, avec un `User-Agent` explicite : le 29/11/2026, le point SPARQL limitait à 1 requête par minute (V-03 § 13.2). Les lignes sont rattachées aux œuvres par les identifiants `dataset` de `external_ids`.
-   - **Fribb** (si `TMDB_MAPPING_FRIBB = enabled`) : un téléchargement de `anime-list-full.json` en flux, jamais écrit dans le dépôt ni publié (V-03 § 14.4). Son SHA-256 est noté dans `mapping_ref`.
-     - Quand une entrée donne plusieurs films, on prend le premier et on compte le cas.
+   - **Anime-Lists** (si `TMDB_MAPPING_ANIME_LISTS = enabled`) : un téléchargement de `anime-list-master.xml` (branche `master` de `Anime-Lists/anime-lists`, environ 3,5 Mo), jamais écrit dans le dépôt ni publié (V-03 § 14.4). Son SHA-256 est noté dans `mapping_ref`. Règles de lecture (V-03 § 15.3) :
+     - on lit seulement `anidbid`, `tmdbtv`, `tmdbseason`, `tmdboffset` et `tmdbid`, et on rattache par `external_ids` (`anidb`) ;
+     - `tmdbtv` donne `tv`, avec la saison et le décalage (0 s'il est vide). Sinon, `tmdbid` donne `movie` ; s'il y a plusieurs films, on prend le premier et on compte le cas ;
+     - `tmdbseason = a` (numérotation absolue) : série seule, sans saison ;
+     - aucun appel à l'API TMDB ;
      - Une œuvre `Movie`, ou `Special` d'un seul épisode, rattachée à `tv:… S0` n'est pas écrite. T-308 cherche alors la fiche `movie` à la demande (V-03 § 6.2).
    - **Écriture** selon la priorité de 2.4 (`manual` > `wikidata` > `mapping` > `search`), sans réécrire les lignes inchangées.
      - Une ligne `wikidata` ou `mapping` absente de sa source est supprimée, mais **seulement si cette source a été lue en entier**. Une source en échec laisse ses lignes en place, et l'échec est compté.
-     - `TMDB_MAPPING_FRIBB = disabled` supprime toutes les lignes `mapping`.
+     - `TMDB_MAPPING_ANIME_LISTS = disabled` supprime toutes les lignes `mapping`.
    - **Compteurs dans `job_runs`** : lignes par origine, ajoutées, modifiées, supprimées, films multiples, films en S0 écartés, sources en échec.
