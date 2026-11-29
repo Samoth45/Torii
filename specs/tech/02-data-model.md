@@ -15,7 +15,7 @@
 | `postgres` (propriétaire) | migrations (CI) | tout ; jamais utilisé par l'app |
 | `app_api` | API (requêtes utilisateur) | `SELECT` catalogue ; CRUD tables utilisateur **sous RLS** ; `INSERT/UPDATE` `works` **sous RLS limitée aux manga** (`origin = 'mangadex'`, 2.4), `manga_snapshots`, `external_ids` ; `INSERT` `server_errors` ; `EXECUTE` `app.auth_*` |
 | `app_jobs` | API, `/api/internal/cleanup` | suppressions et mises à jour sur les tables utilisateur via des politiques `TO app_jobs` ; `SELECT/DELETE` `manga_snapshots` et `server_errors` ; `INSERT/UPDATE/DELETE` `job_runs` |
-| `app_import` | `apps/jobs` via GitHub Actions (import du socle, contrôle) | écriture tables du socle et tables de travail `anime_dataset_load_*`, `works`, `external_ids`, `anime_title_search`, `tag_frequencies`, `tag_corpus`, `job_runs` ; **aucun accès** aux tables utilisateur |
+| `app_import` | `apps/jobs` via GitHub Actions (import du socle, contrôle) | écriture tables du socle et tables de travail `anime_dataset_load_*`, `works`, `external_ids`, `anime_title_search`, `tag_classifications`, `adult_overrides`, `tag_frequencies`, `tag_corpus`, `job_runs` ; lecture `catalog_corrections` ; **aucun accès** aux tables utilisateur |
 | `app_backup` *(lancement public)* | `pg_dump` depuis le dépôt privé `backups` | lecture seule du schéma `app` |
 
 Aucun rôle n'a `BYPASSRLS`. `REVOKE ALL ON SCHEMA public, app FROM anon, authenticated`.
@@ -55,7 +55,7 @@ create table app.works (
   merged_into           uuid references app.works(id),
   content_rating        text not null default 'safe'
                         check (content_rating in ('safe','suggestive','erotica')),
-  content_rating_source text check (content_rating_source in ('tag','jikan','mangadex','manual')),
+  content_rating_source text check (content_rating_source in ('tag','mal','mangadex','manual')),   -- 'mal' : correction de la liste tirée de MAL (D-39)
   created_at            timestamptz not null default now(),
   updated_at            timestamptz not null default now(),
   check ((state = 'merged') = (merged_into is not null))
@@ -70,7 +70,8 @@ create policy update_manga on app.works for update to app_api using (origin = 'm
 create policy import_all on app.works to app_import using (true) with check (true);
 create policy jobs_read  on app.works for select to app_jobs using (true);
 ```
-- Le **pornographique n'est jamais une valeur** : une œuvre pornographique du socle reçoit `state = 'excluded'` (SRC-05) ; un manga pornographique n'est jamais demandé à MangaDex.
+- Le **pornographique n'est jamais une valeur** : une œuvre pornographique du socle reçoit `state = 'excluded'` (SRC-05) ; un manga pornographique n'est jamais demandé à MangaDex, et une réponse MangaDex `pornographic` (possible sur `GET /manga/{id}`, qui ne filtre pas) est rejetée par l'adaptateur (D-40, SRC-05 CA3).
+- **`suggestive` n'est jamais attribué aux anime** au MVP : aucune règle du socle ne le donne et aucune exigence ne s'en sert (V-02, E-18). Il reste le vocabulaire MangaDex.
 
 **Socle anime (copie non modifiée, ADR-016)** — écrit uniquement par `app_import`. Les champs viennent d'une ligne de la release cedya77 (schéma réel relevé par V-01, `docs/verifications/V-01.md` § 3). Les listes du socle sont des **colonnes `text[]`** et non des tables filles : c'est 145 Mo de moins (D-38).
 ```sql
@@ -185,6 +186,22 @@ create table app.tag_corpus (          -- taille du corpus N par source (D-35), 
 ```
 - Au MVP, seules les lignes `anime_dataset` de `tag_frequencies` et `tag_corpus` sont alimentées ; les tags manga n'ont pas d'IDF (D-35).
 
+**Classement adulte du socle (D-39, V-02)** :
+```sql
+create table app.adult_overrides (     -- corrections par œuvre de la liste versionnée (work_overrides)
+  source         text not null,        -- 'mal' au MVP ; même vocabulaire que external_ids.source
+  value          text not null,        -- identifiant dans la source
+  classification text check (classification in ('erotica','pornographic')),  -- null = non marqué
+  rule           text not null,        -- règle de V-02 qui l'a produite : R3, R4, R5 ou M
+  note           text not null,
+  primary key (source, value)
+);
+```
+- La **liste versionnée** `apps/jobs/data/adult-tags.json` (issue de V-02) est la seule source des classements adultes : à chaque import, elle remplace les colonnes `adult` de `tag_classifications` (source `anime_dataset`) et le contenu de `adult_overrides`. Sa version est notée dans `job_runs`.
+- Au MVP, seuls deux tags sont classés : `hentai` → `pornographic`, `erotica` → `erotica`. Les autres tags « adultes » du socle (`pornography`, `adult audience only`, `borderline porn`…) sont écartés : trop bruités au regard du classement MAL (V-02 § 4).
+- **Aucune ligne `mangadex`** n'a de classement adulte : MangaDex n'a pas de tag érotique ou pornographique, son classement vient de `contentRating` (V-02 § 5).
+- Une correction s'applique par `external_ids` (`source`, `value`) ; une valeur qui ne correspond à aucune œuvre est comptée dans `job_runs` (`unmatched_overrides`).
+
 **Manga minimal durable (SRC-03, ADR-015)** :
 ```sql
 create table app.manga_snapshots (
@@ -233,6 +250,7 @@ create table app.catalog_corrections (
 );
 ```
 Le fichier publié sous ODbL (`modifications.jsonl`) est généré à chaque import à partir de `works.state`, `works.content_rating`, `works.merged_into` et `catalog_corrections`.
+- Correction manuelle du classement adulte : `field = 'adult'`, `value = {"classification": "erotica" | "pornographic" | null}` (null = non marqué). Elle l'emporte sur `adult_overrides` et sur les tags (D-39).
 
 ### 2.5 Comptes et sessions
 ```sql
@@ -354,7 +372,8 @@ create table app.job_runs (
   finished_at timestamptz,
   status      text not null default 'running' check (status in ('running','succeeded','failed')),
   counters    jsonb not null default '{}',   -- ex. import : release, added, changed, retired, merged, unchanged,
-                                             -- scores_updated, unmatched_urls, unknown_image_hosts, db_size_bytes, skipped (6.5)
+                                             -- scores_updated, unmatched_urls, unknown_image_hosts, db_size_bytes, skipped,
+                                             -- adult_list_version, reclassified, unmatched_overrides (6.5)
   error       text
 );
 create index on app.job_runs (job, started_at desc);

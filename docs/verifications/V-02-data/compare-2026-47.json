@@ -1,0 +1,2468 @@
+{
+ "mal_source": "https://api.tenrai.org/v1/anime (2026-11-29)",
+ "mal_list_counts": {
+  "genres-12.jsonl": 1654,
+  "genres-49.jsonl": 93,
+  "genres-9.jsonl": 831,
+  "rating-g.jsonl": 9424,
+  "rating-pg.jsonl": 4534,
+  "rating-pg13.jsonl": 11725,
+  "rating-r.jsonl": 1261,
+  "rating-r17.jsonl": 1694,
+  "rating-rx.jsonl": 1645
+ },
+ "release_schema": "https://raw.githubusercontent.com/cedya77/anime-offline-database/refs/tags/2026-47/schemas/anime-offline-database.jsonl.schema.json",
+ "lastUpdate": "2026-11-22",
+ "entries": 38519,
+ "with_mal_id": 31030,
+ "found_in_mal": 30262,
+ "mal_verdicts": {
+  "safe": 26955,
+  "pornographic": 1655,
+  "unknown": 8257,
+  "suggestive": 1559,
+  "erotica": 93
+ },
+ "per_tag": [
+  {
+   "tag": "hentai",
+   "works": 1718,
+   "mal": {
+    "pornographic": 1655,
+    "erotica": 22,
+    "unknown": 21,
+    "suggestive": 18,
+    "safe": 2
+   }
+  },
+  {
+   "tag": "18 restricted",
+   "works": 22,
+   "mal": {
+    "pornographic": 14,
+    "suggestive": 5,
+    "erotica": 3
+   }
+  },
+  {
+   "tag": "plot with porn",
+   "works": 16,
+   "mal": {
+    "pornographic": 9,
+    "suggestive": 5,
+    "erotica": 2
+   }
+  },
+  {
+   "tag": "pornography",
+   "works": 334,
+   "mal": {
+    "suggestive": 152,
+    "pornographic": 13,
+    "safe": 142,
+    "erotica": 20,
+    "unknown": 7
+   }
+  },
+  {
+   "tag": "adult audience only",
+   "works": 1844,
+   "mal": {
+    "pornographic": 1633,
+    "suggestive": 96,
+    "erotica": 40,
+    "safe": 49,
+    "unknown": 26
+   }
+  },
+  {
+   "tag": "erotica",
+   "works": 1032,
+   "mal": {
+    "suggestive": 33,
+    "pornographic": 878,
+    "erotica": 92,
+    "safe": 12,
+    "unknown": 17
+   }
+  },
+  {
+   "tag": "borderline porn",
+   "works": 181,
+   "mal": {
+    "suggestive": 144,
+    "erotica": 24,
+    "safe": 7,
+    "pornographic": 1,
+    "unknown": 5
+   }
+  },
+  {
+   "tag": "erotic game",
+   "works": 152,
+   "mal": {
+    "suggestive": 53,
+    "safe": 88,
+    "pornographic": 8,
+    "unknown": 1,
+    "erotica": 2
+   }
+  },
+  {
+   "tag": "eroge",
+   "works": 15,
+   "mal": {
+    "pornographic": 13,
+    "suggestive": 2
+   }
+  },
+  {
+   "tag": "eroticism",
+   "works": 104,
+   "mal": {
+    "safe": 14,
+    "pornographic": 10,
+    "suggestive": 43,
+    "erotica": 31,
+    "unknown": 6
+   }
+  },
+  {
+   "tag": "animefesta",
+   "works": 38,
+   "mal": {
+    "pornographic": 35,
+    "erotica": 2,
+    "suggestive": 1
+   }
+  },
+  {
+   "tag": "comicfesta anime zone",
+   "works": 6,
+   "mal": {
+    "pornographic": 3,
+    "erotica": 3
+   }
+  },
+  {
+   "tag": "tl",
+   "works": 12,
+   "mal": {
+    "pornographic": 11,
+    "suggestive": 1
+   }
+  },
+  {
+   "tag": "futanari",
+   "works": 41,
+   "mal": {
+    "pornographic": 39,
+    "safe": 1,
+    "erotica": 1
+   }
+  },
+  {
+   "tag": "ecchi",
+   "works": 1902,
+   "mal": {
+    "pornographic": 49,
+    "safe": 747,
+    "suggestive": 972,
+    "unknown": 97,
+    "erotica": 37
+   }
+  },
+  {
+   "tag": "nudity",
+   "works": 1591,
+   "mal": {
+    "suggestive": 912,
+    "safe": 621,
+    "erotica": 29,
+    "unknown": 27,
+    "pornographic": 2
+   }
+  },
+  {
+   "tag": "sex",
+   "works": 464,
+   "mal": {
+    "safe": 170,
+    "suggestive": 228,
+    "pornographic": 18,
+    "erotica": 36,
+    "unknown": 12
+   }
+  },
+  {
+   "tag": "fanservice",
+   "works": 393,
+   "mal": {
+    "safe": 136,
+    "suggestive": 243,
+    "pornographic": 10,
+    "erotica": 4
+   }
+  },
+  {
+   "tag": "sexual fantasies",
+   "works": 178,
+   "mal": {
+    "pornographic": 4,
+    "suggestive": 98,
+    "safe": 68,
+    "erotica": 8
+   }
+  },
+  {
+   "tag": "sexual humour",
+   "works": 295,
+   "mal": {
+    "suggestive": 77,
+    "safe": 208,
+    "erotica": 6,
+    "unknown": 3,
+    "pornographic": 1
+   }
+  }
+ ],
+ "rules": {
+  "A: hentai | erotica": {
+   "excluded": 1718,
+   "erotica": 123,
+   "confusion": {
+    "erotica/erotica": 71,
+    "erotica/other": 36,
+    "other/other": 28458,
+    "pornographic/erotica": 22,
+    "pornographic/other": 20,
+    "pornographic/pornographic": 1655
+   },
+   "agreement": 30184,
+   "compared": 30262
+  },
+  "B: hentai+18r+pwp | erotica": {
+   "excluded": 1718,
+   "erotica": 123,
+   "confusion": {
+    "erotica/erotica": 71,
+    "erotica/other": 36,
+    "other/other": 28458,
+    "pornographic/erotica": 22,
+    "pornographic/other": 20,
+    "pornographic/pornographic": 1655
+   },
+   "agreement": 30184,
+   "compared": 30262
+  },
+  "C: hentai | erotica+borderline porn": {
+   "excluded": 1718,
+   "erotica": 257,
+   "confusion": {
+    "erotica/erotica": 71,
+    "erotica/other": 165,
+    "other/other": 28329,
+    "pornographic/erotica": 22,
+    "pornographic/other": 20,
+    "pornographic/pornographic": 1655
+   },
+   "agreement": 30055,
+   "compared": 30262
+  },
+  "D: hentai | erotica+adult audience only": {
+   "excluded": 1718,
+   "erotica": 256,
+   "confusion": {
+    "erotica/erotica": 71,
+    "erotica/other": 163,
+    "other/other": 28331,
+    "pornographic/erotica": 22,
+    "pornographic/other": 20,
+    "pornographic/pornographic": 1655
+   },
+   "agreement": 30057,
+   "compared": 30262
+  },
+  "E: hentai+pornography | erotica": {
+   "excluded": 2025,
+   "erotica": 98,
+   "confusion": {
+    "erotica/erotica": 57,
+    "erotica/other": 25,
+    "other/other": 28183,
+    "pornographic/erotica": 36,
+    "pornographic/other": 306,
+    "pornographic/pornographic": 1655
+   },
+   "agreement": 29895,
+   "compared": 30262
+  },
+  "F: hentai | erotica+animefesta": {
+   "excluded": 1718,
+   "erotica": 124,
+   "confusion": {
+    "erotica/erotica": 71,
+    "erotica/other": 37,
+    "other/other": 28457,
+    "pornographic/erotica": 22,
+    "pornographic/other": 20,
+    "pornographic/pornographic": 1655
+   },
+   "agreement": 30183,
+   "compared": 30262
+  }
+ },
+ "disagreements_rule_A": {
+  "erotica/other": [
+   {
+    "title": "1+2=Paradise",
+    "type": "OVA",
+    "year": 1990,
+    "mal_ids": [
+     2730
+    ],
+    "mal": "suggestive",
+    "mal_rating": "R+ - Mild Nudity",
+    "mal_genres": [
+     "Comedy",
+     "Ecchi",
+     "Romance"
+    ],
+    "adult_tags": [
+     "borderline porn",
+     "ecchi",
+     "erotica",
+     "nudity",
+     "pornography",
+     "sexual humour"
+    ]
+   },
+   {
+    "title": "Abe George Kattobi Seishun Ki: Shibuya Honky Tonk",
+    "type": "OVA",
+    "year": 1988,
+    "mal_ids": [
+     17501
+    ],
+    "mal": "suggestive",
+    "mal_rating": "R+ - Mild Nudity",
+    "mal_genres": [
+     "Drama",
+     "Ecchi"
+    ],
+    "adult_tags": [
+     "adult audience only",
+     "ecchi",
+     "erotica",
+     "eroticism"
+    ]
+   },
+   {
+    "title": "Angel's Feather",
+    "type": "OVA",
+    "year": 2006,
+    "mal_ids": [
+     1640
+    ],
+    "mal": "safe",
+    "mal_rating": "PG-13 - Teens 13 or older",
+    "mal_genres": [
+     "Boys Love",
+     "Drama",
+     "Fantasy",
+     "Sci-Fi"
+    ],
+    "adult_tags": [
+     "erotica"
+    ]
+   },
+   {
+    "title": "Asa made Jugyou Chu!",
+    "type": "OVA",
+    "year": 2012,
+    "mal_ids": [
+     12581
+    ],
+    "mal": "suggestive",
+    "mal_rating": "R+ - Mild Nudity",
+    "mal_genres": [
+     "Comedy",
+     "Ecchi",
+     "Romance"
+    ],
+    "adult_tags": [
+     "borderline porn",
+     "ecchi",
+     "erotica",
+     "nudity",
+     "pornography"
+    ]
+   },
+   {
+    "title": "Cream Lemon: New Generation",
+    "type": "OVA",
+    "year": 2006,
+    "mal_ids": [
+     5167
+    ],
+    "mal": "safe",
+    "mal_rating": "R - 17+ (violence & profanity)",
+    "mal_genres": [
+     "Drama",
+     "Romance"
+    ],
+    "adult_tags": [
+     "ecchi",
+     "erotica",
+     "nudity",
+     "sex"
+    ]
+   },
+   {
+    "title": "Devilman: Crybaby",
+    "type": "ONA",
+    "year": 2018,
+    "mal_ids": [
+     35120
+    ],
+    "mal": "suggestive",
+    "mal_rating": "R+ - Mild Nudity",
+    "mal_genres": [
+     "Action",
+     "Avant Garde",
+     "Horror",
+     "Supernatural"
+    ],
+    "adult_tags": [
+     "adult audience only",
+     "borderline porn",
+     "erotica",
+     "eroticism",
+     "nudity",
+     "pornography",
+     "sex",
+     "sexual fantasies"
+    ]
+   },
+   {
+    "title": "Futari Ecchi",
+    "type": "OVA",
+    "year": 2002,
+    "mal_ids": [
+     382
+    ],
+    "mal": "suggestive",
+    "mal_rating": "R+ - Mild Nudity",
+    "mal_genres": [
+     "Comedy",
+     "Ecchi",
+     "Romance"
+    ],
+    "adult_tags": [
+     "borderline porn",
+     "ecchi",
+     "erotica",
+     "eroticism",
+     "nudity",
+     "pornography",
+     "sex",
+     "sexual fantasies",
+     "sexual humour"
+    ]
+   },
+   {
+    "title": "Gekikara Gag Gekijou: Tabasco Shower",
+    "type": "OVA",
+    "year": 1992,
+    "mal_ids": [
+     18527
+    ],
+    "mal": "suggestive",
+    "mal_rating": "R+ - Mild Nudity",
+    "mal_genres": [
+     "Comedy",
+     "Ecchi"
+    ],
+    "adult_tags": [
+     "ecchi",
+     "erotica"
+    ]
+   },
+   {
+    "title": "Ginga Sengoku Gunyuuden Rai",
+    "type": "TV",
+    "year": 1994,
+    "mal_ids": [
+     3907
+    ],
+    "mal": "safe",
+    "mal_rating": "PG-13 - Teens 13 or older",
+    "mal_genres": [
+     "Adventure",
+     "Romance",
+     "Sci-Fi"
+    ],
+    "adult_tags": [
+     "erotica"
+    ]
+   },
+   {
+    "title": "Gravitation: Lyrics of Love",
+    "type": "OVA",
+    "year": 1999,
+    "mal_ids": [
+     507
+    ],
+    "mal": "safe",
+    "mal_rating": "R - 17+ (violence & profanity)",
+    "mal_genres": [
+     "Boys Love",
+     "Comedy"
+    ],
+    "adult_tags": [
+     "erotica"
+    ]
+   },
+   {
+    "title": "Green Green Character DVD",
+    "type": "OVA",
+    "year": 2003,
+    "mal_ids": [
+     1679
+    ],
+    "mal": "suggestive",
+    "mal_rating": "R+ - Mild Nudity",
+    "mal_genres": [
+     "Comedy",
+     "Ecchi",
+     "Romance"
+    ],
+    "adult_tags": [
+     "ecchi",
+     "erotica",
+     "fanservice",
+     "nudity"
+    ]
+   },
+   {
+    "title": "Haguregumo",
+    "type": "MOVIE",
+    "year": 1982,
+    "mal_ids": [
+     8500
+    ],
+    "mal": "suggestive",
+    "mal_rating": "R+ - Mild Nudity",
+    "mal_genres": [
+     "Comedy"
+    ],
+    "adult_tags": [
+     "erotica",
+     "nudity"
+    ]
+   },
+   {
+    "title": "HenSemi",
+    "type": "OVA",
+    "year": 2010,
+    "mal_ids": [
+     8101
+    ],
+    "mal": "suggestive",
+    "mal_rating": "R+ - Mild Nudity",
+    "mal_genres": [
+     "Comedy",
+     "Ecchi"
+    ],
+    "adult_tags": [
+     "borderline porn",
+     "ecchi",
+     "erotica",
+     "nudity",
+     "pornography",
+     "sex"
+    ]
+   },
+   {
+    "title": "Houkago no Shokuinshitsu",
+    "type": "OVA",
+    "year": 1994,
+    "mal_ids": [
+     730
+    ],
+    "mal": "safe",
+    "mal_rating": "PG-13 - Teens 13 or older",
+    "mal_genres": [
+     "Boys Love",
+     "Drama"
+    ],
+    "adult_tags": [
+     "erotica"
+    ]
+   },
+   {
+    "title": "Junjou Romantica",
+    "type": "TV",
+    "year": 2008,
+    "mal_ids": [
+     3092
+    ],
+    "mal": "safe",
+    "mal_rating": "PG-13 - Teens 13 or older",
+    "mal_genres": [
+     "Boys Love",
+     "Comedy",
+     "Drama"
+    ],
+    "adult_tags": [
+     "erotica",
+     "sex"
+    ]
+   },
+   {
+    "title": "Junjou Romantica 2",
+    "type": "TV",
+    "year": 2008,
+    "mal_ids": [
+     4814
+    ],
+    "mal": "safe",
+    "mal_rating": "PG-13 - Teens 13 or older",
+    "mal_genres": [
+     "Boys Love",
+     "Comedy",
+     "Drama"
+    ],
+    "adult_tags": [
+     "erotica"
+    ]
+   },
+   {
+    "title": "Juubee Ninpuuchou",
+    "type": "MOVIE",
+    "year": 1993,
+    "mal_ids": [
+     617
+    ],
+    "mal": "suggestive",
+    "mal_rating": "R+ - Mild Nudity",
+    "mal_genres": [
+     "Action",
+     "Adventure",
+     "Fantasy",
+     "Horror",
+     "Romance"
+    ],
+    "adult_tags": [
+     "borderline porn",
+     "erotica",
+     "nudity",
+     "sex"
+    ]
+   },
+   {
+    "title": "Kanokon",
+    "type": "TV",
+    "year": 2008,
+    "mal_ids": [
+     3503
+    ],
+    "mal": "suggestive",
+    "mal_rating": "R+ - Mild Nudity",
+    "mal_genres": [
+     "Comedy",
+     "Ecchi",
+     "Romance",
+     "Supernatural"
+    ],
+    "adult_tags": [
+     "adult audience only",
+     "borderline porn",
+     "ecchi",
+     "erotica",
+     "fanservice",
+     "nudity",
+     "pornography",
+     "sex"
+    ]
+   },
+   {
+    "title": "Kenzen Robo Daimidaler",
+    "type": "TV",
+    "year": 2014,
+    "mal_ids": [
+     21809
+    ],
+    "mal": "suggestive",
+    "mal_rating": "R+ - Mild Nudity",
+    "mal_genres": [
+     "Comedy",
+     "Ecchi",
+     "Sci-Fi"
+    ],
+    "adult_tags": [
+     "borderline porn",
+     "ecchi",
+     "erotica",
+     "nudity"
+    ]
+   },
+   {
+    "title": "Koe de Oshigoto! The Animation",
+    "type": "OVA",
+    "year": 2010,
+    "mal_ids": [
+     8876
+    ],
+    "mal": "suggestive",
+    "mal_rating": "R+ - Mild Nudity",
+    "mal_genres": [
+     "Comedy",
+     "Ecchi"
+    ],
+    "adult_tags": [
+     "borderline porn",
+     "ecchi",
+     "eroge",
+     "erotica",
+     "fanservice",
+     "nudity",
+     "sex",
+     "sexual fantasies"
+    ]
+   },
+   {
+    "title": "Kuzu no Honkai",
+    "type": "TV",
+    "year": 2017,
+    "mal_ids": [
+     32949
+    ],
+    "mal": "suggestive",
+    "mal_rating": "R+ - Mild Nudity",
+    "mal_genres": [
+     "Drama",
+     "Romance"
+    ],
+    "adult_tags": [
+     "borderline porn",
+     "ecchi",
+     "erotica",
+     "eroticism",
+     "nudity",
+     "pornography",
+     "sex",
+     "sexual fantasies"
+    ]
+   },
+   {
+    "title": "Mandalaya no Ryouta: Kukidani Onsen Enshou Soudou Tan",
+    "type": "OVA",
+    "year": 1989,
+    "mal_ids": [
+     16994
+    ],
+    "mal": "suggestive",
+    "mal_rating": "R+ - Mild Nudity",
+    "mal_genres": [
+     "Comedy",
+     "Ecchi"
+    ],
+    "adult_tags": [
+     "ecchi",
+     "erotica",
+     "nudity",
+     "sex"
+    ]
+   },
+   {
+    "title": "Manyuu Hikenchou",
+    "type": "TV",
+    "year": 2011,
+    "mal_ids": [
+     10465
+    ],
+    "mal": "suggestive",
+    "mal_rating": "R+ - Mild Nudity",
+    "mal_genres": [
+     "Action",
+     "Comedy",
+     "Ecchi"
+    ],
+    "adult_tags": [
+     "borderline porn",
+     "ecchi",
+     "erotica",
+     "nudity",
+     "pornography"
+    ]
+   },
+   {
+    "title": "Monkey Punch no Sekai: Alice",
+    "type": "OVA",
+    "year": 1991,
+    "mal_ids": [
+     3640
+    ],
+    "mal": "suggestive",
+    "mal_rating": "R+ - Mild Nudity",
+    "mal_genres": [
+     "Action",
+     "Comedy",
+     "Ecchi"
+    ],
+    "adult_tags": [
+     "borderline porn",
+     "ecchi",
+     "erotica",
+     "nudity",
+     "sex"
+    ]
+   },
+   {
+    "title": "Osakana wa Ami no Naka",
+    "type": "OVA",
+    "year": 1994,
+    "mal_ids": [
+     752
+    ],
+    "mal": "suggestive",
+    "mal_rating": "R+ - Mild Nudity",
+    "mal_genres": [
+     "Boys Love",
+     "Drama"
+    ],
+    "adult_tags": [
+     "erotica",
+     "nudity",
+     "sex"
+    ]
+   },
+   {
+    "title": "Puttsun Make Love",
+    "type": "OVA",
+    "year": 1987,
+    "mal_ids": [
+     9542
+    ],
+    "mal": "suggestive",
+    "mal_rating": "R+ - Mild Nudity",
+    "mal_genres": [
+     "Comedy",
+     "Ecchi",
+     "Romance"
+    ],
+    "adult_tags": [
+     "adult audience only",
+     "ecchi",
+     "erotica",
+     "eroticism",
+     "nudity",
+     "sex"
+    ]
+   },
+   {
+    "title": "R-15",
+    "type": "TV",
+    "year": 2011,
+    "mal_ids": [
+     10611
+    ],
+    "mal": "suggestive",
+    "mal_rating": "R+ - Mild Nudity",
+    "mal_genres": [
+     "Comedy",
+     "Ecchi",
+     "Romance"
+    ],
+    "adult_tags": [
+     "borderline porn",
+     "ecchi",
+     "erotica",
+     "fanservice",
+     "nudity",
+     "sex",
+     "sexual fantasies",
+     "sexual humour"
+    ]
+   },
+   {
+    "title": "Seikon no Qwaser",
+    "type": "TV",
+    "year": 2010,
+    "mal_ids": [
+     6500
+    ],
+    "mal": "suggestive",
+    "mal_rating": "R+ - Mild Nudity",
+    "mal_genres": [
+     "Action",
+     "Ecchi",
+     "Fantasy"
+    ],
+    "adult_tags": [
+     "borderline porn",
+     "ecchi",
+     "erotica",
+     "fanservice",
+     "nudity",
+     "pornography",
+     "sex"
+    ]
+   },
+   {
+    "title": "Seireitsukai no Blade Dance",
+    "type": "TV",
+    "year": 2014,
+    "mal_ids": [
+     22877
+    ],
+    "mal": "suggestive",
+    "mal_rating": "PG-13 - Teens 13 or older",
+    "mal_genres": [
+     "Action",
+     "Comedy",
+     "Ecchi",
+     "Fantasy",
+     "Romance"
+    ],
+    "adult_tags": [
+     "ecchi",
+     "erotica",
+     "nudity",
+     "sexual humour"
+    ]
+   },
+   {
+    "title": "Sekaiichi Hatsukoi",
+    "type": "TV",
+    "year": 2011,
+    "mal_ids": [
+     9926
+    ],
+    "mal": "safe",
+    "mal_rating": "PG-13 - Teens 13 or older",
+    "mal_genres": [
+     "Boys Love"
+    ],
+    "adult_tags": [
+     "erotica",
+     "sex"
+    ]
+   },
+   {
+    "title": "Sekaiichi Hatsukoi 2",
+    "type": "TV",
+    "year": 2011,
+    "mal_ids": [
+     11123
+    ],
+    "mal": "safe",
+    "mal_rating": "PG-13 - Teens 13 or older",
+    "mal_genres": [
+     "Boys Love"
+    ],
+    "adult_tags": [
+     "erotica"
+    ]
+   },
+   {
+    "title": "To LOVE-Ru OVA",
+    "type": "OVA",
+    "year": 2009,
+    "mal_ids": [
+     5667
+    ],
+    "mal": "suggestive",
+    "mal_rating": "R+ - Mild Nudity",
+    "mal_genres": [
+     "Comedy",
+     "Ecchi",
+     "Romance",
+     "Sci-Fi"
+    ],
+    "adult_tags": [
+     "ecchi",
+     "erotica",
+     "fanservice",
+     "nudity"
+    ]
+   },
+   {
+    "title": "Uchuu Majin Daikengou",
+    "type": "TV",
+    "year": 1978,
+    "mal_ids": [
+     10224
+    ],
+    "mal": "safe",
+    "mal_rating": "PG-13 - Teens 13 or older",
+    "mal_genres": [
+     "Adventure",
+     "Sci-Fi"
+    ],
+    "adult_tags": [
+     "erotica"
+    ]
+   },
+   {
+    "title": "Vassalord.",
+    "type": "OVA",
+    "year": 2013,
+    "mal_ids": [
+     15933
+    ],
+    "mal": "safe",
+    "mal_rating": "R - 17+ (violence & profanity)",
+    "mal_genres": [
+     "Action",
+     "Boys Love",
+     "Fantasy",
+     "Mystery"
+    ],
+    "adult_tags": [
+     "erotica",
+     "nudity"
+    ]
+   },
+   {
+    "title": "Yami no Matsuei",
+    "type": "TV",
+    "year": 2000,
+    "mal_ids": [
+     553
+    ],
+    "mal": "safe",
+    "mal_rating": "R - 17+ (violence & profanity)",
+    "mal_genres": [
+     "Boys Love",
+     "Fantasy",
+     "Horror",
+     "Mystery"
+    ],
+    "adult_tags": [
+     "erotica",
+     "pornography",
+     "sex"
+    ]
+   },
+   {
+    "title": "Yosuga no Sora",
+    "type": "TV",
+    "year": 2010,
+    "mal_ids": [
+     8861
+    ],
+    "mal": "suggestive",
+    "mal_rating": "R+ - Mild Nudity",
+    "mal_genres": [
+     "Drama",
+     "Ecchi",
+     "Romance"
+    ],
+    "adult_tags": [
+     "borderline porn",
+     "ecchi",
+     "erotic game",
+     "erotica",
+     "eroticism",
+     "nudity",
+     "pornography",
+     "sex"
+    ]
+   }
+  ],
+  "pornographic/erotica": [
+   {
+    "title": "Aki-Sora",
+    "type": "OVA",
+    "year": 2009,
+    "mal_ids": [
+     6987
+    ],
+    "mal": "erotica",
+    "mal_rating": "R+ - Mild Nudity",
+    "mal_genres": [
+     "Erotica"
+    ],
+    "adult_tags": [
+     "adult audience only",
+     "borderline porn",
+     "ecchi",
+     "erotica",
+     "hentai",
+     "nudity",
+     "pornography",
+     "sex"
+    ]
+   },
+   {
+    "title": "Aki-Sora: Yume no Naka",
+    "type": "OVA",
+    "year": 2010,
+    "mal_ids": [
+     8577
+    ],
+    "mal": "erotica",
+    "mal_rating": "R+ - Mild Nudity",
+    "mal_genres": [
+     "Erotica"
+    ],
+    "adult_tags": [
+     "adult audience only",
+     "ecchi",
+     "erotica",
+     "hentai",
+     "nudity",
+     "sex"
+    ]
+   },
+   {
+    "title": "Android wa Keiken Ninzuu ni Hairimasu ka??",
+    "type": "ONA",
+    "year": 2026,
+    "mal_ids": [
+     61694
+    ],
+    "mal": "erotica",
+    "mal_rating": "R+ - Mild Nudity",
+    "mal_genres": [
+     "Erotica",
+     "Girls Love",
+     "Sci-Fi"
+    ],
+    "adult_tags": [
+     "adult audience only",
+     "borderline porn",
+     "comicfesta anime zone",
+     "ecchi",
+     "erotica",
+     "hentai",
+     "sex",
+     "sexual humour"
+    ]
+   },
+   {
+    "title": "Android wa Keiken Ninzuu ni Hairimasu ka?? Special",
+    "type": "SPECIAL",
+    "year": 2026,
+    "mal_ids": [
+     63330
+    ],
+    "mal": "erotica",
+    "mal_rating": "R+ - Mild Nudity",
+    "mal_genres": [
+     "Erotica",
+     "Girls Love",
+     "Sci-Fi"
+    ],
+    "adult_tags": [
+     "adult audience only",
+     "ecchi",
+     "erotica",
+     "hentai"
+    ]
+   },
+   {
+    "title": "Body Jack: Tanoshii Yutai Ridatsu",
+    "type": "OVA",
+    "year": 1987,
+    "mal_ids": [
+     4149
+    ],
+    "mal": "erotica",
+    "mal_rating": "R+ - Mild Nudity",
+    "mal_genres": [
+     "Comedy",
+     "Erotica"
+    ],
+    "adult_tags": [
+     "adult audience only",
+     "ecchi",
+     "erotica",
+     "hentai"
+    ]
+   },
+   {
+    "title": "Doutei Kawaiya",
+    "type": "ONA",
+    "year": 2003,
+    "mal_ids": [
+     5101
+    ],
+    "mal": "erotica",
+    "mal_rating": "R+ - Mild Nudity",
+    "mal_genres": [
+     "Erotica"
+    ],
+    "adult_tags": [
+     "adult audience only",
+     "erotica",
+     "hentai",
+     "nudity",
+     "sex"
+    ]
+   },
+   {
+    "title": "Finder Series",
+    "type": "OVA",
+    "year": 2012,
+    "mal_ids": [
+     9761
+    ],
+    "mal": "erotica",
+    "mal_rating": "R - 17+ (violence & profanity)",
+    "mal_genres": [
+     "Action",
+     "Boys Love",
+     "Drama",
+     "Erotica"
+    ],
+    "adult_tags": [
+     "adult audience only",
+     "erotica",
+     "hentai"
+    ]
+   },
+   {
+    "title": "Fujimi 2-choume Koukyougakudan",
+    "type": "OVA",
+    "year": 1997,
+    "mal_ids": [
+     2218
+    ],
+    "mal": "erotica",
+    "mal_rating": "PG-13 - Teens 13 or older",
+    "mal_genres": [
+     "Boys Love",
+     "Drama",
+     "Erotica",
+     "Suspense"
+    ],
+    "adult_tags": [
+     "adult audience only",
+     "erotica",
+     "hentai"
+    ]
+   },
+   {
+    "title": "Happy Day",
+    "type": "OVA",
+    "year": 2002,
+    "mal_ids": [
+     9304
+    ],
+    "mal": "erotica",
+    "mal_rating": "R+ - Mild Nudity",
+    "mal_genres": [
+     "Erotica"
+    ],
+    "adult_tags": [
+     "adult audience only",
+     "erotica",
+     "hentai"
+    ]
+   },
+   {
+    "title": "Hitozuma no Kuchibiru wa Kan Chuuhai no Aji ga Shite",
+    "type": "ONA",
+    "year": 2025,
+    "mal_ids": [
+     61023
+    ],
+    "mal": "erotica",
+    "mal_rating": "R+ - Mild Nudity",
+    "mal_genres": [
+     "Erotica"
+    ],
+    "adult_tags": [
+     "18 restricted",
+     "comicfesta anime zone",
+     "ecchi",
+     "erotica",
+     "eroticism",
+     "hentai",
+     "nudity",
+     "pornography",
+     "sex"
+    ]
+   },
+   {
+    "title": "Hitozuma no Kuchibiru wa Kan Chuuhai no Aji ga Shite: Kooriyama Yui Sonogo...",
+    "type": "SPECIAL",
+    "year": 2025,
+    "mal_ids": [
+     62349
+    ],
+    "mal": "erotica",
+    "mal_rating": "R+ - Mild Nudity",
+    "mal_genres": [
+     "Erotica"
+    ],
+    "adult_tags": [
+     "adult audience only",
+     "ecchi",
+     "erotica",
+     "hentai"
+    ]
+   },
+   {
+    "title": "Ikenai Boy",
+    "type": "OVA",
+    "year": 1990,
+    "mal_ids": [
+     17823
+    ],
+    "mal": "erotica",
+    "mal_rating": "R+ - Mild Nudity",
+    "mal_genres": [
+     "Comedy",
+     "Erotica"
+    ],
+    "adult_tags": [
+     "adult audience only",
+     "ecchi",
+     "erotica",
+     "hentai"
+    ]
+   },
+   {
+    "title": "Kaifuku Jutsushi no Yarinaoshi",
+    "type": "TV",
+    "year": 2021,
+    "mal_ids": [
+     40750
+    ],
+    "mal": "erotica",
+    "mal_rating": "R+ - Mild Nudity",
+    "mal_genres": [
+     "Action",
+     "Erotica",
+     "Fantasy"
+    ],
+    "adult_tags": [
+     "adult audience only",
+     "borderline porn",
+     "ecchi",
+     "erotica",
+     "hentai",
+     "nudity",
+     "pornography",
+     "sex",
+     "sexual humour"
+    ]
+   },
+   {
+    "title": "Karada ni Ii Otoko",
+    "type": "ONA",
+    "year": 2027,
+    "mal_ids": [
+     65325
+    ],
+    "mal": "erotica",
+    "mal_rating": null,
+    "mal_genres": [
+     "Erotica"
+    ],
+    "adult_tags": [
+     "hentai"
+    ]
+   },
+   {
+    "title": "Kuro to Kin no Akanai Kagi.",
+    "type": "OVA",
+    "year": 2013,
+    "mal_ids": [
+     16023
+    ],
+    "mal": "erotica",
+    "mal_rating": "R+ - Mild Nudity",
+    "mal_genres": [
+     "Erotica"
+    ],
+    "adult_tags": [
+     "18 restricted",
+     "ecchi",
+     "erotic game",
+     "erotica",
+     "eroticism",
+     "hentai",
+     "nudity",
+     "plot with porn",
+     "pornography",
+     "sex"
+    ]
+   },
+   {
+    "title": "Nozoki Ana",
+    "type": "OVA",
+    "year": 2013,
+    "mal_ids": [
+     17157
+    ],
+    "mal": "erotica",
+    "mal_rating": "R+ - Mild Nudity",
+    "mal_genres": [
+     "Comedy",
+     "Drama",
+     "Erotica"
+    ],
+    "adult_tags": [
+     "adult audience only",
+     "borderline porn",
+     "ecchi",
+     "erotica",
+     "eroticism",
+     "fanservice",
+     "hentai",
+     "pornography",
+     "sex",
+     "sexual fantasies"
+    ]
+   },
+   {
+    "title": "Nukitashi the Animation Specials",
+    "type": "SPECIAL",
+    "year": 2025,
+    "mal_ids": [
+     63046
+    ],
+    "mal": "erotica",
+    "mal_rating": "R+ - Mild Nudity",
+    "mal_genres": [
+     "Erotica"
+    ],
+    "adult_tags": [
+     "adult audience only",
+     "ecchi",
+     "erotica",
+     "hentai"
+    ]
+   },
+   {
+    "title": "O-parts: Oman",
+    "type": "SPECIAL",
+    "year": 1987,
+    "mal_ids": [
+     9851
+    ],
+    "mal": "erotica",
+    "mal_rating": "R+ - Mild Nudity",
+    "mal_genres": [
+     "Comedy",
+     "Erotica"
+    ],
+    "adult_tags": [
+     "adult audience only",
+     "erotica",
+     "hentai"
+    ]
+   },
+   {
+    "title": "Okane ga Nai",
+    "type": "OVA",
+    "year": 2007,
+    "mal_ids": [
+     2148
+    ],
+    "mal": "erotica",
+    "mal_rating": "R+ - Mild Nudity",
+    "mal_genres": [
+     "Boys Love",
+     "Drama",
+     "Erotica"
+    ],
+    "adult_tags": [
+     "adult audience only",
+     "erotica",
+     "hentai",
+     "sex"
+    ]
+   },
+   {
+    "title": "Pendant",
+    "type": "OVA",
+    "year": 1997,
+    "mal_ids": [
+     4822
+    ],
+    "mal": "erotica",
+    "mal_rating": "R+ - Mild Nudity",
+    "mal_genres": [
+     "Erotica"
+    ],
+    "adult_tags": [
+     "adult audience only",
+     "erotica",
+     "hentai"
+    ]
+   },
+   {
+    "title": "Sei Michaela Gakuen Hyouryuuki",
+    "type": "OVA",
+    "year": 1990,
+    "mal_ids": [
+     2239
+    ],
+    "mal": "erotica",
+    "mal_rating": "R+ - Mild Nudity",
+    "mal_genres": [
+     "Erotica"
+    ],
+    "adult_tags": [
+     "18 restricted",
+     "adult audience only",
+     "erotica",
+     "eroticism",
+     "futanari",
+     "hentai",
+     "plot with porn",
+     "pornography",
+     "sex"
+    ]
+   },
+   {
+    "title": "Yarichin☆Bitch-bu",
+    "type": "OVA",
+    "year": 2018,
+    "mal_ids": [
+     37585
+    ],
+    "mal": "erotica",
+    "mal_rating": "R+ - Mild Nudity",
+    "mal_genres": [
+     "Boys Love",
+     "Comedy",
+     "Erotica"
+    ],
+    "adult_tags": [
+     "adult audience only",
+     "erotica",
+     "hentai",
+     "sex"
+    ]
+   }
+  ],
+  "pornographic/other": [
+   {
+    "title": "Asatte Dance",
+    "type": "OVA",
+    "year": 1991,
+    "mal_ids": [
+     8643
+    ],
+    "mal": "suggestive",
+    "mal_rating": "R+ - Mild Nudity",
+    "mal_genres": [
+     "Drama",
+     "Ecchi",
+     "Romance"
+    ],
+    "adult_tags": [
+     "adult audience only",
+     "borderline porn",
+     "ecchi",
+     "erotica",
+     "hentai",
+     "nudity",
+     "sex"
+    ]
+   },
+   {
+    "title": "Bouken Shite mo Ii Koro",
+    "type": "OVA",
+    "year": 1989,
+    "mal_ids": [
+     5648
+    ],
+    "mal": "suggestive",
+    "mal_rating": "R+ - Mild Nudity",
+    "mal_genres": [
+     "Comedy",
+     "Ecchi",
+     "Romance"
+    ],
+    "adult_tags": [
+     "adult audience only",
+     "ecchi",
+     "hentai"
+    ]
+   },
+   {
+    "title": "Buttobi!! CPU",
+    "type": "OVA",
+    "year": 1997,
+    "mal_ids": [
+     458
+    ],
+    "mal": "suggestive",
+    "mal_rating": "R+ - Mild Nudity",
+    "mal_genres": [
+     "Comedy",
+     "Ecchi",
+     "Sci-Fi"
+    ],
+    "adult_tags": [
+     "adult audience only",
+     "borderline porn",
+     "ecchi",
+     "erotica",
+     "fanservice",
+     "hentai",
+     "nudity",
+     "sex",
+     "sexual humour"
+    ]
+   },
+   {
+    "title": "Canvas: Sepia-iro no Motif",
+    "type": "OVA",
+    "year": 2001,
+    "mal_ids": [
+     695
+    ],
+    "mal": "suggestive",
+    "mal_rating": "R+ - Mild Nudity",
+    "mal_genres": [
+     "Comedy",
+     "Romance"
+    ],
+    "adult_tags": [
+     "18 restricted",
+     "ecchi",
+     "erotic game",
+     "erotica",
+     "eroticism",
+     "hentai",
+     "plot with porn",
+     "pornography",
+     "sex"
+    ]
+   },
+   {
+    "title": "Cleopatra",
+    "type": "MOVIE",
+    "year": 1970,
+    "mal_ids": [
+     2755
+    ],
+    "mal": "suggestive",
+    "mal_rating": "R+ - Mild Nudity",
+    "mal_genres": [
+     "Sci-Fi"
+    ],
+    "adult_tags": [
+     "18 restricted",
+     "erotica",
+     "eroticism",
+     "hentai",
+     "plot with porn",
+     "pornography",
+     "sex"
+    ]
+   },
+   {
+    "title": "Dokushin Apartment Dokudami-sou",
+    "type": "OVA",
+    "year": 1989,
+    "mal_ids": [
+     9499
+    ],
+    "mal": "suggestive",
+    "mal_rating": "R+ - Mild Nudity",
+    "mal_genres": [
+     "Comedy",
+     "Ecchi"
+    ],
+    "adult_tags": [
+     "adult audience only",
+     "borderline porn",
+     "ecchi",
+     "erotica",
+     "hentai",
+     "nudity",
+     "pornography",
+     "sex",
+     "sexual fantasies",
+     "sexual humour"
+    ]
+   },
+   {
+    "title": "Doukyuusei 2 Special: Sotsugyousei",
+    "type": "OVA",
+    "year": 1999,
+    "mal_ids": [
+     5647
+    ],
+    "mal": "suggestive",
+    "mal_rating": "R+ - Mild Nudity",
+    "mal_genres": [
+     "Ecchi"
+    ],
+    "adult_tags": [
+     "adult audience only",
+     "borderline porn",
+     "ecchi",
+     "erotic game",
+     "hentai",
+     "nudity"
+    ]
+   },
+   {
+    "title": "Dream Hunter Rem",
+    "type": "OVA",
+    "year": 1985,
+    "mal_ids": [
+     4003
+    ],
+    "mal": "suggestive",
+    "mal_rating": "R+ - Mild Nudity",
+    "mal_genres": [
+     "Action",
+     "Ecchi"
+    ],
+    "adult_tags": [
+     "18 restricted",
+     "ecchi",
+     "fanservice",
+     "hentai",
+     "plot with porn",
+     "pornography",
+     "sex"
+    ]
+   },
+   {
+    "title": "G-Taste (2010)",
+    "type": "OVA",
+    "year": 2010,
+    "mal_ids": [
+     9600
+    ],
+    "mal": "suggestive",
+    "mal_rating": "R+ - Mild Nudity",
+    "mal_genres": [
+     "Ecchi",
+     "Girls Love"
+    ],
+    "adult_tags": [
+     "adult audience only",
+     "ecchi",
+     "hentai",
+     "nudity",
+     "sex"
+    ]
+   },
+   {
+    "title": "Hen",
+    "type": "OVA",
+    "year": 1997,
+    "mal_ids": [
+     2317
+    ],
+    "mal": "suggestive",
+    "mal_rating": "R+ - Mild Nudity",
+    "mal_genres": [
+     "Comedy",
+     "Ecchi",
+     "Girls Love"
+    ],
+    "adult_tags": [
+     "adult audience only",
+     "borderline porn",
+     "ecchi",
+     "hentai",
+     "nudity",
+     "sex"
+    ]
+   },
+   {
+    "title": "Juliet",
+    "type": "OVA",
+    "year": 1998,
+    "mal_ids": [
+     8993
+    ],
+    "mal": "suggestive",
+    "mal_rating": "R+ - Mild Nudity",
+    "mal_genres": [
+     "Comedy",
+     "Ecchi",
+     "Supernatural"
+    ],
+    "adult_tags": [
+     "adult audience only",
+     "ecchi",
+     "erotica",
+     "hentai",
+     "nudity"
+    ]
+   },
+   {
+    "title": "Kanashimi no Belladonna",
+    "type": "MOVIE",
+    "year": 1973,
+    "mal_ids": [
+     3220
+    ],
+    "mal": "suggestive",
+    "mal_rating": "R+ - Mild Nudity",
+    "mal_genres": [
+     "Avant Garde",
+     "Drama"
+    ],
+    "adult_tags": [
+     "18 restricted",
+     "ecchi",
+     "erotica",
+     "hentai",
+     "plot with porn",
+     "pornography",
+     "sex"
+    ]
+   },
+   {
+    "title": "Kokuhaku",
+    "type": "ONA",
+    "year": 2015,
+    "mal_ids": [
+     31634
+    ],
+    "mal": "safe",
+    "mal_rating": "R - 17+ (violence & profanity)",
+    "mal_genres": [
+     "Horror"
+    ],
+    "adult_tags": [
+     "hentai"
+    ]
+   },
+   {
+    "title": "Kyuukyoku no Sex Adventure Kamasutra",
+    "type": "OVA",
+    "year": 1992,
+    "mal_ids": [
+     3910
+    ],
+    "mal": "suggestive",
+    "mal_rating": "R+ - Mild Nudity",
+    "mal_genres": [
+     "Action",
+     "Comedy",
+     "Ecchi",
+     "Romance",
+     "Supernatural"
+    ],
+    "adult_tags": [
+     "adult audience only",
+     "ecchi",
+     "erotica",
+     "hentai"
+    ]
+   },
+   {
+    "title": "Mignon",
+    "type": "ONA",
+    "year": 2023,
+    "mal_ids": [
+     49430
+    ],
+    "mal": "suggestive",
+    "mal_rating": "R+ - Mild Nudity",
+    "mal_genres": [
+     "Boys Love",
+     "Drama"
+    ],
+    "adult_tags": [
+     "adult audience only",
+     "hentai"
+    ]
+   },
+   {
+    "title": "Scary",
+    "type": "SPECIAL",
+    "year": 2004,
+    "mal_ids": [
+     36765
+    ],
+    "mal": "safe",
+    "mal_rating": "G - All Ages",
+    "mal_genres": [
+     "Sci-Fi"
+    ],
+    "adult_tags": [
+     "hentai"
+    ]
+   },
+   {
+    "title": "Senya Ichiya Monogatari",
+    "type": "MOVIE",
+    "year": 1969,
+    "mal_ids": [
+     3038
+    ],
+    "mal": "suggestive",
+    "mal_rating": "R+ - Mild Nudity",
+    "mal_genres": [
+     "Adventure",
+     "Fantasy"
+    ],
+    "adult_tags": [
+     "18 restricted",
+     "adult audience only",
+     "eroticism",
+     "hentai",
+     "plot with porn",
+     "pornography",
+     "sex"
+    ]
+   },
+   {
+    "title": "Sprite: Between Two Worlds",
+    "type": "OVA",
+    "year": 1997,
+    "mal_ids": [
+     1786
+    ],
+    "mal": "suggestive",
+    "mal_rating": "R+ - Mild Nudity",
+    "mal_genres": [
+     "Comedy",
+     "Ecchi",
+     "Romance"
+    ],
+    "adult_tags": [
+     "adult audience only",
+     "borderline porn",
+     "ecchi",
+     "fanservice",
+     "hentai",
+     "nudity",
+     "pornography",
+     "sex"
+    ]
+   },
+   {
+    "title": "Violence Jack: Harem Bomber-hen",
+    "type": "OVA",
+    "year": 1986,
+    "mal_ids": [
+     1341
+    ],
+    "mal": "suggestive",
+    "mal_rating": "R+ - Mild Nudity",
+    "mal_genres": [
+     "Action",
+     "Drama",
+     "Horror"
+    ],
+    "adult_tags": [
+     "adult audience only",
+     "borderline porn",
+     "hentai",
+     "nudity",
+     "pornography",
+     "sex"
+    ]
+   },
+   {
+    "title": "Violence Jack: Jigoku Gai-hen",
+    "type": "OVA",
+    "year": 1988,
+    "mal_ids": [
+     1342
+    ],
+    "mal": "suggestive",
+    "mal_rating": "R+ - Mild Nudity",
+    "mal_genres": [
+     "Action",
+     "Drama",
+     "Horror"
+    ],
+    "adult_tags": [
+     "adult audience only",
+     "erotica",
+     "hentai"
+    ]
+   }
+  ]
+ },
+ "unknown_with_adult_tag": [
+  {
+   "title": "Anemone (2026)",
+   "type": "OVA",
+   "year": 2026,
+   "mal_ids": [],
+   "mal": "unknown",
+   "mal_rating": null,
+   "mal_genres": [],
+   "adult_tags": [
+    "adult audience only",
+    "hentai"
+   ]
+  },
+  {
+   "title": "Chi ni Ueta Hanayome wa Ou wo Kurau",
+   "type": "TV",
+   "year": 2027,
+   "mal_ids": [
+    65312
+   ],
+   "mal": "unknown",
+   "mal_rating": null,
+   "mal_genres": [],
+   "adult_tags": [
+    "erotica"
+   ]
+  },
+  {
+   "title": "Cream Lemon Climax - Ninki Manga-ga Zenshu",
+   "type": "OVA",
+   "year": 1989,
+   "mal_ids": [],
+   "mal": "unknown",
+   "mal_rating": null,
+   "mal_genres": [],
+   "adult_tags": [
+    "erotica"
+   ]
+  },
+  {
+   "title": "Cream Lemon Part 4: POP CHASER",
+   "type": "OVA",
+   "year": 1985,
+   "mal_ids": [],
+   "mal": "unknown",
+   "mal_rating": null,
+   "mal_genres": [],
+   "adult_tags": [
+    "erotica"
+   ]
+  },
+  {
+   "title": "Doukyuusei: Natsu no Owari ni",
+   "type": "OVA",
+   "year": 1994,
+   "mal_ids": [],
+   "mal": "unknown",
+   "mal_rating": null,
+   "mal_genres": [],
+   "adult_tags": [
+    "adult audience only",
+    "hentai"
+   ]
+  },
+  {
+   "title": "Dream Hunter Rem: Rem Toujou",
+   "type": "OVA",
+   "year": 1985,
+   "mal_ids": [],
+   "mal": "unknown",
+   "mal_rating": null,
+   "mal_genres": [],
+   "adult_tags": [
+    "adult audience only",
+    "hentai"
+   ]
+  },
+  {
+   "title": "Futari no Yume Mochi",
+   "type": "ONA",
+   "year": 2024,
+   "mal_ids": [],
+   "mal": "unknown",
+   "mal_rating": null,
+   "mal_genres": [],
+   "adult_tags": [
+    "adult audience only",
+    "hentai"
+   ]
+  },
+  {
+   "title": "Inma Taisen",
+   "type": "OVA",
+   "year": null,
+   "mal_ids": [],
+   "mal": "unknown",
+   "mal_rating": null,
+   "mal_genres": [],
+   "adult_tags": [
+    "erotica"
+   ]
+  },
+  {
+   "title": "Inshoku Ou Demar: Higyaku no Seijo Rosalia",
+   "type": "OVA",
+   "year": 2025,
+   "mal_ids": [],
+   "mal": "unknown",
+   "mal_rating": null,
+   "mal_genres": [],
+   "adult_tags": [
+    "adult audience only",
+    "hentai"
+   ]
+  },
+  {
+   "title": "Into the Erogenous Zone: Lyon Flare",
+   "type": "OVA",
+   "year": 1996,
+   "mal_ids": [],
+   "mal": "unknown",
+   "mal_rating": null,
+   "mal_genres": [],
+   "adult_tags": [
+    "erotica"
+   ]
+  },
+  {
+   "title": "Jii Tousaku II: Hametsu e no Kairaku",
+   "type": "OVA",
+   "year": 2004,
+   "mal_ids": [],
+   "mal": "unknown",
+   "mal_rating": null,
+   "mal_genres": [],
+   "adult_tags": [
+    "adult audience only",
+    "erotica",
+    "hentai"
+   ]
+  },
+  {
+   "title": "Kiken na Mori Onigokko",
+   "type": "OVA",
+   "year": 2025,
+   "mal_ids": [],
+   "mal": "unknown",
+   "mal_rating": null,
+   "mal_genres": [],
+   "adult_tags": [
+    "adult audience only",
+    "hentai"
+   ]
+  },
+  {
+   "title": "Kounai de Ichiban Kawaikute Ichiban Oppai ga Dekakute Ichiban Okazu ni Sareteru Ichiban Sukebe na Etou-san.",
+   "type": "OVA",
+   "year": 2027,
+   "mal_ids": [],
+   "mal": "unknown",
+   "mal_rating": null,
+   "mal_genres": [],
+   "adult_tags": [
+    "adult audience only",
+    "hentai"
+   ]
+  },
+  {
+   "title": "Lord of Chaos Theater V2: The Legend of Crazed Demon Beasts",
+   "type": "OVA",
+   "year": 1996,
+   "mal_ids": [],
+   "mal": "unknown",
+   "mal_rating": null,
+   "mal_genres": [],
+   "adult_tags": [
+    "erotica"
+   ]
+  },
+  {
+   "title": "Low Tide in Twilight",
+   "type": "ONA",
+   "year": 2026,
+   "mal_ids": [
+    65108
+   ],
+   "mal": "unknown",
+   "mal_rating": null,
+   "mal_genres": [],
+   "adult_tags": [
+    "erotica"
+   ]
+  },
+  {
+   "title": "Maid-san to Boin Damashii Extend The Animation",
+   "type": "OVA",
+   "year": 2015,
+   "mal_ids": [],
+   "mal": "unknown",
+   "mal_rating": null,
+   "mal_genres": [],
+   "adult_tags": [
+    "adult audience only",
+    "hentai"
+   ]
+  },
+  {
+   "title": "Mayonaka no Yuugi: Nora ver.",
+   "type": "OVA",
+   "year": 2021,
+   "mal_ids": [],
+   "mal": "unknown",
+   "mal_rating": null,
+   "mal_genres": [],
+   "adult_tags": [
+    "adult audience only",
+    "hentai"
+   ]
+  },
+  {
+   "title": "Mirage: Another Story of D’Elranger - In’en no Shokushu Byoutou",
+   "type": "OVA",
+   "year": 2007,
+   "mal_ids": [],
+   "mal": "unknown",
+   "mal_rating": null,
+   "mal_genres": [],
+   "adult_tags": [
+    "adult audience only",
+    "hentai"
+   ]
+  },
+  {
+   "title": "Mulgaui Bam",
+   "type": "ONA",
+   "year": 2026,
+   "mal_ids": [
+    65220
+   ],
+   "mal": "unknown",
+   "mal_rating": null,
+   "mal_genres": [],
+   "adult_tags": [
+    "erotica"
+   ]
+  },
+  {
+   "title": "My Mother The Animation",
+   "type": "ONA",
+   "year": 2023,
+   "mal_ids": [],
+   "mal": "unknown",
+   "mal_rating": null,
+   "mal_genres": [],
+   "adult_tags": [
+    "adult audience only",
+    "hentai"
+   ]
+  },
+  {
+   "title": "Oushun Jogakuen no Danyuu",
+   "type": "OVA",
+   "year": 2026,
+   "mal_ids": [],
+   "mal": "unknown",
+   "mal_rating": null,
+   "mal_genres": [],
+   "adult_tags": [
+    "adult audience only",
+    "hentai"
+   ]
+  },
+  {
+   "title": "Oushun Jogakuin no Danyuu",
+   "type": "OVA",
+   "year": null,
+   "mal_ids": [
+    65102
+   ],
+   "mal": "unknown",
+   "mal_rating": null,
+   "mal_genres": [],
+   "adult_tags": [
+    "hentai"
+   ]
+  },
+  {
+   "title": "OVA Kanojo Saimin",
+   "type": "OVA",
+   "year": 2026,
+   "mal_ids": [],
+   "mal": "unknown",
+   "mal_rating": null,
+   "mal_genres": [],
+   "adult_tags": [
+    "adult audience only",
+    "hentai"
+   ]
+  },
+  {
+   "title": "Rinkan Gakuen",
+   "type": "OVA",
+   "year": 2005,
+   "mal_ids": [],
+   "mal": "unknown",
+   "mal_rating": null,
+   "mal_genres": [],
+   "adult_tags": [
+    "erotica"
+   ]
+  },
+  {
+   "title": "Sakura Saku Chiru Hanabira",
+   "type": "OVA",
+   "year": 2026,
+   "mal_ids": [],
+   "mal": "unknown",
+   "mal_rating": null,
+   "mal_genres": [],
+   "adult_tags": [
+    "adult audience only",
+    "hentai"
+   ]
+  },
+  {
+   "title": "Seifuku Shojo",
+   "type": "OVA",
+   "year": 2004,
+   "mal_ids": [],
+   "mal": "unknown",
+   "mal_rating": null,
+   "mal_genres": [],
+   "adult_tags": [
+    "erotica"
+   ]
+  },
+  {
+   "title": "Star Jewel with 37°C ALL STARS CLIMAX",
+   "type": "SPECIAL",
+   "year": 2010,
+   "mal_ids": [],
+   "mal": "unknown",
+   "mal_rating": null,
+   "mal_genres": [],
+   "adult_tags": [
+    "adult audience only",
+    "hentai"
+   ]
+  },
+  {
+   "title": "Starless",
+   "type": "OVA",
+   "year": 2012,
+   "mal_ids": [],
+   "mal": "unknown",
+   "mal_rating": null,
+   "mal_genres": [],
+   "adult_tags": [
+    "erotica"
+   ]
+  },
+  {
+   "title": "The Telepathist Ai-Q Saiko",
+   "type": "OVA",
+   "year": 1985,
+   "mal_ids": [],
+   "mal": "unknown",
+   "mal_rating": null,
+   "mal_genres": [],
+   "adult_tags": [
+    "erotica"
+   ]
+  },
+  {
+   "title": "The Wife is Micael",
+   "type": "OVA",
+   "year": 2012,
+   "mal_ids": [],
+   "mal": "unknown",
+   "mal_rating": null,
+   "mal_genres": [],
+   "adult_tags": [
+    "erotica"
+   ]
+  },
+  {
+   "title": "Toshoshitsu no Kanojo: Onna Kyoushi ga Ochiru made The Animation",
+   "type": "OVA",
+   "year": 2023,
+   "mal_ids": [],
+   "mal": "unknown",
+   "mal_rating": null,
+   "mal_genres": [],
+   "adult_tags": [
+    "adult audience only",
+    "hentai"
+   ]
+  },
+  {
+   "title": "Urotsukidōji III: Return of the Overfiend Director's Edition",
+   "type": "MOVIE",
+   "year": 1994,
+   "mal_ids": [],
+   "mal": "unknown",
+   "mal_rating": null,
+   "mal_genres": [],
+   "adult_tags": [
+    "erotica"
+   ]
+  },
+  {
+   "title": "Wollum Jogyonim",
+   "type": "ONA",
+   "year": 2026,
+   "mal_ids": [
+    63225
+   ],
+   "mal": "unknown",
+   "mal_rating": null,
+   "mal_genres": [],
+   "adult_tags": [
+    "erotica"
+   ]
+  },
+  {
+   "title": "Yachimae! TV Caster",
+   "type": "OVA",
+   "year": 2003,
+   "mal_ids": [],
+   "mal": "unknown",
+   "mal_rating": null,
+   "mal_genres": [],
+   "adult_tags": [
+    "adult audience only",
+    "hentai"
+   ]
+  },
+  {
+   "title": "Youjuu Kyoushitsu Soushuuhen",
+   "type": "OVA",
+   "year": 1992,
+   "mal_ids": [],
+   "mal": "unknown",
+   "mal_rating": null,
+   "mal_genres": [],
+   "adult_tags": [
+    "adult audience only",
+    "hentai"
+   ]
+  },
+  {
+   "title": "Yuukan Madam Club",
+   "type": "OVA",
+   "year": 2027,
+   "mal_ids": [],
+   "mal": "unknown",
+   "mal_rating": null,
+   "mal_genres": [],
+   "adult_tags": [
+    "adult audience only",
+    "hentai"
+   ]
+  },
+  {
+   "title": "물가의 밤",
+   "type": "TV",
+   "year": null,
+   "mal_ids": [
+    65361
+   ],
+   "mal": "unknown",
+   "mal_rating": null,
+   "mal_genres": [],
+   "adult_tags": [
+    "erotica"
+   ]
+  }
+ ]
+}

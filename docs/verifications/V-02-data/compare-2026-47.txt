@@ -1,0 +1,57 @@
+release ags/2026-47/schemas/anime-offline-database.jsonl.schema.json | entrées 38519 | avec id MAL 31030 | trouvées dans MAL 30262
+verdicts MAL sur le socle : Counter({'safe': 26955, 'unknown': 8257, 'pornographic': 1655, 'suggestive': 1559, 'erotica': 93})
+hentai                    1718  pornographic=1655  erotica=22  suggestive=18  safe=2  unknown=21
+18 restricted               22  pornographic=14  erotica=3  suggestive=5  safe=0  unknown=0
+plot with porn              16  pornographic=9  erotica=2  suggestive=5  safe=0  unknown=0
+pornography                334  pornographic=13  erotica=20  suggestive=152  safe=142  unknown=7
+adult audience only       1844  pornographic=1633  erotica=40  suggestive=96  safe=49  unknown=26
+erotica                   1032  pornographic=878  erotica=92  suggestive=33  safe=12  unknown=17
+borderline porn            181  pornographic=1  erotica=24  suggestive=144  safe=7  unknown=5
+erotic game                152  pornographic=8  erotica=2  suggestive=53  safe=88  unknown=1
+eroge                       15  pornographic=13  erotica=0  suggestive=2  safe=0  unknown=0
+eroticism                  104  pornographic=10  erotica=31  suggestive=43  safe=14  unknown=6
+animefesta                  38  pornographic=35  erotica=2  suggestive=1  safe=0  unknown=0
+comicfesta anime zone        6  pornographic=3  erotica=3  suggestive=0  safe=0  unknown=0
+tl                          12  pornographic=11  erotica=0  suggestive=1  safe=0  unknown=0
+futanari                    41  pornographic=39  erotica=1  suggestive=0  safe=1  unknown=0
+ecchi                     1902  pornographic=49  erotica=37  suggestive=972  safe=747  unknown=97
+nudity                    1591  pornographic=2  erotica=29  suggestive=912  safe=621  unknown=27
+sex                        464  pornographic=18  erotica=36  suggestive=228  safe=170  unknown=12
+fanservice                 393  pornographic=10  erotica=4  suggestive=243  safe=136  unknown=0
+sexual fantasies           178  pornographic=4  erotica=8  suggestive=98  safe=68  unknown=0
+sexual humour              295  pornographic=1  erotica=6  suggestive=77  safe=208  unknown=3
+
+MAL pornographic sans « hentai » : 0
+MAL erotica sans « erotica » ni « hentai » : 0
+
+A: hentai | erotica: exclues 1718, erotica 123, accord 30184/30262
+   nous pornographic  MAL pornographic=1655  MAL erotica=22  MAL other=20
+   nous erotica       MAL pornographic=0  MAL erotica=71  MAL other=36
+   nous other         MAL pornographic=0  MAL erotica=0  MAL other=28458
+
+B: hentai+18r+pwp | erotica: exclues 1718, erotica 123, accord 30184/30262
+   nous pornographic  MAL pornographic=1655  MAL erotica=22  MAL other=20
+   nous erotica       MAL pornographic=0  MAL erotica=71  MAL other=36
+   nous other         MAL pornographic=0  MAL erotica=0  MAL other=28458
+
+C: hentai | erotica+borderline porn: exclues 1718, erotica 257, accord 30055/30262
+   nous pornographic  MAL pornographic=1655  MAL erotica=22  MAL other=20
+   nous erotica       MAL pornographic=0  MAL erotica=71  MAL other=165
+   nous other         MAL pornographic=0  MAL erotica=0  MAL other=28329
+
+D: hentai | erotica+adult audience only: exclues 1718, erotica 256, accord 30057/30262
+   nous pornographic  MAL pornographic=1655  MAL erotica=22  MAL other=20
+   nous erotica       MAL pornographic=0  MAL erotica=71  MAL other=163
+   nous other         MAL pornographic=0  MAL erotica=0  MAL other=28331
+
+E: hentai+pornography | erotica: exclues 2025, erotica 98, accord 29895/30262
+   nous pornographic  MAL pornographic=1655  MAL erotica=36  MAL other=306
+   nous erotica       MAL pornographic=0  MAL erotica=57  MAL other=25
+   nous other         MAL pornographic=0  MAL erotica=0  MAL other=28183
+
+F: hentai | erotica+animefesta: exclues 1718, erotica 124, accord 30183/30262
+   nous pornographic  MAL pornographic=1655  MAL erotica=22  MAL other=20
+   nous erotica       MAL pornographic=0  MAL erotica=71  MAL other=37
+   nous other         MAL pornographic=0  MAL erotica=0  MAL other=28457
+
+Désaccords (règle A) : {'erotica/other': 36, 'pornographic/erotica': 22, 'pornographic/other': 20}

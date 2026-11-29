@@ -1,0 +1,443 @@
+{
+  "version": "1",
+  "date": "2026-11-29",
+  "dataset_release": "2026-47",
+  "dataset_last_update": "2026-11-22",
+  "tags": [
+    {
+      "source": "anime_dataset",
+      "tag": "hentai",
+      "classification": "pornographic",
+      "work_count": 1718,
+      "note": "Seul marqueur retenu pour l'exclusion. Couvre les 1 655 œuvres que MAL classe Rx ou Hentai (aucune oubliée). 1 697 œuvres taguées sont connues de MAL : 1 655 Rx/Hentai, 22 Erotica, 20 R+/R/G (V-02.md § 4)."
+    },
+    {
+      "source": "anime_dataset",
+      "tag": "erotica",
+      "classification": "erotica",
+      "work_count": 1032,
+      "note": "1 032 œuvres taguées, dont 123 sans « hentai » (seules marquées par ce tag). Couvre les 93 œuvres du genre MAL Erotica."
+    }
+  ],
+  "reviewed_not_classified": [
+    {
+      "source": "anime_dataset",
+      "tag": "pornography",
+      "note": "334 œuvres, dont 142 MAL « safe » (ex. Kamisama Hajimemashita◎, DanMachi) : trop bruité."
+    },
+    {
+      "source": "anime_dataset",
+      "tag": "adult audience only",
+      "note": "1 844 œuvres ; hors « hentai », 158 œuvres dont Ajin OVA, Air Master : trop large."
+    },
+    {
+      "source": "anime_dataset",
+      "tag": "borderline porn",
+      "note": "181 œuvres, 144 MAL R+/Ecchi : relève du « suggestive », pas de l'érotique."
+    },
+    {
+      "source": "anime_dataset",
+      "tag": "18 restricted",
+      "note": "22 œuvres, toutes déjà taguées « hentai » : n'ajoute rien."
+    },
+    {
+      "source": "anime_dataset",
+      "tag": "plot with porn",
+      "note": "16 œuvres, toutes déjà taguées « hentai » : n'ajoute rien."
+    },
+    {
+      "source": "anime_dataset",
+      "tag": "erotic game",
+      "note": "152 œuvres (adaptations d'eroge), 88 MAL « safe » : désigne l'origine, pas le contenu."
+    },
+    {
+      "source": "anime_dataset",
+      "tag": "eroge",
+      "note": "15 œuvres, 13 déjà « hentai »."
+    },
+    {
+      "source": "anime_dataset",
+      "tag": "eroticism",
+      "note": "104 œuvres, réparties sur tous les classements MAL."
+    },
+    {
+      "source": "anime_dataset",
+      "tag": "animefesta",
+      "note": "38 œuvres, 35 déjà « hentai »."
+    },
+    {
+      "source": "anime_dataset",
+      "tag": "tl",
+      "note": "12 œuvres, 11 déjà « hentai »."
+    },
+    {
+      "source": "anime_dataset",
+      "tag": "futanari",
+      "note": "41 œuvres, 39 déjà « hentai »."
+    },
+    {
+      "source": "anime_dataset",
+      "tag": "ecchi",
+      "note": "1 902 œuvres, 972 MAL suggestive, 747 safe : non adulte au sens de SRC-05."
+    },
+    {
+      "source": "anime_dataset",
+      "tag": "nudity",
+      "note": "1 591 œuvres : non adulte au sens de SRC-05."
+    },
+    {
+      "source": "mangadex",
+      "tag": "97893a4c-12af-4dac-b6be-0dffb353568e",
+      "name": "Sexual Violence",
+      "note": "Groupe « content » de MangaDex : violence, pas un classement adulte. Le classement manga vient de contentRating."
+    },
+    {
+      "source": "mangadex",
+      "tag": "b29d6a3d-1569-4e7a-8caf-7557bc92cd5d",
+      "name": "Gore",
+      "note": "Groupe « content » de MangaDex : violence, pas un classement adulte. Le classement manga vient de contentRating."
+    }
+  ],
+  "work_overrides": [
+    {
+      "source": "mal",
+      "value": "2755",
+      "title": "Cleopatra",
+      "tags_verdict": "pornographic",
+      "classification": "erotica",
+      "rule": "M",
+      "note": "Film Animerama (1970) ; MAL R+ sans genre Hentai ni Erotica."
+    },
+    {
+      "source": "mal",
+      "value": "3220",
+      "title": "Kanashimi no Belladonna",
+      "tags_verdict": "pornographic",
+      "classification": "erotica",
+      "rule": "M",
+      "note": "Film Animerama (1973) ; MAL R+ sans genre Hentai ni Erotica."
+    },
+    {
+      "source": "mal",
+      "value": "31634",
+      "title": "Kokuhaku",
+      "tags_verdict": "pornographic",
+      "classification": null,
+      "rule": "M",
+      "note": "MAL R (violence) ; horreur sans aucun tag sexuel hors « hentai » : tag erroné."
+    },
+    {
+      "source": "mal",
+      "value": "49430",
+      "title": "Mignon",
+      "tags_verdict": "pornographic",
+      "classification": "erotica",
+      "rule": "M",
+      "note": "MAL R+ (Boys Love) sans genre Hentai ; tags « hentai » et « adult audience only » seuls."
+    },
+    {
+      "source": "mal",
+      "value": "36765",
+      "title": "Scary",
+      "tags_verdict": "pornographic",
+      "classification": null,
+      "rule": "M",
+      "note": "MAL G ; seul tag adulte « hentai », aucun autre tag sexuel : tag erroné."
+    },
+    {
+      "source": "mal",
+      "value": "3038",
+      "title": "Senya Ichiya Monogatari",
+      "tags_verdict": "pornographic",
+      "classification": "erotica",
+      "rule": "M",
+      "note": "Film Animerama (1969) ; MAL R+ sans genre Hentai ni Erotica."
+    },
+    {
+      "source": "mal",
+      "value": "6987",
+      "title": "Aki-Sora",
+      "tags_verdict": "pornographic",
+      "classification": "erotica",
+      "rule": "R3",
+      "note": "MAL : genre Erotica, pas Rx."
+    },
+    {
+      "source": "mal",
+      "value": "8577",
+      "title": "Aki-Sora: Yume no Naka",
+      "tags_verdict": "pornographic",
+      "classification": "erotica",
+      "rule": "R3",
+      "note": "MAL : genre Erotica, pas Rx."
+    },
+    {
+      "source": "mal",
+      "value": "61694",
+      "title": "Android wa Keiken Ninzuu ni Hairimasu ka??",
+      "tags_verdict": "pornographic",
+      "classification": "erotica",
+      "rule": "R3",
+      "note": "MAL : genre Erotica, pas Rx."
+    },
+    {
+      "source": "mal",
+      "value": "63330",
+      "title": "Android wa Keiken Ninzuu ni Hairimasu ka?? Special",
+      "tags_verdict": "pornographic",
+      "classification": "erotica",
+      "rule": "R3",
+      "note": "MAL : genre Erotica, pas Rx."
+    },
+    {
+      "source": "mal",
+      "value": "4149",
+      "title": "Body Jack: Tanoshii Yutai Ridatsu",
+      "tags_verdict": "pornographic",
+      "classification": "erotica",
+      "rule": "R3",
+      "note": "MAL : genre Erotica, pas Rx."
+    },
+    {
+      "source": "mal",
+      "value": "5101",
+      "title": "Doutei Kawaiya",
+      "tags_verdict": "pornographic",
+      "classification": "erotica",
+      "rule": "R3",
+      "note": "MAL : genre Erotica, pas Rx."
+    },
+    {
+      "source": "mal",
+      "value": "9761",
+      "title": "Finder Series",
+      "tags_verdict": "pornographic",
+      "classification": "erotica",
+      "rule": "R3",
+      "note": "MAL : genre Erotica, pas Rx."
+    },
+    {
+      "source": "mal",
+      "value": "2218",
+      "title": "Fujimi 2-choume Koukyougakudan",
+      "tags_verdict": "pornographic",
+      "classification": "erotica",
+      "rule": "R3",
+      "note": "MAL : genre Erotica, pas Rx."
+    },
+    {
+      "source": "mal",
+      "value": "9304",
+      "title": "Happy Day",
+      "tags_verdict": "pornographic",
+      "classification": "erotica",
+      "rule": "R3",
+      "note": "MAL : genre Erotica, pas Rx."
+    },
+    {
+      "source": "mal",
+      "value": "61023",
+      "title": "Hitozuma no Kuchibiru wa Kan Chuuhai no Aji ga Shite",
+      "tags_verdict": "pornographic",
+      "classification": "erotica",
+      "rule": "R3",
+      "note": "MAL : genre Erotica, pas Rx."
+    },
+    {
+      "source": "mal",
+      "value": "62349",
+      "title": "Hitozuma no Kuchibiru wa Kan Chuuhai no Aji ga Shite: Kooriyama Yui Sonogo...",
+      "tags_verdict": "pornographic",
+      "classification": "erotica",
+      "rule": "R3",
+      "note": "MAL : genre Erotica, pas Rx."
+    },
+    {
+      "source": "mal",
+      "value": "17823",
+      "title": "Ikenai Boy",
+      "tags_verdict": "pornographic",
+      "classification": "erotica",
+      "rule": "R3",
+      "note": "MAL : genre Erotica, pas Rx."
+    },
+    {
+      "source": "mal",
+      "value": "40750",
+      "title": "Kaifuku Jutsushi no Yarinaoshi",
+      "tags_verdict": "pornographic",
+      "classification": "erotica",
+      "rule": "R3",
+      "note": "MAL : genre Erotica, pas Rx."
+    },
+    {
+      "source": "mal",
+      "value": "65325",
+      "title": "Karada ni Ii Otoko",
+      "tags_verdict": "pornographic",
+      "classification": "erotica",
+      "rule": "R3",
+      "note": "MAL : genre Erotica, pas Rx."
+    },
+    {
+      "source": "mal",
+      "value": "16023",
+      "title": "Kuro to Kin no Akanai Kagi.",
+      "tags_verdict": "pornographic",
+      "classification": "erotica",
+      "rule": "R3",
+      "note": "MAL : genre Erotica, pas Rx."
+    },
+    {
+      "source": "mal",
+      "value": "17157",
+      "title": "Nozoki Ana",
+      "tags_verdict": "pornographic",
+      "classification": "erotica",
+      "rule": "R3",
+      "note": "MAL : genre Erotica, pas Rx."
+    },
+    {
+      "source": "mal",
+      "value": "63046",
+      "title": "Nukitashi the Animation Specials",
+      "tags_verdict": "pornographic",
+      "classification": "erotica",
+      "rule": "R3",
+      "note": "MAL : genre Erotica, pas Rx."
+    },
+    {
+      "source": "mal",
+      "value": "9851",
+      "title": "O-parts: Oman",
+      "tags_verdict": "pornographic",
+      "classification": "erotica",
+      "rule": "R3",
+      "note": "MAL : genre Erotica, pas Rx."
+    },
+    {
+      "source": "mal",
+      "value": "2148",
+      "title": "Okane ga Nai",
+      "tags_verdict": "pornographic",
+      "classification": "erotica",
+      "rule": "R3",
+      "note": "MAL : genre Erotica, pas Rx."
+    },
+    {
+      "source": "mal",
+      "value": "4822",
+      "title": "Pendant",
+      "tags_verdict": "pornographic",
+      "classification": "erotica",
+      "rule": "R3",
+      "note": "MAL : genre Erotica, pas Rx."
+    },
+    {
+      "source": "mal",
+      "value": "2239",
+      "title": "Sei Michaela Gakuen Hyouryuuki",
+      "tags_verdict": "pornographic",
+      "classification": "erotica",
+      "rule": "R3",
+      "note": "MAL : genre Erotica, pas Rx."
+    },
+    {
+      "source": "mal",
+      "value": "37585",
+      "title": "Yarichin☆Bitch-bu",
+      "tags_verdict": "pornographic",
+      "classification": "erotica",
+      "rule": "R3",
+      "note": "MAL : genre Erotica, pas Rx."
+    },
+    {
+      "source": "mal",
+      "value": "1640",
+      "title": "Angel's Feather",
+      "tags_verdict": "erotica",
+      "classification": null,
+      "rule": "R4",
+      "note": "MAL : rating G/PG/PG-13 sans genre Erotica."
+    },
+    {
+      "source": "mal",
+      "value": "3907",
+      "title": "Ginga Sengoku Gunyuuden Rai",
+      "tags_verdict": "erotica",
+      "classification": null,
+      "rule": "R4",
+      "note": "MAL : rating G/PG/PG-13 sans genre Erotica."
+    },
+    {
+      "source": "mal",
+      "value": "730",
+      "title": "Houkago no Shokuinshitsu",
+      "tags_verdict": "erotica",
+      "classification": null,
+      "rule": "R4",
+      "note": "MAL : rating G/PG/PG-13 sans genre Erotica."
+    },
+    {
+      "source": "mal",
+      "value": "3092",
+      "title": "Junjou Romantica",
+      "tags_verdict": "erotica",
+      "classification": null,
+      "rule": "R4",
+      "note": "MAL : rating G/PG/PG-13 sans genre Erotica."
+    },
+    {
+      "source": "mal",
+      "value": "4814",
+      "title": "Junjou Romantica 2",
+      "tags_verdict": "erotica",
+      "classification": null,
+      "rule": "R4",
+      "note": "MAL : rating G/PG/PG-13 sans genre Erotica."
+    },
+    {
+      "source": "mal",
+      "value": "22877",
+      "title": "Seireitsukai no Blade Dance",
+      "tags_verdict": "erotica",
+      "classification": null,
+      "rule": "R4",
+      "note": "MAL : rating G/PG/PG-13 sans genre Erotica."
+    },
+    {
+      "source": "mal",
+      "value": "9926",
+      "title": "Sekaiichi Hatsukoi",
+      "tags_verdict": "erotica",
+      "classification": null,
+      "rule": "R4",
+      "note": "MAL : rating G/PG/PG-13 sans genre Erotica."
+    },
+    {
+      "source": "mal",
+      "value": "11123",
+      "title": "Sekaiichi Hatsukoi 2",
+      "tags_verdict": "erotica",
+      "classification": null,
+      "rule": "R4",
+      "note": "MAL : rating G/PG/PG-13 sans genre Erotica."
+    },
+    {
+      "source": "mal",
+      "value": "10224",
+      "title": "Uchuu Majin Daikengou",
+      "tags_verdict": "erotica",
+      "classification": null,
+      "rule": "R4",
+      "note": "MAL : rating G/PG/PG-13 sans genre Erotica."
+    }
+  ],
+  "counts": {
+    "entries": 38519,
+    "excluded_by_tags": 1718,
+    "erotica_by_tags": 123,
+    "excluded_final": 1690,
+    "erotica_final": 140
+  }
+}

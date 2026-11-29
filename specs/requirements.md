@@ -479,6 +479,7 @@ Chaque source passe par un adaptateur interchangeable ; les sources complémenta
 Le contenu pornographique est exclu à l'entrée (anime et manga). Le contenu érotique est marqué pour pouvoir être masqué (DISC-07).
 - CA1 : Aucune œuvre classée pornographique ne peut être affichée, recherchée, importée dans une liste ou recommandée.
 - CA2 : Toute requête manga vers la source précise explicitement les classements de contenu acceptés.
+- CA3 : Toute réponse manga de la source classée pornographique est rejetée et traitée comme introuvable, y compris pour un accès par identifiant ; une réponse classée érotique n'est servie que si PREF-02 est activé (V-02).
 
 **SRC-06 — Respect des limites des sources** · **MVP**
 Les limites de débit documentées de chaque source sont respectées en toutes circonstances (y compris lors d'un import massif), avec un quota partagé entre toutes les instances du serveur.
@@ -582,7 +583,7 @@ Les limites de débit documentées de chaque source sont respectées en toutes c
 - **CTR-LIC-01** : socle anime sous ODbL 1.0 / DbCL 1.0 → attribution à cedya77 **et** manami-project ; socle stocké sans modification, nos modifications séparées et publiées sous ODbL (ADR-016).
 - **CTR-LIC-02** : MangaDex → crédit visible, aucune pub, aucun service payant, dons autorisés ; pas de lecture de chapitres.
 - **CTR-LIC-03** : TMDB → attribution, cache pour des durées raisonnables ; disponibilités → attribution JustWatch.
-- **CTR-LIC-04** : Jikan/MAL → crédit. (Wikidata, CC0, attribution de courtoisie le jour où il sera utilisé.)
+- **CTR-LIC-04** : Jikan/MAL → crédit (MyAnimeList, et l'instance retenue par V-08 selon ses conditions). (Wikidata, CC0, attribution de courtoisie le jour où il sera utilisé.)
 - **CTR-LIC-05** : MangaBaka exclu comme source.
 
 ### 5.3 CTR-LEG — Contraintes légales
@@ -686,15 +687,16 @@ erDiagram
 | PO-05 | Comportement de SYNC-07 si la synchronisation échoue | **Résolu** (28/11) : nouvelles tentatives, puis choix « rester connecté » / « me déconnecter quand même » avec export complet automatique préalable, modifications non envoyées comprises (SYNC-07 CA4) | Risque de perte ou de blocage |
 | PO-06 | Recos collaboratives | **Reporté en « Plus tard »** (ADR-019, RECO-05) ; traitement RGPD à faire à ce moment-là | RGPD, qualité des recos |
 | PO-07 | Règle de conflit à l'import (IO-03) | **Résolu** (28/11) : choix global « remplacer tout / garder les miennes » | UX de l'import |
-| PO-08 | Affichage des images | **Résolu** (ADR-018) : chargement direct depuis les CDN, repli neutre | SRC-02, LEG-02 |
+| PO-08 | Affichage des images | **Résolu** (ADR-018) : chargement direct depuis les CDN, repli neutre. **À revoir pour MangaDex** : leur documentation impose un proxy pour les images (V-02, à vérifier par V-07) | SRC-02, LEG-02 |
 | PO-09 | Commentaire personnel sur une entrée | **Résolu** : MVP (LIST-09, H-08) | Modèle EntréeDeListe |
-| PO-10 | Schéma exact du socle cedya77 (durée, studios, tags, contenu adulte) | À vérifier (tâche de vérification) | CAT-01, STAT-01, SRC-05 |
+| PO-10 | Schéma exact du socle cedya77 (durée, studios, tags, contenu adulte) | **Vérifié** : schéma relevé par V-01 ; contenu adulte classé par tags et corrections tirées de MAL (V-02, D-39) | CAT-01, STAT-01, SRC-05 |
 | PO-11 | Licences et couverture du mapping anime → TMDB (Fribb, athanasso) | À vérifier (tâche de vérification) ; repli par recherche décidé (ADR-017) | DISPO-01, LANG-03 |
 | PO-12 | Conditions de l'API TMDB | Partiellement vérifié (cache raisonnable + attribution, ADR-015) ; relecture complète à faire | DISPO-01, CTR-LIC-03 |
-| PO-13 | Limites de débit MangaDex et `contentRating` | Partiellement vérifié (~5 req/s par IP ; `contentRating` toujours explicite, ADR-017/018) | SRC-05, SRC-06 |
+| PO-13 | Limites de débit MangaDex et `contentRating` | **Vérifié** (V-02, 29/11) : environ 5 req/s par IP, `User-Agent` obligatoire ; défaut `contentRating` = `safe`, `suggestive`, `erotica` ; `GET /manga/{id}` non filtré → rejet par l'adaptateur (D-40, SRC-05 CA3) | SRC-05, SRC-06 |
 | PO-14 | Coordonnées de Vercel Inc. ; région Paris chez Upstash | Régions décidées (ADR-022) ; Upstash Paris et coordonnées à vérifier | LEG-01, NFR-RGPD-06 |
 | PO-15 | Conditions développeur Discord (stockage des données reçues) | À vérifier | ACC-03 |
 | PO-16 | Sans e-mail, aucun canal pour prévenir les utilisateurs (incident, changement de CGU) : message dans l'app | Accepté de fait | LEG-03, futures notifications |
+| PO-17 | Remplaçant de l'API publique Jikan, arrêtée le 01/10/2026 (service tiers au contrat Jikan v4 ou instance auto-hébergée) | À décider (V-08, puis ADR) | CAT-04, CAT-07, LANG-02, LANG-03, LEG-04 |
 
 ---
 
@@ -711,7 +713,7 @@ erDiagram
 | R-07 | DISPO-01 | Mapping anime → TMDB incomplet | Approche ADR-017 ; repli : bloc « disponibilité inconnue » |
 | R-08 | SYNC-07 | Déconnexion bloquante impraticable hors-ligne | **Tranché** : déconnexion forcée possible avec export automatique (SYNC-07 CA4) |
 | R-09 | CTR-TECH-06 | Fork cedya77 non pérenne ou schéma inadapté | Plan B athanasso via changement d'adaptateur |
-| R-10 | CAT-07, LANG-02 | Jikan indisponible ou conditions incompatibles | Titre par défaut seul, pas de personnages/staff (ADR-014) |
+| R-10 | CAT-07, LANG-02 | Jikan indisponible ou conditions incompatibles | **Réalisé pour l'instance publique** (arrêtée le 01/10/2026, V-02) ; remplaçant à choisir (PO-17, V-08). Repli inchangé : titre par défaut seul, pas de personnages/staff (ADR-014) |
 | R-11 | ACC-03 | Un seul fournisseur OAuth trop limitant | Modèle prêt pour plusieurs fournisseurs / passkeys (ADR-007) |
 | R-12 | DISC-06 | Tendances sans base pertinente au lancement | **Appliqué** : « Populaire » = saison en cours et précédente (anime), follows MangaDex (manga) |
 

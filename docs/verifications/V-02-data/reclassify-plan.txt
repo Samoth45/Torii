@@ -1,0 +1,147 @@
+NOTICE:  duration: 203.973 ms  plan:
+Query Text: 
+  with porn as (select array_agg(tag) as a from app.tag_classifications
+                 where source = 'anime_dataset' and adult = 'pornographic'),
+       ero  as (select array_agg(tag) as a from app.tag_classifications
+                 where source = 'anime_dataset' and adult = 'erotica'),
+       ov   as (select distinct on (x.work_id) x.work_id, o.classification
+                  from app.adult_overrides o
+                  join app.external_ids x on x.source = o.source and x.value = o.value
+                 order by x.work_id, o.classification nulls first),
+       man  as (select distinct on (work_id) work_id, value ->> 'classification' as classification
+                  from app.catalog_corrections where field = 'adult'
+                 order by work_id, created_at desc),
+       target as (
+         select w.id,
+                case when man.work_id is not null then coalesce(man.classification, 'none')
+                     when ov.work_id  is not null then coalesce(ov.classification, 'none')
+                     when e.tags && porn.a then 'pornographic'
+                     when e.tags && ero.a  then 'erotica'
+                     else 'none' end as cls,
+                case when man.work_id is not null then 'manual'
+                     when ov.work_id  is not null then 'mal' end as forced_src
+           from app.works w
+           join app.anime_dataset_entries e on e.work_id = w.id
+           cross join porn cross join ero
+           left join ov  on ov.work_id  = w.id
+           left join man on man.work_id = w.id
+          where w.origin = 'anime_dataset' and w.state in ('active','excluded')
+       ),
+       final as (
+         select id,
+                case when cls = 'pornographic' then 'excluded' else 'active' end as state,
+                case when cls = 'erotica' then 'erotica' else 'safe' end as content_rating,
+                case when cls = 'none' and forced_src is null then null
+                     else coalesce(forced_src, 'tag') end as src
+           from target
+       ),
+       upd as (
+         update app.works w
+            set state = f.state, content_rating = f.content_rating, content_rating_source = f.src, updated_at = now()
+           from final f
+          where w.id = f.id
+            and (w.state, w.content_rating, w.content_rating_source) is distinct from (f.state, f.content_rating, f.src)
+         returning 1
+       )
+  select count(*)::int from upd
+
+Aggregate  (cost=17200.63..17200.64 rows=1 width=4) (actual time=203.962..203.971 rows=1 loops=1)
+  Buffers: shared hit=71703
+  CTE upd
+    ->  Update on works w  (cost=8979.19..16370.49 rows=36895 width=354) (actual time=203.959..203.967 rows=0 loops=1)
+          Buffers: shared hit=71703
+          ->  Hash Left Join  (cost=8979.19..16370.49 rows=36895 width=354) (actual time=203.957..203.965 rows=0 loops=1)
+                Hash Cond: (w_1.id = man.work_id)
+                Filter: ((w.state IS DISTINCT FROM CASE WHEN (CASE WHEN (man.work_id IS NOT NULL) THEN COALESCE(man.classification, 'none'::text) WHEN (ov.work_id IS NOT NULL) THEN COALESCE(ov.classification, 'none'::text) WHEN (e.tags && porn.a) THEN 'pornographic'::text WHEN (e.tags && ero.a) THEN 'erotica'::text ELSE 'none'::text END = 'pornographic'::text) THEN 'excluded'::text ELSE 'active'::text END) OR (w.content_rating IS DISTINCT FROM CASE WHEN (CASE WHEN (man.work_id IS NOT NULL) THEN COALESCE(man.classification, 'none'::text) WHEN (ov.work_id IS NOT NULL) THEN COALESCE(ov.classification, 'none'::text) WHEN (e.tags && porn.a) THEN 'pornographic'::text WHEN (e.tags && ero.a) THEN 'erotica'::text ELSE 'none'::text END = 'erotica'::text) THEN 'erotica'::text ELSE 'safe'::text END) OR (w.content_rating_source IS DISTINCT FROM CASE WHEN ((CASE WHEN (man.work_id IS NOT NULL) THEN COALESCE(man.classification, 'none'::text) WHEN (ov.work_id IS NOT NULL) THEN COALESCE(ov.classification, 'none'::text) WHEN (e.tags && porn.a) THEN 'pornographic'::text WHEN (e.tags && ero.a) THEN 'erotica'::text ELSE 'none'::text END = 'none'::text) AND (CASE WHEN (man.work_id IS NOT NULL) THEN 'manual'::text WHEN (ov.work_id IS NOT NULL) THEN 'mal'::text ELSE NULL::text END IS NULL)) THEN NULL::text ELSE COALESCE(CASE WHEN (man.work_id IS NOT NULL) THEN 'manual'::text WHEN (ov.work_id IS NOT NULL) THEN 'mal'::text ELSE NULL::text END, 'tag'::text) END))
+                Rows Removed by Filter: 38519
+                Buffers: shared hit=71703
+                ->  Hash Left Join  (cost=8977.50..15349.53 rows=36895 width=468) (actual time=45.397..102.852 rows=38519 loops=1)
+                      Hash Cond: (w_1.id = ov.work_id)
+                      Buffers: shared hit=9369
+                      ->  Hash Join  (cost=3959.83..10235.00 rows=36895 width=396) (actual time=20.687..71.378 rows=38519 loops=1)
+                            Hash Cond: (e.work_id = w.id)
+                            Buffers: shared hit=7283
+                            ->  Nested Loop  (cost=2138.15..8316.47 rows=36895 width=390) (actual time=10.051..47.281 rows=38519 loops=1)
+                                  Buffers: shared hit=6328
+                                  ->  Nested Loop  (cost=144.18..144.23 rows=1 width=176) (actual time=0.401..0.405 rows=1 loops=1)
+                                        Buffers: shared hit=50
+                                        ->  Subquery Scan on porn  (cost=72.09..72.11 rows=1 width=88) (actual time=0.240..0.242 rows=1 loops=1)
+                                              Buffers: shared hit=25
+                                              ->  Aggregate  (cost=72.09..72.10 rows=1 width=32) (actual time=0.228..0.229 rows=1 loops=1)
+                                                    Buffers: shared hit=25
+                                                    ->  Seq Scan on tag_classifications  (cost=0.00..72.09 rows=1 width=12) (actual time=0.010..0.222 rows=1 loops=1)
+                                                          Filter: ((source = 'anime_dataset'::text) AND (adult = 'pornographic'::text))
+                                                          Rows Removed by Filter: 3138
+                                                          Buffers: shared hit=25
+                                        ->  Subquery Scan on ero  (cost=72.09..72.11 rows=1 width=88) (actual time=0.158..0.160 rows=1 loops=1)
+                                              Buffers: shared hit=25
+                                              ->  Aggregate  (cost=72.09..72.10 rows=1 width=32) (actual time=0.157..0.157 rows=1 loops=1)
+                                                    Buffers: shared hit=25
+                                                    ->  Seq Scan on tag_classifications tag_classifications_1  (cost=0.00..72.09 rows=1 width=12) (actual time=0.003..0.156 rows=1 loops=1)
+                                                          Filter: ((source = 'anime_dataset'::text) AND (adult = 'erotica'::text))
+                                                          Rows Removed by Filter: 3138
+                                                          Buffers: shared hit=25
+                                  ->  Hash Join  (cost=1993.97..7803.29 rows=36895 width=214) (actual time=9.649..42.837 rows=38519 loops=1)
+                                        Hash Cond: (e.work_id = w_1.id)
+                                        Buffers: shared hit=6278
+                                        ->  Seq Scan on anime_dataset_entries e  (cost=0.00..5708.19 rows=38519 width=192) (actual time=0.006..21.098 rows=38519 loops=1)
+                                              Buffers: shared hit=5323
+                                        ->  Hash  (cost=1532.78..1532.78 rows=36895 width=22) (actual time=9.481..9.481 rows=38519 loops=1)
+                                              Buckets: 65536  Batches: 1  Memory Usage: 2544kB
+                                              Buffers: shared hit=955
+                                              ->  Seq Scan on works w_1  (cost=0.00..1532.78 rows=36895 width=22) (actual time=0.005..5.029 rows=38519 loops=1)
+                                                    Filter: ((state = ANY ('{active,excluded}'::text[])) AND (origin = 'anime_dataset'::text))
+                                                    Buffers: shared hit=955
+                            ->  Hash  (cost=1340.19..1340.19 rows=38519 width=38) (actual time=10.485..10.485 rows=38519 loops=1)
+                                  Buckets: 65536  Batches: 1  Memory Usage: 3006kB
+                                  Buffers: shared hit=955
+                                  ->  Seq Scan on works w  (cost=0.00..1340.19 rows=38519 width=38) (actual time=0.009..4.886 rows=38519 loops=1)
+                                        Buffers: shared hit=955
+                      ->  Hash  (cost=5017.46..5017.46 rows=17 width=72) (actual time=24.699..24.702 rows=37 loops=1)
+                            Buckets: 1024  Batches: 1  Memory Usage: 12kB
+                            Buffers: shared hit=2086
+                            ->  Subquery Scan on ov  (cost=5017.20..5017.46 rows=17 width=72) (actual time=24.672..24.685 rows=37 loops=1)
+                                  Buffers: shared hit=2086
+                                  ->  Unique  (cost=5017.20..5017.29 rows=17 width=24) (actual time=24.666..24.674 rows=37 loops=1)
+                                        Buffers: shared hit=2086
+                                        ->  Sort  (cost=5017.20..5017.24 rows=17 width=24) (actual time=24.665..24.668 rows=37 loops=1)
+                                              Sort Key: x.work_id, o.classification NULLS FIRST
+                                              Sort Method: quicksort  Memory: 26kB
+                                              Buffers: shared hit=2086
+                                              ->  Hash Join  (cost=1.93..5016.86 rows=17 width=24) (actual time=0.695..24.621 rows=37 loops=1)
+                                                    Hash Cond: ((x.source = o.source) AND (x.value = o.value))
+                                                    Buffers: shared hit=2080
+                                                    ->  Seq Scan on external_ids x  (cost=0.00..4004.20 rows=192520 width=32) (actual time=0.005..7.920 rows=192520 loops=1)
+                                                          Buffers: shared hit=2079
+                                                    ->  Hash  (cost=1.37..1.37 rows=37 width=17) (actual time=0.018..0.018 rows=37 loops=1)
+                                                          Buckets: 1024  Batches: 1  Memory Usage: 10kB
+                                                          Buffers: shared hit=1
+                                                          ->  Seq Scan on adult_overrides o  (cost=0.00..1.37 rows=37 width=17) (actual time=0.007..0.010 rows=37 loops=1)
+                                                                Buffers: shared hit=1
+                ->  Hash  (cost=1.68..1.68 rows=1 width=120) (actual time=0.042..0.043 rows=1 loops=1)
+                      Buckets: 1024  Batches: 1  Memory Usage: 9kB
+                      Buffers: shared hit=4
+                      ->  Subquery Scan on man  (cost=1.66..1.68 rows=1 width=120) (actual time=0.040..0.041 rows=1 loops=1)
+                            Buffers: shared hit=4
+                            ->  Unique  (cost=1.66..1.67 rows=1 width=56) (actual time=0.038..0.039 rows=1 loops=1)
+                                  Buffers: shared hit=4
+                                  ->  Sort  (cost=1.66..1.67 rows=1 width=56) (actual time=0.038..0.038 rows=1 loops=1)
+                                        Sort Key: catalog_corrections.work_id, catalog_corrections.created_at DESC
+                                        Sort Method: quicksort  Memory: 25kB
+                                        Buffers: shared hit=4
+                                        ->  Seq Scan on catalog_corrections  (cost=0.00..1.65 rows=1 width=56) (actual time=0.012..0.012 rows=1 loops=1)
+                                              Filter: (field = 'adult'::text)
+                                              Buffers: shared hit=1
+  ->  CTE Scan on upd  (cost=0.00..737.90 rows=36895 width=0) (actual time=203.960..203.960 rows=0 loops=1)
+        Buffers: shared hit=71703
+NOTICE:  duration: 208.498 ms  plan:
+Query Text: select * from app.v02_reclassify()
+Function Scan on v02_reclassify  (cost=0.25..10.25 rows=1000 width=4) (actual time=208.493..208.493 rows=1 loops=1)
+  Buffers: shared hit=72813
+ written 
+---------
+       0
+(1 row)
+
+version: PostgreSQL 17.12 (Debian 17.12-1.pgdg13+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
+works: 38519 lignes, 10 MB

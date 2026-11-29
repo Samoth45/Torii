@@ -33,6 +33,7 @@ Validées au démarrage par un schéma Zod (`common/config`) : l'app refuse de d
 | `MANGADEX_USER_AGENT` | `Torii-dev/0.1 (contact)` | — | `…-staging` | `…/1.0 (contact)` |
 | `SOURCES_MODE` | `live` ou `fixtures` | **`fixtures`** (obligatoire) | `live` | `live` |
 | `SOURCE_JIKAN` | `enabled` | `enabled` | `enabled` | `enabled` |
+| `JIKAN_BASE_URL` | instance retenue par V-08 | — (fixtures) | instance V-08 | instance V-08 |
 | `SENTRY_DSN` | vide | vide | DSN | DSN |
 
 ### 9.3 apps/jobs et GitHub Actions (secrets)

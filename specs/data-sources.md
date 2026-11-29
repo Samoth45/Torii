@@ -45,7 +45,7 @@ Le back appelle l'API externe à la demande et ne garde les réponses qu'en cach
 
 ### Enrichissement (proxy + cache court)
 - **TMDB** : synopsis FR/EN, images, « Où regarder » par pays (attribution à JustWatch).
-- **Jikan** (optionnel) : titres anglais et français, synopsis anglais, relations typées, personnages, staff. Derrière un adaptateur + feature flag.
+- **Jikan** (optionnel) : titres anglais et français, synopsis anglais, relations typées, personnages, staff. Derrière un adaptateur + feature flag. **L'API publique est arrêtée depuis le 01/10/2026** : l'adaptateur vise le contrat Jikan v4 sur une instance à choisir (V-08, PO-17).
 - **Wikidata** (CC0) : plus tard.
 
 ## Manga
@@ -61,8 +61,8 @@ Le back appelle l'API externe à la demande et ne garde les réponses qu'en cach
   - aucune pub ni service payant, dons possibles.
 - **Données utilisées** : titres et descriptions multilingues (souvent FR), tags, statut, démographie, relations, couvertures, champ `links` (identifiants AniList, MangaUpdates, Kitsu, Anime-Planet… + liens officiels).
 - **Points d'attention techniques** :
-  - **Filtrer `contentRating` explicitement** (exclure le contenu pornographique, l'érotique seulement si la préférence est activée).
-  - Respecter les limites de débit documentées (page « Limitations and Requirements », V-07).
+  - **Filtrer `contentRating` explicitement** (exclure le contenu pornographique, l'érotique seulement si la préférence est activée). Sans paramètre, l'API inclut `erotica` ; `GET /manga/{id}` ne filtre pas du tout : chaque réponse est contrôlée par l'adaptateur (V-02, D-40).
+  - Respecter les limites de débit documentées (page « Limitations and Requirements » : environ 5 req/s par IP, `User-Agent` obligatoire et non usurpé, V-02). La même page impose de **proxifier les images** (« you MUST proxy ») : à vérifier par V-07 (ADR-018).
   - Copie massive du catalogue : non traitée par les conditions → rester en proxy + cache, et ne stocker que le minimum pour les œuvres présentes dans les listes de nos utilisateurs.
   - Le catalogue contient des œuvres disponibles uniquement en scantrad : c'est accepté. On n'affiche que les métadonnées et des liens officiels.
 
@@ -94,5 +94,5 @@ Le back appelle l'API externe à la demande et ne garde les réponses qu'en cach
 - Schéma exact du fork cedya77 (V-01).
 - Fribb/anime-lists (licence, mapping vers TMDB, V-03).
 - Conditions de l'API TMDB (V-09).
-- Limites de débit MangaDex et valeur par défaut de `contentRating` (V-02, V-07).
-- Limites et conditions de Jikan (V-08).
+- Limites de débit MangaDex et valeur par défaut de `contentRating` : **fait** (V-02). Tri, liens et images : V-07.
+- Remplaçant de l'API publique Jikan, ses limites et ses conditions (V-08).
