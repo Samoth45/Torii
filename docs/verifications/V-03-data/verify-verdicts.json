@@ -1,0 +1,468 @@
+{
+ "method": "jugement manuel le 29/11/2026 à partir de verify.json et de requêtes complémentaires (V-03 § 6)",
+ "cases": [
+  {
+   "n": 1,
+   "sample": "popular",
+   "title": "Koe no Katachi",
+   "type": "MOVIE",
+   "year": 2016,
+   "fribb": "movie:378064",
+   "verdict": "ok",
+   "note": ""
+  },
+  {
+   "n": 2,
+   "sample": "popular",
+   "title": "Usagi Drop",
+   "type": "TV",
+   "year": 2011,
+   "fribb": "tv:45213 S1 +0",
+   "verdict": "ok",
+   "note": ""
+  },
+  {
+   "n": 3,
+   "sample": "popular",
+   "title": "Uma Musume: Cinderella Gray",
+   "type": "TV",
+   "year": 2025,
+   "fribb": "tv:262700 S1 +0",
+   "verdict": "ok",
+   "note": ""
+  },
+  {
+   "n": 4,
+   "sample": "popular",
+   "title": "[Oshi no Ko] 2nd Season",
+   "type": "TV",
+   "year": 2024,
+   "fribb": "tv:203737 S1 +11",
+   "verdict": "ok",
+   "note": ""
+  },
+  {
+   "n": 5,
+   "sample": "popular",
+   "title": "Mushoku Tensei III: Isekai Ittara Honki Dasu",
+   "type": "TV",
+   "year": 2026,
+   "fribb": "tv:94664 S3 +0",
+   "verdict": "ok",
+   "note": ""
+  },
+  {
+   "n": 6,
+   "sample": "popular",
+   "title": "Kimi no Na wa.",
+   "type": "MOVIE",
+   "year": 2016,
+   "fribb": "movie:372058",
+   "verdict": "ok",
+   "note": ""
+  },
+  {
+   "n": 7,
+   "sample": "popular",
+   "title": "Fruits Basket 2nd Season",
+   "type": "TV",
+   "year": 2020,
+   "fribb": "tv:85991 S2 +0",
+   "verdict": "ok",
+   "note": ""
+  },
+  {
+   "n": 8,
+   "sample": "popular",
+   "title": "Made in Abyss Movie 3: Fukaki Tamashii no Reimei",
+   "type": "MOVIE",
+   "year": 2020,
+   "fribb": "movie:573730",
+   "verdict": "ok",
+   "note": ""
+  },
+  {
+   "n": 9,
+   "sample": "popular",
+   "title": "Kimetsu no Yaiba: Katanakaji no Sato-hen",
+   "type": "TV",
+   "year": 2023,
+   "fribb": "tv:85937 S4 +0",
+   "verdict": "ok",
+   "note": ""
+  },
+  {
+   "n": 10,
+   "sample": "popular",
+   "title": "K-On! Movie",
+   "type": "MOVIE",
+   "year": 2011,
+   "fribb": "tv:42253 S0 +0",
+   "verdict": "type_error",
+   "note": "Film du socle rattaché aux spéciaux (S0) de la série ; la fiche film TMDB 120811 existe"
+  },
+  {
+   "n": 11,
+   "sample": "popular",
+   "title": "Mushishi Zoku Shou",
+   "type": "TV",
+   "year": 2014,
+   "fribb": "tv:26867 S2 +0",
+   "verdict": "ok",
+   "note": ""
+  },
+  {
+   "n": 12,
+   "sample": "popular",
+   "title": "Uma Musume: Pretty Derby - Shin Jidai no Tobira",
+   "type": "MOVIE",
+   "year": 2024,
+   "fribb": "movie:1223178",
+   "verdict": "ok",
+   "note": ""
+  },
+  {
+   "n": 13,
+   "sample": "popular",
+   "title": "Code Geass: Hangyaku no Lelouch R2",
+   "type": "TV",
+   "year": 2008,
+   "fribb": "tv:31724 S2 +0",
+   "verdict": "ok",
+   "note": ""
+  },
+  {
+   "n": 14,
+   "sample": "popular",
+   "title": "Gintama Movie 3: Yoshiwara Daienjou",
+   "type": "MOVIE",
+   "year": 2026,
+   "fribb": "movie:1530941",
+   "verdict": "ok",
+   "note": ""
+  },
+  {
+   "n": 15,
+   "sample": "popular",
+   "title": "Ousama Ranking",
+   "type": "TV",
+   "year": 2021,
+   "fribb": "tv:112613 S1 +0",
+   "verdict": "ok",
+   "note": ""
+  },
+  {
+   "n": 16,
+   "sample": "popular",
+   "title": "Monster",
+   "type": "TV",
+   "year": 2004,
+   "fribb": "tv:30981 S1 +0",
+   "verdict": "ok",
+   "note": ""
+  },
+  {
+   "n": 17,
+   "sample": "popular",
+   "title": "Chainsaw Man Movie: Reze-hen",
+   "type": "MOVIE",
+   "year": 2025,
+   "fribb": "movie:1218925",
+   "verdict": "ok",
+   "note": ""
+  },
+  {
+   "n": 18,
+   "sample": "popular",
+   "title": "Bocchi the Rock!",
+   "type": "TV",
+   "year": 2022,
+   "fribb": "tv:119100 S1 +0",
+   "verdict": "ok",
+   "note": ""
+  },
+  {
+   "n": 19,
+   "sample": "popular",
+   "title": "Mushishi: Hihamukage",
+   "type": "SPECIAL",
+   "year": 2014,
+   "fribb": "tv:26867 S0 +0",
+   "verdict": "ok",
+   "note": "Spécial rangé en S0E2 de la série, pas de fiche dédiée trouvée ; le décalage 0 pointe vers « Recap »"
+  },
+  {
+   "n": 20,
+   "sample": "popular",
+   "title": "Kaoru Hana wa Rin to Saku",
+   "type": "TV",
+   "year": 2025,
+   "fribb": "tv:271607 S1 +0",
+   "verdict": "ok",
+   "note": ""
+  },
+  {
+   "n": 21,
+   "sample": "random",
+   "title": "Aria the Crepuscolo",
+   "type": "MOVIE",
+   "year": 2021,
+   "fribb": "movie:726550",
+   "verdict": "ok",
+   "note": ""
+  },
+  {
+   "n": 22,
+   "sample": "random",
+   "title": "Gasaraki",
+   "type": "TV",
+   "year": 1998,
+   "fribb": "tv:34782 S1 +0",
+   "verdict": "ok",
+   "note": ""
+  },
+  {
+   "n": 23,
+   "sample": "random",
+   "title": "Tetsujin 28-gou",
+   "type": "TV",
+   "year": 1963,
+   "fribb": "tv:6153 S1 +0",
+   "verdict": "ok",
+   "note": ""
+  },
+  {
+   "n": 24,
+   "sample": "random",
+   "title": "Koukaku Kidoutai: Stand Alone Complex - Solid State Society",
+   "type": "SPECIAL",
+   "year": 2006,
+   "fribb": "tv:1095 S0 +0",
+   "verdict": "type_error",
+   "note": "Rattaché à la S0 de la série, où il ne figure pas ; la fiche film TMDB 18874 existe"
+  },
+  {
+   "n": 25,
+   "sample": "random",
+   "title": "Gundam: Mission to the Rise",
+   "type": "SPECIAL",
+   "year": 1998,
+   "fribb": "tv:21731 S0 +0",
+   "verdict": "wrong_entity",
+   "note": "Rattaché à la S0 de la série tv:21731 (1979), saison absente (404) ; la fiche film TMDB 265819 existe"
+  },
+  {
+   "n": 26,
+   "sample": "random",
+   "title": "Sand Land",
+   "type": "MOVIE",
+   "year": 2023,
+   "fribb": "movie:1062372",
+   "verdict": "ok",
+   "note": ""
+  },
+  {
+   "n": 27,
+   "sample": "random",
+   "title": "Soredemo Machi wa Mawatteiru",
+   "type": "TV",
+   "year": 2010,
+   "fribb": "tv:37102 S1 +0",
+   "verdict": "ok",
+   "note": ""
+  },
+  {
+   "n": 28,
+   "sample": "random",
+   "title": "Shinchou Yuusha: Kono Yuusha ga Ore Tueee Kuse ni Shinchou Sugiru",
+   "type": "TV",
+   "year": 2019,
+   "fribb": "tv:93256 S1 +0",
+   "verdict": "ok",
+   "note": ""
+  },
+  {
+   "n": 29,
+   "sample": "random",
+   "title": "Senpai wa Otokonoko",
+   "type": "TV",
+   "year": 2024,
+   "fribb": "tv:239761 S1 +0",
+   "verdict": "ok",
+   "note": ""
+  },
+  {
+   "n": 30,
+   "sample": "random",
+   "title": "Appleseed Saga Ex Machina",
+   "type": "MOVIE",
+   "year": 2007,
+   "fribb": "tv:45348 S0 +2",
+   "verdict": "wrong_entity",
+   "note": "Film de 2007 rattaché aux spéciaux de la série tv:45348 (2011) ; la fiche film TMDB 13981 existe"
+  },
+  {
+   "n": 31,
+   "sample": "random",
+   "title": "Muv-Luv Alternative 2nd Season",
+   "type": "TV",
+   "year": 2022,
+   "fribb": "tv:112010 S2 +0",
+   "verdict": "season_error",
+   "note": "Bonne série, mais S2 absente (404) : TMDB range les deux cours dans une seule saison de 24 épisodes"
+  },
+  {
+   "n": 32,
+   "sample": "random",
+   "title": "Pokemon Movie 23: Koko",
+   "type": "MOVIE",
+   "year": 2020,
+   "fribb": "movie:662708",
+   "verdict": "ok",
+   "note": ""
+  },
+  {
+   "n": 33,
+   "sample": "random",
+   "title": "Ochou Fujin no Gensou",
+   "type": "MOVIE",
+   "year": 1940,
+   "fribb": "movie:388876",
+   "verdict": "ok",
+   "note": ""
+  },
+  {
+   "n": 34,
+   "sample": "random",
+   "title": "9: Ruler's Crown",
+   "type": "TV",
+   "year": 2025,
+   "fribb": "tv:270931 S1 +0",
+   "verdict": "ok",
+   "note": ""
+  },
+  {
+   "n": 35,
+   "sample": "random",
+   "title": "Full Metal Panic! The Second Raid",
+   "type": "TV",
+   "year": 2005,
+   "fribb": "tv:39379 S3 +0",
+   "verdict": "ok",
+   "note": ""
+  },
+  {
+   "n": 36,
+   "sample": "random",
+   "title": "Namu Amida Butsu! Rendai Utena",
+   "type": "TV",
+   "year": 2019,
+   "fribb": "tv:87474 S1 +0",
+   "verdict": "ok",
+   "note": ""
+  },
+  {
+   "n": 37,
+   "sample": "random",
+   "title": "3-gatsu no Lion meets Bump of Chicken",
+   "type": "SPECIAL",
+   "year": 2014,
+   "fribb": "tv:65336 S0 +0",
+   "verdict": "type_error",
+   "note": "Rattaché à la S0 de la série ; la fiche film TMDB 1722912 au titre exact existe"
+  },
+  {
+   "n": 38,
+   "sample": "random",
+   "title": "Beastars Final Season Part 2",
+   "type": "ONA",
+   "year": 2026,
+   "fribb": "tv:90937 S3 +12",
+   "verdict": "ok",
+   "note": ""
+  },
+  {
+   "n": 39,
+   "sample": "random",
+   "title": "Hetalia: The World Twinkle",
+   "type": "ONA",
+   "year": 2015,
+   "fribb": "tv:35138 S6 +0",
+   "verdict": "season_error",
+   "note": "Bonne série, mais S6 absente (404) : l’œuvre est la S5 chez TMDB"
+  },
+  {
+   "n": 40,
+   "sample": "random",
+   "title": "Strawberry Panic",
+   "type": "TV",
+   "year": 2006,
+   "fribb": "tv:36157 S1 +0",
+   "verdict": "ok",
+   "note": ""
+  }
+ ],
+ "popular_movies_mapped_to_tv": [
+  {
+   "title": "Gintama Movie 2: Kanketsu-hen - Yorozuya yo Eien Nare",
+   "year": 2013,
+   "fribb": "tv:57041 S0",
+   "movie_search_top1": "movie:245917"
+  },
+  {
+   "title": "Suzumiya Haruhi no Shoushitsu",
+   "year": 2010,
+   "fribb": "tv:42511 S0",
+   "movie_search_top1": "movie:36865"
+  },
+  {
+   "title": "Haikyuu!! Movie: Gomisuteba no Kessen",
+   "year": 2024,
+   "fribb": "tv:60863 S0",
+   "movie_search_top1": "movie:1012201"
+  },
+  {
+   "title": "Mushishi Zoku Shou: Suzu no Shizuku",
+   "year": 2015,
+   "fribb": "tv:26867 S0",
+   "movie_search_top1": "movie:312966"
+  },
+  {
+   "title": "Seishun Buta Yarou wa Yumemiru Shoujo no Yume wo Minai",
+   "year": 2019,
+   "fribb": "tv:82739 S0",
+   "movie_search_top1": "movie:572154"
+  },
+  {
+   "title": "Tengen Toppa Gurren Lagann Movie 2: Lagann-hen",
+   "year": 2009,
+   "fribb": "tv:21729 S0",
+   "movie_search_top1": "movie:23452"
+  },
+  {
+   "title": "Evangelion Movie 2: Ha",
+   "year": 2009,
+   "fribb": "tv:890 S0",
+   "movie_search_top1": null
+  },
+  {
+   "title": "Shinseiki Evangelion Movie: Air/Magokoro wo, Kimi ni",
+   "year": 1997,
+   "fribb": "tv:890 S0",
+   "movie_search_top1": "movie:18491"
+  },
+  {
+   "title": "Shin Evangelion Movie:||",
+   "year": 2021,
+   "fribb": "tv:890 S0",
+   "movie_search_top1": "movie:18491"
+  },
+  {
+   "title": "K-On! Movie",
+   "year": 2011,
+   "fribb": "tv:42253 S0",
+   "movie_search_top1": "movie:120811"
+  }
+ ],
+ "seed": 20261129
+}

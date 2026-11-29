@@ -1,0 +1,173 @@
+{
+ "fribb_tmdb_values_by_kind": {
+  "tv": 7109,
+  "movie": 1422
+ },
+ "fribb_tv_season_hist": {
+  "0": 1545,
+  "1": 4273,
+  ">=2": 1173,
+  "none": 118
+ },
+ "fribb_tv_with_episode_offset": 524,
+ "distinct_tmdb_tv_series": 4272,
+ "works_per_tmdb_tv_series_hist(10=10+)": {
+  "1": 3031,
+  "2": 707,
+  "3": 234,
+  "4": 111,
+  "5": 67,
+  "6": 40,
+  "7": 27,
+  "8": 15,
+  "9": 10,
+  "10": 30
+ },
+ "top_shared_series": [
+  {
+   "tmdb_tv": 56389,
+   "works": 50,
+   "titles": [
+    "Akahori Gedou Hour Rabuge: Sore Yuke! Gedou Otometai",
+    "Sore Ike! Anpanman",
+    "Sore Ike! Anpanman: Anpanman to Happy Otanjoubi",
+    "Sore Ike! Anpanman: Anpanman to Okashina Nakama",
+    "Sore Ike! Anpanman: Anpanman to Tanoshii Nakama-tachi",
+    "Sore Ike! Anpanman: Anpanman to Yukai na Nakama-tachi",
+    "Sore Ike! Anpanman: Baikinman no Gyakushuu",
+    "Sore Ike! Anpanman: Baikinman to 3-bai Punch"
+   ]
+  },
+  {
+   "tmdb_tv": 60572,
+   "works": 49,
+   "titles": [
+    "Pokemon",
+    "Pokemon (2019)",
+    "Pokemon 3D Adventure 2: Pikachu no Kaitei Daibouken",
+    "Pokemon 3D Adventure: Mew wo Sagase!",
+    "Pokemon Advanced Generation",
+    "Pokemon Best Wishes!",
+    "Pokemon Best Wishes! Hikari to Kage no Tenkyuugi",
+    "Pokemon Best Wishes! Season 2"
+   ]
+  },
+  {
+   "tmdb_tv": 31572,
+   "works": 46,
+   "titles": [
+    "Lupin III",
+    "Lupin III (2015)",
+    "Lupin III (2015): Italian Game",
+    "Lupin III vs. Cat's Eye",
+    "Lupin III: $1 Money Wars",
+    "Lupin III: Ai no Da Capo - Fujiko's Unlucky Days",
+    "Lupin III: Alcatraz Connection",
+    "Lupin III: Babylon no Ougon Densetsu"
+   ]
+  },
+  {
+   "tmdb_tv": 57911,
+   "works": 43,
+   "titles": [
+    "Doraemon (1979)",
+    "Doraemon Movie 01: Nobita no Kyouryuu",
+    "Doraemon Movie 02: Nobita no Uchuu Kaitakushi",
+    "Doraemon Movie 03: Nobita no Daimakyou",
+    "Doraemon Movie 04: Nobita no Kaitei Kiganjou",
+    "Doraemon Movie 05: Nobita no Makai Daibouken",
+    "Doraemon Movie 06: Nobita no Little Star Wars",
+    "Doraemon Movie 07: Nobita to Tetsujin Heidan"
+   ]
+  },
+  {
+   "tmdb_tv": 30983,
+   "works": 39,
+   "titles": [
+    "Edogawa Conan Shissou Jiken: Shijou Saiaku no Futsukakan",
+    "Lupin III vs. Meitantei Conan",
+    "Lupin III vs. Meitantei Conan: The Movie",
+    "Lupin III: The Last Job",
+    "Mameushi-kun (TV)",
+    "Meitantei Conan",
+    "Meitantei Conan Magic File 3: Shinichi to Ran Mahjong Pai to Tanabata no Omoide",
+    "Meitantei Conan Magic File 4: Osaka Okonomiyaki Odyssey"
+   ]
+  },
+  {
+   "tmdb_tv": 30623,
+   "works": 23,
+   "titles": [
+    "Crayon Shin-chan",
+    "Crayon Shin-chan Movie 01: Action Kamen vs. Haigure Maou",
+    "Crayon Shin-chan Movie 02: Buriburi Oukoku no Hihou",
+    "Crayon Shin-chan Movie 03: Unkokusai no Yabou",
+    "Crayon Shin-chan Movie 04: Henderland no Daibouken",
+    "Crayon Shin-chan Movie 05: Ankoku Tamatama Daitsuiseki",
+    "Crayon Shin-chan Movie 06: Dengeki! Buta no Hizume Daisakusen",
+    "Crayon Shin-chan Movie 07: Bakuhatsu! Onsen Wakuwaku Daikessen"
+   ]
+  },
+  {
+   "tmdb_tv": 12971,
+   "works": 22,
+   "titles": [
+    "Dragon Ball Z",
+    "Dragon Ball Z Movie 01: Ora no Gohan wo Kaese!!",
+    "Dragon Ball Z Movie 02: Kono Yo de Ichiban Tsuyoi Yatsu",
+    "Dragon Ball Z Movie 03: Chikyuu Marugoto Choukessen",
+    "Dragon Ball Z Movie 04: Super Saiyajin da Son Gokuu",
+    "Dragon Ball Z Movie 05: Tobikkiri no Saikyou tai Saikyou",
+    "Dragon Ball Z Movie 06: Gekitotsu!! 100-oku Power no Senshi-tachi",
+    "Dragon Ball Z Movie 07: Kyokugen Battle!! Sandai Super Saiyajin"
+   ]
+  },
+  {
+   "tmdb_tv": 32377,
+   "works": 17,
+   "titles": [
+    "Soukou Kihei Votoms",
+    "Soukou Kihei Votoms Vol.I: Stories of the \"A.T.Votoms\"",
+    "Soukou Kihei Votoms Vol.II: Highlights from the \"A.T.Votoms\"",
+    "Soukou Kihei Votoms: Big Battle",
+    "Soukou Kihei Votoms: Case;Irvine",
+    "Soukou Kihei Votoms: Genei-hen",
+    "Soukou Kihei Votoms: Kakuyaku taru Itan",
+    "Soukou Kihei Votoms: Koei Futatabi"
+   ]
+  },
+  {
+   "tmdb_tv": 56559,
+   "works": 16,
+   "titles": [
+    "Yami Shibai",
+    "Yami Shibai 10",
+    "Yami Shibai 11",
+    "Yami Shibai 12",
+    "Yami Shibai 13",
+    "Yami Shibai 14",
+    "Yami Shibai 15",
+    "Yami Shibai 16"
+   ]
+  },
+  {
+   "tmdb_tv": 9103,
+   "works": 14,
+   "titles": [
+    "Kimagure Orange Road: Futari no Koi no Repertoire",
+    "Kimagure Orange Road: Hawaiian Suspense",
+    "Kimagure Orange Road: Hurricane! Henshin Shoujo Akane",
+    "Kimagure Orange Road: Koi no Stage = Heart on Fire! Haru wa Idol!",
+    "Kimagure Orange Road: Koi no Stage = Heart on Fire! Star Tanjou!",
+    "Kimagure Orange Road: Omoi Gakenai Situation",
+    "Kimagure Orange Road: Rouge no Dengon",
+    "Kimagure Orange Road: Shiroi Koibitotachi"
+   ]
+  }
+ ],
+ "athanasso_distinct_tmdb_tv_series": 4275,
+ "athanasso_malformed_movie_urls_in_release": 70,
+ "athanasso_entries": 37974,
+ "athanasso_lastUpdate": 1795344133,
+ "socle_entries_without_any_athanasso_entry": 757
+}
