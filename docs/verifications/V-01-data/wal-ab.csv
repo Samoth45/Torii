@@ -1,0 +1,11 @@
+label,bytes
+2026-44 : WAL de la transaction,617680288
+2026-44 : WAL de tout l import,617798592
+2026-45 : WAL de la transaction,34273808
+2026-45 : WAL de tout l import,34376296
+2026-46 : WAL de la transaction,35793160
+2026-46 : WAL de tout l import,35895504
+2026-47 : WAL de la transaction,53174280
+2026-47 : WAL de tout l import,53276712
+worst-case : WAL de la transaction,682649528
+worst-case : WAL de tout l import,682751264

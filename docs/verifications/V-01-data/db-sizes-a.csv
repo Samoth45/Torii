@@ -1,0 +1,353 @@
+label,relname,total_bytes,at
+0 : base vide (schéma créé),anime_dataset_studios,24576,2026-11-29 11:13:26.661971+00
+0 : base vide (schéma créé),media_types,32768,2026-11-29 11:13:26.662188+00
+0 : base vide (schéma créé),works,24576,2026-11-29 11:13:26.662361+00
+0 : base vide (schéma créé),anime_dataset_entries,40960,2026-11-29 11:13:26.662655+00
+0 : base vide (schéma créé),anime_dataset_synonyms,16384,2026-11-29 11:13:26.662781+00
+0 : base vide (schéma créé),anime_dataset_tags,24576,2026-11-29 11:13:26.662925+00
+0 : base vide (schéma créé),anime_dataset_producers,16384,2026-11-29 11:13:26.66304+00
+0 : base vide (schéma créé),anime_dataset_relations,16384,2026-11-29 11:13:26.663175+00
+0 : base vide (schéma créé),anime_dataset_load_entries,65536,2026-11-29 11:13:26.663556+00
+0 : base vide (schéma créé),anime_dataset_load_dead,32768,2026-11-29 11:13:26.663715+00
+0 : base vide (schéma créé),anime_title_search,49152,2026-11-29 11:13:26.663924+00
+0 : base vide (schéma créé),tag_frequencies,16384,2026-11-29 11:13:26.664044+00
+0 : base vide (schéma créé),tag_corpus,16384,2026-11-29 11:13:26.664173+00
+0 : base vide (schéma créé),external_ids,24576,2026-11-29 11:13:26.664399+00
+0 : base vide (schéma créé),anime_dataset_scores,16384,2026-11-29 11:13:26.664643+00
+0 : base vide (schéma créé),__database__,8566451,2026-11-29 11:13:26.665274+00
+2026-44 : tables de travail chargées,anime_dataset_studios,24576,2026-11-29 11:13:41.844673+00
+2026-44 : tables de travail chargées,media_types,32768,2026-11-29 11:13:41.844805+00
+2026-44 : tables de travail chargées,works,24576,2026-11-29 11:13:41.844921+00
+2026-44 : tables de travail chargées,anime_dataset_entries,40960,2026-11-29 11:13:41.8451+00
+2026-44 : tables de travail chargées,anime_dataset_synonyms,16384,2026-11-29 11:13:41.845184+00
+2026-44 : tables de travail chargées,anime_dataset_tags,24576,2026-11-29 11:13:41.84528+00
+2026-44 : tables de travail chargées,anime_dataset_producers,16384,2026-11-29 11:13:41.845354+00
+2026-44 : tables de travail chargées,anime_dataset_relations,16384,2026-11-29 11:13:41.845422+00
+2026-44 : tables de travail chargées,anime_title_search,49152,2026-11-29 11:13:41.845568+00
+2026-44 : tables de travail chargées,tag_frequencies,16384,2026-11-29 11:13:41.845638+00
+2026-44 : tables de travail chargées,tag_corpus,16384,2026-11-29 11:13:41.845719+00
+2026-44 : tables de travail chargées,external_ids,24576,2026-11-29 11:13:41.845832+00
+2026-44 : tables de travail chargées,anime_dataset_scores,16384,2026-11-29 11:13:41.8459+00
+2026-44 : tables de travail chargées,anime_dataset_load_entries,81371136,2026-11-29 11:13:41.846111+00
+2026-44 : tables de travail chargées,anime_dataset_load_dead,24059904,2026-11-29 11:13:41.84624+00
+2026-44 : tables de travail chargées,__database__,113981107,2026-11-29 11:13:41.846766+00
+"2026-44 : dans la transaction, avant commit",anime_dataset_studios,4644864,2026-11-29 11:14:09.840853+00
+"2026-44 : dans la transaction, avant commit",media_types,32768,2026-11-29 11:14:09.840954+00
+"2026-44 : dans la transaction, avant commit",works,5701632,2026-11-29 11:14:09.841054+00
+"2026-44 : dans la transaction, avant commit",anime_dataset_entries,22994944,2026-11-29 11:14:09.841209+00
+"2026-44 : dans la transaction, avant commit",anime_dataset_synonyms,42434560,2026-11-29 11:14:09.841278+00
+"2026-44 : dans la transaction, avant commit",anime_dataset_tags,78544896,2026-11-29 11:14:09.841352+00
+"2026-44 : dans la transaction, avant commit",anime_dataset_producers,8691712,2026-11-29 11:14:09.84142+00
+"2026-44 : dans la transaction, avant commit",anime_dataset_relations,88735744,2026-11-29 11:14:09.841484+00
+"2026-44 : dans la transaction, avant commit",anime_title_search,95682560,2026-11-29 11:14:09.841596+00
+"2026-44 : dans la transaction, avant commit",tag_frequencies,450560,2026-11-29 11:14:09.841661+00
+"2026-44 : dans la transaction, avant commit",tag_corpus,32768,2026-11-29 11:14:09.8418+00
+"2026-44 : dans la transaction, avant commit",external_ids,31375360,2026-11-29 11:14:09.841888+00
+"2026-44 : dans la transaction, avant commit",anime_dataset_scores,3457024,2026-11-29 11:14:09.841939+00
+"2026-44 : dans la transaction, avant commit",anime_dataset_load_entries,81371136,2026-11-29 11:14:09.84208+00
+"2026-44 : dans la transaction, avant commit",anime_dataset_load_dead,24059904,2026-11-29 11:14:09.842176+00
+"2026-44 : dans la transaction, avant commit",__database__,514365107,2026-11-29 11:14:09.842714+00
+"2026-44 : après commit, tables de travail pleines",anime_dataset_studios,4644864,2026-11-29 11:14:10.531595+00
+"2026-44 : après commit, tables de travail pleines",media_types,32768,2026-11-29 11:14:10.531765+00
+"2026-44 : après commit, tables de travail pleines",works,5701632,2026-11-29 11:14:10.531893+00
+"2026-44 : après commit, tables de travail pleines",anime_dataset_entries,22994944,2026-11-29 11:14:10.53205+00
+"2026-44 : après commit, tables de travail pleines",anime_dataset_synonyms,42434560,2026-11-29 11:14:10.532125+00
+"2026-44 : après commit, tables de travail pleines",anime_dataset_tags,78544896,2026-11-29 11:14:10.532248+00
+"2026-44 : après commit, tables de travail pleines",anime_dataset_producers,8691712,2026-11-29 11:14:10.532326+00
+"2026-44 : après commit, tables de travail pleines",anime_dataset_relations,88735744,2026-11-29 11:14:10.5324+00
+"2026-44 : après commit, tables de travail pleines",anime_title_search,95682560,2026-11-29 11:14:10.532596+00
+"2026-44 : après commit, tables de travail pleines",tag_frequencies,450560,2026-11-29 11:14:10.532684+00
+"2026-44 : après commit, tables de travail pleines",tag_corpus,32768,2026-11-29 11:14:10.532776+00
+"2026-44 : après commit, tables de travail pleines",external_ids,31375360,2026-11-29 11:14:10.532909+00
+"2026-44 : après commit, tables de travail pleines",anime_dataset_scores,3457024,2026-11-29 11:14:10.53298+00
+"2026-44 : après commit, tables de travail pleines",anime_dataset_load_entries,81371136,2026-11-29 11:14:10.533118+00
+"2026-44 : après commit, tables de travail pleines",anime_dataset_load_dead,24059904,2026-11-29 11:14:10.53322+00
+"2026-44 : après commit, tables de travail pleines",__database__,496498355,2026-11-29 11:14:10.533726+00
+2026-44 : après vacuum,anime_dataset_studios,4653056,2026-11-29 11:14:13.098975+00
+2026-44 : après vacuum,media_types,65536,2026-11-29 11:14:13.099167+00
+2026-44 : après vacuum,works,5709824,2026-11-29 11:14:13.099358+00
+2026-44 : après vacuum,anime_dataset_entries,23003136,2026-11-29 11:14:13.099568+00
+2026-44 : après vacuum,anime_dataset_synonyms,42442752,2026-11-29 11:14:13.099677+00
+2026-44 : après vacuum,anime_dataset_tags,78553088,2026-11-29 11:14:13.099783+00
+2026-44 : après vacuum,anime_dataset_producers,8699904,2026-11-29 11:14:13.099864+00
+2026-44 : après vacuum,anime_dataset_relations,88743936,2026-11-29 11:14:13.099947+00
+2026-44 : après vacuum,anime_title_search,96108544,2026-11-29 11:14:13.100106+00
+2026-44 : après vacuum,tag_frequencies,458752,2026-11-29 11:14:13.100189+00
+2026-44 : après vacuum,tag_corpus,65536,2026-11-29 11:14:13.100286+00
+2026-44 : après vacuum,external_ids,31383552,2026-11-29 11:14:13.100411+00
+2026-44 : après vacuum,anime_dataset_scores,3465216,2026-11-29 11:14:13.10049+00
+2026-44 : après vacuum,anime_dataset_load_entries,65536,2026-11-29 11:14:13.100677+00
+2026-44 : après vacuum,anime_dataset_load_dead,32768,2026-11-29 11:14:13.100902+00
+2026-44 : après vacuum,__database__,392222387,2026-11-29 11:14:13.10163+00
+2026-45 : tables de travail chargées,anime_dataset_studios,4653056,2026-11-29 11:14:28.416685+00
+2026-45 : tables de travail chargées,media_types,65536,2026-11-29 11:14:28.416818+00
+2026-45 : tables de travail chargées,works,5709824,2026-11-29 11:14:28.416978+00
+2026-45 : tables de travail chargées,anime_dataset_entries,23003136,2026-11-29 11:14:28.417165+00
+2026-45 : tables de travail chargées,anime_dataset_synonyms,42442752,2026-11-29 11:14:28.417249+00
+2026-45 : tables de travail chargées,anime_dataset_tags,78553088,2026-11-29 11:14:28.417347+00
+2026-45 : tables de travail chargées,anime_dataset_producers,8699904,2026-11-29 11:14:28.417426+00
+2026-45 : tables de travail chargées,anime_dataset_relations,88743936,2026-11-29 11:14:28.417504+00
+2026-45 : tables de travail chargées,anime_title_search,96108544,2026-11-29 11:14:28.417666+00
+2026-45 : tables de travail chargées,tag_frequencies,458752,2026-11-29 11:14:28.417746+00
+2026-45 : tables de travail chargées,tag_corpus,65536,2026-11-29 11:14:28.417842+00
+2026-45 : tables de travail chargées,external_ids,31383552,2026-11-29 11:14:28.417965+00
+2026-45 : tables de travail chargées,anime_dataset_scores,3465216,2026-11-29 11:14:28.41804+00
+2026-45 : tables de travail chargées,anime_dataset_load_entries,81567744,2026-11-29 11:14:28.418243+00
+2026-45 : tables de travail chargées,anime_dataset_load_dead,24059904,2026-11-29 11:14:28.418368+00
+2026-45 : tables de travail chargées,__database__,497800883,2026-11-29 11:14:28.418969+00
+"2026-45 : dans la transaction, avant commit",anime_dataset_studios,4857856,2026-11-29 11:14:32.704931+00
+"2026-45 : dans la transaction, avant commit",media_types,65536,2026-11-29 11:14:32.705048+00
+"2026-45 : dans la transaction, avant commit",works,5890048,2026-11-29 11:14:32.705136+00
+"2026-45 : dans la transaction, avant commit",anime_dataset_entries,23863296,2026-11-29 11:14:32.705246+00
+"2026-45 : dans la transaction, avant commit",anime_dataset_synonyms,44138496,2026-11-29 11:14:32.70531+00
+"2026-45 : dans la transaction, avant commit",anime_dataset_tags,82010112,2026-11-29 11:14:32.705385+00
+"2026-45 : dans la transaction, avant commit",anime_dataset_producers,9125888,2026-11-29 11:14:32.705454+00
+"2026-45 : dans la transaction, avant commit",anime_dataset_relations,92930048,2026-11-29 11:14:32.705516+00
+"2026-45 : dans la transaction, avant commit",anime_title_search,99475456,2026-11-29 11:14:32.705636+00
+"2026-45 : dans la transaction, avant commit",tag_frequencies,745472,2026-11-29 11:14:32.70571+00
+"2026-45 : dans la transaction, avant commit",tag_corpus,65536,2026-11-29 11:14:32.705797+00
+"2026-45 : dans la transaction, avant commit",external_ids,32628736,2026-11-29 11:14:32.705874+00
+"2026-45 : dans la transaction, avant commit",anime_dataset_scores,4399104,2026-11-29 11:14:32.705922+00
+"2026-45 : dans la transaction, avant commit",anime_dataset_load_entries,81567744,2026-11-29 11:14:32.706027+00
+"2026-45 : dans la transaction, avant commit",anime_dataset_load_dead,24059904,2026-11-29 11:14:32.706115+00
+"2026-45 : dans la transaction, avant commit",__database__,524785331,2026-11-29 11:14:32.706717+00
+"2026-45 : après commit, tables de travail pleines",anime_dataset_studios,4857856,2026-11-29 11:14:33.385487+00
+"2026-45 : après commit, tables de travail pleines",media_types,65536,2026-11-29 11:14:33.385652+00
+"2026-45 : après commit, tables de travail pleines",works,5890048,2026-11-29 11:14:33.385779+00
+"2026-45 : après commit, tables de travail pleines",anime_dataset_entries,23863296,2026-11-29 11:14:33.386025+00
+"2026-45 : après commit, tables de travail pleines",anime_dataset_synonyms,44138496,2026-11-29 11:14:33.386111+00
+"2026-45 : après commit, tables de travail pleines",anime_dataset_tags,82010112,2026-11-29 11:14:33.386208+00
+"2026-45 : après commit, tables de travail pleines",anime_dataset_producers,9125888,2026-11-29 11:14:33.386284+00
+"2026-45 : après commit, tables de travail pleines",anime_dataset_relations,92930048,2026-11-29 11:14:33.386357+00
+"2026-45 : après commit, tables de travail pleines",anime_title_search,99475456,2026-11-29 11:14:33.386538+00
+"2026-45 : après commit, tables de travail pleines",tag_frequencies,745472,2026-11-29 11:14:33.386617+00
+"2026-45 : après commit, tables de travail pleines",tag_corpus,65536,2026-11-29 11:14:33.386716+00
+"2026-45 : après commit, tables de travail pleines",external_ids,32628736,2026-11-29 11:14:33.386844+00
+"2026-45 : après commit, tables de travail pleines",anime_dataset_scores,4399104,2026-11-29 11:14:33.386916+00
+"2026-45 : après commit, tables de travail pleines",anime_dataset_load_entries,81567744,2026-11-29 11:14:33.387058+00
+"2026-45 : après commit, tables de travail pleines",anime_dataset_load_dead,24059904,2026-11-29 11:14:33.387138+00
+"2026-45 : après commit, tables de travail pleines",__database__,514643635,2026-11-29 11:14:33.387791+00
+2026-45 : après vacuum,anime_dataset_studios,4857856,2026-11-29 11:14:36.666451+00
+2026-45 : après vacuum,media_types,65536,2026-11-29 11:14:36.66658+00
+2026-45 : après vacuum,works,5890048,2026-11-29 11:14:36.666696+00
+2026-45 : après vacuum,anime_dataset_entries,23863296,2026-11-29 11:14:36.666897+00
+2026-45 : après vacuum,anime_dataset_synonyms,44138496,2026-11-29 11:14:36.66698+00
+2026-45 : après vacuum,anime_dataset_tags,82010112,2026-11-29 11:14:36.667078+00
+2026-45 : après vacuum,anime_dataset_producers,9125888,2026-11-29 11:14:36.667154+00
+2026-45 : après vacuum,anime_dataset_relations,92930048,2026-11-29 11:14:36.667228+00
+2026-45 : après vacuum,anime_title_search,99475456,2026-11-29 11:14:36.667421+00
+2026-45 : après vacuum,tag_frequencies,745472,2026-11-29 11:14:36.667501+00
+2026-45 : après vacuum,tag_corpus,65536,2026-11-29 11:14:36.667588+00
+2026-45 : après vacuum,external_ids,32628736,2026-11-29 11:14:36.667711+00
+2026-45 : après vacuum,anime_dataset_scores,4399104,2026-11-29 11:14:36.667815+00
+2026-45 : après vacuum,anime_dataset_load_entries,65536,2026-11-29 11:14:36.66802+00
+2026-45 : après vacuum,anime_dataset_load_dead,32768,2026-11-29 11:14:36.668137+00
+2026-45 : après vacuum,__database__,409171635,2026-11-29 11:14:36.668767+00
+2026-46 : tables de travail chargées,anime_dataset_studios,4857856,2026-11-29 11:14:51.959067+00
+2026-46 : tables de travail chargées,media_types,65536,2026-11-29 11:14:51.959265+00
+2026-46 : tables de travail chargées,works,5890048,2026-11-29 11:14:51.959416+00
+2026-46 : tables de travail chargées,anime_dataset_entries,23863296,2026-11-29 11:14:51.959613+00
+2026-46 : tables de travail chargées,anime_dataset_synonyms,44138496,2026-11-29 11:14:51.959737+00
+2026-46 : tables de travail chargées,anime_dataset_tags,82010112,2026-11-29 11:14:51.959844+00
+2026-46 : tables de travail chargées,anime_dataset_producers,9125888,2026-11-29 11:14:51.959923+00
+2026-46 : tables de travail chargées,anime_dataset_relations,92930048,2026-11-29 11:14:51.959999+00
+2026-46 : tables de travail chargées,anime_title_search,99475456,2026-11-29 11:14:51.960159+00
+2026-46 : tables de travail chargées,tag_frequencies,745472,2026-11-29 11:14:51.960239+00
+2026-46 : tables de travail chargées,tag_corpus,65536,2026-11-29 11:14:51.960337+00
+2026-46 : tables de travail chargées,external_ids,32628736,2026-11-29 11:14:51.960461+00
+2026-46 : tables de travail chargées,anime_dataset_scores,4399104,2026-11-29 11:14:51.960534+00
+2026-46 : tables de travail chargées,anime_dataset_load_entries,81616896,2026-11-29 11:14:51.960855+00
+2026-46 : tables de travail chargées,anime_dataset_load_dead,24059904,2026-11-29 11:14:51.960997+00
+2026-46 : tables de travail chargées,__database__,514766515,2026-11-29 11:14:51.961635+00
+"2026-46 : dans la transaction, avant commit",anime_dataset_studios,4907008,2026-11-29 11:14:56.519748+00
+"2026-46 : dans la transaction, avant commit",media_types,65536,2026-11-29 11:14:56.51985+00
+"2026-46 : dans la transaction, avant commit",works,5898240,2026-11-29 11:14:56.51993+00
+"2026-46 : dans la transaction, avant commit",anime_dataset_entries,24076288,2026-11-29 11:14:56.520042+00
+"2026-46 : dans la transaction, avant commit",anime_dataset_synonyms,44482560,2026-11-29 11:14:56.520105+00
+"2026-46 : dans la transaction, avant commit",anime_dataset_tags,83492864,2026-11-29 11:14:56.520181+00
+"2026-46 : dans la transaction, avant commit",anime_dataset_producers,9207808,2026-11-29 11:14:56.520252+00
+"2026-46 : dans la transaction, avant commit",anime_dataset_relations,94216192,2026-11-29 11:14:56.520333+00
+"2026-46 : dans la transaction, avant commit",anime_title_search,100466688,2026-11-29 11:14:56.520447+00
+"2026-46 : dans la transaction, avant commit",tag_frequencies,745472,2026-11-29 11:14:56.520515+00
+"2026-46 : dans la transaction, avant commit",tag_corpus,65536,2026-11-29 11:14:56.520606+00
+"2026-46 : dans la transaction, avant commit",external_ids,32735232,2026-11-29 11:14:56.520684+00
+"2026-46 : dans la transaction, avant commit",anime_dataset_scores,4431872,2026-11-29 11:14:56.520732+00
+"2026-46 : dans la transaction, avant commit",anime_dataset_load_entries,81616896,2026-11-29 11:14:56.520887+00
+"2026-46 : dans la transaction, avant commit",anime_dataset_load_dead,24059904,2026-11-29 11:14:56.520986+00
+"2026-46 : dans la transaction, avant commit",__database__,529503923,2026-11-29 11:14:56.521626+00
+"2026-46 : après commit, tables de travail pleines",anime_dataset_studios,4907008,2026-11-29 11:14:57.207182+00
+"2026-46 : après commit, tables de travail pleines",media_types,65536,2026-11-29 11:14:57.207343+00
+"2026-46 : après commit, tables de travail pleines",works,5898240,2026-11-29 11:14:57.207475+00
+"2026-46 : après commit, tables de travail pleines",anime_dataset_entries,24076288,2026-11-29 11:14:57.207643+00
+"2026-46 : après commit, tables de travail pleines",anime_dataset_synonyms,44482560,2026-11-29 11:14:57.207725+00
+"2026-46 : après commit, tables de travail pleines",anime_dataset_tags,83492864,2026-11-29 11:14:57.207823+00
+"2026-46 : après commit, tables de travail pleines",anime_dataset_producers,9207808,2026-11-29 11:14:57.2079+00
+"2026-46 : après commit, tables de travail pleines",anime_dataset_relations,94216192,2026-11-29 11:14:57.207977+00
+"2026-46 : après commit, tables de travail pleines",anime_title_search,100466688,2026-11-29 11:14:57.20816+00
+"2026-46 : après commit, tables de travail pleines",tag_frequencies,745472,2026-11-29 11:14:57.20824+00
+"2026-46 : après commit, tables de travail pleines",tag_corpus,65536,2026-11-29 11:14:57.208337+00
+"2026-46 : après commit, tables de travail pleines",external_ids,32735232,2026-11-29 11:14:57.208467+00
+"2026-46 : après commit, tables de travail pleines",anime_dataset_scores,4431872,2026-11-29 11:14:57.208541+00
+"2026-46 : après commit, tables de travail pleines",anime_dataset_load_entries,81616896,2026-11-29 11:14:57.208695+00
+"2026-46 : après commit, tables de travail pleines",anime_dataset_load_dead,24059904,2026-11-29 11:14:57.208777+00
+"2026-46 : après commit, tables de travail pleines",__database__,519362227,2026-11-29 11:14:57.209414+00
+2026-46 : après vacuum,anime_dataset_studios,4907008,2026-11-29 11:15:00.457236+00
+2026-46 : après vacuum,media_types,65536,2026-11-29 11:15:00.457366+00
+2026-46 : après vacuum,works,5898240,2026-11-29 11:15:00.45748+00
+2026-46 : après vacuum,anime_dataset_entries,24076288,2026-11-29 11:15:00.457643+00
+2026-46 : après vacuum,anime_dataset_synonyms,44482560,2026-11-29 11:15:00.457749+00
+2026-46 : après vacuum,anime_dataset_tags,83492864,2026-11-29 11:15:00.457885+00
+2026-46 : après vacuum,anime_dataset_producers,9207808,2026-11-29 11:15:00.457966+00
+2026-46 : après vacuum,anime_dataset_relations,94216192,2026-11-29 11:15:00.458041+00
+2026-46 : après vacuum,anime_title_search,100573184,2026-11-29 11:15:00.458215+00
+2026-46 : après vacuum,tag_frequencies,745472,2026-11-29 11:15:00.458299+00
+2026-46 : après vacuum,tag_corpus,65536,2026-11-29 11:15:00.458387+00
+2026-46 : après vacuum,external_ids,32735232,2026-11-29 11:15:00.458511+00
+2026-46 : après vacuum,anime_dataset_scores,4431872,2026-11-29 11:15:00.458584+00
+2026-46 : après vacuum,anime_dataset_load_entries,65536,2026-11-29 11:15:00.458816+00
+2026-46 : après vacuum,anime_dataset_load_dead,32768,2026-11-29 11:15:00.458938+00
+2026-46 : après vacuum,__database__,413922995,2026-11-29 11:15:00.459575+00
+2026-47 : tables de travail chargées,anime_dataset_studios,4907008,2026-11-29 11:15:15.960092+00
+2026-47 : tables de travail chargées,media_types,65536,2026-11-29 11:15:15.960274+00
+2026-47 : tables de travail chargées,works,5898240,2026-11-29 11:15:15.96042+00
+2026-47 : tables de travail chargées,anime_dataset_entries,24076288,2026-11-29 11:15:15.960619+00
+2026-47 : tables de travail chargées,anime_dataset_synonyms,44482560,2026-11-29 11:15:15.960723+00
+2026-47 : tables de travail chargées,anime_dataset_tags,83492864,2026-11-29 11:15:15.960909+00
+2026-47 : tables de travail chargées,anime_dataset_producers,9207808,2026-11-29 11:15:15.961009+00
+2026-47 : tables de travail chargées,anime_dataset_relations,94216192,2026-11-29 11:15:15.961101+00
+2026-47 : tables de travail chargées,anime_title_search,100573184,2026-11-29 11:15:15.961279+00
+2026-47 : tables de travail chargées,tag_frequencies,745472,2026-11-29 11:15:15.96136+00
+2026-47 : tables de travail chargées,tag_corpus,65536,2026-11-29 11:15:15.961455+00
+2026-47 : tables de travail chargées,external_ids,32735232,2026-11-29 11:15:15.961585+00
+2026-47 : tables de travail chargées,anime_dataset_scores,4431872,2026-11-29 11:15:15.961691+00
+2026-47 : tables de travail chargées,anime_dataset_load_entries,81756160,2026-11-29 11:15:15.961936+00
+2026-47 : tables de travail chargées,anime_dataset_load_dead,24059904,2026-11-29 11:15:15.962066+00
+2026-47 : tables de travail chargées,__database__,519648947,2026-11-29 11:15:15.962824+00
+"2026-47 : dans la transaction, avant commit",anime_dataset_studios,4972544,2026-11-29 11:15:21.775309+00
+"2026-47 : dans la transaction, avant commit",media_types,65536,2026-11-29 11:15:21.775421+00
+"2026-47 : dans la transaction, avant commit",works,5971968,2026-11-29 11:15:21.775517+00
+"2026-47 : dans la transaction, avant commit",anime_dataset_entries,24485888,2026-11-29 11:15:21.775686+00
+"2026-47 : dans la transaction, avant commit",anime_dataset_synonyms,45539328,2026-11-29 11:15:21.775783+00
+"2026-47 : dans la transaction, avant commit",anime_dataset_tags,85876736,2026-11-29 11:15:21.775876+00
+"2026-47 : dans la transaction, avant commit",anime_dataset_producers,9396224,2026-11-29 11:15:21.775961+00
+"2026-47 : dans la transaction, avant commit",anime_dataset_relations,98557952,2026-11-29 11:15:21.776057+00
+"2026-47 : dans la transaction, avant commit",anime_title_search,102203392,2026-11-29 11:15:21.776195+00
+"2026-47 : dans la transaction, avant commit",tag_frequencies,745472,2026-11-29 11:15:21.776298+00
+"2026-47 : dans la transaction, avant commit",tag_corpus,65536,2026-11-29 11:15:21.776444+00
+"2026-47 : dans la transaction, avant commit",external_ids,33300480,2026-11-29 11:15:21.77653+00
+"2026-47 : dans la transaction, avant commit",anime_dataset_scores,4562944,2026-11-29 11:15:21.776581+00
+"2026-47 : dans la transaction, avant commit",anime_dataset_load_entries,81756160,2026-11-29 11:15:21.776695+00
+"2026-47 : dans la transaction, avant commit",anime_dataset_load_dead,24059904,2026-11-29 11:15:21.776786+00
+"2026-47 : dans la transaction, avant commit",__database__,540669619,2026-11-29 11:15:21.777487+00
+"2026-47 : après commit, tables de travail pleines",anime_dataset_studios,4972544,2026-11-29 11:15:22.480235+00
+"2026-47 : après commit, tables de travail pleines",media_types,65536,2026-11-29 11:15:22.480369+00
+"2026-47 : après commit, tables de travail pleines",works,5971968,2026-11-29 11:15:22.480504+00
+"2026-47 : après commit, tables de travail pleines",anime_dataset_entries,24485888,2026-11-29 11:15:22.480771+00
+"2026-47 : après commit, tables de travail pleines",anime_dataset_synonyms,45539328,2026-11-29 11:15:22.480892+00
+"2026-47 : après commit, tables de travail pleines",anime_dataset_tags,85876736,2026-11-29 11:15:22.481034+00
+"2026-47 : après commit, tables de travail pleines",anime_dataset_producers,9396224,2026-11-29 11:15:22.481124+00
+"2026-47 : après commit, tables de travail pleines",anime_dataset_relations,98557952,2026-11-29 11:15:22.481201+00
+"2026-47 : après commit, tables de travail pleines",anime_title_search,102203392,2026-11-29 11:15:22.481389+00
+"2026-47 : après commit, tables de travail pleines",tag_frequencies,745472,2026-11-29 11:15:22.481495+00
+"2026-47 : après commit, tables de travail pleines",tag_corpus,65536,2026-11-29 11:15:22.481609+00
+"2026-47 : après commit, tables de travail pleines",external_ids,33300480,2026-11-29 11:15:22.48181+00
+"2026-47 : après commit, tables de travail pleines",anime_dataset_scores,4562944,2026-11-29 11:15:22.481951+00
+"2026-47 : après commit, tables de travail pleines",anime_dataset_load_entries,81756160,2026-11-29 11:15:22.482192+00
+"2026-47 : après commit, tables de travail pleines",anime_dataset_load_dead,24059904,2026-11-29 11:15:22.482349+00
+"2026-47 : après commit, tables de travail pleines",__database__,530503347,2026-11-29 11:15:22.483234+00
+2026-47 : après vacuum,anime_dataset_studios,4972544,2026-11-29 11:15:27.598762+00
+2026-47 : après vacuum,media_types,65536,2026-11-29 11:15:27.598896+00
+2026-47 : après vacuum,works,5971968,2026-11-29 11:15:27.599237+00
+2026-47 : après vacuum,anime_dataset_entries,24485888,2026-11-29 11:15:27.599428+00
+2026-47 : après vacuum,anime_dataset_synonyms,45539328,2026-11-29 11:15:27.599511+00
+2026-47 : après vacuum,anime_dataset_tags,85876736,2026-11-29 11:15:27.599613+00
+2026-47 : après vacuum,anime_dataset_producers,9396224,2026-11-29 11:15:27.599694+00
+2026-47 : après vacuum,anime_dataset_relations,98557952,2026-11-29 11:15:27.599945+00
+2026-47 : après vacuum,anime_title_search,102318080,2026-11-29 11:15:27.600182+00
+2026-47 : après vacuum,tag_frequencies,745472,2026-11-29 11:15:27.600273+00
+2026-47 : après vacuum,tag_corpus,65536,2026-11-29 11:15:27.600362+00
+2026-47 : après vacuum,external_ids,33300480,2026-11-29 11:15:27.600484+00
+2026-47 : après vacuum,anime_dataset_scores,4562944,2026-11-29 11:15:27.600622+00
+2026-47 : après vacuum,anime_dataset_load_entries,65536,2026-11-29 11:15:27.600875+00
+2026-47 : après vacuum,anime_dataset_load_dead,32768,2026-11-29 11:15:27.600997+00
+2026-47 : après vacuum,__database__,424908467,2026-11-29 11:15:27.601788+00
+pire cas : avant,anime_dataset_studios,4972544,2026-11-29 11:15:29.418935+00
+pire cas : avant,media_types,65536,2026-11-29 11:15:29.419112+00
+pire cas : avant,works,5971968,2026-11-29 11:15:29.419304+00
+pire cas : avant,anime_dataset_entries,43769856,2026-11-29 11:15:29.419491+00
+pire cas : avant,anime_dataset_synonyms,45539328,2026-11-29 11:15:29.419587+00
+pire cas : avant,anime_dataset_tags,85876736,2026-11-29 11:15:29.419702+00
+pire cas : avant,anime_dataset_producers,9396224,2026-11-29 11:15:29.419791+00
+pire cas : avant,anime_dataset_relations,98557952,2026-11-29 11:15:29.419881+00
+pire cas : avant,anime_title_search,102318080,2026-11-29 11:15:29.420099+00
+pire cas : avant,tag_frequencies,745472,2026-11-29 11:15:29.420185+00
+pire cas : avant,tag_corpus,65536,2026-11-29 11:15:29.420294+00
+pire cas : avant,external_ids,33300480,2026-11-29 11:15:29.420424+00
+pire cas : avant,anime_dataset_scores,4562944,2026-11-29 11:15:29.420513+00
+pire cas : avant,anime_dataset_load_entries,65536,2026-11-29 11:15:29.420658+00
+pire cas : avant,anime_dataset_load_dead,32768,2026-11-29 11:15:29.420736+00
+pire cas : avant,__database__,444192435,2026-11-29 11:15:29.421434+00
+worst-case : tables de travail chargées,anime_dataset_studios,4972544,2026-11-29 11:15:44.760368+00
+worst-case : tables de travail chargées,media_types,65536,2026-11-29 11:15:44.760513+00
+worst-case : tables de travail chargées,works,5971968,2026-11-29 11:15:44.760668+00
+worst-case : tables de travail chargées,anime_dataset_entries,43769856,2026-11-29 11:15:44.760899+00
+worst-case : tables de travail chargées,anime_dataset_synonyms,45539328,2026-11-29 11:15:44.760987+00
+worst-case : tables de travail chargées,anime_dataset_tags,85876736,2026-11-29 11:15:44.761088+00
+worst-case : tables de travail chargées,anime_dataset_producers,9396224,2026-11-29 11:15:44.761203+00
+worst-case : tables de travail chargées,anime_dataset_relations,98557952,2026-11-29 11:15:44.761295+00
+worst-case : tables de travail chargées,anime_title_search,102318080,2026-11-29 11:15:44.761461+00
+worst-case : tables de travail chargées,tag_frequencies,745472,2026-11-29 11:15:44.761546+00
+worst-case : tables de travail chargées,tag_corpus,65536,2026-11-29 11:15:44.761638+00
+worst-case : tables de travail chargées,external_ids,33300480,2026-11-29 11:15:44.76181+00
+worst-case : tables de travail chargées,anime_dataset_scores,4562944,2026-11-29 11:15:44.761888+00
+worst-case : tables de travail chargées,anime_dataset_load_entries,81756160,2026-11-29 11:15:44.762101+00
+worst-case : tables de travail chargées,anime_dataset_load_dead,24059904,2026-11-29 11:15:44.762235+00
+worst-case : tables de travail chargées,__database__,549918387,2026-11-29 11:15:44.762942+00
+"worst-case : dans la transaction, avant commit",anime_dataset_studios,7553024,2026-11-29 11:16:20.205348+00
+"worst-case : dans la transaction, avant commit",media_types,65536,2026-11-29 11:16:20.205504+00
+"worst-case : dans la transaction, avant commit",works,10797056,2026-11-29 11:16:20.205599+00
+"worst-case : dans la transaction, avant commit",anime_dataset_entries,44130304,2026-11-29 11:16:20.205711+00
+"worst-case : dans la transaction, avant commit",anime_dataset_synonyms,67518464,2026-11-29 11:16:20.205774+00
+"worst-case : dans la transaction, avant commit",anime_dataset_tags,132284416,2026-11-29 11:16:20.205876+00
+"worst-case : dans la transaction, avant commit",anime_dataset_producers,14336000,2026-11-29 11:16:20.205949+00
+"worst-case : dans la transaction, avant commit",anime_dataset_relations,135192576,2026-11-29 11:16:20.206011+00
+"worst-case : dans la transaction, avant commit",anime_title_search,152600576,2026-11-29 11:16:20.206131+00
+"worst-case : dans la transaction, avant commit",tag_frequencies,745472,2026-11-29 11:16:20.206369+00
+"worst-case : dans la transaction, avant commit",tag_corpus,65536,2026-11-29 11:16:20.206611+00
+"worst-case : dans la transaction, avant commit",external_ids,54689792,2026-11-29 11:16:20.206737+00
+"worst-case : dans la transaction, avant commit",anime_dataset_scores,6881280,2026-11-29 11:16:20.206812+00
+"worst-case : dans la transaction, avant commit",anime_dataset_load_entries,81756160,2026-11-29 11:16:20.206952+00
+"worst-case : dans la transaction, avant commit",anime_dataset_load_dead,24059904,2026-11-29 11:16:20.207065+00
+"worst-case : dans la transaction, avant commit",__database__,766408371,2026-11-29 11:16:20.207992+00
+"worst-case : après commit, tables de travail pleines",anime_dataset_studios,7553024,2026-11-29 11:16:20.921563+00
+"worst-case : après commit, tables de travail pleines",media_types,65536,2026-11-29 11:16:20.921726+00
+"worst-case : après commit, tables de travail pleines",works,10797056,2026-11-29 11:16:20.92185+00
+"worst-case : après commit, tables de travail pleines",anime_dataset_entries,44130304,2026-11-29 11:16:20.922003+00
+"worst-case : après commit, tables de travail pleines",anime_dataset_synonyms,67518464,2026-11-29 11:16:20.922082+00
+"worst-case : après commit, tables de travail pleines",anime_dataset_tags,132284416,2026-11-29 11:16:20.922203+00
+"worst-case : après commit, tables de travail pleines",anime_dataset_producers,14336000,2026-11-29 11:16:20.922291+00
+"worst-case : après commit, tables de travail pleines",anime_dataset_relations,135192576,2026-11-29 11:16:20.922366+00
+"worst-case : après commit, tables de travail pleines",anime_title_search,152600576,2026-11-29 11:16:20.92258+00
+"worst-case : après commit, tables de travail pleines",tag_frequencies,745472,2026-11-29 11:16:20.922709+00
+"worst-case : après commit, tables de travail pleines",tag_corpus,65536,2026-11-29 11:16:20.922841+00
+"worst-case : après commit, tables de travail pleines",external_ids,54689792,2026-11-29 11:16:20.923018+00
+"worst-case : après commit, tables de travail pleines",anime_dataset_scores,6881280,2026-11-29 11:16:20.923111+00
+"worst-case : après commit, tables de travail pleines",anime_dataset_load_entries,81756160,2026-11-29 11:16:20.923344+00
+"worst-case : après commit, tables de travail pleines",anime_dataset_load_dead,24059904,2026-11-29 11:16:20.923458+00
+"worst-case : après commit, tables de travail pleines",__database__,741643955,2026-11-29 11:16:20.924216+00
+worst-case : après vacuum,anime_dataset_studios,7553024,2026-11-29 11:16:26.15721+00
+worst-case : après vacuum,media_types,65536,2026-11-29 11:16:26.157342+00
+worst-case : après vacuum,works,10797056,2026-11-29 11:16:26.157463+00
+worst-case : après vacuum,anime_dataset_entries,44130304,2026-11-29 11:16:26.157622+00
+worst-case : après vacuum,anime_dataset_synonyms,67518464,2026-11-29 11:16:26.157698+00
+worst-case : après vacuum,anime_dataset_tags,132284416,2026-11-29 11:16:26.157795+00
+worst-case : après vacuum,anime_dataset_producers,14336000,2026-11-29 11:16:26.157869+00
+worst-case : après vacuum,anime_dataset_relations,135192576,2026-11-29 11:16:26.158132+00
+worst-case : après vacuum,anime_title_search,152600576,2026-11-29 11:16:26.158303+00
+worst-case : après vacuum,tag_frequencies,548864,2026-11-29 11:16:26.158383+00
+worst-case : après vacuum,tag_corpus,65536,2026-11-29 11:16:26.158469+00
+worst-case : après vacuum,external_ids,54689792,2026-11-29 11:16:26.158591+00
+worst-case : après vacuum,anime_dataset_scores,6881280,2026-11-29 11:16:26.158667+00
+worst-case : après vacuum,anime_dataset_load_entries,65536,2026-11-29 11:16:26.158871+00
+worst-case : après vacuum,anime_dataset_load_dead,32768,2026-11-29 11:16:26.159088+00
+worst-case : après vacuum,__database__,635729587,2026-11-29 11:16:26.159897+00

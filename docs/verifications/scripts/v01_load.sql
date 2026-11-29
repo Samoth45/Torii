@@ -17,7 +17,11 @@ select r.line_no - 1,
                join app.v01_url_patterns p on u ~ p.pattern),
        (select min((regexp_match(u, '^https://myanimelist\.net/anime/(\d+)$'))[1])
           from jsonb_array_elements_text(j -> 'sources') u),
-       encode(sha256(convert_to(r.line, 'UTF8')), 'hex'),
+       -- fp_mode=full : SHA-256 de la ligne (specs) ; fp_mode=noscore : SHA-256 de la ligne sans `score` (piste A).
+       -- En noscore, on hache le texte jsonb (clés triées par Postgres) : le script Node fera l'équivalent.
+       case when :'fp_mode' = 'noscore'
+            then encode(sha256(convert_to((j - 'score')::text, 'UTF8')), 'hex')
+            else encode(sha256(convert_to(r.line, 'UTF8')), 'hex') end,
        j
 from app.v01_raw r, lateral (select r.line::jsonb as j) x;
 

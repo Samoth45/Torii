@@ -65,6 +65,27 @@ update app.works x set updated_at = now() from v01_write w where x.id = w.work_i
 insert into app.works (id, media_type, origin)
 select work_id, 'anime', 'anime_dataset' from v01_write where is_new;
 
+\if :variant_b
+-- piste A + B : pas de score, listes en colonnes text[]
+insert into app.anime_dataset_entries
+select w.work_id, j ->> 'title', j ->> 'type', (j ->> 'episodes')::int, j ->> 'status',
+       j -> 'animeSeason' ->> 'season', (j -> 'animeSeason' ->> 'year')::int,
+       j ->> 'picture', j ->> 'thumbnail', (j -> 'duration' ->> 'value')::int,
+       l.sources, l.fingerprint, :'release',
+       array(select jsonb_array_elements_text(j -> 'synonyms')),
+       array(select jsonb_array_elements_text(j -> 'tags')),
+       array(select jsonb_array_elements_text(j -> 'studios')),
+       array(select jsonb_array_elements_text(j -> 'producers')),
+       array(select jsonb_array_elements_text(j -> 'relatedAnime'))
+from v01_write w join app.anime_dataset_load_entries l using (line_no), lateral (select l.payload as j) x;
+\elif :variant_a
+insert into app.anime_dataset_entries
+select w.work_id, j ->> 'title', j ->> 'type', (j ->> 'episodes')::int, j ->> 'status',
+       j -> 'animeSeason' ->> 'season', (j -> 'animeSeason' ->> 'year')::int,
+       j ->> 'picture', j ->> 'thumbnail', (j -> 'duration' ->> 'value')::int,
+       l.sources, l.fingerprint, :'release'
+from v01_write w join app.anime_dataset_load_entries l using (line_no), lateral (select l.payload as j) x;
+\else
 insert into app.anime_dataset_entries
 select w.work_id, j ->> 'title', j ->> 'type', (j ->> 'episodes')::int, j ->> 'status',
        j -> 'animeSeason' ->> 'season', (j -> 'animeSeason' ->> 'year')::int,
@@ -72,12 +93,16 @@ select w.work_id, j ->> 'title', j ->> 'type', (j ->> 'episodes')::int, j ->> 's
        round((j -> 'score' ->> 'arithmeticGeometricMean')::numeric, 2),
        l.sources, l.fingerprint, :'release'
 from v01_write w join app.anime_dataset_load_entries l using (line_no), lateral (select l.payload as j) x;
+\endif
 
+\if :variant_b
+\else
 insert into app.anime_dataset_synonyms  select w.work_id, v from v01_write w join app.anime_dataset_load_entries l using (line_no), jsonb_array_elements_text(l.payload -> 'synonyms') v;
 insert into app.anime_dataset_tags      select w.work_id, v from v01_write w join app.anime_dataset_load_entries l using (line_no), jsonb_array_elements_text(l.payload -> 'tags') v;
 insert into app.anime_dataset_studios   select w.work_id, v from v01_write w join app.anime_dataset_load_entries l using (line_no), jsonb_array_elements_text(l.payload -> 'studios') v;
 insert into app.anime_dataset_producers select w.work_id, v from v01_write w join app.anime_dataset_load_entries l using (line_no), jsonb_array_elements_text(l.payload -> 'producers') v;
 insert into app.anime_dataset_relations select w.work_id, v from v01_write w join app.anime_dataset_load_entries l using (line_no), jsonb_array_elements_text(l.payload -> 'relatedAnime') v;
+\endif
 
 -- identifiants dataset ; un conflit d'unicité est compté (pas résolu) : voir la note
 create temp table v01_ext_wanted on commit drop as
@@ -96,6 +121,34 @@ select w.work_id, v, app.normalize(v), false
 from v01_write w join app.anime_dataset_load_entries l using (line_no), jsonb_array_elements_text(l.payload -> 'synonyms') v
 on conflict do nothing;
 
+\if :variant_a
+-- piste A : scores des lignes écrites (nouvelles/modifiées) insérés ; pour les inchangées,
+-- mise à jour sur place uniquement si la valeur arrondie change
+create temp table v01_score_new on commit drop as
+select a.work_id, round((l.payload -> 'score' ->> 'arithmeticGeometricMean')::numeric, 2) as score,
+       exists (select 1 from v01_write w where w.work_id = a.work_id) as rewritten
+from (select work_id, line_no from v01_assign union all select work_id, line_no from v01_write where is_new) a
+join app.anime_dataset_load_entries l using (line_no);
+insert into app.anime_dataset_scores select work_id, score from v01_score_new where rewritten and score is not null;
+with u as (
+  update app.anime_dataset_scores s set score = n.score
+  from v01_score_new n where s.work_id = n.work_id and not n.rewritten and n.score is not null and s.score <> n.score
+  returning 1),
+i as (
+  insert into app.anime_dataset_scores
+  select n.work_id, n.score from v01_score_new n
+  where not n.rewritten and n.score is not null
+    and not exists (select 1 from app.anime_dataset_scores s where s.work_id = n.work_id)
+  returning 1),
+d as (
+  delete from app.anime_dataset_scores s using v01_score_new n
+  where s.work_id = n.work_id and not n.rewritten and n.score is null
+  returning 1)
+insert into app.v01_score_counts
+select :'release', (select count(*) from v01_score_new where rewritten and score is not null) + (select count(*) from i),
+       (select count(*) from u), (select count(*) from d);
+\endif
+
 -- disparues
 update app.works x set state = 'merged', merged_into = m.into_id, updated_at = now()
 from v01_merged m where x.id = m.work_id and x.state = 'active';
@@ -106,9 +159,15 @@ where s.work_id in (select work_id from v01_merged union all select work_id from
 
 -- fréquences de tags (source anime_dataset)
 delete from app.tag_frequencies where source = 'anime_dataset';
+\if :variant_b
+insert into app.tag_frequencies
+select 'anime_dataset', t.tag, count(*) from app.anime_dataset_entries d cross join lateral unnest(d.tags) t(tag)
+join app.works w on w.id = d.work_id and w.state = 'active' group by t.tag;
+\else
 insert into app.tag_frequencies
 select 'anime_dataset', t.tag, count(*) from app.anime_dataset_tags t
 join app.works w on w.id = t.work_id and w.state = 'active' group by t.tag;
+\endif
 insert into app.tag_corpus
 select 'anime_dataset', count(*) from app.works where origin = 'anime_dataset' and state = 'active'
 on conflict (source) do update set work_count = excluded.work_count;
