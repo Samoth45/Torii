@@ -1,0 +1,681 @@
+{
+ "date": "2026-11-29T12:06:51Z",
+ "user_agent": "Torii-dev/0.1",
+ "random_distribution": {
+  "suggestive": 2,
+  "safe": 7,
+  "erotica": 1
+ },
+ "calls": [
+  {
+   "label": "manga: sans contentRating",
+   "url": "https://api.mangadex.org/manga?limit=1",
+   "status": 200,
+   "summary": {
+    "result": "ok",
+    "total": 95729,
+    "limit": 1,
+    "offset": 0,
+    "items": [
+     {
+      "id": "dc07afaa-643a-4bf4-a9d0-b21ecc101736",
+      "type": "manga",
+      "title": "I Met the Male Lead in Prison",
+      "contentRating": "safe"
+     }
+    ]
+   }
+  },
+  {
+   "label": "manga: safe",
+   "url": "https://api.mangadex.org/manga?limit=1&contentRating%5B%5D=safe",
+   "status": 200,
+   "summary": {
+    "result": "ok",
+    "total": 73667,
+    "limit": 1,
+    "offset": 0,
+    "items": [
+     {
+      "id": "dc07afaa-643a-4bf4-a9d0-b21ecc101736",
+      "type": "manga",
+      "title": "I Met the Male Lead in Prison",
+      "contentRating": "safe"
+     }
+    ]
+   }
+  },
+  {
+   "label": "manga: suggestive",
+   "url": "https://api.mangadex.org/manga?limit=1&contentRating%5B%5D=suggestive",
+   "status": 200,
+   "summary": {
+    "result": "ok",
+    "total": 12838,
+    "limit": 1,
+    "offset": 0,
+    "items": [
+     {
+      "id": "2750ed89-ea66-4c0c-ab05-7417a9e0de3e",
+      "type": "manga",
+      "title": "Hametsu no Oukoku",
+      "contentRating": "suggestive"
+     }
+    ]
+   }
+  },
+  {
+   "label": "manga: erotica",
+   "url": "https://api.mangadex.org/manga?limit=1&contentRating%5B%5D=erotica",
+   "status": 200,
+   "summary": {
+    "result": "ok",
+    "total": 9224,
+    "limit": 1,
+    "offset": 0,
+    "items": [
+     {
+      "id": "f4247b21-e8ff-46ae-9f92-fc04f6641188",
+      "type": "manga",
+      "title": "Aitsu no Kanojo",
+      "contentRating": "erotica"
+     }
+    ]
+   }
+  },
+  {
+   "label": "manga: pornographic",
+   "url": "https://api.mangadex.org/manga?limit=1&contentRating%5B%5D=pornographic",
+   "status": 200,
+   "summary": {
+    "result": "ok",
+    "total": 20146,
+    "limit": 1,
+    "offset": 0,
+    "items": [
+     {
+      "id": "6925fca1-7cff-4142-8880-1a7bc62183f9",
+      "type": "manga",
+      "title": "Kyousuke-kun no Hatsukoi wa Mada",
+      "contentRating": "pornographic"
+     }
+    ]
+   }
+  },
+  {
+   "label": "manga: safe+suggestive+erotica (défaut documenté)",
+   "url": "https://api.mangadex.org/manga?limit=1&contentRating%5B%5D=safe&contentRating%5B%5D=suggestive&contentRating%5B%5D=erotica",
+   "status": 200,
+   "summary": {
+    "result": "ok",
+    "total": 95729,
+    "limit": 1,
+    "offset": 0,
+    "items": [
+     {
+      "id": "dc07afaa-643a-4bf4-a9d0-b21ecc101736",
+      "type": "manga",
+      "title": "I Met the Male Lead in Prison",
+      "contentRating": "safe"
+     }
+    ]
+   }
+  },
+  {
+   "label": "manga: les 4 valeurs",
+   "url": "https://api.mangadex.org/manga?limit=1&contentRating%5B%5D=safe&contentRating%5B%5D=suggestive&contentRating%5B%5D=erotica&contentRating%5B%5D=pornographic",
+   "status": 200,
+   "summary": {
+    "result": "ok",
+    "total": 115875,
+    "limit": 1,
+    "offset": 0,
+    "items": [
+     {
+      "id": "dc07afaa-643a-4bf4-a9d0-b21ecc101736",
+      "type": "manga",
+      "title": "I Met the Male Lead in Prison",
+      "contentRating": "safe"
+     }
+    ]
+   }
+  },
+  {
+   "label": "manga: safe+suggestive (requête Torii sans PREF-02)",
+   "url": "https://api.mangadex.org/manga?limit=1&contentRating%5B%5D=safe&contentRating%5B%5D=suggestive",
+   "status": 200,
+   "summary": {
+    "result": "ok",
+    "total": 86505,
+    "limit": 1,
+    "offset": 0,
+    "items": [
+     {
+      "id": "dc07afaa-643a-4bf4-a9d0-b21ecc101736",
+      "type": "manga",
+      "title": "I Met the Male Lead in Prison",
+      "contentRating": "safe"
+     }
+    ]
+   }
+  },
+  {
+   "label": "manga: valeur invalide",
+   "url": "https://api.mangadex.org/manga?limit=1&contentRating%5B%5D=hentai",
+   "status": 400,
+   "summary": {
+    "result": "error",
+    "errors": [
+     {
+      "status": 400,
+      "detail": "Error validating /contentRating/0: Does not have a value in the enumeration [\"safe\",\"suggestive\",\"erotica\",\"pornographic\"]"
+     }
+    ],
+    "items": []
+   }
+  },
+  {
+   "label": "manga: valeur vide",
+   "url": "https://api.mangadex.org/manga?limit=1&contentRating%5B%5D=",
+   "status": 400,
+   "summary": {
+    "result": "error",
+    "errors": [
+     {
+      "status": 400,
+      "detail": "Error validating /contentRating/0: Does not have a value in the enumeration [\"safe\",\"suggestive\",\"erotica\",\"pornographic\"]"
+     }
+    ],
+    "items": []
+   }
+  },
+  {
+   "label": "manga: 100 sans contentRating",
+   "url": "https://api.mangadex.org/manga?limit=100",
+   "status": 200,
+   "summary": {
+    "result": "ok",
+    "total": 95729,
+    "limit": 100,
+    "offset": 0,
+    "items": [
+     {
+      "id": "dc07afaa-643a-4bf4-a9d0-b21ecc101736",
+      "type": "manga",
+      "title": "I Met the Male Lead in Prison",
+      "contentRating": "safe"
+     },
+     {
+      "id": "e900135b-8eba-4d29-85c9-db3d5ae885c7",
+      "type": "manga",
+      "title": "The Ghostly Doctor",
+      "contentRating": "safe"
+     },
+     {
+      "id": "65208a20-4253-42c8-b0e7-56524bbe795b",
+      "type": "manga",
+      "title": "Xīngjiǎ Húnjiàng Zhuàn",
+      "contentRating": "safe"
+     },
+     {
+      "id": "2750ed89-ea66-4c0c-ab05-7417a9e0de3e",
+      "type": "manga",
+      "title": "Hametsu no Oukoku",
+      "contentRating": "suggestive"
+     },
+     {
+      "id": "9a0ebc7d-a90a-423c-8b30-4b7fae988b42",
+      "type": "manga",
+      "title": "Koshaku no Tsukibito Ossan, Yonaoshi Tabi de Harem to Naru",
+      "contentRating": "suggestive"
+     }
+    ]
+   },
+   "distribution": {
+    "safe": 56,
+    "suggestive": 35,
+    "erotica": 9
+   }
+  },
+  {
+   "label": "manga: 2 pornographic",
+   "url": "https://api.mangadex.org/manga?limit=2&contentRating%5B%5D=pornographic&order%5BfollowedCount%5D=desc",
+   "status": 200,
+   "summary": {
+    "result": "ok",
+    "total": 20146,
+    "limit": 2,
+    "offset": 0,
+    "items": [
+     {
+      "id": "c2c8e42b-b242-4c69-ad99-6b3ce4ad55de",
+      "type": "manga",
+      "title": "Tensei Nihakobinin no Isekai Kouryakuhou",
+      "contentRating": "pornographic"
+     },
+     {
+      "id": "64ed4d14-9e00-4b63-8799-547a508f5344",
+      "type": "manga",
+      "title": "Parallel Paradise",
+      "contentRating": "pornographic"
+     }
+    ]
+   }
+  },
+  {
+   "label": "manga: 2 erotica",
+   "url": "https://api.mangadex.org/manga?limit=2&contentRating%5B%5D=erotica&order%5BfollowedCount%5D=desc",
+   "status": 200,
+   "summary": {
+    "result": "ok",
+    "total": 9224,
+    "limit": 2,
+    "offset": 0,
+    "items": [
+     {
+      "id": "e1e38166-20e4-4468-9370-187f985c550e",
+      "type": "manga",
+      "title": "Mato Seihei no Slave",
+      "contentRating": "erotica"
+     },
+     {
+      "id": "801513ba-a712-498c-8f57-cae55b38cc92",
+      "type": "manga",
+      "title": "Berserk",
+      "contentRating": "erotica"
+     }
+    ]
+   }
+  },
+  {
+   "label": "manga/{id} (pornographic), sans filtre",
+   "url": "https://api.mangadex.org/manga/c2c8e42b-b242-4c69-ad99-6b3ce4ad55de",
+   "status": 200,
+   "summary": {
+    "result": "ok",
+    "items": [
+     {
+      "id": "c2c8e42b-b242-4c69-ad99-6b3ce4ad55de",
+      "type": "manga",
+      "title": "Tensei Nihakobinin no Isekai Kouryakuhou",
+      "contentRating": "pornographic"
+     }
+    ]
+   }
+  },
+  {
+   "label": "manga?ids[] (pornographic), sans contentRating",
+   "url": "https://api.mangadex.org/manga?ids%5B%5D=c2c8e42b-b242-4c69-ad99-6b3ce4ad55de",
+   "status": 200,
+   "summary": {
+    "result": "ok",
+    "total": 0,
+    "limit": 10,
+    "offset": 0,
+    "items": []
+   }
+  },
+  {
+   "label": "manga?ids[] (pornographic), safe+suggestive",
+   "url": "https://api.mangadex.org/manga?ids%5B%5D=c2c8e42b-b242-4c69-ad99-6b3ce4ad55de&contentRating%5B%5D=safe&contentRating%5B%5D=suggestive",
+   "status": 200,
+   "summary": {
+    "result": "ok",
+    "total": 0,
+    "limit": 10,
+    "offset": 0,
+    "items": []
+   }
+  },
+  {
+   "label": "manga?title (pornographic), sans contentRating",
+   "url": "https://api.mangadex.org/manga?title=Tensei+Nihakobinin+no+Isekai+Kouryakuhou&limit=5",
+   "status": 200,
+   "summary": {
+    "result": "ok",
+    "total": 0,
+    "limit": 5,
+    "offset": 0,
+    "items": []
+   }
+  },
+  {
+   "label": "manga/{id}/feed (pornographic), sans filtre",
+   "url": "https://api.mangadex.org/manga/c2c8e42b-b242-4c69-ad99-6b3ce4ad55de/feed?limit=1",
+   "status": 200,
+   "summary": {
+    "result": "ok",
+    "total": 0,
+    "limit": 1,
+    "offset": 0,
+    "items": []
+   }
+  },
+  {
+   "label": "chapter?manga (pornographic), sans contentRating",
+   "url": "https://api.mangadex.org/chapter?manga=c2c8e42b-b242-4c69-ad99-6b3ce4ad55de&limit=1",
+   "status": 200,
+   "summary": {
+    "result": "ok",
+    "total": 0,
+    "limit": 1,
+    "offset": 0,
+    "items": []
+   }
+  },
+  {
+   "label": "chapter?manga (pornographic), 4 valeurs",
+   "url": "https://api.mangadex.org/chapter?manga=c2c8e42b-b242-4c69-ad99-6b3ce4ad55de&limit=1&contentRating%5B%5D=safe&contentRating%5B%5D=suggestive&contentRating%5B%5D=erotica&contentRating%5B%5D=pornographic",
+   "status": 200,
+   "summary": {
+    "result": "ok",
+    "total": 153,
+    "limit": 1,
+    "offset": 0,
+    "items": [
+     {
+      "id": "06d330e6-1210-412a-8723-9e07cb15cb39",
+      "type": "chapter",
+      "title": null,
+      "contentRating": null
+     }
+    ]
+   }
+  },
+  {
+   "label": "manga/{id} (erotica), sans filtre",
+   "url": "https://api.mangadex.org/manga/e1e38166-20e4-4468-9370-187f985c550e",
+   "status": 200,
+   "summary": {
+    "result": "ok",
+    "items": [
+     {
+      "id": "e1e38166-20e4-4468-9370-187f985c550e",
+      "type": "manga",
+      "title": "Mato Seihei no Slave",
+      "contentRating": "erotica"
+     }
+    ]
+   }
+  },
+  {
+   "label": "manga?ids[] (erotica), sans contentRating",
+   "url": "https://api.mangadex.org/manga?ids%5B%5D=e1e38166-20e4-4468-9370-187f985c550e",
+   "status": 200,
+   "summary": {
+    "result": "ok",
+    "total": 1,
+    "limit": 10,
+    "offset": 0,
+    "items": [
+     {
+      "id": "e1e38166-20e4-4468-9370-187f985c550e",
+      "type": "manga",
+      "title": "Mato Seihei no Slave",
+      "contentRating": "erotica"
+     }
+    ]
+   }
+  },
+  {
+   "label": "manga?ids[] (erotica), safe+suggestive",
+   "url": "https://api.mangadex.org/manga?ids%5B%5D=e1e38166-20e4-4468-9370-187f985c550e&contentRating%5B%5D=safe&contentRating%5B%5D=suggestive",
+   "status": 200,
+   "summary": {
+    "result": "ok",
+    "total": 0,
+    "limit": 10,
+    "offset": 0,
+    "items": []
+   }
+  },
+  {
+   "label": "manga?title (erotica), sans contentRating",
+   "url": "https://api.mangadex.org/manga?title=Mato+Seihei+no+Slave&limit=5",
+   "status": 200,
+   "summary": {
+    "result": "ok",
+    "total": 3,
+    "limit": 5,
+    "offset": 0,
+    "items": [
+     {
+      "id": "e1e38166-20e4-4468-9370-187f985c550e",
+      "type": "manga",
+      "title": "Mato Seihei no Slave",
+      "contentRating": "erotica"
+     },
+     {
+      "id": "8211bac6-a392-4e37-b3b6-dac0f4512d24",
+      "type": "manga",
+      "title": "Re:Zero kara Hajimeru Isekai Seikatsu: Dai 4-shou—Seiiki to Gouyoku no Majo",
+      "contentRating": "safe"
+     },
+     {
+      "id": "98a86761-64ed-4898-9a64-2ba09b366737",
+      "type": "manga",
+      "title": "The Story of the Ugly Witch and the Blind Young Man",
+      "contentRating": "safe"
+     }
+    ]
+   }
+  },
+  {
+   "label": "manga/{id}/feed (erotica), sans filtre",
+   "url": "https://api.mangadex.org/manga/e1e38166-20e4-4468-9370-187f985c550e/feed?limit=1",
+   "status": 200,
+   "summary": {
+    "result": "ok",
+    "total": 325,
+    "limit": 1,
+    "offset": 0,
+    "items": [
+     {
+      "id": "46f65e85-a218-4584-b3cd-4439569eed89",
+      "type": "chapter",
+      "title": "Mistrz niewolnika",
+      "contentRating": null
+     }
+    ]
+   }
+  },
+  {
+   "label": "chapter?manga (erotica), sans contentRating",
+   "url": "https://api.mangadex.org/chapter?manga=e1e38166-20e4-4468-9370-187f985c550e&limit=1",
+   "status": 200,
+   "summary": {
+    "result": "ok",
+    "total": 325,
+    "limit": 1,
+    "offset": 0,
+    "items": [
+     {
+      "id": "2609a590-ad48-49e0-a6e5-7587c45fbb62",
+      "type": "chapter",
+      "title": null,
+      "contentRating": null
+     }
+    ]
+   }
+  },
+  {
+   "label": "chapter?manga (erotica), 4 valeurs",
+   "url": "https://api.mangadex.org/chapter?manga=e1e38166-20e4-4468-9370-187f985c550e&limit=1&contentRating%5B%5D=safe&contentRating%5B%5D=suggestive&contentRating%5B%5D=erotica&contentRating%5B%5D=pornographic",
+   "status": 200,
+   "summary": {
+    "result": "ok",
+    "total": 325,
+    "limit": 1,
+    "offset": 0,
+    "items": [
+     {
+      "id": "2609a590-ad48-49e0-a6e5-7587c45fbb62",
+      "type": "chapter",
+      "title": null,
+      "contentRating": null
+     }
+    ]
+   }
+  },
+  {
+   "label": "manga/random #1",
+   "url": "https://api.mangadex.org/manga/random",
+   "status": 200,
+   "summary": {
+    "result": "ok",
+    "items": [
+     {
+      "id": "40306898-f252-4c70-b033-b912dfb619f6",
+      "type": "manga",
+      "title": "Ougo Karen wa Amakami suru Pink",
+      "contentRating": "suggestive"
+     }
+    ]
+   }
+  },
+  {
+   "label": "manga/random #2",
+   "url": "https://api.mangadex.org/manga/random",
+   "status": 200,
+   "summary": {
+    "result": "ok",
+    "items": [
+     {
+      "id": "b4737285-9592-4382-827e-3d951520a6ec",
+      "type": "manga",
+      "title": "Watashi ni dake Tenparu Joushi no Hanashi",
+      "contentRating": "safe"
+     }
+    ]
+   }
+  },
+  {
+   "label": "manga/random #3",
+   "url": "https://api.mangadex.org/manga/random",
+   "status": 200,
+   "summary": {
+    "result": "ok",
+    "items": [
+     {
+      "id": "8070e721-b9c6-4cbb-ba6f-c2e3d75b891e",
+      "type": "manga",
+      "title": "Enji no Hogosha ni Dakarete shimaimashita",
+      "contentRating": "erotica"
+     }
+    ]
+   }
+  },
+  {
+   "label": "manga/random #4",
+   "url": "https://api.mangadex.org/manga/random",
+   "status": 200,
+   "summary": {
+    "result": "ok",
+    "items": [
+     {
+      "id": "fde34852-a23d-4916-8455-d76d73e5d06a",
+      "type": "manga",
+      "title": "Storm Fairy",
+      "contentRating": "safe"
+     }
+    ]
+   }
+  },
+  {
+   "label": "manga/random #5",
+   "url": "https://api.mangadex.org/manga/random",
+   "status": 200,
+   "summary": {
+    "result": "ok",
+    "items": [
+     {
+      "id": "aacf97ab-bc07-4ed6-9837-c92ffd24a4e8",
+      "type": "manga",
+      "title": "Ninja Box",
+      "contentRating": "safe"
+     }
+    ]
+   }
+  },
+  {
+   "label": "manga/random #6",
+   "url": "https://api.mangadex.org/manga/random",
+   "status": 200,
+   "summary": {
+    "result": "ok",
+    "items": [
+     {
+      "id": "3cabddfb-03e8-4d0d-af6c-fb455e43c487",
+      "type": "manga",
+      "title": "Kioh x Kioh",
+      "contentRating": "safe"
+     }
+    ]
+   }
+  },
+  {
+   "label": "manga/random #7",
+   "url": "https://api.mangadex.org/manga/random",
+   "status": 200,
+   "summary": {
+    "result": "ok",
+    "items": [
+     {
+      "id": "dfecd63c-5be4-4f19-a2d2-df93b4363bea",
+      "type": "manga",
+      "title": "Akuyaku Reijo Ni Tensei Shitara Riso No Heya Gate Ni Hairimashita!",
+      "contentRating": "safe"
+     }
+    ]
+   }
+  },
+  {
+   "label": "manga/random #8",
+   "url": "https://api.mangadex.org/manga/random",
+   "status": 200,
+   "summary": {
+    "result": "ok",
+    "items": [
+     {
+      "id": "a24eef36-872b-4a7e-b18c-dfb2a8aa4327",
+      "type": "manga",
+      "title": "Signal To Love",
+      "contentRating": "suggestive"
+     }
+    ]
+   }
+  },
+  {
+   "label": "manga/random #9",
+   "url": "https://api.mangadex.org/manga/random",
+   "status": 200,
+   "summary": {
+    "result": "ok",
+    "items": [
+     {
+      "id": "231a21bb-a61a-4d4a-9d1c-2500c8ed5712",
+      "type": "manga",
+      "title": "Love Live! - Okaimono nya! (Doujinshi)",
+      "contentRating": "safe"
+     }
+    ]
+   }
+  },
+  {
+   "label": "manga/random #10",
+   "url": "https://api.mangadex.org/manga/random",
+   "status": 200,
+   "summary": {
+    "result": "ok",
+    "items": [
+     {
+      "id": "2c1ec53f-4dd5-4751-8d77-40ff51c634be",
+      "type": "manga",
+      "title": "Hard Rock",
+      "contentRating": "safe"
+     }
+    ]
+   }
+  }
+ ]
+}
