@@ -1,0 +1,16 @@
+{
+  "name": "v04-supabase-pooler-check",
+  "private": true,
+  "type": "module",
+  "description": "Throwaway verification scripts for V-04 (Drizzle + Supabase pooler). Not production code.",
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "drizzle-orm": "0.45.4",
+    "postgres": "4.2.0"
+  },
+  "devDependencies": {
+    "drizzle-kit": "0.31.11"
+  }
+}
