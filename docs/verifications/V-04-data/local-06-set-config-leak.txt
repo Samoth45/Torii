@@ -1,0 +1,17 @@
+# 06-set-config-leak.mjs — 2026-11-30T22:39Z — local machine (France) → Supavisor eu-west-3
+{
+  "pools": 4,
+  "maxPerPool": 5,
+  "concurrent": 20,
+  "waves": 10,
+  "seconds": 1.894,
+  "userTransactions": 130,
+  "rolledBack": 24,
+  "anonymousChecks": 46,
+  "distinctServerPids": 16,
+  "serverPidsThatServedSeveralUsers": 16,
+  "maxUsersOnOnePid": 11,
+  "pidHandOversToAnotherTxAfterAUser": 139,
+  "failures": 0
+}
+negative control (is_local = false on v04.leak_probe): value seen by a later query 20/20 times, e.g. probe-0, probe-1, probe-2

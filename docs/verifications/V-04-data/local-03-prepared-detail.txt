@@ -1,0 +1,31 @@
+# 03-prepared-detail.mjs — 2026-11-30T22:37Z — local machine (France) → Supavisor eu-west-3
+== prepare true, max 1: queries sent [ 'select $1::int as i', 'select pg_backend_pid() as pid, (select ' ]
+   server side [
+  { pid: 8793, prepared: 2, names: [ '3zbctizi1', '3zbctizi2' ] },
+  { pid: 8793, prepared: 2, names: [ '3zbctizi1', '3zbctizi2' ] },
+  { pid: 8793, prepared: 2, names: [ '3zbctizi1', '3zbctizi2' ] },
+  { pid: 8793, prepared: 2, names: [ '3zbctizi1', '3zbctizi2' ] },
+  { pid: 8793, prepared: 2, names: [ '3zbctizi1', '3zbctizi2' ] }
+]
+
+== prepare true, 10 clients x 30 queries: 300 ok, server pids seen 10 []
+
+== pipelining 2 queries: 1 ok, 1 failed, server pids 1, 10012 ms
+    QUERY_TIMEOUT
+
+== pipelining 5 queries: 1 ok, 4 failed, server pids 1, 10007 ms
+    QUERY_TIMEOUT
+
+== pipelining 20 queries: 6 ok, 14 failed, server pids 1, 10018 ms
+    QUERY_TIMEOUT
+
+== pipelining 100 queries: 1 ok, 99 failed, server pids 1, 10019 ms
+    QUERY_TIMEOUT
+
+== pipelining 101 queries: 2 ok, 99 failed, server pids 1, 10011 ms
+    QUERY_TIMEOUT
+
+== pipelining 150 queries: 51 ok, 99 failed, server pids 1, 10010 ms
+    QUERY_TIMEOUT
+
+== pipelining 150 queries inside one transaction: 150 ok, 162 ms

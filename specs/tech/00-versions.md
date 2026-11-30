@@ -19,6 +19,7 @@ Relevé du 28/11/2026 (à revérifier par la tâche V-10) :
 | React | version requise par Next.js 16 | — |
 | NestJS | **12.6.x** | paquets ESM, validation « Standard Schema » native |
 | Drizzle ORM / drizzle-kit | **0.45.x** / **0.31.x** | la 1.0 est en RC (changements cassants entre RC) : migration quand elle sera stable |
+| postgres (postgres.js) | **4.2.x** | relevé du 30/11/2026 (V-04) : `latest` = 4.2.0, branche 4 sortie le 29/10/2026 ; accepté par drizzle-orm 0.45 (`postgres >=3`). La v4 laisse le serveur décider du type des paramètres : sessions et runtimes en UTC (vérifié : `TimeZone = UTC` sur Supabase, Node en UTC sur Vercel) et colonnes horaires en `timestamptz` (2.1). Options imposées par le pooler : 2.10 |
 | Zod | **4.6.x** | — |
 | Dexie.js | **4.4.x** | + `dexie-react-hooks` |
 | Tailwind CSS | **4.3.x** | — |

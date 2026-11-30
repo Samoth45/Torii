@@ -39,8 +39,8 @@ Validées au démarrage par un schéma Zod (`common/config`) : l'app refuse de d
 ### 9.3 apps/jobs et GitHub Actions (secrets)
 | Secret | Usage |
 |---|---|
-| `IMPORT_DATABASE_URL_PROD` / `_STAGING` | `app_import`, pooler session |
-| `MIGRATION_DATABASE_URL_PROD` / `_STAGING` | rôle propriétaire, migrations |
+| `IMPORT_DATABASE_URL_PROD` / `_STAGING` | `app_import`, pooler session (port 5432) |
+| `MIGRATION_DATABASE_URL_PROD` / `_STAGING` | rôle propriétaire, migrations, pooler session (port 5432 ; la connexion directe est en IPv6 seulement, V-04) |
 | `DATASET_RELEASE_URL` | release `latest` de cedya77 |
 | `TMDB_MAPPING_ANIME_LISTS` (variable, pas un secret) | `enabled` ou `disabled` : Anime-Lists/anime-lists dans les correspondances anime → TMDB. `disabled` supprime les lignes `mapping` au passage suivant (D-41, V-03 § 14.4) |
 | `HEALTH_URL_PROD` / `_STAGING`, `PROXY_SECRET_PROD` / `_STAGING` | contrôle quotidien (et maintien en activité de la recette) |

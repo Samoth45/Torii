@@ -1,0 +1,41 @@
+# 01-connect.mjs — 2026-11-30T22:37Z — local machine (France) → Supavisor eu-west-3
+
+== transaction mode — postgresql://postgres.<project-ref>:<password>@aws-1-eu-west-3.pooler.supabase.com:6543/postgres — options {"prepare":false}
+first query (incl. connect): 152.5 ms
+{
+  version: 'PostgreSQL 17.12 on aarch64-unknown-linux-gnu, compiled by gcc (GCC) 15.2.0, 64-bit',
+  server_version: '17.12',
+  current_user: 'postgres',
+  max_connections: '60',
+  time_zone: 'UTC',
+  ssl: 'on',
+  backend_pid: 8735
+}
+pg_stat_ssl: { ssl: false, tls_version: null }
+parameterised query: { param: 'x', n: 42 }
+
+== session mode — postgresql://postgres.<project-ref>:<password>@aws-1-eu-west-3.pooler.supabase.com:5432/postgres — options {}
+first query (incl. connect): 123.9 ms
+{
+  version: 'PostgreSQL 17.12 on aarch64-unknown-linux-gnu, compiled by gcc (GCC) 15.2.0, 64-bit',
+  server_version: '17.12',
+  current_user: 'postgres',
+  max_connections: '60',
+  time_zone: 'UTC',
+  ssl: 'on',
+  backend_pid: 8787
+}
+pg_stat_ssl: { ssl: false, tls_version: null }
+parameterised query: { param: 'x', n: 42 }
+Result(1) [
+  {
+    rolname: 'postgres',
+    rolsuper: false,
+    rolbypassrls: true,
+    rolcreaterole: true
+  }
+]
+Result(2) [
+  { name: 'search_path', context: 'user' },
+  { name: 'statement_timeout', context: 'user' }
+]

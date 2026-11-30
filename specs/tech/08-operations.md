@@ -28,3 +28,8 @@ Par lots de 1 000, trace dans `job_runs` ; < 60 s attendu.
 - web : `{ "regions": ["cdg1"] }`.
 - Les deux : `engines.node: "26.x"` dans `package.json`.
 - Recette : branche `staging` associée à des domaines fixes dans les deux projets Vercel ; protection des déploiements active, contournée par le proxy avec le jeton d'automatisation (D-28).
+
+### 8.4 Réglages Supabase (recette et prod)
+- **« Enforce SSL » activé** (Database settings) : sans ce réglage, le pooler accepte les connexions en clair (V-04 § 3.4). Les clients se connectent tous avec `ssl: 'require'` (2.10).
+- Secrets des workflows : `MIGRATION_DATABASE_URL_*` et `IMPORT_DATABASE_URL_*` pointent vers le **pooler en mode session (port 5432)** ; la connexion directe (IPv6 seulement) échoue depuis les runners GitHub (V-04 § 5).
+- Variables de l'API (`DATABASE_URL`, `JOBS_DATABASE_URL`) : pooler en **mode transaction (port 6543)**, utilisateur `<rôle>.<project-ref>`.

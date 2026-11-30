@@ -25,5 +25,7 @@
 | Correspondance anime → TMDB : table dédiée ; Wikidata, puis Anime-Lists, lu directement et sans licence, aux conditions de V-03 § 14 et § 15, puis recherche (D-41) | ADR-017, ADR-016 | amendé |
 | Wikidata au MVP pour la seule correspondance anime → TMDB (D-33 amendé) | ADR-014 | amendé |
 | Cache TMDB : 6 mois au plus (conditions de l'API, V-03) | ADR-015 | amendé |
+| Pooler en mode transaction : `prepare: false` vérifié, `max_pipeline: 1` ajouté, postgres.js 4.2.x (D-42, V-04) | ADR-012 | amendé |
+| TLS exigé (« Enforce SSL » et `ssl: 'require'`), CI par le pooler en mode session (D-42, V-04) | ADR-005 | amendé |
 | Identifiants de code en anglais (glossaire 0.2) | ADR-028 | nouveau |
 | Tokens `status-repeating` (D-19) et `brand-*` (D-27) | [[design-front]] | appliqués dans le design system |
