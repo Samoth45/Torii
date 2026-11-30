@@ -1,0 +1,11 @@
+# 05-pipeline-pool.mjs — 2026-11-30T22:38Z — local machine (France) → Supavisor eu-west-3
+max 5, max_pipeline 100, 3 concurrent queries on a cold pool: 3 ok, 0 failed, 188 ms
+   warm pool: 3 ok, 0 failed, 66 ms
+max 5, max_pipeline 100, 5 concurrent queries on a cold pool: 5 ok, 0 failed, 168 ms
+   warm pool: 5 ok, 0 failed, 66 ms
+max 5, max_pipeline 100, 6 concurrent queries on a cold pool: 5 ok, 1 failed, 10022 ms
+   warm pool: 6 ok, 0 failed, 131 ms
+max 5, max_pipeline 100, 10 concurrent queries on a cold pool: 5 ok, 5 failed, 10033 ms
+   warm pool: 5 ok, 5 failed, 10015 ms
+max 5, max_pipeline 1, 10 concurrent queries on a cold pool: 10 ok, 0 failed, 248 ms
+   warm pool: 10 ok, 0 failed, 135 ms

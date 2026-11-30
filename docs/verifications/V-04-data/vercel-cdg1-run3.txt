@@ -1,0 +1,36 @@
+cold call (after 0 calls served by the previous instance): {"region":"cdg1","node":"v26.13.1","cold":true,"invocations":1,"poolCreated":true,"msSinceModuleLoad":612,"pooledSelect1Ms":46.2,"freshConnectionFirstSelect1Ms":17.8,"freshConnectionSecondSelect1Ms":2.9,"connectionOpenMs":14.9,"handlerMs":73.2,"clientRoundTripMs":366.5}
+{
+  "warmCalls": 50,
+  "regions": [
+    "cdg1"
+  ],
+  "instancesStartedDuringWarmCalls": 0,
+  "pooledSelect1Ms": {
+    "n": 50,
+    "min": 3,
+    "median": 3.1,
+    "p95": 3.4,
+    "max": 3.9
+  },
+  "connectionOpenMs": {
+    "n": 50,
+    "min": 12.8,
+    "median": 15.9,
+    "p95": 24.3,
+    "max": 29.3
+  },
+  "freshConnectionFirstSelect1Ms": {
+    "n": 50,
+    "min": 15.6,
+    "median": 19.2,
+    "p95": 29.1,
+    "max": 32.4
+  },
+  "clientRoundTripMs": {
+    "n": 50,
+    "min": 54.2,
+    "median": 66.5,
+    "p95": 184.5,
+    "max": 229.7
+  }
+}

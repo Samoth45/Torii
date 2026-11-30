@@ -1,0 +1,37 @@
+# Run 1 was measured with the first version of 09-vercel-latency.mjs (first call = cold, verified by "cold": true).
+first call after deployment: {"region":"cdg1","node":"v26.13.1","cold":true,"invocations":1,"poolCreated":true,"msSinceModuleLoad":1566,"pooledSelect1Ms":54.9,"freshConnectionFirstSelect1Ms":18.2,"freshConnectionSecondSelect1Ms":3.1,"connectionOpenMs":15.2,"handlerMs":83.9,"clientRoundTripMs":1327.7}
+{
+  "warmCalls": 50,
+  "regions": [
+    "cdg1"
+  ],
+  "instancesStartedDuringWarmCalls": 0,
+  "pooledSelect1Ms": {
+    "n": 50,
+    "min": 3,
+    "median": 3.2,
+    "p95": 3.5,
+    "max": 3.8
+  },
+  "connectionOpenMs": {
+    "n": 50,
+    "min": -0.6,
+    "median": 15.3,
+    "p95": 22.6,
+    "max": 37.6
+  },
+  "freshConnectionFirstSelect1Ms": {
+    "n": 50,
+    "min": 14.5,
+    "median": 18.4,
+    "p95": 26.7,
+    "max": 40.3
+  },
+  "clientRoundTripMs": {
+    "n": 50,
+    "min": 54.7,
+    "median": 66.7,
+    "p95": 185.7,
+    "max": 194.5
+  }
+}

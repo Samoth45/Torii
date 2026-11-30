@@ -1,0 +1,28 @@
+# 02-prepared.mjs — 2026-11-30T22:37Z — local machine (France) → Supavisor eu-west-3
+
+== prepare false {"prepare":false}: 160 ok, 0 errors, 798 ms
+
+== prepare true (driver default) {"prepare":true}: 160 ok, 0 errors, 757 ms
+
+== prepare true, max_pipeline 1 {"prepare":true,"max_pipeline":1}: 160 ok, 0 errors, 764 ms
+
+== pipelining, prepare false, max_pipeline 100: 101 ok, 99 failed, 15008 ms
+  first error {
+  name: 'Error',
+  code: 'QUERY_TIMEOUT',
+  message: 'QUERY_TIMEOUT: The query did not finish within query_timeout (10 seconds)',
+  cause: 'CANCEL_UNANSWERED: The server did not answer within cancel_timeout (5 seconds) after a query was canceled, so whether it ran is unknown'
+}
+
+== pipelining, prepare false, max_pipeline 1: 200 ok, 0 failed, 3278 ms
+
+== ssl false: connected ({"one":1})
+
+== ssl "require": connected ({"one":1})
+
+== ssl "verify-full": FAILED {
+  name: 'Error',
+  code: 'SELF_SIGNED_CERT_IN_CHAIN',
+  message: 'self-signed certificate in certificate chain',
+  cause: undefined
+}
