@@ -18,7 +18,7 @@
 | `app_import` | `apps/jobs` via GitHub Actions (import du socle, contrôle) | écriture tables du socle et tables de travail `anime_dataset_load_*`, `works`, `external_ids`, `anime_tmdb_links` (lignes `wikidata` et `mapping`), `anime_title_search`, `tag_classifications`, `adult_overrides`, `tag_frequencies`, `tag_corpus`, `job_runs` ; lecture `catalog_corrections` ; **aucun accès** aux tables utilisateur |
 | `app_backup` *(lancement public)* | `pg_dump` depuis le dépôt privé `backups` | lecture seule du schéma `app` |
 
-Aucun rôle n'a `BYPASSRLS`. `REVOKE ALL ON SCHEMA public, app FROM anon, authenticated`.
+Aucun rôle n'a `BYPASSRLS`. `REVOKE ALL ON SCHEMA public, app, drizzle FROM anon, authenticated` ; les rôles applicatifs n'ont aucun droit sur le schéma `drizzle` (suivi des migrations, 2.10).
 
 ### 2.3 Fonctions utilitaires
 ```sql
@@ -444,5 +444,13 @@ create policy maintenance on app.list_entries to app_jobs using (true) with chec
 
 ### 2.10 Connexions (Drizzle, `packages/db`)
 - `packages/db` exporte le schéma, une fabrique de clients et l'adapter du port `Transaction` (avec `set_config`), **sans dépendance à NestJS** (D-30).
-- API : driver `postgres` (postgres.js), **`prepare: false`** (Supavisor, mode transaction, port 6543), `max: 5` par instance, TLS. Deux clients : `db` (`app_api`) et `jobsDb` (`app_jobs`, uniquement pour `/api/internal/cleanup`).
-- Migrations et import du socle (GitHub Actions) : pooler en **mode session** (port 5432) ; la connexion directe Supabase serait en IPv6 seulement (V-04).
+- API : driver `postgres` (postgres.js), pooler Supavisor en **mode transaction** (port 6543), qui ne prend en charge ni les requêtes préparées ni le pipelining (D-42, V-04) :
+  - **`prepare: false`** ;
+  - **`max_pipeline: 1`** : sans cette option, postgres.js envoie plusieurs requêtes à la suite sur une connexion, et elles restent sans réponse dès que les requêtes concurrentes hors transaction dépassent `max` (V-04 § 3.3) ;
+  - `max: 5` par instance ; `query_timeout` comme filet si le pooler ne répond plus (valeur fixée par T-106) ;
+  - **`ssl: 'require'`** explicite (le pooler accepte aussi les connexions en clair, voir 8.4).
+  - Deux clients : `db` (`app_api`) et `jobsDb` (`app_jobs`, uniquement pour `/api/internal/cleanup`, `max: 1`).
+- Migrations et import du socle (GitHub Actions) : pooler en **mode session** (port 5432), `ssl: 'require'`. La connexion directe Supabase est en IPv6 seulement et échoue depuis les runners GitHub, qui n'ont que l'IPv4 (vérifié, V-04 § 5).
+- Utilisateur sur le pooler partagé : `<rôle>.<project-ref>` (ex. `app_api.<project-ref>`). URLs et options par contexte : V-04 § 7.
+- **Suivi des migrations** : table par défaut de drizzle-kit, **`drizzle.__drizzle_migrations`**, propriété de `postgres`. Elle ne doit pas être rangée dans `app` : le migrator crée le schéma de sa table de suivi avant d'appliquer les migrations, et la première migration (`CREATE SCHEMA "app"`) échouerait (V-04 § 5.3).
+- Limites de l'offre gratuite (Nano) : 200 clients sur le pooler, pool de 15 connexions serveur **par rôle**, 60 connexions Postgres au total.
