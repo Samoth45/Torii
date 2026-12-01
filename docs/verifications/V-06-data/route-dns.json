@@ -1,0 +1,48 @@
+{
+  "system": {
+    "cname": [
+      "global-latency.upstash.io"
+    ],
+    "ipCount": 3,
+    "reverse": [
+      "ec<ip>-10.eu-west-2.compute.amazonaws.com",
+      "ec<ip>-67.eu-west-2.compute.amazonaws.com",
+      "ec<ip>-82.eu-west-2.compute.amazonaws.com"
+    ]
+  },
+  "cloudflare": {
+    "cname": [
+      "global-latency.upstash.io"
+    ],
+    "ipCount": 5,
+    "reverse": [
+      "ec<ip>-5.eu-central-1.compute.amazonaws.com",
+      "ec<ip>-87.eu-central-1.compute.amazonaws.com",
+      "ec<ip>-73.eu-central-1.compute.amazonaws.com",
+      "ec<ip>-200.eu-central-1.compute.amazonaws.com",
+      "ec<ip>-228.eu-central-1.compute.amazonaws.com"
+    ]
+  },
+  "google": {
+    "cname": [
+      "global-latency.upstash.io"
+    ],
+    "ipCount": 5,
+    "reverse": [
+      "ec<ip>-87.eu-central-1.compute.amazonaws.com",
+      "ec<ip>-5.eu-central-1.compute.amazonaws.com",
+      "ec<ip>-200.eu-central-1.compute.amazonaws.com",
+      "ec<ip>-73.eu-central-1.compute.amazonaws.com",
+      "ec<ip>-228.eu-central-1.compute.amazonaws.com"
+    ]
+  },
+  "parentZone": "upstash.io",
+  "headers": {
+    "access-control-allow-credentials": "true",
+    "content-length": "17",
+    "content-type": "application/json; charset=utf-8",
+    "date": "Tue, 01 Dec 2026 21:13:50 GMT",
+    "server": "Upstash Redis Database (1.19.8)",
+    "upstash-sync-token": "0"
+  }
+}
