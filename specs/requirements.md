@@ -453,7 +453,7 @@ Chaque écran gère quatre états en plus du nominal : **chargement**, **vide**,
 ### 3.13 LEG — Pages légales et attributions
 
 **LEG-01 — Mentions légales** · **MVP** — nom de l'éditeur, un moyen de contact, nom, adresse et téléphone de l'hébergeur (LCEN art. 1-1).
-**LEG-02 — Politique de confidentialité** · **MVP** — traitements, bases légales, durée de conservation (2 ans d'inactivité), **sous-traitants** (Vercel, Supabase, Upstash, Sentry ; GitHub à partir du lancement public), **destinataires techniques** (CDN d'images du socle anime, MangaDex, TMDB, qui reçoivent l'adresse IP), Discord comme responsable de traitement distinct, droits et adresse de contact dédiée.
+**LEG-02 — Politique de confidentialité** · **MVP** — traitements, bases légales, durée de conservation (2 ans d'inactivité), **sous-traitants** (Vercel, Supabase, Upstash, Sentry ; GitHub à partir du lancement public ; pour Sentry : IP reçue pour l'acheminement des rapports sans être conservée, et transferts hors UE encadrés par son DPA, V-05), **destinataires techniques** (CDN d'images du socle anime, MangaDex, TMDB, qui reçoivent l'adresse IP), Discord comme responsable de traitement distinct, droits et adresse de contact dédiée.
 **LEG-03 — CGU** · **MVP** — CGU simples (sans contenus utilisateurs publics au MVP), mention de la purge à 2 ans.
 **LEG-04 — Sources et attributions** · **MVP** — page listant chaque source avec sa licence et l'attribution exigée : anime-offline-database (cedya77) **et** manami-project (ODbL 1.0 / DbCL 1.0, avec lien vers la publication de nos modifications, ADR-016), TMDB (**logo TMDB approuvé** et mention « This website uses TMDB and the TMDB APIs but is not endorsed, certified, or otherwise approved by TMDB. », API Terms of Use § 3, formulation finale par V-09), JustWatch, Jikan/MAL, MangaDex, **Wikidata** (CC0, citation demandée) et **Anime-Lists/anime-lists**, issu de ScudLee/anime-lists (correspondances anime → TMDB, utilisées **sans licence explicite**, retirées sur simple demande à l'adresse de contact de LEG-02 ; V-03 § 14.4, § 15).
 **LEG-05 — Accès aux pages légales** · **MVP** — accessibles depuis toutes les pages (pied de page, ou menu du compte sur mobile), en FR et EN.
@@ -678,7 +678,7 @@ erDiagram
 | H-06 | Le pays par défaut se déduit de la langue du navigateur, sans géolocalisation IP | Nouveau traitement à déclarer |
 | H-07 | Le volume d'utilisateurs reste modeste (projet portfolio) et tient dans les offres gratuites | Coûts d'hébergement, quotas des sources, stratégie de cache |
 | H-08 | Le commentaire personnel (LIST-09) est privé et limité à 2 000 caractères | Visibilité, modération, modèle de données |
-| H-09 | Sentry peut fonctionner côté navigateur sans cookie ni identifiant persistant | Sentry front retiré ou bandeau de consentement |
+| H-09 | Sentry peut fonctionner côté navigateur sans cookie ni identifiant persistant (**vérifiée par V-05**, specs D-43) | Sentry front retiré ou bandeau de consentement |
 
 ### 7.2 Points ouverts
 | ID | Point | Statut | Impact |

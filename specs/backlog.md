@@ -282,8 +282,8 @@ Chaque vérification produit une note `docs/verifications/V-xx.md` (constat, sou
 ### T-110 — Sentry front et API
 - **Objectif** : intégrer Sentry (région UE) avec nettoyage des données personnelles, et la table `server_errors`.
 - **Exigences** : NFR-RGPD-07, NFR-RGPD-08, NFR-RES-04
-- **Réf.** : ADR-024, specs 2.7, 7.6.
-- **CA** : configuration conforme à V-05 ; un événement de test ne contient ni IP, ni cookie, ni corps, ni URL réelle ; aucune écriture dans le stockage du navigateur.
+- **Réf.** : ADR-024, D-43, specs 2.7, 7.6, 8.5, V-05 (§ 3 pour la configuration, `scripts/V-05/inspect.mjs` et `stored.mjs` pour les contrôles).
+- **CA** : configuration conforme à 7.6 (`dataCollection`, intégrations retirées dont `BrowserTracing` et `BrowserSession`, pas de tunnel) ; réglages de l'organisation Sentry de 8.5 posés ; un événement de test, **relu via l'API Sentry**, ne contient ni IP, ni `user.geo`, ni cookie, ni corps, ni URL réelle, ni user agent ; aucune écriture dans le stockage du navigateur ; source maps envoyées au build et non servies publiquement.
 - **Tests** : `[NFR-RGPD-08] error reports contain no personal data` (test unitaire du `beforeSend`) ; `[NFR-RGPD-07] browser storage stays empty after an error` (Playwright) ; `[NFR-RES-04] source errors are recorded without personal data`.
 - **Dépend de** : T-104, T-106, T-107, V-05
 - **Taille** : S
@@ -300,8 +300,8 @@ Chaque vérification produit une note `docs/verifications/V-xx.md` (constat, sou
 ### T-112 — En-têtes de sécurité et CSRF
 - **Objectif** : CSP stricte, en-têtes de sécurité, `CsrfGuard` (en-tête `x-requested-with` + vérification d'`Origin`).
 - **Exigences** : NFR-SEC-06
-- **Réf.** : specs 4.1, 7.6.
-- **CA** : une requête d'écriture sans l'en-tête ou depuis une autre origine reçoit `403 ORIGIN_REJECTED` ; la CSP autorise uniquement les CDN d'images listés en specs 7.6 (relevés par V-01).
+- **Réf.** : D-43, specs 4.1, 7.6.
+- **CA** : une requête d'écriture sans l'en-tête ou depuis une autre origine reçoit `403 ORIGIN_REJECTED` ; la CSP autorise uniquement les CDN d'images listés en specs 7.6 (relevés par V-01) et, en `connect-src`, `'self'` et le domaine d'ingestion Sentry du DSN (D-43).
 - **Tests** : `[NFR-SEC-06] cross-origin write is rejected` ; `[NFR-SEC-06] security headers are present`.
 - **Dépend de** : T-107, V-01
 - **Taille** : S

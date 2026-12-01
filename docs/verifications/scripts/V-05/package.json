@@ -1,0 +1,16 @@
+{
+  "name": "v05-sentry-privacy-check",
+  "private": true,
+  "type": "module",
+  "description": "Throwaway verification for V-05 (Sentry browser SDK without cookie or persistent identifier). Not production code.",
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "@sentry/browser": "11.21.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "playwright": "1.65.1"
+  }
+}

@@ -27,5 +27,6 @@
 | Cache TMDB : 6 mois au plus (conditions de l'API, V-03) | ADR-015 | amendé |
 | Pooler en mode transaction : `prepare: false` vérifié, `max_pipeline: 1` ajouté, postgres.js 4.2.x (D-42, V-04) | ADR-012 | amendé |
 | TLS exigé (« Enforce SSL » et `ssl: 'require'`), CI par le pooler en mode session (D-42, V-04) | ADR-005 | amendé |
+| Sentry navigateur : `dataCollection` à la place de `sendDefaultPii`, sessions et tracing retirés, nettoyage de l'IP et de la géolocalisation côté Sentry (D-43, V-05) | ADR-024 | amendé |
 | Identifiants de code en anglais (glossaire 0.2) | ADR-028 | nouveau |
 | Tokens `status-repeating` (D-19) et `brand-*` (D-27) | [[design-front]] | appliqués dans le design system |

@@ -33,3 +33,10 @@ Par lots de 1 000, trace dans `job_runs` ; < 60 s attendu.
 - **« Enforce SSL » activé** (Database settings) : sans ce réglage, le pooler accepte les connexions en clair (V-04 § 3.4). Les clients se connectent tous avec `ssl: 'require'` (2.10).
 - Secrets des workflows : `MIGRATION_DATABASE_URL_*` et `IMPORT_DATABASE_URL_*` pointent vers le **pooler en mode session (port 5432)** ; la connexion directe (IPv6 seulement) échoue depuis les runners GitHub (V-04 § 5).
 - Variables de l'API (`DATABASE_URL`, `JOBS_DATABASE_URL`) : pooler en **mode transaction (port 6543)**, utilisateur `<rôle>.<project-ref>`.
+
+### 8.5 Réglages Sentry (organisation, donc recette et prod)
+Posés au niveau de l'**organisation** (Organization Settings > Security & Privacy), car ils l'emportent sur ceux des projets. Ils complètent la configuration du SDK (7.6), qui ne peut pas les remplacer (V-05 § 5) :
+- **Data Scrubbing** : nettoyage côté serveur et règles par défaut actifs ; **stockage des adresses IP empêché**. C'est une défense en profondeur, puisque le SDK envoie déjà `infer_ip: never`.
+- **Advanced Data Scrubbing** : règle **`[Remove] [Anything] from [$user.geo.**]`**. Sans elle, Sentry stocke une géolocalisation au niveau de la ville, déduite de l'IP de connexion, même quand le stockage des IP est empêché (mesuré, V-05 § 5).
+- **Fonctions d'IA de Sentry désactivées** : la liste des sous-traitants de Sentry comprend des fournisseurs d'IA aux États-Unis (V-05 § 1.2).
+- Région de données **UE** (`de.sentry.io`, Francfort), choisie à la création de l'organisation et non modifiable.
