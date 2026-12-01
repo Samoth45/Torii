@@ -26,4 +26,5 @@ Relevé du 28/11/2026 (à revérifier par la tâche V-10) :
 | Storybook | **10.6.x** | la 11 est en RC |
 | Vitest | **5.1.x** | Node ≥ 22.12 et Vite ≥ 6.4 ; `clearMocks` activé par défaut |
 | Playwright | **1.65.x** | — |
-| shadcn/ui, next-intl, TanStack Query, react-hook-form, Recharts, axe-core, Testcontainers, dependency-cruiser, Sentry SDK, `@upstash/redis`, `@upstash/ratelimit` | dernière stable au moment de l'installation | non relevé ici |
+| `@sentry/nextjs` | **11.21.x** | relevé du 01/12/2026 (V-05) : `latest` = 11.21.0 ; la v11 remplace `sendDefaultPii` par `dataCollection`, dont les défauts collectent tout (configuration : 7.6) |
+| shadcn/ui, next-intl, TanStack Query, react-hook-form, Recharts, axe-core, Testcontainers, dependency-cruiser, Sentry SDK de l'API (`@sentry/nestjs`), `@upstash/redis`, `@upstash/ratelimit` | dernière stable au moment de l'installation | non relevé ici |

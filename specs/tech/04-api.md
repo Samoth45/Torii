@@ -12,7 +12,7 @@
   { "error": { "code": "SCORE_OUT_OF_RANGE", "details": { "field": "score" } } }
   ```
 - **Validation** : schémas Zod de `packages/shared`, branchés sur la validation Standard Schema de NestJS 12 → `400 VALIDATION_FAILED` avec les chemins fautifs dans `details`.
-- **En-têtes de sécurité** (front et API) : CSP stricte (images depuis les CDN listés en 7.6), `X-Content-Type-Options`, `Referrer-Policy: strict-origin-when-cross-origin`, `Permissions-Policy` restrictive.
+- **En-têtes de sécurité** (front et API) : CSP stricte (images depuis les CDN listés en 7.6 ; `connect-src` limité à `'self'` et au domaine d'ingestion Sentry du DSN, 7.6), `X-Content-Type-Options`, `Referrer-Policy: strict-origin-when-cross-origin`, `Permissions-Policy` restrictive.
 
 ### 4.2 Codes d'erreur (`packages/shared/src/errors.ts`)
 | Code | HTTP | Usage |

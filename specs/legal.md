@@ -11,7 +11,7 @@
 - **Validé** : **connexion via Discord** (scope `identify`) pour minimiser les données personnelles stockées.
 - **Validé** : **aucun outil de mesure d'audience** au MVP. Le suivi de base passe par le tableau de bord Vercel. À reconsidérer si l'app prend de l'ampleur, avec une solution exemptée de consentement.
 - **Validé** : **suppression automatique des comptes après 2 ans sans aucune requête authentifiée** (la synchronisation automatique compte comme une activité, ACC-07).
-- **Validé (ADR-024)** : **Sentry** (suivi d'erreurs) en **région UE (Francfort)**, avec suppression des données personnelles des rapports.
+- **Validé (ADR-024, V-05)** : **Sentry** (suivi d'erreurs), rapports stockés en **région UE (Francfort)** et nettoyés des données personnelles. Le nettoyage se fait dans le SDK (7.6) et dans les réglages de l'organisation Sentry (IP non stockée, géolocalisation supprimée, specs 8.5).
 - **Validé (ADR-023)** : **aucune sauvegarde pendant le développement** ; sauvegardes quotidiennes chiffrées mises en place **avant le lancement public** (condition de lancement).
 - → **Aucun bandeau cookies nécessaire** au MVP.
 
@@ -24,7 +24,7 @@
 - **Cookies `locale` et `theme`** : personnalisation de l'interface choisie par l'utilisateur → exemptés.
 - **Stockage local du mode invité / local-first** : strictement nécessaire au service demandé par l'utilisateur → exempté selon nous (interprétation à confirmer).
 - **Pas de mesure d'audience** au MVP.
-- **Sentry côté navigateur** : configuré **sans cookie ni identifiant persistant** et sans enregistrement de session (replay désactivé), pour rester dans le cadre des traceurs exemptés (à vérifier, V-05).
+- **Sentry côté navigateur** : **aucun cookie, aucun stockage local, aucun identifiant persistant** ; ni replay, ni sessions de release health. **Vérifié par V-05** : rien n'est écrit sur le terminal, même après une erreur ou un rechargement, et les identifiants techniques (`event_id`, `trace_id`) sont aléatoires et recréés à chaque page. Sentry n'entre donc pas dans le champ des traceurs soumis à consentement (lecture des textes CNIL, pas un avis juridique).
 - → **Pas de bandeau cookies.** À revoir si on ajoute un jour un traceur non exempté : pub (exclue de toute façon), boutons de réseaux sociaux, analytics.
 - **Si l'on ajoute de l'analytics plus tard** : choisir une solution exemptée, limitée à la mesure du site, sans recoupement ni transmission à des tiers de données non anonymes (critères CNIL ; guide de configuration Matomo disponible).
 
@@ -39,7 +39,7 @@
   - recos invité : calcul anonyme, **ne pas logger les listes reçues** ; de même pour les éléments de liste envoyés à la résolution d'un import ;
   - connexion OAuth avec le **scope minimal** (voir plus bas) ;
   - limitation de débit : compteurs à durée de vie très courte, **IP hachée** (IP réelle du visiteur, transmise par le proxy), identifiant d'utilisateur de préférence sur les routes authentifiées ;
-  - suivi d'erreurs : **pas d'IP, pas de contenu de liste, pas de cookie** dans les rapports Sentry.
+  - suivi d'erreurs : **pas d'IP, pas de géolocalisation, pas de contenu de liste, pas de cookie** dans les rapports **stockés** par Sentry. Sentry reçoit l'adresse IP de connexion pour acheminer le rapport et ne la conserve pas (V-05).
 - **Durée de conservation** : **suppression automatique après 2 ans sans aucune requête authentifiée**, synchronisation automatique comprise (ACC-07). Elle est annoncée dans la politique de confidentialité et dans les CGU. Sans e-mail (OAuth `identify`), il n'y a pas de préavis individuel → **job planifié** de purge. Durées techniques : journal d'erreurs serveur 30 jours, exécutions des jobs 180 jours, appareils inactifs 200 jours (specs D-17).
 - **Registre des traitements** : obligatoire quelle que soit la taille de l'organisme. Ici, un fichier court dans le repo (comptes, appareils synchronisés, synchronisation, journal d'activité, logs de sécurité, limitation de débit, suivi d'erreurs, recos anonymes ; **sauvegardes ajoutées au lancement public**).
 - **Sécurité (art. 32 RGPD)** : mesures proportionnées au risque, dont la capacité à rétablir les données en cas d'incident → sauvegardes quotidiennes chiffrées, restauration testée chaque mois, **en place avant l'ouverture à de vrais utilisateurs** (ADR-023). Avant cela, la base ne contient que des données de test.
@@ -53,7 +53,7 @@ Un **sous-traitant** est un prestataire qui traite des données personnelles **p
 | **Vercel** | hébergement du front, de l'API et des cron jobs | requêtes, IP dans les logs, cookies de session en transit | DPA + certification EU-US DPF ; fonctions en UE (Paris ou Francfort) |
 | **Supabase** | base Postgres | comptes (identifiant Discord, pseudo), appareils synchronisés, listes, journal d'activité, sessions | UE (Paris de préférence) |
 | **Upstash** | Redis : cache + limitation de débit | compteurs de limitation de débit (identifiant d'utilisateur ou IP hachée) ; le cache ne contient que des données publiques | UE |
-| **Sentry** | suivi d'erreurs (front et API) | traces techniques d'erreurs, **nettoyées** de toute donnée personnelle (pas d'IP, pas de contenu utilisateur) | UE (Francfort) |
+| **Sentry** | suivi d'erreurs (front et API) | traces techniques d'erreurs, **nettoyées** de toute donnée personnelle (pas d'IP ni de géolocalisation stockées, pas de contenu utilisateur) ; l'IP de connexion est reçue pour l'acheminement, sans être conservée | rapports en UE (Francfort). Comptes et réglages aux États-Unis. DPA du 29/05/2024 : transferts encadrés par le EU-U.S. Data Privacy Framework, avec les CCT en secours. Sous-traitants de Sentry, dont des fournisseurs d'IA aux États-Unis : fonctions d'IA désactivées (V-05) |
 | **GitHub** *(à partir du lancement public, ADR-023)* | stockage des sauvegardes **chiffrées** de la base (dépôt privé) | copie chiffrée de la base | — (données illisibles sans la clé) |
 
 - **Discord** n'est **pas** un sous-traitant : c'est un **responsable de traitement distinct** (l'utilisateur s'authentifie chez lui), à mentionner comme tel.
@@ -97,6 +97,5 @@ Un **sous-traitant** est un prestataire qui traite des données personnelles **p
 ## À vérifier
 - Coordonnées exactes de Vercel Inc. pour les mentions légales (T-901).
 - Disponibilité de la région Paris chez Upstash, sinon Francfort (V-06).
-- DPA d'Upstash et de Sentry (V-05, V-06).
-- Configuration de Sentry sans cookie ni identifiant persistant côté navigateur (V-05).
+- DPA d'Upstash (V-06). *(DPA de Sentry relevé et configuration navigateur sans traceur vérifiée par V-05.)*
 - Conditions développeur de Discord (stockage des données utilisateur reçues, V-09).
