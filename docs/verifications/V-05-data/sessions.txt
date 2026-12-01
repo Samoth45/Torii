@@ -1,0 +1,63 @@
+# sessions.mjs — 2026-12-01T17:02Z — 3 chargements de page dans le même contexte navigateur
+
+== default: 3 session updates over 3 page loads, 3 distinct sid; cookies 0, storage {"ls":0,"ss":0,"idb":0}
+[
+  {
+    sid: '2669475ada3c48098e396b60cd8177ba',
+    did: null,
+    init: true,
+    status: 'ok',
+    attrs: [ 'release', 'environment', 'ip_address', 'user_agent' ],
+    ip: '{{auto}}',
+    ua: 'present'
+  },
+  {
+    sid: 'cc1dd67a42d64229a8627cd7a5f7057e',
+    did: null,
+    init: true,
+    status: 'ok',
+    attrs: [ 'release', 'environment', 'ip_address', 'user_agent' ],
+    ip: '{{auto}}',
+    ua: 'present'
+  },
+  {
+    sid: '48881bdd99564cd8bae0a0647a77e4fb',
+    did: null,
+    init: true,
+    status: 'ok',
+    attrs: [ 'release', 'environment', 'ip_address', 'user_agent' ],
+    ip: '{{auto}}',
+    ua: 'present'
+  }
+]
+
+== privacy-sessions: 3 session updates over 3 page loads, 3 distinct sid; cookies 0, storage {"ls":0,"ss":0,"idb":0}
+[
+  {
+    sid: 'a062b1eb17b84b53953d811fb99eebe9',
+    did: null,
+    init: true,
+    status: 'ok',
+    attrs: [ 'release', 'environment' ],
+    ip: null,
+    ua: 'absent'
+  },
+  {
+    sid: '89634a5a90bb4a07821ed1f1533f3d91',
+    did: null,
+    init: true,
+    status: 'ok',
+    attrs: [ 'release', 'environment' ],
+    ip: null,
+    ua: 'absent'
+  },
+  {
+    sid: '54e1e7c04cd54c9ea8d67ac79d1e153a',
+    did: null,
+    init: true,
+    status: 'ok',
+    attrs: [ 'release', 'environment' ],
+    ip: null,
+    ua: 'absent'
+  }
+]
