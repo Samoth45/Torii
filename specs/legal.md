@@ -7,7 +7,7 @@
 
 ## Décisions
 - **Validé** : les mentions légales affichent le **nom de l'éditeur** (l'utilisateur). Pas d'anonymat, cohérent avec un projet portfolio.
-- **Validé (hébergement, voir ADR-005, ADR-008, ADR-009, ADR-022)** : front et API sur **Vercel** ; base **Postgres chez Supabase** ; **Redis chez Upstash** ; tout en **région UE** (Paris de préférence, sinon Francfort).
+- **Validé (hébergement, voir ADR-005, ADR-008, ADR-009, ADR-022)** : front et API sur **Vercel** ; base **Postgres chez Supabase** ; **Redis chez Upstash** ; tout en **région UE** : Vercel et Supabase à Paris, Upstash à Francfort (Paris n'existe pas chez Upstash, V-06).
 - **Validé** : **connexion via Discord** (scope `identify`) pour minimiser les données personnelles stockées.
 - **Validé** : **aucun outil de mesure d'audience** au MVP. Le suivi de base passe par le tableau de bord Vercel. À reconsidérer si l'app prend de l'ampleur, avec une solution exemptée de consentement.
 - **Validé** : **suppression automatique des comptes après 2 ans sans aucune requête authentifiée** (la synchronisation automatique compte comme une activité, ACC-07).
@@ -52,7 +52,7 @@ Un **sous-traitant** est un prestataire qui traite des données personnelles **p
 |---|---|---|---|
 | **Vercel** | hébergement du front, de l'API et des cron jobs | requêtes, IP dans les logs, cookies de session en transit | DPA + certification EU-US DPF ; fonctions en UE (Paris ou Francfort) |
 | **Supabase** | base Postgres | comptes (identifiant Discord, pseudo), appareils synchronisés, listes, journal d'activité, sessions | UE (Paris de préférence) |
-| **Upstash** | Redis : cache + limitation de débit | compteurs de limitation de débit (identifiant d'utilisateur ou IP hachée) ; le cache ne contient que des données publiques | UE |
+| **Upstash** | Redis : cache + limitation de débit | compteurs de limitation de débit (identifiant d'utilisateur ou IP hachée) ; le cache ne contient que des données publiques | UE (Francfort) ; le trafic peut entrer par un point d'entrée Upstash hors de la région (Londres, mesuré), en TLS, les données restant stockées à Francfort (V-06 § 3.1). DPA d'avril 2025 : Upstash, Inc. (États-Unis), transferts encadrés par le EU-U.S. Data Privacy Framework, avec les CCT (modules 2 et 3) en secours, droit irlandais. Sous-traitants d'Upstash, dont des fournisseurs d'IA aux États-Unis (Anthropic, OpenAI, OpenRouter) ; changements annoncés sur trust.upstash.com (inscription : 8.6) |
 | **Sentry** | suivi d'erreurs (front et API) | traces techniques d'erreurs, **nettoyées** de toute donnée personnelle (pas d'IP ni de géolocalisation stockées, pas de contenu utilisateur) ; l'IP de connexion est reçue pour l'acheminement, sans être conservée | rapports en UE (Francfort). Comptes et réglages aux États-Unis. DPA du 29/05/2024 : transferts encadrés par le EU-U.S. Data Privacy Framework, avec les CCT en secours. Sous-traitants de Sentry, dont des fournisseurs d'IA aux États-Unis : fonctions d'IA désactivées (V-05) |
 | **GitHub** *(à partir du lancement public, ADR-023)* | stockage des sauvegardes **chiffrées** de la base (dépôt privé) | copie chiffrée de la base | — (données illisibles sans la clé) |
 
@@ -64,7 +64,8 @@ Un **sous-traitant** est un prestataire qui traite des données personnelles **p
   - société américaine, **certifiée EU-US Data Privacy Framework (DPF)** : c'est un mécanisme valide de transfert de données de l'UE vers les États-Unis ;
   - publie un **DPA** (Data Processing Addendum) dans lequel elle agit comme sous-traitant ;
   - reste soumise au droit américain (CLOUD Act) : acceptable pour des données non sensibles comme les nôtres.
-- **Services via la Vercel Marketplace** (Supabase, Upstash) : ils sont hébergés par le fournisseur lui-même, pas par Vercel. Vercel gère seulement la création, la facturation et les variables d'environnement. On **choisit la région** à la création → **région UE**.
+- **Services via la Vercel Marketplace** (Supabase) : ils sont hébergés par le fournisseur lui-même, pas par Vercel. Vercel gère seulement la création, la facturation et les variables d'environnement. On **choisit la région** à la création → **région UE**.
+- **Upstash** : compte et base créés **directement sur upstash.com** (offre gratuite, facturation Upstash), pas via la Marketplace ; région Francfort ; variables posées à la main dans Vercel (D-44, V-06).
 - **Fonctions serverless Vercel** : région d'exécution configurée en UE (possible sur l'offre gratuite, une seule région). Les logs Vercel (IP, etc.) sont couverts par le DPA et le DPF.
 
 ## Connexion via Discord (et autres fournisseurs OAuth)
@@ -96,6 +97,5 @@ Un **sous-traitant** est un prestataire qui traite des données personnelles **p
 
 ## À vérifier
 - Coordonnées exactes de Vercel Inc. pour les mentions légales (T-901).
-- Disponibilité de la région Paris chez Upstash, sinon Francfort (V-06).
-- DPA d'Upstash (V-06). *(DPA de Sentry relevé et configuration navigateur sans traceur vérifiée par V-05.)*
+- *(Région Upstash et DPA d'Upstash relevés par V-06 : Francfort, DPA d'avril 2025. DPA de Sentry relevé et configuration navigateur sans traceur vérifiée par V-05.)*
 - Conditions développeur de Discord (stockage des données utilisateur reçues, V-09).

@@ -23,7 +23,7 @@
 - **Navigateur** : Next.js + **Dexie.js** (IndexedDB) = stockage local de la liste, des préférences et du journal d'activité, file d'opérations à synchroniser, état des imports. Images chargées directement depuis les CDN des sources. Sentry (erreurs front, sans cookie).
 - **Vercel** (région Paris) : projet `web` (Next.js) + projet `api` (NestJS), même domaine via le proxy Next.js (`proxy.ts`) qui ajoute un secret et l'IP du visiteur ; cron Vercel quotidien (purges, production uniquement). Recette stable sur la branche `staging`.
 - **Supabase** (région Paris) : Postgres 17 seul, schéma `app`, accès via **Drizzle** (`packages/db`). Socle anime (tables séparées), nos ajouts, données utilisateurs, minimum durable pour les manga des listes, tables de supervision (`job_runs`, `server_errors`).
-- **Upstash** (UE) : Redis (cache des sources, cache des recos, limitation de débit entrante et sortante).
+- **Upstash** (UE, Francfort) : Redis (cache des sources, cache des recos, limitation de débit entrante et sortante).
 - **GitHub Actions** : CI/CD (tests, migrations, déploiement), import hebdomadaire du socle anime (`apps/jobs`), contrôle quotidien des jobs ; sauvegardes à partir du lancement public.
 - **Sentry** (région UE) : suivi d'erreurs front et API.
 - **Sources** : cedya77/anime-offline-database (socle anime), MangaDex (manga, proxy), TMDB (« Où regarder » + synopsis FR), Jikan (titres, synopsis EN, personnages, staff). Wikidata : plus tard (specs D-33), sauf pour la correspondance anime → TMDB, avec Anime-Lists/anime-lists utilisé sans licence (ADR-017, amendement V-03, specs D-41).
@@ -53,7 +53,7 @@
 ## Questions ouvertes — toutes tranchées (28/11/2026)
 | Question | Décision | Où |
 |---|---|---|
-| Région Paris chez Upstash | Paris si disponible, sinon Francfort ; vérifiée à la création | D-01, ADR-022 |
+| Région Paris chez Upstash | Paris indisponible chez Upstash : **Francfort** ; Vercel et Supabase restent à Paris (V-06) | D-01, ADR-022 |
 | Protection de l'adresse `vercel.app` de l'API | proxy Next.js + en-tête secret + guard ; IP du visiteur transmise | D-02, D-26, ADR-004 |
 | Durée et renouvellement des sessions | 30 j glissants, plafond 180 j | D-03, ADR-007 |
 | Délai de purge des tombstones | 90 jours | D-04, ADR-010 |
