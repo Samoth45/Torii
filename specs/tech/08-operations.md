@@ -40,3 +40,11 @@ Posés au niveau de l'**organisation** (Organization Settings > Security & Priva
 - **Advanced Data Scrubbing** : règle **`[Remove] [Anything] from [$user.geo.**]`**. Sans elle, Sentry stocke une géolocalisation au niveau de la ville, déduite de l'IP de connexion, même quand le stockage des IP est empêché (mesuré, V-05 § 5).
 - **Fonctions d'IA de Sentry désactivées** : la liste des sous-traitants de Sentry comprend des fournisseurs d'IA aux États-Unis (V-05 § 1.2).
 - Région de données **UE** (`de.sentry.io`, Francfort), choisie à la création de l'organisation et non modifiable.
+
+### 8.6 Réglages Upstash (base unique, recette et prod)
+Base créée **directement sur upstash.com** (offre gratuite), pas via la Vercel Marketplace (D-44, V-06 § 4) :
+- **Région** : Francfort (`eu-central-1`), **sans région de lecture** (D-01).
+- **Éviction activée** (Configuration > Eviction ; désactivée par défaut, une base pleine refuserait les écritures). Toutes les clés ont un TTL, donc l'éviction touche d'abord le cache.
+- Variables `UPSTASH_REDIS_REST_URL` et `_TOKEN` posées **à la main** dans les projets Vercel (Production et Preview), avec `REDIS_PREFIX` (9).
+- **Inscription aux notifications de trust.upstash.com** (nouveaux sous-traitants, 5 jours pour objecter, DPA § 9.2).
+- **Quota** à surveiller dans la console : 500 000 commandes par mois ; au-delà, les commandes renvoient une erreur et l'API passe en mode dégradé (4.4). Une base gratuite est archivée après 30 jours d'inactivité : le contrôle quotidien (8.1) maintient la recette et la prod actives.

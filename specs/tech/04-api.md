@@ -99,7 +99,7 @@ Un code n'est **jamais réutilisé** avec un autre sens (NFR-MAINT-05). Traducti
 | GET | `/internal/cleanup` | `Bearer CRON_SECRET` | purges (8.2), trace dans `job_runs` |
 
 ### 4.4 Limitation de débit
-Entrante (`@upstash/ratelimit`, fenêtre glissante), sur les routes sensibles uniquement :
+Entrante (`@upstash/ratelimit`, fenêtre glissante, `analytics: false`, limiteurs créés hors du handler pour garder le cache éphémère des refus), sur les routes sensibles uniquement. Coût : 5 commandes facturées par appel accepté, 3 par refus, 0 par refus servi par le cache éphémère (V-06 § 6) :
 
 | Route | Clé | Limite |
 |---|---|---|
@@ -111,12 +111,14 @@ Entrante (`@upstash/ratelimit`, fenêtre glissante), sur les routes sensibles un
 - **Pas de limitation sur `GET /sync/pull`** (D-18) : la route exige une session, et chaque pull limité coûterait plusieurs commandes Redis.
 - `POST /imports/resolve` à 30/min : un import de 1 000 entrées demande 40 appels ; un `429` met simplement l'import en pause jusqu'au `Retry-After` (T-606).
 - IP = `x-client-ip` transmis par le proxy (D-26) ; IP hachée = `HMAC-SHA256(ip, RATE_LIMIT_SALT)` tronqué à 16 octets ; durée de vie = fenêtre (1 min). Sans IP fiable, la route n'est pas limitée par IP (et l'événement est journalisé).
-- Redis indisponible → pas de limitation (mode dégradé, NFR-RES-01) + erreur Sentry.
+- Redis indisponible → pas de limitation (mode dégradé, NFR-RES-01) + erreur Sentry. Le quota Upstash épuisé (les commandes renvoient une erreur, V-06) est traité de la même façon.
 
-Sortante (jeton partagé par source, ADR-017) : MangaDex 4 req/s (limite documentée : environ 5 req/s par IP, V-02) · Jikan : limites de l'instance retenue par V-08 (l'API publique est arrêtée depuis le 01/10/2026) · TMDB 20 req/s (limite documentée : environ 40 req/s, V-03). Les sources lues par le seul job hebdomadaire (Wikidata : 3 requêtes SPARQL espacées d'au moins 60 s ; Anime-Lists : un téléchargement) ne passent pas par le jeton partagé (6.5, étape 6). Jeton indisponible après 2 s → cache servable si possible, sinon `SOURCE_UNAVAILABLE`.
+Sortante (jeton partagé par source, ADR-017) : MangaDex 4 req/s (limite documentée : environ 5 req/s par IP, V-02) · Jikan : limites de l'instance retenue par V-08 (l'API publique est arrêtée depuis le 01/10/2026) · TMDB 20 req/s (limite documentée : environ 40 req/s, V-03). Les sources lues par le seul job hebdomadaire (Wikidata : 3 requêtes SPARQL espacées d'au moins 60 s ; Anime-Lists : un téléchargement) ne passent pas par le jeton partagé (6.5, étape 6). Jeton indisponible après 2 s → cache servable si possible, sinon `SOURCE_UNAVAILABLE`. Le jeton est une **fenêtre fixe** d'une seconde par source (`Ratelimit.fixedWindow`, sans cache éphémère) : 3 commandes facturées par appel, 2 par nouvelle tentative pendant l'attente, contre 5 et 3 en fenêtre glissante (D-44).
 
 ### 4.5 Cache des sources
 - Clé : `{REDIS_PREFIX}:cache:{source}:{resource}:{id}[:{params}]` ; valeur `{ data, fetchedAt }` ; TTL Redis = durée « encore servable » (ADR-015).
 - Frais → servi ; périmé mais servable → servi **et** rafraîchi si la source répond ; absent → appel à la source.
-- Anti-ruée : verrou `{prefix}:lock:{key}` (`SET NX`, 10 s).
-- Préfixes : `dev`, `ci`, `staging`, `prod`.
+- Anti-ruée : verrou `{prefix}:lock:{key}` (`SET NX`, 10 s), **libéré par son TTL**, sans `DEL` (D-44).
+- Les clés nécessaires à une même réponse (par exemple les blocs de `/anime/:id/enrichment`) sont lues en **un seul `MGET`**, facturé comme une commande (D-44).
+- Coût : 1 commande pour un accès réussi ; environ 6 pour un accès absent ou périmé puis rafraîchi (lecture, verrou, jeton sortant à 3, écriture) (V-06 § 6).
+- Préfixes : `dev`, `ci`, `staging`, `prod`. Éviction activée sur la base (8.6) : toutes les clés ont un TTL.

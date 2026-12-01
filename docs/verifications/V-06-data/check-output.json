@@ -1,0 +1,201 @@
+{
+  "date": "2026-12-01T20:58:06.890Z",
+  "node": "v26.13.1",
+  "region": {
+    "reverseRegions": [
+      "eu-west-2",
+      "eu-west-2",
+      "eu-west-2"
+    ],
+    "cnameHints": []
+  },
+  "info": {
+    "redis_version": "8.4.0",
+    "maxmemory_policy": "noeviction",
+    "sections": "# Server # Clients # Memory # Persistence # Stats # Cluster # Keyspace"
+  },
+  "ping": "PONG",
+  "getAfterSet": "world",
+  "latencyPing": {
+    "n": 30,
+    "min": 32.8,
+    "p50": 33.3,
+    "p90": 34.2,
+    "max": 34.5
+  },
+  "latencyGet": {
+    "n": 10,
+    "p50": 33,
+    "max": 33.4
+  },
+  "ops": [
+    {
+      "label": "cache: read miss (GET)",
+      "httpRequests": 1,
+      "commands": "GET",
+      "errors": [],
+      "ms": 33,
+      "result": null
+    },
+    {
+      "label": "cache: anti-stampede lock (SET NX EX 10)",
+      "httpRequests": 1,
+      "commands": "SET",
+      "errors": [],
+      "ms": 34,
+      "result": "OK"
+    },
+    {
+      "label": "cache: write (SET EX 30 d)",
+      "httpRequests": 1,
+      "commands": "SET",
+      "errors": [],
+      "ms": 34,
+      "result": "OK"
+    },
+    {
+      "label": "cache: release lock (DEL)",
+      "httpRequests": 1,
+      "commands": "DEL",
+      "errors": [],
+      "ms": 33,
+      "result": 1
+    },
+    {
+      "label": "cache: read hit (GET)",
+      "httpRequests": 1,
+      "commands": "GET",
+      "errors": [],
+      "ms": 33,
+      "result": "{\"data\":{\"title\":\"x\"},\"fetchedAt\":1795985888561}"
+    },
+    {
+      "label": "cache: lock already held (SET NX fails)",
+      "httpRequests": 2,
+      "commands": "SET SET",
+      "errors": [],
+      "ms": 66,
+      "result": null
+    },
+    {
+      "label": "recs: invalidation by push (DEL)",
+      "httpRequests": 1,
+      "commands": "DEL",
+      "errors": [],
+      "ms": 33,
+      "result": 0
+    },
+    {
+      "label": "ratelimit sliding: 1st call ever (script not cached)",
+      "httpRequests": 1,
+      "commands": "EVALSHA",
+      "errors": [],
+      "ms": 34,
+      "result": {
+        "success": true,
+        "remaining": 59
+      }
+    },
+    {
+      "label": "ratelimit sliding: 2nd call same id",
+      "httpRequests": 1,
+      "commands": "EVALSHA",
+      "errors": [],
+      "ms": 34,
+      "result": {
+        "success": true,
+        "remaining": 58
+      }
+    },
+    {
+      "label": "ratelimit sliding: 3rd call same id",
+      "httpRequests": 1,
+      "commands": "EVALSHA",
+      "errors": [],
+      "ms": 34,
+      "result": {
+        "success": true,
+        "remaining": 57
+      }
+    },
+    {
+      "label": "ratelimit sliding: 1st call new id",
+      "httpRequests": 1,
+      "commands": "EVALSHA",
+      "errors": [],
+      "ms": 33,
+      "result": {
+        "success": true,
+        "remaining": 59
+      }
+    },
+    {
+      "label": "ratelimit sliding: refused, cache miss",
+      "httpRequests": 1,
+      "commands": "EVALSHA",
+      "errors": [],
+      "ms": 33,
+      "result": {
+        "success": false,
+        "remaining": 0
+      }
+    },
+    {
+      "label": "ratelimit sliding: refused, ephemeral cache hit",
+      "httpRequests": 0,
+      "commands": "",
+      "errors": [],
+      "ms": 0,
+      "result": {
+        "success": false,
+        "remaining": 0,
+        "reason": "cacheBlock"
+      }
+    },
+    {
+      "label": "outbound token sliding 4/s: granted",
+      "httpRequests": 1,
+      "commands": "EVALSHA",
+      "errors": [],
+      "ms": 33,
+      "result": {
+        "success": true,
+        "remaining": 3
+      }
+    },
+    {
+      "label": "outbound token fixed 4/s: 1st call",
+      "httpRequests": 1,
+      "commands": "EVALSHA",
+      "errors": [],
+      "ms": 34,
+      "result": {
+        "success": true,
+        "remaining": 3
+      }
+    },
+    {
+      "label": "outbound token fixed 4/s: 2nd call",
+      "httpRequests": 1,
+      "commands": "EVALSHA",
+      "errors": [],
+      "ms": 33,
+      "result": {
+        "success": true,
+        "remaining": 2
+      }
+    },
+    {
+      "label": "outbound token sliding 4/s: 10 parallel blockUntilReady(2 s)",
+      "httpRequests": 21,
+      "commands": "EVALSHA EVALSHA EVALSHA EVALSHA EVALSHA EVALSHA EVALSHA EVALSHA EVALSHA EVALSHA EVALSHA EVALSHA EVALSHA EVALSHA EVALSHA EVALSHA EVALSHA EVALSHA EVALSHA EVALSHA EVALSHA",
+      "errors": [],
+      "ms": 2004,
+      "result": "{\"granted\":9}"
+    }
+  ],
+  "cleanup": {
+    "deleted": 9,
+    "remaining": 0
+  }
+}

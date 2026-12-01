@@ -696,7 +696,7 @@ erDiagram
 | PO-11 | Licences et couverture du mapping anime → TMDB (Fribb, athanasso) | **Vérifié** (V-03, 29/11) : Fribb n'a pas de licence et athanasso en recopie les identifiants TMDB. Ordre retenu : Wikidata (CC0), puis Anime-Lists, la source de Fribb, lu directement et sans licence (risque jugé faible, conditions de V-03 § 14.4, § 15), puis recherche vérifiée (ADR-017 amendé, D-41). | DISPO-01, LANG-03 |
 | PO-12 | Conditions de l'API TMDB | Partiellement vérifié (V-03 : cache de 6 mois au plus, logo et mention obligatoires, usage non commercial gratuit ; ADR-015 amendé) ; relecture complète à faire (V-09 : identifiants nus et 6 mois, formulation de la mention) | DISPO-01, CTR-LIC-03 |
 | PO-13 | Limites de débit MangaDex et `contentRating` | **Vérifié** (V-02, 29/11) : environ 5 req/s par IP, `User-Agent` obligatoire ; défaut `contentRating` = `safe`, `suggestive`, `erotica` ; `GET /manga/{id}` non filtré → rejet par l'adaptateur (D-40, SRC-05 CA3) | SRC-05, SRC-06 |
-| PO-14 | Coordonnées de Vercel Inc. ; région Paris chez Upstash | Régions décidées (ADR-022) ; Upstash Paris et coordonnées à vérifier | LEG-01, NFR-RGPD-06 |
+| PO-14 | Coordonnées de Vercel Inc. ; région Paris chez Upstash | Régions décidées (ADR-022) ; Upstash vérifié : Paris indisponible, Francfort retenu (V-06) ; coordonnées de Vercel à vérifier | LEG-01, NFR-RGPD-06 |
 | PO-15 | Conditions développeur Discord (stockage des données reçues) | À vérifier | ACC-03 |
 | PO-16 | Sans e-mail, aucun canal pour prévenir les utilisateurs (incident, changement de CGU) : message dans l'app | Accepté de fait | LEG-03, futures notifications |
 | PO-17 | Remplaçant de l'API publique Jikan, arrêtée le 01/10/2026 (service tiers au contrat Jikan v4 ou instance auto-hébergée) | À décider (V-08, puis ADR) | CAT-04, CAT-07, LANG-02, LANG-03, LEG-04 |
@@ -736,7 +736,7 @@ erDiagram
 | AQ-08 | Correspondance des identifiants | ADR-017 | D-08 |
 | AQ-09 | Authentification | ADR-007 | D-03 (sessions) |
 | AQ-10 | Licence ODbL | ADR-016 | format du fichier de modifications (section 2.4) |
-| AQ-11 | Exécution en UE | ADR-022 | D-01 ; région Upstash à vérifier (V-06) |
+| AQ-11 | Exécution en UE | ADR-022 | D-01 ; Upstash à Francfort, Vercel et Supabase à Paris (V-06) |
 | AQ-12 | Traitements planifiés | ADR-024 | section 8 |
 | AQ-13 | Filtrage du contenu adulte | ADR-018 | règles exactes après vérification des tags (V-02) |
 | AQ-14 | Images | ADR-018 | — |

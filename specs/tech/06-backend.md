@@ -105,7 +105,7 @@ apps/api/src/
 - **Candidats** : anime → 2 000 œuvres actives les mieux notées partageant un des 10 tags les plus forts ; manga → `manga_snapshots` + 1 à 2 recherches MangaDex sur les 3 tags les plus forts (cache 24 h).
 - **Suites** (`sequels`, affichées en premier) : relations des œuvres `completed`/`current`/`repeating` de poids ≥ 0, absentes de la liste. Le type de relation n'est connu que s'il est dans le cache Jikan : suite ou préquelle typée → raison « suite de X » / « préquelle de X » ; type inconnu → raison **« œuvre liée à X »**, et l'œuvre passe après les suites typées.
 - **Explication** : 3 tags les plus contributifs + œuvre de la liste la plus similaire ; pour une relation, le type s'il est connu.
-- **Volumes** : 24 `forYou` + 12 `sequels` ; cache compte 1 h (`{prefix}:recs:{userId}`), invalidé par le push.
+- **Volumes** : 24 `forYou` + 12 `sequels` ; cache compte 1 h (`{prefix}:recs:{userId}:{syncVersion}`, avec `users.sync_version`). Un push qui modifie la liste change la version, donc la clé : l'invalidation ne coûte aucune commande Redis (D-44).
 - **Tests** : profils types (fan de mecha, liste vide, tout noté 8, uniquement des abandons, invité avec des manga inconnus du serveur).
 
 ### 6.5 Import du socle (`apps/jobs/dataset-import`, ADR-013, D-29)

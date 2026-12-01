@@ -122,7 +122,8 @@ Chaque vérification produit une note `docs/verifications/V-xx.md` (constat, sou
 - **Taille** : S
 
 ### V-06 — Région Paris chez Upstash
-- **Objectif** : vérifier la disponibilité d'une base Upstash à Paris (via la Vercel Marketplace) ; sinon Francfort.
+- **Objectif** : vérifier la disponibilité d'une base Upstash à Paris ; sinon Francfort. *(Corrigé après V-06 : création directe sur upstash.com, pas via la Vercel Marketplace, D-44.)*
+- **Résultat (01/12)** : Paris indisponible ; **Francfort** retenu ; Vercel et Supabase restent à Paris (D-01, ADR-022 amendé). Voir `docs/verifications/V-06.md`.
 - **Exigences** : prépare NFR-RGPD-06.
 - **Réf.** : ADR-009, ADR-022, D-01.
 - **CA** : région choisie et notée ; DPA relevé ; quota gratuit actuel relevé ; estimation du nombre de commandes par utilisateur actif et par mois (push, cache, limitations).
@@ -267,14 +268,15 @@ Chaque vérification produit une note `docs/verifications/V-xx.md` (constat, sou
 ### T-109 — CI/CD et environnements Vercel
 - **Objectif** : workflows `ci.yml`, `deploy-staging.yml` et `deploy.yml` ; deux projets Vercel (`web`, `api`) en `cdg1` ; recette stable sur la branche `staging` (projet Supabase de recette, domaines fixes, application Discord de test) ; aperçus du front par PR.
 - **Exigences** : NFR-RGPD-06 (revue), NFR-MAINT-02, NFR-SEC-03
-- **Réf.** : ADR-008, ADR-022, ADR-025, D-26, D-28, D-42, specs 8.1, 8.3, 8.4, 9.
+- **Réf.** : ADR-008, ADR-009, ADR-022, ADR-025, D-01, D-26, D-28, D-42, D-44, specs 8.1, 8.3, 8.4, 8.6, 9.
 - **CA** :
   - flux `task/*` → `staging` → `main` ; une PR déclenche lint, types, tests, build, traçabilité de la tâche et un aperçu du **front seul**, branché sur l'API de recette, avec `AUTH_ENABLED=false` ;
   - déploiement Vercel des deux projets en `cdg1` (déplacé depuis T-104) ;
   - un push sur `staging` applique les migrations de recette puis déploie l'API puis le front sur les domaines fixes de recette ; la connexion Discord fonctionne en recette ; le proxy de recette passe la protection des déploiements Vercel avec le jeton d'automatisation ;
   - un merge sur `main` applique les migrations de prod puis déploie l'API puis le front ;
   - `SOURCES_MODE=fixtures` forcé en CI ; Dependabot, CodeQL et détection de secrets activés ;
-  - migrations appliquées par le **pooler en mode session (port 5432)** (specs 8.4, modèle : annexe A de V-04) ; « Enforce SSL » activé sur les projets Supabase de recette et de prod (D-42).
+  - migrations appliquées par le **pooler en mode session (port 5432)** (specs 8.4, modèle : annexe A de V-04) ; « Enforce SSL » activé sur les projets Supabase de recette et de prod (D-42) ;
+  - base Upstash réglée selon 8.6 : Francfort, éviction activée, variables posées à la main dans les deux projets Vercel ; **latence Redis et point d'entrée `global-latency.upstash.io` mesurés depuis une fonction `cdg1`** et notés dans `docs/` (V-06 § 3.1).
 - **Tests** : `[NFR-MAINT-02] CI refuses to run without fixtures mode` (job qui échoue si `SOURCES_MODE` n'est pas `fixtures`) ; test de fumée après `deploy-staging` : `/api/health` via le domaine de recette, et `[NFR-SEC-03] staging sees the real visitor ip and ignores a forged header` (déclaré dans `review-requirements.json`, exécuté par `deploy-staging.yml`). Si l'IP n'est pas la bonne, appliquer le repli de D-26 (`x-real-ip`).
 - **Dépend de** : T-102, T-106, T-107, T-108
 - **Taille** : M
@@ -309,8 +311,8 @@ Chaque vérification produit une note `docs/verifications/V-xx.md` (constat, sou
 ### T-113 — Cache Redis et limitation de débit
 - **Objectif** : port `SourceCache` (frais / servable, verrou anti-ruée), guard de limitation entrante (IP via `x-client-ip`), port `OutboundTokens` (jetons sortants par source), mode dégradé si Redis est indisponible.
 - **Exigences** : NFR-SEC-03, SRC-06, NFR-RES-01, NFR-RES-02
-- **Réf.** : ADR-009, ADR-015, ADR-017, D-18, D-26, specs 4.4, 4.5.
-- **CA** : limites du tableau 4.4 configurables ; **pas de limitation sur le pull** ; IP hachée ; deux visiteurs d'IP différentes ont des quotas séparés ; Redis coupé → l'API répond sans limitation et sans cache ; un élément périmé mais servable est renvoyé quand la source échoue.
+- **Réf.** : ADR-009, ADR-015, ADR-017, D-18, D-26, D-44, specs 4.4, 4.5.
+- **CA** : limites du tableau 4.4 configurables ; limitation entrante en fenêtre glissante avec `analytics: false`, jeton sortant en fenêtre fixe, lecture des clés d'une réponse en un `MGET`, verrou libéré par son TTL (D-44) ; **pas de limitation sur le pull** ; IP hachée ; deux visiteurs d'IP différentes ont des quotas séparés ; Redis coupé → l'API répond sans limitation et sans cache ; un élément périmé mais servable est renvoyé quand la source échoue.
 - **Tests** : `[NFR-SEC-03] push is rate limited per user` ; `[NFR-SEC-03] guests with different ips have separate limits` ; `[SRC-06] outbound calls never exceed the source limit` ; `[NFR-RES-02] stale cache is served when the source fails` ; `[NFR-RES-01] API keeps working when Redis is down`.
 - **Dépend de** : T-104, T-105, T-107, V-06
 - **Taille** : M
@@ -695,7 +697,7 @@ Avant toute tâche de ce jalon : lire le README du design system ([[design-front
 - **Taille** : M
 
 ### T-506 — Push
-- **Objectif** : `ApplyBatchCommand` et `POST /sync/push` : verrou par utilisateur, idempotence par appareil, validation, référencement des manga inconnus (création de `works` et du premier `manga_snapshots`), dérivation de l'activité pour les seules opérations `user`, résultats par opération, invalidation du cache des recos.
+- **Objectif** : `ApplyBatchCommand` et `POST /sync/push` : verrou par utilisateur, idempotence par appareil, validation, référencement des manga inconnus (création de `works` et du premier `manga_snapshots`), dérivation de l'activité pour les seules opérations `user`, résultats par opération, invalidation du cache des recos (par `users.sync_version`, sans commande Redis, D-44).
 - **Exigences** : SYNC-03, SYNC-05, SYNC-06, NFR-SEC-02, NFR-SEC-03, SRC-03
 - **Réf.** : ADR-010, ADR-027, D-07, D-09, D-25, specs 5.2.
 - **CA** : même lot envoyé deux fois → appliqué une fois ; exception → lot entier annulé ; opération sur l'entrée d'un autre utilisateur rejetée ; lot trop gros → `413` ; source manga en panne → `retry` et arrêt du lot ; opérations `import` et `migration` sans activité dérivée ; suppression d'une entrée absente → `stale` ; `activity.merge` sur une œuvre introuvable → `rejected WORK_NOT_FOUND` ; aucun cas attendu ne lève d'exception.
@@ -954,7 +956,7 @@ Avant toute tâche de ce jalon : lire le README du design system ([[design-front
 - **Objectif** : ajouter GitHub aux sous-traitants et les sauvegardes au registre ; vérifier les DPA (Vercel, Supabase, Upstash, Sentry, GitHub).
 - **Exigences** : NFR-RGPD-05 (revue), LEG-02 (revue)
 - **Réf.** : `specs/legal.md` (check-list légale).
-- **CA** : politique de confidentialité et registre à jour ; DPA notés dans `docs/`.
+- **CA** : politique de confidentialité et registre à jour ; DPA notés dans `docs/` (Upstash : relevé par V-06, version d'avril 2025, à revérifier) ; inscription aux notifications de sous-traitants de trust.upstash.com vérifiée (8.6).
 - **Tests** : revue.
 - **Dépend de** : T-1001, T-901, T-902
 - **Taille** : S

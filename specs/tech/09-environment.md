@@ -21,7 +21,7 @@ Validées au démarrage par un schéma Zod (`common/config`) : l'app refuse de d
 | `APP_ORIGIN` | `http://localhost:3000` | `http://localhost:3000` | `https://torii-staging.vercel.app` (D-37) | `https://torii.vercel.app` (D-37) |
 | `DATABASE_URL` (`app_api`, pooler transaction) | Postgres Docker | Testcontainers | Supabase recette | Supabase prod |
 | `JOBS_DATABASE_URL` (`app_jobs`) | idem | idem | idem | idem |
-| `UPSTASH_REDIS_REST_URL` / `_TOKEN` | serverless-redis-http | Testcontainers (serverless-redis-http) | Upstash (base unique) | Upstash (base unique) |
+| `UPSTASH_REDIS_REST_URL` / `_TOKEN` | serverless-redis-http | Testcontainers (serverless-redis-http) | Upstash (base unique, Francfort, posée à la main : 8.6) | Upstash (base unique, Francfort, posée à la main : 8.6) |
 | `REDIS_PREFIX` | `dev` | `ci` | `staging` | `prod` |
 | `DISCORD_CLIENT_ID` / `_SECRET` | appli Discord de test | factice (OAuth simulé) | appli Discord de test | appli Discord de prod |
 | `DISCORD_REDIRECT_URI` | `http://localhost:3000/api/auth/discord/callback` | — | `https://torii-staging.vercel.app/api/auth/discord/callback` | `https://torii.vercel.app/api/auth/discord/callback` |

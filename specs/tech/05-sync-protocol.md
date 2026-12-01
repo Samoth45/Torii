@@ -45,7 +45,7 @@ interface PullResponse {
    - **Aucune erreur attendue ne lève d'exception** : chaque cas prévisible (œuvre absente, contrainte métier) est détecté avant l'écriture et renvoyé comme `rejected` ou `stale`. Une exception est donc un vrai bug ; sinon le client renverrait indéfiniment le même lot.
 5. `devices.last_op_number` = dernière opération traitée ; `last_seen_at = now()`.
 6. Commit. Une **exception inattendue** annule tout le lot (le client renverra le même lot).
-7. Cache des recos de l'utilisateur invalidé si au moins une opération est `applied`.
+7. Cache des recos de l'utilisateur invalidé si au moins une opération est `applied` : la clé contient `users.sync_version` (6.4), donc l'invalidation ne demande aucune commande Redis (D-44).
 
 ### 5.3 Push — client
 - Déclencheurs : 1 s après la dernière écriture (anti-rebond), retour du réseau, avant un pull, à la déconnexion.
