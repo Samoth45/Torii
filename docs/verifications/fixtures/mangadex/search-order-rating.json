@@ -1,0 +1,662 @@
+{
+  "_fixture": {
+    "source": "api.mangadex.org",
+    "request": "https://api.mangadex.org/manga?order%5Brating%5D=desc&limit=100&contentRating%5B%5D=safe&contentRating%5B%5D=suggestive&includes%5B%5D=cover_art",
+    "status": 200,
+    "recorded": "2026-12-02",
+    "note": "réduite, voir README.md"
+  },
+  "result": "ok",
+  "response": "collection",
+  "data": [
+    {
+      "id": "1044287a-73df-48d0-b0b2-5327f32dd651",
+      "type": "manga",
+      "attributes": {
+        "title": {
+          "ja-ro": "JoJo no Kimyou na Bouken: Part 7 - Steel Ball Run Color-ban"
+        },
+        "altTitles": [
+          {
+            "en": "JoJo's Bizarre Adventure: Part 7–Steel Ball Run - Digital Colored Comics"
+          },
+          {
+            "ja-ro": "JoJo no Kimyou na Bouken Part 7: Steel Ball Run"
+          },
+          {
+            "zh": "JoJo的奇异冒险第7部分：钢球运行"
+          },
+          {
+            "es": "La extraña aventura de JoJo Parte 7: La carrera de las bolas de acero"
+          },
+          {
+            "ru": "Невероятное приключение ДжоДжо — Часть 7: Гонка «Стальной шар»"
+          },
+          {
+            "ko": "조조의 기묘한 모험 7 부 : 스틸 볼 달리기"
+          },
+          {
+            "ja": "ジョジョの奇妙な冒険 第7部 カラー版"
+          },
+          {
+            "pt-br": "A Bizarra Aventura de JoJo, Parte 7: A Corrida da Esfera de Aço"
+          },
+          {
+            "ja-ro": "JoJo no Kimyou na Bouken: Steel Ball Run (Official Colored)"
+          }
+        ],
+        "description": {
+          "en": "In the American Old West, the world's greatest race is about to begin. Thousands line up in San Diego to travel over six…"
+        },
+        "isLocked": true,
+        "links": {
+          "al": "31706",
+          "mu": "22jigcm",
+          "mal": "1706",
+          "engtl": "https://www.viz.com/manga-books/manga/jojo-s-bizarre-adventure-part-7-steel-ball-run/all"
+        },
+        "officialLinks": null,
+        "originalLanguage": "ja",
+        "lastVolume": "24",
+        "lastChapter": "95",
+        "publicationDemographic": "seinen",
+        "status": "completed",
+        "year": 2012,
+        "contentRating": "suggestive",
+        "tags": [
+          {
+            "id": "0a39b5a1-b235-4886-a747-1d05d216532d",
+            "type": "tag",
+            "attributes": {
+              "name": {
+                "en": "Award Winning"
+              },
+              "description": {},
+              "group": "format",
+              "version": 1
+            },
+            "relationships": []
+          },
+          {
+            "id": "320831a8-4026-470b-94f6-8353740e6f04",
+            "type": "tag",
+            "attributes": {
+              "name": {
+                "en": "Official Colored"
+              },
+              "description": {},
+              "group": "format",
+              "version": 1
+            },
+            "relationships": []
+          },
+          {
+            "id": "33771934-028e-4cb3-8744-691e866a923e",
+            "type": "tag",
+            "attributes": {
+              "name": {
+                "en": "Historical"
+              },
+              "description": {},
+              "group": "genre",
+              "version": 1
+            },
+            "relationships": []
+          },
+          {
+            "id": "391b0423-d847-456f-aff0-8b0cfc03066b",
+            "type": "tag",
+            "attributes": {
+              "name": {
+                "en": "Action"
+              },
+              "description": {},
+              "group": "genre",
+              "version": 1
+            },
+            "relationships": []
+          },
+          {
+            "id": "3b60b75c-a2d7-4860-ab56-05f391bb889c",
+            "type": "tag",
+            "attributes": {
+              "name": {
+                "en": "Psychological"
+              },
+              "description": {},
+              "group": "genre",
+              "version": 1
+            },
+            "relationships": []
+          },
+          {
+            "id": "4d32cc48-9f00-4cca-9b5a-a839f0764984",
+            "type": "tag",
+            "attributes": {
+              "name": {
+                "en": "Comedy"
+              },
+              "description": {},
+              "group": "genre",
+              "version": 1
+            },
+            "relationships": []
+          },
+          {
+            "id": "799c202e-7daa-44eb-9cf7-8a3c0441531e",
+            "type": "tag",
+            "attributes": {
+              "name": {
+                "en": "Martial Arts"
+              },
+              "description": {},
+              "group": "theme",
+              "version": 1
+            },
+            "relationships": []
+          },
+          {
+            "id": "87cc87cd-a395-47af-b27a-93258283bbc6",
+            "type": "tag",
+            "attributes": {
+              "name": {
+                "en": "Adventure"
+              },
+              "description": {},
+              "group": "genre",
+              "version": 1
+            },
+            "relationships": []
+          },
+          {
+            "id": "97893a4c-12af-4dac-b6be-0dffb353568e",
+            "type": "tag",
+            "attributes": {
+              "name": {
+                "en": "Sexual Violence"
+              },
+              "description": {},
+              "group": "content",
+              "version": 1
+            },
+            "relationships": []
+          },
+          {
+            "id": "b29d6a3d-1569-4e7a-8caf-7557bc92cd5d",
+            "type": "tag",
+            "attributes": {
+              "name": {
+                "en": "Gore"
+              },
+              "description": {},
+              "group": "content",
+              "version": 1
+            },
+            "relationships": []
+          },
+          {
+            "id": "b9af3a63-f058-46de-a9a0-e0c13906197a",
+            "type": "tag",
+            "attributes": {
+              "name": {
+                "en": "Drama"
+              },
+              "description": {},
+              "group": "genre",
+              "version": 1
+            },
+            "relationships": []
+          },
+          {
+            "id": "cdad7e68-1419-41dd-bdce-27753074a640",
+            "type": "tag",
+            "attributes": {
+              "name": {
+                "en": "Horror"
+              },
+              "description": {},
+              "group": "genre",
+              "version": 1
+            },
+            "relationships": []
+          },
+          {
+            "id": "cdc58593-87dd-415e-bbc0-2ec27bf404cc",
+            "type": "tag",
+            "attributes": {
+              "name": {
+                "en": "Fantasy"
+              },
+              "description": {},
+              "group": "genre",
+              "version": 1
+            },
+            "relationships": []
+          },
+          {
+            "id": "eabc5b4c-6aff-42f3-b657-3e90cbd00b75",
+            "type": "tag",
+            "attributes": {
+              "name": {
+                "en": "Supernatural"
+              },
+              "description": {},
+              "group": "theme",
+              "version": 1
+            },
+            "relationships": []
+          },
+          {
+            "id": "ee968100-4191-4968-93d3-f82d72be7e46",
+            "type": "tag",
+            "attributes": {
+              "name": {
+                "en": "Mystery"
+              },
+              "description": {},
+              "group": "genre",
+              "version": 1
+            },
+            "relationships": []
+          },
+          {
+            "id": "f8f62932-27da-4fe4-8ee1-6779a8c5edba",
+            "type": "tag",
+            "attributes": {
+              "name": {
+                "en": "Tragedy"
+              },
+              "description": {},
+              "group": "genre",
+              "version": 1
+            },
+            "relationships": []
+          }
+        ],
+        "state": "published",
+        "chapterNumbersResetOnNewVolume": false,
+        "createdAt": "2018-05-26T16:00:00+00:00",
+        "updatedAt": "2026-05-11T18:01:41+00:00",
+        "version": 48,
+        "availableTranslatedLanguages": [
+          "fr",
+          "sr",
+          "es-la",
+          "pt-br",
+          "pl",
+          "id",
+          "mn",
+          "de",
+          "be",
+          "vi",
+          "ru",
+          "en",
+          "cs",
+          "he",
+          "it",
+          "ar",
+          "hu",
+          "ko",
+          "hi"
+        ],
+        "latestUploadedChapter": "941884f1-5da0-4ab8-9ea3-334a2626fcff"
+      },
+      "relationships": [
+        {
+          "id": "03e4afc4-cd94-45a0-bb36-dfd34fa370b3",
+          "type": "author"
+        },
+        {
+          "id": "03e4afc4-cd94-45a0-bb36-dfd34fa370b3",
+          "type": "artist"
+        },
+        {
+          "id": "f86a2db4-1d01-44e2-b6f3-0fff41709268",
+          "type": "cover_art",
+          "attributes": {
+            "description": "",
+            "volume": "24",
+            "fileName": "92e82cbb-de1e-47f0-a3ae-22f480a59994.jpg",
+            "locale": "ja",
+            "createdAt": "2023-08-06T09:47:10+00:00",
+            "updatedAt": "2023-08-06T09:47:10+00:00",
+            "version": 1
+          }
+        },
+        {
+          "id": "72d1ae71-4391-4bb2-9f39-784af3cc3c71",
+          "type": "manga",
+          "related": "prequel"
+        },
+        {
+          "id": "7a9d76c3-42b9-4bcf-81d7-ad307d2ea971",
+          "type": "manga",
+          "related": "sequel"
+        }
+      ]
+    },
+    {
+      "id": "a9dd451c-3c45-4d66-a818-4e1b78855838",
+      "type": "manga",
+      "attributes": {
+        "title": {
+          "ja-ro": "Uma Musume - Cinderella Gray"
+        },
+        "altTitles": [
+          {
+            "ja": "ウマ娘　シンデレラグレイ"
+          },
+          {
+            "en": "Uma Musume: Cinderella Gray"
+          },
+          {
+            "ru": "Девушки-пони: Серая Золушка"
+          }
+        ],
+        "description": {
+          "en": "Uma Musume: Cinderella Gray is a spin-off title of the Uma Musume project by Cygames. It follows Oguri Cap through her t…",
+          "ja": "寂れたカサマツの地に現れた、ひとりの灰被りの少女。後に“怪物”と呼ばれるその少女は、どこを目指して疾るのか――。地方から中央の伝説へ。"
+        },
+        "isLocked": false,
+        "links": {
+          "al": "119247",
+          "ap": "uma-musume-cinderella-grey",
+          "bl": "894605",
+          "bw": "series/284416/list",
+          "kt": "63156",
+          "mu": "yyirxzd",
+          "amz": "https://www.amazon.co.jp/dp/B08Y8DYKS4",
+          "cdj": "https://www.cdjapan.co.jp/product/NEOBK-2564313",
+          "ebj": "https://ebookjapan.yahoo.co.jp/books/621318",
+          "mal": "133431",
+          "raw": "https://ynjn.jp/app/title?tid=1180"
+        },
+        "officialLinks": null,
+        "originalLanguage": "ja",
+        "lastVolume": "23",
+        "lastChapter": "210",
+        "publicationDemographic": "seinen",
+        "status": "completed",
+        "year": 2020,
+        "contentRating": "safe",
+        "tags": [
+          {
+            "id": "69964a64-2f90-4d33-beeb-f3ed2875eb4c",
+            "type": "tag",
+            "attributes": {
+              "name": {
+                "en": "Sports"
+              },
+              "description": {},
+              "group": "genre",
+              "version": 1
+            },
+            "relationships": []
+          },
+          {
+            "id": "b9af3a63-f058-46de-a9a0-e0c13906197a",
+            "type": "tag",
+            "attributes": {
+              "name": {
+                "en": "Drama"
+              },
+              "description": {},
+              "group": "genre",
+              "version": 1
+            },
+            "relationships": []
+          },
+          {
+            "id": "e5301a23-ebd9-49dd-a0cb-2add944c7fe9",
+            "type": "tag",
+            "attributes": {
+              "name": {
+                "en": "Slice of Life"
+              },
+              "description": {},
+              "group": "genre",
+              "version": 1
+            },
+            "relationships": []
+          },
+          {
+            "id": "f4122d1c-3b44-44d0-9936-ff7502c39ad3",
+            "type": "tag",
+            "attributes": {
+              "name": {
+                "en": "Adaptation"
+              },
+              "description": {},
+              "group": "format",
+              "version": 1
+            },
+            "relationships": []
+          }
+        ],
+        "state": "published",
+        "chapterNumbersResetOnNewVolume": false,
+        "createdAt": "2020-09-18T06:09:16+00:00",
+        "updatedAt": "2026-11-06T21:15:27+00:00",
+        "version": 66,
+        "availableTranslatedLanguages": [
+          "es-la",
+          "pt-br",
+          "fr",
+          "en",
+          "fa",
+          "it",
+          "ru",
+          "es",
+          "id",
+          "vi",
+          "pl",
+          "th",
+          "tr"
+        ],
+        "latestUploadedChapter": "25c80d2e-7e1e-466f-9505-ef030ff538b0"
+      },
+      "relationships": [
+        {
+          "id": "2efffa8c-2006-4db1-bc0f-c7ad427d5a4b",
+          "type": "author"
+        },
+        {
+          "id": "ef5f6a52-f32b-48b8-b587-137ec6cdf998",
+          "type": "author"
+        },
+        {
+          "id": "8d32f3ca-ed14-4220-a2a7-a29cc64aa391",
+          "type": "artist"
+        },
+        {
+          "id": "8d3992b5-fa13-4af2-84c7-d6b1f1c3bfa8",
+          "type": "cover_art",
+          "attributes": {
+            "description": "",
+            "volume": "23",
+            "fileName": "fe86e765-9b89-4191-a9f1-62c00b6d8ffb.jpg",
+            "locale": "ja",
+            "createdAt": "2026-03-18T14:54:51+00:00",
+            "updatedAt": "2026-03-18T14:54:51+00:00",
+            "version": 1
+          }
+        },
+        {
+          "id": "19e83dd3-083b-47a2-a308-8eb56c53df1f",
+          "type": "manga",
+          "related": "same_franchise"
+        },
+        {
+          "id": "3e860011-8609-48a0-ace4-2d95451d50e0",
+          "type": "manga",
+          "related": "side_story"
+        }
+      ]
+    },
+    {
+      "id": "0d4b349e-b7a2-4d63-9ce0-f864e790c4a2",
+      "type": "manga",
+      "attributes": {
+        "title": {
+          "ja-ro": "Veil"
+        },
+        "altTitles": [
+          {
+            "ja": "ヴェール"
+          },
+          {
+            "pt-br": "Véu"
+          },
+          {
+            "en": "Veil"
+          }
+        ],
+        "description": {
+          "en": "\"He\", a police officer on his shift, happened to meet \"her\" on the streets, by chance.\n\nThrough its bold yet delicate br…"
+        },
+        "isLocked": false,
+        "links": {
+          "al": "116170",
+          "ap": "veil",
+          "bw": "series/227672/list",
+          "kt": "58427",
+          "mu": "l73ckc4",
+          "mal": "132678",
+          "raw": "https://comic.k-manga.jp/title/118143/pv"
+        },
+        "officialLinks": null,
+        "originalLanguage": "ja",
+        "lastVolume": "",
+        "lastChapter": "",
+        "publicationDemographic": "josei",
+        "status": "ongoing",
+        "year": 2019,
+        "contentRating": "safe",
+        "tags": [
+          {
+            "id": "33771934-028e-4cb3-8744-691e866a923e",
+            "type": "tag",
+            "attributes": {
+              "name": {
+                "en": "Historical"
+              },
+              "description": {},
+              "group": "genre",
+              "version": 1
+            },
+            "relationships": []
+          },
+          {
+            "id": "423e2eae-a7a2-4a8b-ac03-a8351462d71d",
+            "type": "tag",
+            "attributes": {
+              "name": {
+                "en": "Romance"
+              },
+              "description": {},
+              "group": "genre",
+              "version": 1
+            },
+            "relationships": []
+          },
+          {
+            "id": "b1e97889-25b4-4258-b28b-cd7f4d28ea9b",
+            "type": "tag",
+            "attributes": {
+              "name": {
+                "en": "Philosophical"
+              },
+              "description": {},
+              "group": "genre",
+              "version": 1
+            },
+            "relationships": []
+          },
+          {
+            "id": "df33b754-73a3-4c54-80e6-1a74a8058539",
+            "type": "tag",
+            "attributes": {
+              "name": {
+                "en": "Police"
+              },
+              "description": {},
+              "group": "theme",
+              "version": 1
+            },
+            "relationships": []
+          },
+          {
+            "id": "e5301a23-ebd9-49dd-a0cb-2add944c7fe9",
+            "type": "tag",
+            "attributes": {
+              "name": {
+                "en": "Slice of Life"
+              },
+              "description": {},
+              "group": "genre",
+              "version": 1
+            },
+            "relationships": []
+          },
+          {
+            "id": "f5ba408b-0e7a-484d-8d49-4e9125ac96de",
+            "type": "tag",
+            "attributes": {
+              "name": {
+                "en": "Full Color"
+              },
+              "description": {},
+              "group": "format",
+              "version": 1
+            },
+            "relationships": []
+          }
+        ],
+        "state": "published",
+        "chapterNumbersResetOnNewVolume": false,
+        "createdAt": "2020-05-16T11:33:16+00:00",
+        "updatedAt": "2026-07-27T04:08:32+00:00",
+        "version": 34,
+        "availableTranslatedLanguages": [
+          "pt-br",
+          "vi",
+          "tr",
+          "es-la",
+          "pl",
+          "en",
+          "ru",
+          "th",
+          "ar",
+          "fa"
+        ],
+        "latestUploadedChapter": "e615ea1b-0926-46e3-a71b-d5d6c68b1dec"
+      },
+      "relationships": [
+        {
+          "id": "43c7a4d9-c608-43e8-ad3e-6f721133cf96",
+          "type": "author"
+        },
+        {
+          "id": "43c7a4d9-c608-43e8-ad3e-6f721133cf96",
+          "type": "artist"
+        },
+        {
+          "id": "231f3585-a189-4dc0-a807-739a1e8793c0",
+          "type": "cover_art",
+          "attributes": {
+            "description": "",
+            "volume": "7",
+            "fileName": "8299ead2-5d96-4f41-8ce5-b00c95505449.jpg",
+            "locale": "ja",
+            "createdAt": "2025-12-27T22:09:54+00:00",
+            "updatedAt": "2025-12-27T22:09:54+00:00",
+            "version": 1
+          }
+        }
+      ]
+    }
+  ],
+  "limit": 100,
+  "offset": 0,
+  "total": 86544
+}
