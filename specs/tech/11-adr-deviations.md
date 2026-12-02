@@ -21,7 +21,9 @@
 | Classement adulte du socle figé dans une liste, sans appel MAL à l'import ; reclassement complet (D-39) | ADR-018 | amendé |
 | Rejet des réponses MangaDex `pornographic` par l'adaptateur (D-40) | ADR-018 | précisé |
 | API publique Jikan arrêtée le 01/10/2026 : contrat Jikan v4, instance à choisir (V-08) | ADR-014, ADR-015 | en attente de V-08 |
-| Chargement direct des couvertures MangaDex contredit par leur documentation (« you MUST proxy ») | ADR-018 | en attente de V-07 |
+| Couvertures MangaDex servies par une route relais signée du front, mise en cache au CDN de Vercel ; chargement direct conservé pour les autres images (D-45, V-07) | ADR-018 | amendé |
+| Manga : recherche par titre triée par pertinence avant la vérification de `links.mal` (V-07) | ADR-017 | précisé |
+| Couverture des manga stockée par nom de fichier MangaDex, pas par URL (D-45, V-07) | ADR-015 | précisé |
 | Correspondance anime → TMDB : table dédiée ; Wikidata, puis Anime-Lists, lu directement et sans licence, aux conditions de V-03 § 14 et § 15, puis recherche (D-41) | ADR-017, ADR-016 | amendé |
 | Wikidata au MVP pour la seule correspondance anime → TMDB (D-33 amendé) | ADR-014 | amendé |
 | Cache TMDB : 6 mois au plus (conditions de l'API, V-03) | ADR-015 | amendé |

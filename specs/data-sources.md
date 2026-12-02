@@ -65,10 +65,10 @@ Le back appelle l'API externe à la demande et ne garde les réponses qu'en cach
   - crédit MangaDex sur la page d'attributions et sur les fiches ;
   - **aucune lecture de chapitres ni affichage des groupes de scantrad** : on n'utilise ni les endpoints chapitres ni MangaDex@Home, donc la clause 2 ne s'applique pas ;
   - aucune pub ni service payant, dons possibles.
-- **Données utilisées** : titres et descriptions multilingues (souvent FR), tags, statut, démographie, relations, couvertures, champ `links` (identifiants AniList, MangaUpdates, Kitsu, Anime-Planet… + liens officiels).
+- **Données utilisées** : titres et descriptions multilingues (souvent FR), tags, statut, démographie, relations, couvertures, champ `links` (identifiants AniList, MangaUpdates, Kitsu, Anime-Planet… + liens officiels ; clés retenues pour DISPO-03 en specs 6.3, V-07), note bayésienne et follows (`/statistics/manga`).
 - **Points d'attention techniques** :
   - **Filtrer `contentRating` explicitement** (exclure le contenu pornographique, l'érotique seulement si la préférence est activée). Sans paramètre, l'API inclut `erotica` ; `GET /manga/{id}` ne filtre pas du tout : chaque réponse est contrôlée par l'adaptateur (V-02, D-40).
-  - Respecter les limites de débit documentées (page « Limitations and Requirements » : environ 5 req/s par IP, `User-Agent` obligatoire et non usurpé, V-02). La même page impose de **proxifier les images** (« you MUST proxy ») : à vérifier par V-07 (ADR-018).
+  - Respecter les limites de débit documentées (page « Limitations and Requirements » : environ 5 req/s par IP, `User-Agent` obligatoire et non usurpé, V-02). Elle interdit aussi l'en-tête `Via` et impose de **proxifier les images** (« you MUST proxy ») : vérifié par V-07 (un `Referer` tiers reçoit une image de remplacement), d'où la route relais des couvertures (ADR-018 amendé, D-45). Un 429 vaut pour tout `*.mangadex.org` : pause de 60 s (specs 4.4).
   - Copie massive du catalogue : non traitée par les conditions → rester en proxy + cache, et ne stocker que le minimum pour les œuvres présentes dans les listes de nos utilisateurs.
   - Le catalogue contient des œuvres disponibles uniquement en scantrad : c'est accepté. On n'affiche que les métadonnées et des liens officiels.
 
@@ -100,5 +100,5 @@ Le back appelle l'API externe à la demande et ne garde les réponses qu'en cach
 - Schéma exact du fork cedya77 (V-01).
 - Fribb/anime-lists (licence, mapping vers TMDB) : **fait** (V-03).
 - Conditions de l'API TMDB (V-09).
-- Limites de débit MangaDex et valeur par défaut de `contentRating` : **fait** (V-02). Tri, liens et images : V-07.
+- Limites de débit MangaDex et valeur par défaut de `contentRating` : **fait** (V-02). Tri, liens et images : **fait** (V-07).
 - Remplaçant de l'API publique Jikan, ses limites et ses conditions (V-08).

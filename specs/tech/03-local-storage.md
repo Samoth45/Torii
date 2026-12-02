@@ -48,7 +48,8 @@ interface LocalEntry {
 }
 interface WorkSummary {
   id: string; mediaType: string; defaultTitle: string; titles?: { fr?: string; en?: string };
-  imageUrl?: string; total?: number; durationSeconds?: number; year?: number; season?: string;
+  imageUrl?: string;                                       // manga : URL relative de la route relais signée (D-45)
+  total?: number; durationSeconds?: number; year?: number; season?: string;
   mangadexId?: string;                                     // manga : pour les recos invité (4.3)
   tags: string[]; contentRating: 'safe'|'suggestive'|'erotica'; state: string; updatedAt: number;
 }

@@ -107,7 +107,12 @@ Chaque état a sa **story Storybook** (NFR-MAINT-06).
 
 ### 7.6 Images, polices, observabilité
 - `<img>` natifs (pas d'optimisation Next.js, ADR-018), `loading="lazy"`, `decoding="async"`, `referrerpolicy="no-referrer"`.
-- CSP `img-src` : `'self' data:` + `uploads.mangadex.org`, `image.tmdb.org` + les **9 CDN du socle** relevés par V-01 (release `2026-47`, toutes les images en `https`) : `cdn.myanimelist.net`, `cdn.anime-planet.com`, `cdn.anisearch.com`, `media.kitsu.app`, `s4.anilist.co`, `cdn.animenewsnetwork.com`, `cdn.anidb.net`, `simkl.in`, `u.livechart.me`.
+- **Couvertures MangaDex** (D-45, ADR-018 amendé par V-07) : route relais `app/img/md/[sig]/[mangaId]/[file]/route.ts` (`/img/md/{sig}/{mangaId}/{fileName}.{256|512}.jpg`), hors du matcher `/api/*` de `proxy.ts`.
+  - Elle vérifie la forme du chemin (deux UUID, une extension, une taille de 256 ou 512) et la signature HMAC (`IMAGE_PROXY_SECRET`), sinon 404.
+  - Elle appelle `https://uploads.mangadex.org/covers/…` avec le seul `User-Agent` de `MANGADEX_USER_AGENT`.
+  - Elle renvoie `502` en `no-store` si la réponse n'est pas 200, n'est pas en `image/*`, dépasse 2 Mo ou est en `private`/`no-store` (image de remplacement de MangaDex) ; sinon `CDN-Cache-Control: public, max-age=31536000` et `Cache-Control: public, max-age=2592000`.
+  - 256 px pour les cartes et les listes, 512 px pour la fiche.
+- CSP `img-src` : `'self' data:` (couvertures MangaDex comprises) + `image.tmdb.org` + les **9 CDN du socle** relevés par V-01 (release `2026-47`, toutes les images en `https`) : `cdn.myanimelist.net`, `cdn.anime-planet.com`, `cdn.anisearch.com`, `media.kitsu.app`, `s4.anilist.co`, `cdn.animenewsnetwork.com`, `cdn.anidb.net`, `simkl.in`, `u.livechart.me`.
 - **Images par défaut du socle** : le socle n'a jamais de `picture` vide et utilise une image par défaut. Le front remplace ces URL connues par notre propre visuel « sans image » (design system) : `https://raw.githubusercontent.com/cedya77/anime-offline-database/main/pics/no_pic.png` et `…/no_pic_thumbnail.png`, `https://cdn.anime-planet.com/images/anime/default/default-anime-fall.png`, `https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/default.jpg`. `raw.githubusercontent.com` n'est donc **pas** dans la CSP. Une image d'un domaine absent de la CSP est bloquée et tombe sur le même visuel (`onerror`) ; l'import compte les domaines d'images inconnus (6.5).
 - Inter via `next/font` (téléchargée au build, auto-hébergée) — aucun appel à Google au runtime (NFR-RGPD-09).
 - **Sentry Next.js** (`@sentry/nextjs`, `instrumentation-client.ts`, D-43, configuration commentée : V-05 § 3). Aucun stockage local, aucun identifiant persistant (vérifié, V-05 § 4.1, § 6) :

@@ -133,6 +133,7 @@ Chaque vérification produit une note `docs/verifications/V-xx.md` (constat, sou
 
 ### V-07 — MangaDex : tri, limites et liens
 - **Objectif** : vérifier que l'API MangaDex permet de trier par note et par nombre de follows, relever les limites de débit en vigueur, la forme du champ `links` et l'URL des couvertures.
+- **Résultat (02/12)** : tris par note (bayésienne) et par follows vérifiés ; DISC-05 maintenu (R-05 écarté). Hotlinking confirmé (image de remplacement avec un `Referer` tiers) : **couvertures MangaDex par une route relais signée du front** (ADR-018 amendé, D-45). Écarts E-41 à E-49 acceptés et reportés. Voir `docs/verifications/V-07.md`.
 - **Note (V-02, 29/11)** :
   - déjà établi par V-02 : limite d'environ 5 req/s par IP, `User-Agent` obligatoire, valeurs et défaut de `contentRating` (PO-13 vérifié, D-40). Inutile de le refaire ;
   - **nouveau point à trancher** : la page « Limitations » dit « We will serve the wrong response for any image hotlinked from our domains; you MUST proxy ». Cela contredit le chargement direct des couvertures d'ADR-018 (PO-08). Il faut vérifier le comportement réel : requête d'une URL de couverture avec un en-tête `Referer` tiers, puis sans, en comparant les en-têtes et la taille de la réponse, sans ouvrir l'image. Ensuite, décider entre chargement direct et proxy d'images. En cas de proxy : route ou CDN, quota Vercel, CSP `img-src` (7.6), destinataires RGPD, durée de cache. La décision va dans ADR-018 et doit être prise avant T-305.
@@ -242,11 +243,11 @@ Chaque vérification produit une note `docs/verifications/V-xx.md` (constat, sou
 - **Taille** : M
 
 ### T-107 — Squelette du front et proxy Next.js
-- **Objectif** : créer l'app Next.js 16 avec `proxy.ts` qui réécrit `/api/*` vers l'API en ajoutant `x-proxy-secret` et `x-client-ip`, et le `ProxySecretGuard` côté API.
-- **Exigences** : NFR-SEC-07, NFR-SEC-03
-- **Réf.** : ADR-002, ADR-004, D-02, D-24, D-26, specs 7.1.
-- **CA** : l'IP du visiteur est lue avec `ipAddress()` de `@vercel/functions` ; une requête passée par le front atteint l'API avec cette IP ; une requête directe à l'API sans secret reçoit `403 ORIGIN_REJECTED` ; un `x-client-ip` envoyé sans secret valide est ignoré ; `/api/internal/*` accepte seulement `Bearer CRON_SECRET`.
-- **Tests** : `[NFR-SEC-07] direct API call without proxy secret is rejected` ; `[NFR-SEC-07] internal routes require the cron secret` ; `[NFR-SEC-03] client ip is trusted only with the proxy secret`.
+- **Objectif** : créer l'app Next.js 16 avec `proxy.ts` qui réécrit `/api/*` vers l'API en ajoutant `x-proxy-secret` et `x-client-ip`, le `ProxySecretGuard` côté API, et la route relais des couvertures MangaDex (7.6, D-45).
+- **Exigences** : NFR-SEC-07, NFR-SEC-03, NFR-SEC-06, NFR-RGPD-01, CAT-03
+- **Réf.** : ADR-002, ADR-004, ADR-018, D-02, D-24, D-26, D-45, specs 7.1, 7.6, V-07.
+- **CA** : route relais `/img/md/{sig}/{mangaId}/{fileName}.{256|512}.jpg` hors du matcher de `proxy.ts` (7.6) : chemin et signature HMAC vérifiés, sinon 404 ; aucun en-tête du visiteur transmis à MangaDex ; image de remplacement de MangaDex rejetée en `502` `no-store` ; cache CDN ; l'IP du visiteur est lue avec `ipAddress()` de `@vercel/functions` ; une requête passée par le front atteint l'API avec cette IP ; une requête directe à l'API sans secret reçoit `403 ORIGIN_REJECTED` ; un `x-client-ip` envoyé sans secret valide est ignoré ; `/api/internal/*` accepte seulement `Bearer CRON_SECRET`.
+- **Tests** : `[NFR-RGPD-01] cover proxy forwards no visitor header to MangaDex` ; `[NFR-SEC-06] cover proxy rejects unsigned or malformed paths` ; `[CAT-03] cover proxy turns MangaDex placeholder into an error` ; `[NFR-SEC-07] direct API call without proxy secret is rejected` ; `[NFR-SEC-07] internal routes require the cron secret` ; `[NFR-SEC-03] client ip is trusted only with the proxy secret`.
 - **Dépend de** : T-104
 - **Taille** : S
 
@@ -303,7 +304,7 @@ Chaque vérification produit une note `docs/verifications/V-xx.md` (constat, sou
 - **Objectif** : CSP stricte, en-têtes de sécurité, `CsrfGuard` (en-tête `x-requested-with` + vérification d'`Origin`).
 - **Exigences** : NFR-SEC-06
 - **Réf.** : D-43, specs 4.1, 7.6.
-- **CA** : une requête d'écriture sans l'en-tête ou depuis une autre origine reçoit `403 ORIGIN_REJECTED` ; la CSP autorise uniquement les CDN d'images listés en specs 7.6 (relevés par V-01) et, en `connect-src`, `'self'` et le domaine d'ingestion Sentry du DSN (D-43).
+- **CA** : une requête d'écriture sans l'en-tête ou depuis une autre origine reçoit `403 ORIGIN_REJECTED` ; la CSP autorise uniquement `'self'` (couvertures MangaDex comprises, D-45) et les CDN d'images listés en specs 7.6 (relevés par V-01), sans `uploads.mangadex.org`, et, en `connect-src`, `'self'` et le domaine d'ingestion Sentry du DSN (D-43).
 - **Tests** : `[NFR-SEC-06] cross-origin write is rejected` ; `[NFR-SEC-06] security headers are present`.
 - **Dépend de** : T-107, V-01
 - **Taille** : S
@@ -445,19 +446,19 @@ Avant toute tâche de ce jalon : lire le README du design system ([[design-front
 - **Taille** : M
 
 ### T-305 — Module sources et adaptateur MangaDex
-- **Objectif** : ports du module `sources`, adaptateur MangaDex (recherche, détail, auteurs, liens, classement de contenu explicite), adaptateurs « fixtures » et « disabled », cache et jetons sortants.
-- **Exigences** : SRC-02, SRC-04, SRC-05, SRC-06, NFR-MAINT-02, NFR-RES-03
-- **Réf.** : ADR-009, ADR-015, ADR-017, ADR-018, ADR-027, specs 6.3, V-07.
-- **CA** : `contentRating` toujours explicite, jamais `pornographic` ; toute réponse `pornographic` rejetée comme introuvable, y compris `GET /manga/{id}`, et `erotica` rejetée sans PREF-02 (D-40, SRC-05 CA3) ; une source désactivée renvoie « absent » sans erreur ; adaptateur remplaçable sans toucher aux cas d'usage ; script **`record-fixtures`** (enregistre des réponses réelles, en local uniquement, dans `apps/api/test/fixtures/<source>/`) ; fixtures de V-07 déplacées.
-- **Tests** : `[SRC-05] MangaDex requests always set content rating explicitly` ; `[SRC-05] pornographic MangaDex response is treated as not found` ; `[SRC-02] two close requests make a single source call` ; `[SRC-04] disabled source returns empty without error` ; `[SRC-06] MangaDex adapter waits for the shared outbound token` ; `[NFR-MAINT-02] adapters run on recorded fixtures` ; `[NFR-RES-03] swapping an adapter needs no use-case change` (revue + test avec faux adaptateur).
+- **Objectif** : ports du module `sources`, adaptateur MangaDex (recherche, détail, auteurs, liens, statistiques, couverture, classement de contenu explicite), adaptateurs « fixtures » et « disabled », cache, jetons sortants et pause sur 429 ou 403.
+- **Exigences** : SRC-02, SRC-04, SRC-05, SRC-06, DISPO-03, NFR-MAINT-02, NFR-RES-03
+- **Réf.** : ADR-009, ADR-015, ADR-017, ADR-018, ADR-027, D-40, D-45, specs 4.4, 6.3, V-07.
+- **CA** : `contentRating` toujours explicite, jamais `pornographic` ; toute réponse `pornographic` rejetée comme introuvable, y compris `GET /manga/{id}`, et `erotica` rejetée sans PREF-02 (D-40, SRC-05 CA3) ; une source désactivée renvoie « absent » sans erreur ; adaptateur remplaçable sans toucher aux cas d'usage ; requêtes et lecture des réponses selon 6.3 (V-07) : `includes[]=cover_art`, note = `rating.bayesian` par `GET /statistics/manga` groupé, liens officiels filtrés (DISPO-03), 400 au corps non JSON accepté ; sur 429 ou 403, source en pause 60 s (4.4) ; URL de couverture signée construite par l'API pour les seules œuvres acceptées (D-45) ; script **`record-fixtures`** (enregistre des réponses réelles, en local uniquement, dans `apps/api/test/fixtures/<source>/`) ; fixtures de V-07 déplacées.
+- **Tests** : `[SRC-05] MangaDex requests always set content rating explicitly` ; `[SRC-05] pornographic MangaDex response is treated as not found` ; `[SRC-02] two close requests make a single source call` ; `[SRC-04] disabled source returns empty without error` ; `[SRC-06] MangaDex adapter waits for the shared outbound token` ; `[SRC-06] MangaDex 429 or 403 pauses the source for 60 s` ; `[DISPO-03] only official MangaDex link keys are kept` ; `[SRC-05] cover url is signed only for accepted works` ; `[NFR-MAINT-02] adapters run on recorded fixtures` ; `[NFR-RES-03] swapping an adapter needs no use-case change` (revue + test avec faux adaptateur).
 - **Dépend de** : T-113, V-07
 - **Taille** : L (découper : ports + fixtures, puis adaptateur HTTP)
 
 ### T-306 — Manga : recherche, fiche et snapshot
 - **Objectif** : partie manga de `/catalog/search`, `GET /manga/:mangadexId`, `GET /manga/authors/:id`, et **rafraîchissement** d'un `manga_snapshots` existant à la consultation de la fiche (la création au premier référencement se fait au push, T-506).
 - **Exigences** : CAT-02, CAT-05, SRC-03 (prép.), DISPO-03
-- **Réf.** : D-09, ADR-015, specs 2.4, 4.3.
-- **CA** : aucun lien ni information de chapitre ou de scantrad ; liens officiels non localisés ; aucune création de snapshot par la simple consultation.
+- **Réf.** : D-09, D-45, ADR-015, specs 2.4, 4.3, 6.3, V-07.
+- **CA** : aucun lien ni information de chapitre ou de scantrad ; liens officiels non localisés (clés retenues en 6.3) ; `manga_snapshots.cover_file` (nom de fichier, pas d'URL) et `mangadex_rating` bayésienne ; recherche par titre avec `order[relevance]=desc` ; aucune création de snapshot par la simple consultation.
 - **Tests** : `[CAT-02] manga details show authors linking to their works` ; `[CAT-02] no chapter or scanlation data is exposed` ; `[CAT-05] author endpoint lists the author's manga` ; `[DISPO-03] only official links are listed`.
 - **Dépend de** : T-305
 - **Taille** : M
@@ -500,8 +501,8 @@ Avant toute tâche de ce jalon : lire le README du design system ([[design-front
 ### T-310 — Fiche manga
 - **Objectif** : page `/manga/[mangadexId]` avec auteurs, `OfficialLinks`, note MangaDex et crédit.
 - **Exigences** : CAT-02, CAT-08, DISPO-03
-- **Réf.** : specs 7.1.
-- **CA** : crédit MangaDex visible ; aucun lien non officiel ; quatre états d'écran.
+- **Réf.** : specs 6.3, 7.1, 7.6, V-07.
+- **CA** : crédit MangaDex visible ; note bayésienne présentée comme « note MangaDex » ; couverture en 512 px par la route relais ; aucun lien non officiel, domaine de chaque lien affiché ; quatre états d'écran.
 - **Tests** : `[CAT-02] manga details page shows status, demographic and authors` ; `[CAT-08] manga details credit MangaDex` (Playwright) ; `[DISPO-03] official links render`.
 - **Dépend de** : T-306, T-206, T-208
 - **Taille** : S
@@ -519,7 +520,7 @@ Avant toute tâche de ce jalon : lire le README du design system ([[design-front
 - **Objectif** : endpoints et pages saisons (`/discover/seasons/...`), classements anime et manga, populaire.
 - **Exigences** : DISC-03, DISC-04, DISC-05, DISC-06
 - **Réf.** : specs 4.3, 7.1, V-07, PO-02.
-- **CA** : saison courante par défaut et navigation ; classement anime par score du socle (filtres format/année) ; classement manga par note MangaDex avec mention de la source ; populaire = saison en cours + précédente (anime), follows (manga), source indiquée.
+- **CA** : saison courante par défaut et navigation ; classement anime par score du socle (filtres format/année) ; classement manga par note MangaDex (bayésienne, `order[rating]=desc`, 10 000 œuvres au plus) avec mention de la source ; populaire = saison en cours + précédente (anime), « les plus suivis sur MangaDex » (manga, `order[followedCount]=desc`, sans nombre de follows à côté du rang) ; source indiquée ; 2 appels par page manga (liste, puis statistiques groupées).
 - **Tests** : `[DISC-03] current season is shown by default` ; `[DISC-04] anime ranking is ordered by dataset score` ; `[DISC-05] manga ranking credits MangaDex` ; `[DISC-06] popular view states its source`.
 - **Dépend de** : T-304, T-306, T-206
 - **Taille** : M
@@ -802,9 +803,9 @@ Avant toute tâche de ce jalon : lire le README du design system ([[design-front
 - **Taille** : M
 
 ### T-605 — Résolution des identifiants
-- **Objectif** : `ResolveBatchCommand` et `POST /imports/resolve` : anime via `external_ids`, manga via correspondance mémorisée sinon recherche MangaDex + vérification `links.mal`, mémorisation.
+- **Objectif** : `ResolveBatchCommand` et `POST /imports/resolve` : anime via `external_ids`, manga via correspondance mémorisée sinon recherche MangaDex (`order[relevance]=desc`, `limit=10`) + vérification de `links.mal` sur tous les résultats de la page (V-07), mémorisation.
 - **Exigences** : IO-04, SRC-06, NFR-RGPD-08
-- **Réf.** : ADR-017, D-08, specs 4.3.
+- **Réf.** : ADR-017, D-08, specs 4.3, 6.3, V-07.
 - **CA** : 25 éléments max ; un titre déjà résolu ne coûte aucun appel ; jetons sortants respectés ; corps des requêtes ni journalisé ni envoyé à Sentry (`NoBodyLogging`).
 - **Tests** : `[IO-04] MAL manga id is matched through title search and verified link` ; `[IO-04] resolved mapping is reused without source call` ; `[SRC-06] large import respects MangaDex limits` ; `[NFR-RGPD-08] import resolve bodies are not logged`.
 - **Dépend de** : T-305, T-301
@@ -989,7 +990,7 @@ Générée par script à partir du cahier v1.3 : chaque exigence MVP a au moins 
 |---|---|
 | CAT-01 | T-309, T-403 |
 | CAT-02 | T-306, T-310 |
-| CAT-03 | T-206, T-309, T-315, T-401 |
+| CAT-03 | T-107, T-206, T-309, T-315, T-401 |
 | CAT-04 | T-307, T-309 |
 | CAT-05 | T-306, T-313 |
 | CAT-06 | T-311, T-313 |
@@ -1022,7 +1023,7 @@ Générée par script à partir du cahier v1.3 : chaque exigence MVP a au moins 
 | STAT-04 | T-407, T-606, T-801, T-802 |
 | DISPO-01 | T-308 |
 | DISPO-02 | T-309, T-406 |
-| DISPO-03 | T-306, T-310 |
+| DISPO-03 | T-305, T-306, T-310 |
 | IO-01 | T-604, T-606 |
 | IO-02 | T-606 |
 | IO-03 | T-606 |
@@ -1080,9 +1081,9 @@ Générée par script à partir du cahier v1.3 : chaque exigence MVP a au moins 
 | NFR-SEC-03 | T-107, T-109, T-113, T-506 |
 | NFR-SEC-04 | T-510 |
 | NFR-SEC-05 | T-502, T-1004 |
-| NFR-SEC-06 | T-112 |
+| NFR-SEC-06 | T-107, T-112 |
 | NFR-SEC-07 | T-107 |
-| NFR-RGPD-01 | T-501 |
+| NFR-RGPD-01 | T-107, T-501 |
 | NFR-RGPD-02 | T-703 |
 | NFR-RGPD-03 | T-512, T-602 |
 | NFR-RGPD-04 | T-902, T-903 |

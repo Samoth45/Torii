@@ -48,3 +48,7 @@ Base créée **directement sur upstash.com** (offre gratuite), pas via la Vercel
 - Variables `UPSTASH_REDIS_REST_URL` et `_TOKEN` posées **à la main** dans les projets Vercel (Production et Preview), avec `REDIS_PREFIX` (9).
 - **Inscription aux notifications de trust.upstash.com** (nouveaux sous-traitants, 5 jours pour objecter, DPA § 9.2).
 - **Quota** à surveiller dans la console : 500 000 commandes par mois ; au-delà, les commandes renvoient une erreur et l'API passe en mode dégradé (4.4). Une base gratuite est archivée après 30 jours d'inactivité : le contrôle quotidien (8.1) maintient la recette et la prod actives.
+
+### 8.7 Usage Vercel (offre Hobby)
+- **CDN Requests** (1 000 000 par mois en Hobby) : chaque couverture MangaDex non gardée par le navigateur en consomme une, cache CDN compris (D-45). C'est la ressource Vercel la plus exposée. À suivre dans **Usage**, avec Fast Data Transfer (100 Go), Fast Origin Transfer (10 Go) et les invocations (1 000 000), que la route relais ne consomme qu'aux MISS. En Hobby, une ressource dépassée est suspendue jusqu'à 30 jours (V-07 § 8.3).
+- Le cache CDN est vidé à chaque déploiement (la clé de cache inclut le déploiement) : après un déploiement, chaque couverture repasse une fois par MangaDex.

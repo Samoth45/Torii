@@ -99,7 +99,7 @@ La fiche d'un anime affiche, quand l'information existe : titres (voir LANG-02),
 - CA2 : La fiche reste utilisable (ajout à la liste, progression, note) même si l'enrichissement (synopsis, titres localisés, disponibilité) est indisponible.
 
 **CAT-02 — Fiche manga** · **MVP**
-La fiche d'un manga affiche, quand l'information existe : titres, description, statut, démographie, genres et tags, couverture, auteurs et artistes, relations, note MangaDex, liens officiels (DISPO-03).
+La fiche d'un manga affiche, quand l'information existe : titres, description, statut, démographie, genres et tags, couverture, auteurs et artistes, relations, note MangaDex (note bayésienne, celle du classement DISC-05), liens officiels (DISPO-03).
 - CA1 : Étant donné un manga MangaDex, quand j'ouvre sa fiche, alors ses auteurs et artistes sont affichés et chacun mène à la liste de ses œuvres (CAT-05).
 - CA2 : Aucune information de chapitre, de groupe de scantrad ou de lien de lecture non officiel n'apparaît.
 
@@ -153,12 +153,12 @@ Vue par saison (hiver, printemps, été, automne + année), avec la saison en co
 **DISC-04 — Classements anime** · **MVP**
 Classement des anime selon le score agrégé du socle, filtrable par format et par année.
 
-**DISC-05 — Classements manga** · **MVP (révisable, R-05)**
-Classement des manga selon la note MangaDex.
+**DISC-05 — Classements manga** · **MVP** (PO-03 vérifié, R-05 écarté : V-07)
+Classement des manga selon la note MangaDex (note bayésienne, qui détermine l'ordre du tri MangaDex), limité aux 10 000 premières œuvres que l'API permet de parcourir.
 - CA1 : Le classement indique explicitement que la note provient de MangaDex.
 
 **DISC-06 — Tendances / populaire** · **MVP (révisable, R-12, PO-02)**
-Une vue met en avant des œuvres populaires du moment, aussi affichée sur l'accueil (UI-06) : anime = meilleur score agrégé du socle parmi les œuvres de la saison en cours et de la précédente ; manga = œuvres MangaDex les plus suivies (PO-02).
+Une vue met en avant des œuvres populaires du moment, aussi affichée sur l'accueil (UI-06) : anime = meilleur score agrégé du socle parmi les œuvres de la saison en cours et de la précédente ; manga = œuvres les plus suivies sur MangaDex, en follows cumulés (PO-02 ; MangaDex n'offre pas de tri par tendance, V-07). Le nombre de follows n'est pas affiché à côté du rang (l'ordre de MangaDex retarde jusqu'à 2,5 % sur ses statistiques).
 - CA1 : La vue indique la source du classement (socle anime / MangaDex).
 
 **DISC-07 — Contenu adulte dans la découverte** · **MVP**
@@ -265,8 +265,8 @@ La fiche anime liste les plateformes légales de streaming, location ou achat **
 - CA1 : Étant donné qu'aucun pays n'est défini, quand j'ouvre le bloc « Où regarder », alors un sélecteur de pays est proposé (pré-sélection déduite de la langue du navigateur, sans géolocalisation IP).
 
 **DISPO-03 — Où lire (manga)** · **MVP**
-La fiche manga liste les liens officiels non localisés fournis par MangaDex (version anglaise officielle, raws officiels, BookWalker, Amazon, eBookJapan, CDJapan…).
-- CA1 : Aucun lien vers MangaDex en tant que lecteur, ni vers un site de scantrad.
+La fiche manga liste les liens officiels non localisés fournis par MangaDex (version anglaise officielle, raws officiels, BookWalker, Amazon, eBookJapan, CDJapan…) : clés `engtl`, `raw`, `amz`, `ebj`, `cdj` et `bw` (préfixée par `https://bookwalker.jp/`) de `links`, et valeurs d'`officialLinks` (V-07 § 5). Les autres clés (bases de données, clés inconnues) sont ignorées.
+- CA1 : Aucun lien vers MangaDex en tant que lecteur, ni vers un site de scantrad : URL `https` uniquement, domaines `mangadex.org` exclus. Les liens sont saisis par la communauté MangaDex et ne peuvent pas être filtrés par liste blanche (plus de 120 domaines) : le domaine de chaque lien est affiché.
 
 **DISPO-04 — Où lire par pays** · **Plus tard** (aucune source identifiée)
 
@@ -285,7 +285,7 @@ Import d'un fichier XML au format MAL (anime et manga), depuis MAL ou depuis Ani
 - CA1 : Étant donné une œuvre déjà présente dans ma liste, quand l'import contient la même œuvre, alors l'app me demande de choisir une fois pour tout l'import (remplacer toutes / garder les miennes) avant de l'appliquer (PO-07).
 
 **IO-04 — Correspondance des identifiants manga** · **MVP (révisable, R-06)**
-Les identifiants MAL des manga sont mis en correspondance avec les œuvres MangaDex (recherche par titre puis vérification du lien MAL de MangaDex, ADR-017) ; une correspondance trouvée est mémorisée et ne coûte plus aucun appel ensuite.
+Les identifiants MAL des manga sont mis en correspondance avec les œuvres MangaDex (recherche par titre triée par pertinence, puis vérification du lien MAL de MangaDex sur les résultats de la page, ADR-017 précisé par V-07) ; une correspondance trouvée est mémorisée et ne coûte plus aucun appel ensuite.
 
 **IO-05 — Export JSON** · **MVP**
 Export de toutes les données privées : entrées (statut, progression, note, dates, rewatch, favori, commentaire), préférences et **journal d'activité** (ADR-020, ADR-021), dans un fichier JSON documenté et versionné.
@@ -453,7 +453,7 @@ Chaque écran gère quatre états en plus du nominal : **chargement**, **vide**,
 ### 3.13 LEG — Pages légales et attributions
 
 **LEG-01 — Mentions légales** · **MVP** — nom de l'éditeur, un moyen de contact, nom, adresse et téléphone de l'hébergeur (LCEN art. 1-1).
-**LEG-02 — Politique de confidentialité** · **MVP** — traitements, bases légales, durée de conservation (2 ans d'inactivité), **sous-traitants** (Vercel, Supabase, Upstash, Sentry ; GitHub à partir du lancement public ; pour Sentry : IP reçue pour l'acheminement des rapports sans être conservée, et transferts hors UE encadrés par son DPA, V-05), **destinataires techniques** (CDN d'images du socle anime, MangaDex, TMDB, qui reçoivent l'adresse IP), Discord comme responsable de traitement distinct, droits et adresse de contact dédiée.
+**LEG-02 — Politique de confidentialité** · **MVP** — traitements, bases légales, durée de conservation (2 ans d'inactivité), **sous-traitants** (Vercel, Supabase, Upstash, Sentry ; GitHub à partir du lancement public ; pour Sentry : IP reçue pour l'acheminement des rapports sans être conservée, et transferts hors UE encadrés par son DPA, V-05), **destinataires techniques** (CDN d'images du socle anime et de TMDB, qui reçoivent l'adresse IP ; les couvertures MangaDex passent par Vercel, et MangaDex ne reçoit pas l'IP du visiteur, V-07), Discord comme responsable de traitement distinct, droits et adresse de contact dédiée.
 **LEG-03 — CGU** · **MVP** — CGU simples (sans contenus utilisateurs publics au MVP), mention de la purge à 2 ans.
 **LEG-04 — Sources et attributions** · **MVP** — page listant chaque source avec sa licence et l'attribution exigée : anime-offline-database (cedya77) **et** manami-project (ODbL 1.0 / DbCL 1.0, avec lien vers la publication de nos modifications, ADR-016), TMDB (**logo TMDB approuvé** et mention « This website uses TMDB and the TMDB APIs but is not endorsed, certified, or otherwise approved by TMDB. », API Terms of Use § 3, formulation finale par V-09), JustWatch, Jikan/MAL, MangaDex, **Wikidata** (CC0, citation demandée) et **Anime-Lists/anime-lists**, issu de ScudLee/anime-lists (correspondances anime → TMDB, utilisées **sans licence explicite**, retirées sur simple demande à l'adresse de contact de LEG-02 ; V-03 § 14.4, § 15).
 **LEG-05 — Accès aux pages légales** · **MVP** — accessibles depuis toutes les pages (pied de page, ou menu du compte sur mobile), en FR et EN.
@@ -685,12 +685,12 @@ erDiagram
 |---|---|---|---|
 | PO-01 | Correspondance des identifiants manga MAL → MangaDex | **Approche décidée** (ADR-017) ; taux réel à mesurer | Qualité de l'import manga (IO-04) |
 | PO-02 | Base de calcul des tendances / « Populaire » | **Résolu** (28/11) : anime = score agrégé du socle sur la saison en cours et la précédente ; manga = tri MangaDex par nombre de follows | DISC-06, UI-06 |
-| PO-03 | Faisabilité d'un classement manga par note MangaDex (tri, limites de débit) | À vérifier (tâche de vérification) | DISC-05 révisable |
+| PO-03 | Faisabilité d'un classement manga par note MangaDex (tri, limites de débit) | **Vérifié** (V-07, 02/12) : tri `order[rating]=desc` sur la note bayésienne, au moins 1 157 votes dans les 20 premières œuvres, fenêtre de 10 000 œuvres ; note lue par `GET /statistics/manga` ; DISC-05 maintenu | DISC-05 |
 | PO-04 | Contenu pornographique : réévaluer une option d'activation après vérification légale (SREN / Arcom) | Exclu au MVP | SRC-05, PREF-02 |
 | PO-05 | Comportement de SYNC-07 si la synchronisation échoue | **Résolu** (28/11) : nouvelles tentatives, puis choix « rester connecté » / « me déconnecter quand même » avec export complet automatique préalable, modifications non envoyées comprises (SYNC-07 CA4) | Risque de perte ou de blocage |
 | PO-06 | Recos collaboratives | **Reporté en « Plus tard »** (ADR-019, RECO-05) ; traitement RGPD à faire à ce moment-là | RGPD, qualité des recos |
 | PO-07 | Règle de conflit à l'import (IO-03) | **Résolu** (28/11) : choix global « remplacer tout / garder les miennes » | UX de l'import |
-| PO-08 | Affichage des images | **Résolu** (ADR-018) : chargement direct depuis les CDN, repli neutre. **À revoir pour MangaDex** : leur documentation impose un proxy pour les images (V-02, à vérifier par V-07) | SRC-02, LEG-02 |
+| PO-08 | Affichage des images | **Résolu** (ADR-018, amendé par V-07) : chargement direct depuis les CDN, repli neutre ; **couvertures MangaDex par une route relais signée du front**, mise en cache au CDN de Vercel (MangaDex impose un proxy et sert une image de remplacement aux requêtes avec un `Referer` tiers, D-45) | SRC-02, LEG-02 |
 | PO-09 | Commentaire personnel sur une entrée | **Résolu** : MVP (LIST-09, H-08) | Modèle EntréeDeListe |
 | PO-10 | Schéma exact du socle cedya77 (durée, studios, tags, contenu adulte) | **Vérifié** : schéma relevé par V-01 ; contenu adulte classé par tags et corrections tirées de MAL (V-02, D-39) | CAT-01, STAT-01, SRC-05 |
 | PO-11 | Licences et couverture du mapping anime → TMDB (Fribb, athanasso) | **Vérifié** (V-03, 29/11) : Fribb n'a pas de licence et athanasso en recopie les identifiants TMDB. Ordre retenu : Wikidata (CC0), puis Anime-Lists, la source de Fribb, lu directement et sans licence (risque jugé faible, conditions de V-03 § 14.4, § 15), puis recherche vérifiée (ADR-017 amendé, D-41). | DISPO-01, LANG-03 |
@@ -711,8 +711,8 @@ erDiagram
 | R-02 | SYNC-04 | Granularité de la fusion | **Tranché : par champ** (ADR-011), suppression comprise |
 | R-03 | RECO-02 | Calcul serveur anonyme pour les invités | **Maintenu** (ADR-019), limitation de débit |
 | R-04 | RECO-01 (manga) | Recos manga limitées au cache | **Révision appliquée** : candidats via recherche MangaDex par tags (ADR-019) |
-| R-05 | DISC-05 | Classement par note MangaDex non faisable | En attente de PO-03 ; repli : « Plus tard » |
-| R-06 | IO-04 | Taux de correspondance MAL → MangaDex insuffisant | Approche ADR-017 ; repli : association manuelle + onboarding |
+| R-05 | DISC-05 | Classement par note MangaDex non faisable | **Écarté** (V-07) : tri par note vérifié (PO-03) |
+| R-06 | IO-04 | Taux de correspondance MAL → MangaDex insuffisant | Approche ADR-017 ; repli : association manuelle + onboarding. `links.mal` est présent pour 86 à 99 % des œuvres suivies, mais pour 10 % seulement des œuvres les plus récentes de MangaDex (V-07 § 5) |
 | R-07 | DISPO-01 | Mapping anime → TMDB incomplet, ou retrait d'Anime-Lists | Approche ADR-017 amendée (D-41). Sans Anime-Lists, les populaires passent de 99,5 % à 74,5 % (V-03). Repli : « disponibilités de la série », sinon « disponibilité inconnue ». |
 | R-08 | SYNC-07 | Déconnexion bloquante impraticable hors-ligne | **Tranché** : déconnexion forcée possible avec export automatique (SYNC-07 CA4) |
 | R-09 | CTR-TECH-06 | Fork cedya77 non pérenne ou schéma inadapté | Plan B athanasso via changement d'adaptateur |
