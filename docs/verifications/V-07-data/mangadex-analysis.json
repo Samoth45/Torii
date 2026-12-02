@@ -1,0 +1,2043 @@
+{
+ "rating_top20": [
+  {
+   "rank": 1,
+   "id": "1044287a-73df-48d0-b0b2-5327f32dd651",
+   "title": "JoJo no Kimyou na Bouken: Part 7 - Steel Ball Run Color-ban",
+   "contentRating": "suggestive",
+   "bayesian": 9.707180820477596,
+   "average": 9.7147,
+   "follows": 92953,
+   "votes": 27232
+  },
+  {
+   "rank": 2,
+   "id": "a9dd451c-3c45-4d66-a818-4e1b78855838",
+   "title": "Uma Musume - Cinderella Gray",
+   "contentRating": "safe",
+   "bayesian": 9.691539532050074,
+   "average": 9.7437,
+   "follows": 20775,
+   "votes": 3871
+  },
+  {
+   "rank": 3,
+   "id": "0d4b349e-b7a2-4d63-9ce0-f864e790c4a2",
+   "title": "Veil",
+   "contentRating": "safe",
+   "bayesian": 9.668792530859024,
+   "average": 9.7103,
+   "follows": 34522,
+   "votes": 4795
+  },
+  {
+   "rank": 4,
+   "id": "8b8102da-c875-4dae-a79c-c62e817ff3f5",
+   "title": "Eomma re Mannareo Ganeun Gil",
+   "contentRating": "safe",
+   "bayesian": 9.636869165714092,
+   "average": 9.6813,
+   "follows": 23483,
+   "votes": 4387
+  },
+  {
+   "rank": 5,
+   "id": "d104c1c3-5d20-484d-9f36-24f149a6c889",
+   "title": "Chiikawa: Nanka Chiisakute Kawaii Yatsu (Webcomic Pages)",
+   "contentRating": "safe",
+   "bayesian": 9.634602480632058,
+   "average": 9.8029,
+   "follows": 5559,
+   "votes": 1157
+  },
+  {
+   "rank": 6,
+   "id": "d7f56ace-cd30-48b9-8b64-afeca0077fca",
+   "title": "Yeokdaegeum Yeongji Seolgyesa",
+   "contentRating": "safe",
+   "bayesian": 9.618925940628127,
+   "average": 9.6543,
+   "follows": 34980,
+   "votes": 5455
+  },
+  {
+   "rank": 7,
+   "id": "6ecc62e4-25ad-4102-b0d8-580a8023d2fb",
+   "title": "Kimi to Tsuzuru Utakata",
+   "contentRating": "safe",
+   "bayesian": 9.614810062004805,
+   "average": 9.628,
+   "follows": 57814,
+   "votes": 14596
+  },
+  {
+   "rank": 8,
+   "id": "984df7d5-ae4c-43c6-aa65-737b9f37e5ef",
+   "title": "Nae Choeae neun Makcha reul Tanda",
+   "contentRating": "safe",
+   "bayesian": 9.607020925441022,
+   "average": 9.655,
+   "follows": 23753,
+   "votes": 3983
+  },
+  {
+   "rank": 9,
+   "id": "2c4b353f-d968-461b-be49-4f2599189a79",
+   "title": "Pokemon: Ouja no Saiten",
+   "contentRating": "safe",
+   "bayesian": 9.606395417699252,
+   "average": 9.6727,
+   "follows": 17488,
+   "votes": 2884
+  },
+  {
+   "rank": 10,
+   "id": "418791c0-35cf-4f87-936b-acd9cddf0989",
+   "title": "Kaoru Hana wa Rin to Saku",
+   "contentRating": "safe",
+   "bayesian": 9.602880653119447,
+   "average": 9.6119,
+   "follows": 143770,
+   "votes": 21139
+  },
+  {
+   "rank": 11,
+   "id": "58be6aa6-06cb-4ca5-bd20-f1392ce451fb",
+   "title": "Yotsuba to!",
+   "contentRating": "safe",
+   "bayesian": 9.602834135884956,
+   "average": 9.6303,
+   "follows": 50739,
+   "votes": 6951
+  },
+  {
+   "rank": 12,
+   "id": "151bca3e-db98-4ad2-8d8d-239943b91437",
+   "title": "Yǒu Shòu Yān",
+   "contentRating": "safe",
+   "bayesian": 9.601009264484441,
+   "average": 9.6911,
+   "follows": 6770,
+   "votes": 2114
+  },
+  {
+   "rank": 13,
+   "id": "b30dfee3-9d1d-4e8d-bfbe-8fcabc3c96f6",
+   "title": "JoJo no Kimyou na Bouken: Part 7 - Steel Ball Run",
+   "contentRating": "safe",
+   "bayesian": 9.597233634315556,
+   "average": 9.646,
+   "follows": 16727,
+   "votes": 3898
+  },
+  {
+   "rank": 14,
+   "id": "c8a0426d-539b-4f6a-9537-fbccf4962529",
+   "title": "Amayo no Tsuki",
+   "contentRating": "safe",
+   "bayesian": 9.593987680044853,
+   "average": 9.6218,
+   "follows": 40480,
+   "votes": 6814
+  },
+  {
+   "rank": 15,
+   "id": "d90ea6cb-7bc3-4d80-8af0-28557e6c4e17",
+   "title": "Dungeon Meshi",
+   "contentRating": "safe",
+   "bayesian": 9.593150222806152,
+   "average": 9.6032,
+   "follows": 122697,
+   "votes": 18900
+  },
+  {
+   "rank": 16,
+   "id": "3fba42cf-2ad6-4c30-a7ab-46cb8149208a",
+   "title": "Bungou Stray Dogs",
+   "contentRating": "suggestive",
+   "bayesian": 9.565207481763066,
+   "average": 9.5963,
+   "follows": 42724,
+   "votes": 5975
+  },
+  {
+   "rank": 17,
+   "id": "ea47525d-99df-45b5-9103-dd853f49f8c3",
+   "title": "Mairimashita! Iruma-kun - If Episode of Mafia",
+   "contentRating": "safe",
+   "bayesian": 9.561095633602063,
+   "average": 9.6208,
+   "follows": 22780,
+   "votes": 3104
+  },
+  {
+   "rank": 18,
+   "id": "b603c211-d1f9-4145-a2ac-04dcd5f06329",
+   "title": "Sasaki to Miyano",
+   "contentRating": "safe",
+   "bayesian": 9.558869888050403,
+   "average": 9.5933,
+   "follows": 27012,
+   "votes": 5375
+  },
+  {
+   "rank": 19,
+   "id": "a1c7c817-4e59-43b7-9365-09675a149a6f",
+   "title": "One Piece",
+   "contentRating": "suggestive",
+   "bayesian": 9.551703307870863,
+   "average": 9.5599,
+   "follows": 142670,
+   "votes": 22452
+  },
+  {
+   "rank": 20,
+   "id": "bb8310e4-6050-4a43-984e-f7bbdfce23b1",
+   "title": "Kokou no Hito",
+   "contentRating": "suggestive",
+   "bayesian": 9.550218025857673,
+   "average": 9.5764,
+   "follows": 43312,
+   "votes": 7030
+  }
+ ],
+ "rating_top100_sorted_by_bayesian": true,
+ "rating_top100_sorted_by_average": false,
+ "rating_top100_follows_min_median_max": [
+  2985,
+  38499,
+  161411,
+  201610
+ ],
+ "rating_top20_votes_min": 1157,
+ "rating_top100_bayesian_range": [
+  9.707180820477596,
+  9.394251836146411
+ ],
+ "rating_offset1000": [
+  {
+   "rank": 1,
+   "id": "665766a3-905d-4a71-a90a-bd2c75d1a81f",
+   "title": "Alice in Borderland",
+   "contentRating": "suggestive",
+   "bayesian": 8.89197821712913,
+   "average": 8.922,
+   "follows": 24784,
+   "votes": 3321
+  },
+  {
+   "rank": 2,
+   "id": "10de26cf-f750-44b2-a504-7bb9a53e0419",
+   "title": "Osananajimi o Mirume ga Kawatte Shimatta",
+   "contentRating": "suggestive",
+   "bayesian": 8.891381116861748,
+   "average": 8.9459,
+   "follows": 32242,
+   "votes": 1829
+  },
+  {
+   "rank": 3,
+   "id": "67c6df9e-280f-476c-b13c-cecf6b2eb3c7",
+   "title": "The Breaker",
+   "contentRating": "suggestive",
+   "bayesian": 8.89073573431823,
+   "average": 8.9247,
+   "follows": 15989,
+   "votes": 2934
+  },
+  {
+   "rank": 4,
+   "id": "ce9e089e-b085-4e16-b41b-4a3343317572",
+   "title": "Torima Minshuku Yadori-teki na!",
+   "contentRating": "suggestive",
+   "bayesian": 8.890513960844537,
+   "average": 8.9236,
+   "follows": 49148
+  },
+  {
+   "rank": 5,
+   "id": "46fb8129-fa17-4532-8686-0b9dbdde0236",
+   "title": "Watashitachi no Shiawase na Jikan",
+   "contentRating": "safe",
+   "bayesian": 8.890512211887561,
+   "average": 8.9537,
+   "follows": 5447
+  },
+  {
+   "rank": 6,
+   "id": "d1cf91fe-67cb-4ca0-bbba-8b35d896c649",
+   "title": "Rock wa Lady no Tashinami deshite",
+   "contentRating": "suggestive",
+   "bayesian": 8.890040712819332,
+   "average": 8.9978,
+   "follows": 13967
+  },
+  {
+   "rank": 7,
+   "id": "be36e5cf-465a-4456-8c08-ae8e70565b77",
+   "title": "Kaika Apartment",
+   "contentRating": "safe",
+   "bayesian": 8.889807941020132,
+   "average": 9.3378,
+   "follows": 3061
+  },
+  {
+   "rank": 8,
+   "id": "dca4faff-79f4-4b50-bb1e-0538e4ab5800",
+   "title": "Jimoto ni Kaettekitara Osananajimi ga Kowareteta",
+   "contentRating": "suggestive",
+   "bayesian": 8.889729225315154,
+   "average": 8.8998,
+   "follows": 60214
+  },
+  {
+   "rank": 9,
+   "id": "9405904f-aedb-47c3-be7c-d805aef77d9c",
+   "title": "Her Mountain, Her Ocean",
+   "contentRating": "safe",
+   "bayesian": 8.889459183294752,
+   "average": 8.9514,
+   "follows": 8625
+  },
+  {
+   "rank": 10,
+   "id": "36b4c3d4-629d-45cb-b911-ae0906f6b544",
+   "title": "Touch",
+   "contentRating": "safe",
+   "bayesian": 8.888867051640673,
+   "average": 9.1324,
+   "follows": 2801
+  }
+ ],
+ "rating_offset5000": [
+  {
+   "rank": 1,
+   "id": "cb1986ad-1448-4ee6-9bbe-328df7d452bc",
+   "title": "Pisu and the Store Keeper",
+   "contentRating": "safe",
+   "bayesian": 8.419581834968987,
+   "average": 8.7266,
+   "follows": 612,
+   "votes": 128
+  },
+  {
+   "rank": 2,
+   "id": "5806967c-5446-4ffe-9baf-cf2f38811dea",
+   "title": "The Legend of Zelda: Breath of the Wild - The Bud that Melts the Snow (Doujinshi)",
+   "contentRating": "safe",
+   "bayesian": 8.419581834968987,
+   "average": 8.7266,
+   "follows": 373,
+   "votes": 128
+  },
+  {
+   "rank": 3,
+   "id": "7242acf0-248f-4dfd-85cb-0910f9abbba4",
+   "title": "Misaki-kun no Bukiyou na Dekiai",
+   "contentRating": "safe",
+   "bayesian": 8.419451284502612,
+   "average": 8.7,
+   "follows": 2850,
+   "votes": 140
+  },
+  {
+   "rank": 4,
+   "id": "9dcf455e-0d0f-4c5f-a137-17f155561c30",
+   "title": "Rental Onii-chan (Preserialization)",
+   "contentRating": "safe",
+   "bayesian": 8.419441283695527,
+   "average": 8.6491,
+   "follows": 2564
+  },
+  {
+   "rank": 5,
+   "id": "d97b836c-0578-436e-9686-b30bfeda3aea",
+   "title": "Rubber Duck Debugging",
+   "contentRating": "safe",
+   "bayesian": 8.41934585406255,
+   "average": 8.4863,
+   "follows": 1667
+  },
+  {
+   "rank": 6,
+   "id": "3ad6f8b7-9fd8-4256-9be7-a7677affa0ad",
+   "title": "Saint Seiya: The Lost Canvas - Extra Gaiden",
+   "contentRating": "suggestive",
+   "bayesian": 8.419313707981079,
+   "average": 9.8214,
+   "follows": 251
+  },
+  {
+   "rank": 7,
+   "id": "142438ca-afa5-439c-8bd4-dbc98e6324fc",
+   "title": "Please Lay Your Eyes on Jasmine",
+   "contentRating": "suggestive",
+   "bayesian": 8.419197069289517,
+   "average": 8.9206,
+   "follows": 758
+  },
+  {
+   "rank": 8,
+   "id": "8f1b80b9-800f-4741-a2d2-60120c2dc11f",
+   "title": "Bakudanma na Youhei, Douji Shoukan sareta Saikyou Cheat-domo o Katappashi kara Keshitobasu",
+   "contentRating": "safe",
+   "bayesian": 8.419042324395074,
+   "average": 8.4572,
+   "follows": 13766
+  },
+  {
+   "rank": 9,
+   "id": "3a5639f6-5238-4335-8724-0680fe996b80",
+   "title": "Touhou - Reverse Ideology (Doujinshi)",
+   "contentRating": "safe",
+   "bayesian": 8.418979574982234,
+   "average": 9.0851,
+   "follows": 89
+  },
+  {
+   "rank": 10,
+   "id": "4bf797c7-f939-4fff-a709-fc5b55395982",
+   "title": "My Boss's Special Request",
+   "contentRating": "safe",
+   "bayesian": 8.418892020907407,
+   "average": 8.8316,
+   "follows": 1283
+  }
+ ],
+ "rating_offset9990": [
+  {
+   "rank": 1,
+   "id": "bd47564f-774b-4464-88a5-dd0f284603c3",
+   "title": "I'm Still Alive... 2",
+   "contentRating": "safe",
+   "bayesian": 8.242217173924669,
+   "average": 8.3945,
+   "follows": 425,
+   "votes": 109
+  },
+  {
+   "rank": 2,
+   "id": "a9665991-7085-4813-bb61-63e323f2b862",
+   "title": "Touhou -  Mokou Visits Kaguya (Doujinshi)",
+   "contentRating": "safe",
+   "bayesian": 8.242183670624023,
+   "average": 8.4605,
+   "follows": 209,
+   "votes": 76
+  },
+  {
+   "rank": 3,
+   "id": "db70ec74-80e8-497e-b74f-59cb9b590b1e",
+   "title": "Mushishi: Gaitanshuu",
+   "contentRating": "safe",
+   "bayesian": 8.242183670624023,
+   "average": 8.4605,
+   "follows": 825,
+   "votes": 76
+  },
+  {
+   "rank": 4,
+   "id": "a7119b75-8687-4b4f-b432-1afc0f1ab196",
+   "title": "Kakumo Chiisaki Sekai nite",
+   "contentRating": "safe",
+   "bayesian": 8.242152868395339,
+   "average": 9.6667,
+   "follows": 298
+  },
+  {
+   "rank": 5,
+   "id": "dfae3a2c-987c-47bd-8a71-4732a23148d7",
+   "title": "Qianqiu's World",
+   "contentRating": "safe",
+   "bayesian": 8.24213723303515,
+   "average": 8.6279,
+   "follows": 289
+  },
+  {
+   "rank": 6,
+   "id": "1343f353-cffe-4e75-9ead-bb20d9dd6744",
+   "title": "Ichi Nichi Ichi Ya",
+   "contentRating": "safe",
+   "bayesian": 8.24213723303515,
+   "average": 8.6279,
+   "follows": 346
+  },
+  {
+   "rank": 7,
+   "id": "f702eba6-c6de-4aab-a6da-78cc777a3892",
+   "title": "Mahou Shoujo Madoka★Magica - Junsui Baiyou Shoujo (Doujinshi)",
+   "contentRating": "safe",
+   "bayesian": 8.24213723303515,
+   "average": 8.6279,
+   "follows": 142
+  },
+  {
+   "rank": 8,
+   "id": "bbaf4e12-84f6-4845-ba1c-1586818f032d",
+   "title": "Gyakusatsu Kigen",
+   "contentRating": "safe",
+   "bayesian": 8.242068579375802,
+   "average": 9.9,
+   "follows": 130
+  },
+  {
+   "rank": 9,
+   "id": "fbecdece-de6a-4213-946b-62bf541dd60f",
+   "title": "Father, I Don't Want This Marriage! (Promo)",
+   "contentRating": "safe",
+   "bayesian": 8.242065291833907,
+   "average": 8.3053,
+   "follows": 5350
+  },
+  {
+   "rank": 10,
+   "id": "796021dd-386c-4db1-9518-e6cd774b943c",
+   "title": "Reborn- Deceiving My Financial Backing Husband",
+   "contentRating": "safe",
+   "bayesian": 8.242028627303073,
+   "average": 8.6522,
+   "follows": 727
+  }
+ ],
+ "rating_with_erotica_top20_cr": {
+  "suggestive": 2,
+  "safe": 16,
+  "erotica": 2
+ },
+ "rating_default_cr_equals_with_erotica": true,
+ "rating_then_follows_equals_rating": true,
+ "rating-seinen-completed-romance": {
+  "status": 200,
+  "total": 2656,
+  "titles": [
+   "Kokou no Hito",
+   "The Fable",
+   "Kaguya-sama wa Kokurasetai: Tensai-tachi no Ren'ai Zunousen",
+   "Kimi wa Houkago Insomnia",
+   "Oyasumi Punpun"
+  ]
+ },
+ "rating-hasAvailableChapters": {
+  "status": 200,
+  "total": 55460,
+  "titles": [
+   "JoJo no Kimyou na Bouken: Part 7 - Steel Ball Run Color-ban",
+   "Uma Musume - Cinderella Gray",
+   "Veil",
+   "Eomma re Mannareo Ganeun Gil",
+   "Chiikawa: Nanka Chiisakute Kawaii Yatsu (Webcomic Pages)"
+  ]
+ },
+ "rating-title-search": {
+  "status": 200,
+  "total": 10,
+  "titles": [
+   "Sousou no Frieren",
+   "Hokuto no Ken & Sousou no Frieren - Gouken no Frieren (Doujinshi)",
+   "Sousou no Frieren Anthology ~Kotonaru Tabi o Tanoshimu Mahou~",
+   "Sousou no Frieren - kmtakpk's Frieren Koma (Doujinshi)",
+   "Sousou no Frieren - Kudaranai Nichijou (Doujinshi)"
+  ]
+ },
+ "follows_top20": [
+  {
+   "rank": 1,
+   "id": "32d76d19-8a05-4db0-9fc2-e0b0648fe9d0",
+   "title": "Na Honjaman Level-Up",
+   "contentRating": "safe",
+   "follows": 321154,
+   "bayesian": 9.323426516708105
+  },
+  {
+   "rank": 2,
+   "id": "aa6c76f7-5f5f-46b6-a800-911145f81b9b",
+   "title": "Sono Bisque Doll wa Koi o Suru",
+   "contentRating": "suggestive",
+   "follows": 247546,
+   "bayesian": 9.159300857382279
+  },
+  {
+   "rank": 3,
+   "id": "77bee52c-d2d6-44ad-a33a-1734c1fe696a",
+   "title": "Kage no Jitsuryokusha ni Naritakute!",
+   "contentRating": "safe",
+   "follows": 240869,
+   "bayesian": 9.189379934017488
+  },
+  {
+   "rank": 4,
+   "id": "e78a489b-6632-4d61-b00b-5206f5b8b22b",
+   "title": "Tensei Shitara Slime datta Ken",
+   "contentRating": "safe",
+   "follows": 214148,
+   "bayesian": 9.299167268813322
+  },
+  {
+   "rank": 5,
+   "id": "a77742b1-befd-49a4-bff5-1ad4e6b0ef7b",
+   "title": "Chainsaw Man",
+   "contentRating": "suggestive",
+   "follows": 203097,
+   "bayesian": 9.22046171469139
+  },
+  {
+   "rank": 6,
+   "id": "b0b721ff-c388-4486-aa0f-c2b0bb321512",
+   "title": "Sousou no Frieren",
+   "contentRating": "safe",
+   "follows": 201610,
+   "bayesian": 9.540260257324912
+  },
+  {
+   "rank": 7,
+   "id": "28c77530-dfa1-4b05-8ec3-998960ba24d4",
+   "title": "Otome Game Sekai wa Mob ni Kibishii Sekai desu",
+   "contentRating": "suggestive",
+   "follows": 186585,
+   "bayesian": 8.644855328585589
+  },
+  {
+   "rank": 8,
+   "id": "d8a959f7-648e-4c8d-8f23-f1f3f8e129f3",
+   "title": "One Punch-Man",
+   "contentRating": "suggestive",
+   "follows": 183427,
+   "bayesian": 9.319931793770412
+  },
+  {
+   "rank": 9,
+   "id": "bd6d0982-0091-4945-ad70-c028ed3c0917",
+   "title": "Mushoku Tensei: Isekai Ittara Honki Dasu",
+   "contentRating": "suggestive",
+   "follows": 180802,
+   "bayesian": 8.576825970199266
+  },
+  {
+   "rank": 10,
+   "id": "a96676e5-8ae2-425e-b549-7f15dd34a6d8",
+   "title": "Komi-san wa Komyushou Desu.",
+   "contentRating": "safe",
+   "follows": 177385,
+   "bayesian": 8.96739886310814
+  },
+  {
+   "rank": 11,
+   "id": "58bc83a0-1808-484e-88b9-17e167469e23",
+   "title": "Lv2 kara Cheat datta Moto Yuusha Kouho no Mattari Isekai Life",
+   "contentRating": "suggestive",
+   "follows": 176069,
+   "bayesian": 8.37136945963134
+  },
+  {
+   "rank": 12,
+   "id": "d86cf65b-5f6c-437d-a0af-19a31f94ec55",
+   "title": "Ijiranaide, Nagatoro-san",
+   "contentRating": "suggestive",
+   "follows": 165280,
+   "bayesian": 8.782539877219843
+  },
+  {
+   "rank": 13,
+   "id": "7643e9f6-8455-4a58-b7e8-bf6cd00f5251",
+   "title": "Tsuki ga Michibiku Isekai Douchuu",
+   "contentRating": "suggestive",
+   "follows": 164782,
+   "bayesian": 8.88502365416799
+  },
+  {
+   "rank": 14,
+   "id": "eb2d1a45-d4e7-4e32-a171-b5b029c5b0cb",
+   "title": "Kumo desu ga, Nani ka?",
+   "contentRating": "safe",
+   "follows": 160960,
+   "bayesian": 8.969892448000355
+  },
+  {
+   "rank": 15,
+   "id": "9d3d3403-1a87-4737-9803-bc3d99db1424",
+   "title": "Ki ni Natteru Hito ga Otoko ja Nakatta",
+   "contentRating": "safe",
+   "follows": 161411,
+   "bayesian": 9.538057987373682
+  },
+  {
+   "rank": 16,
+   "id": "d7037b2a-874a-4360-8a7b-07f2899152fd",
+   "title": "Mairimashita! Iruma-kun",
+   "contentRating": "safe",
+   "follows": 155537,
+   "bayesian": 9.472608575668088
+  },
+  {
+   "rank": 17,
+   "id": "202718c6-525e-4cec-a469-c945548cacc3",
+   "title": "Anta to Osananajimi tte dake demo Iya nanoni! ~Zekkou kara Hajimaru S-kyuu Bishoujo to no Gakuen Nariagari Seikatsu~",
+   "contentRating": "suggestive",
+   "follows": 155423,
+   "bayesian": 8.682343352462087
+  },
+  {
+   "rank": 18,
+   "id": "6670ee28-f26d-4b61-b49c-d71149cd5a6e",
+   "title": "Mieruko-chan",
+   "contentRating": "safe",
+   "follows": 147550,
+   "bayesian": 9.31676884298501
+  },
+  {
+   "rank": 19,
+   "id": "878634d2-ea39-4001-a4bf-31458020d16a",
+   "title": "Akuyaku Reijou Level 99 ~Watashi wa Ura Boss desuga Maou de wa Arimasen~",
+   "contentRating": "safe",
+   "follows": 145835,
+   "bayesian": 8.859105160198354
+  },
+  {
+   "rank": 20,
+   "id": "c52b2ce3-7f95-469c-96b0-479524fb7a1a",
+   "title": "Jujutsu Kaisen",
+   "contentRating": "suggestive",
+   "follows": 143674,
+   "bayesian": 8.909337633543359
+  }
+ ],
+ "follows_top100_sorted_by_follows": false,
+ "follows_top100_range": [
+  321154,
+  96541
+ ],
+ "errors": {
+  "order-invalid-value": {
+   "status": 400,
+   "body": {
+    "result": "error",
+    "errors": [
+     {
+      "id": "9c346772-7b14-5982-b4b6-7b5888522762",
+      "status": 400,
+      "title": "validation_exception",
+      "detail": "Error validating /order/rating: Does not have a value in the enumeration [\"asc\",\"desc\"]",
+      "context": null
+     }
+    ]
+   }
+  },
+  "order-unknown-key": {
+   "status": 400,
+   "body": {
+    "result": "error",
+    "errors": [
+     {
+      "id": "9c346772-7b14-5982-b4b6-7b5888522762",
+      "status": 400,
+      "title": "validation_exception",
+      "detail": "Error validating /order: The property score is not defined and the definition does not allow additional properties",
+      "context": null
+     }
+    ]
+   }
+  },
+  "page-offset9991-limit10": {
+   "status": 400,
+   "body": {
+    "result": "error",
+    "errors": [
+     {
+      "id": "66ea0c0a-57e0-511f-ac93-2bf035798648",
+      "status": 400,
+      "title": "bad_request_http_exception",
+      "detail": "Result window is too large, from + size must be less than or equal to: [10000] but was [10001]. See the scroll api for a more efficient way to request large data sets. This limit can be set by changing the [index.max_result_window] index level setting. [reason: all shards failed]",
+      "context": null
+     }
+    ]
+   }
+  },
+  "page-offset10000-limit1": {
+   "status": 400,
+   "body": {
+    "result": "error",
+    "errors": [
+     {
+      "id": "66ea0c0a-57e0-511f-ac93-2bf035798648",
+      "status": 400,
+      "title": "bad_request_http_exception",
+      "detail": "Result window is too large, from + size must be less than or equal to: [10000] but was [10001]. See the scroll api for a more efficient way to request large data sets. This limit can be set by changing the [index.max_result_window] index level setting. [reason: all shards failed]",
+      "context": null
+     }
+    ]
+   }
+  },
+  "page-limit101": {
+   "status": 400,
+   "body": {
+    "_raw": "Non-feed limit query param may not be >100"
+   }
+  }
+ },
+ "page_offset9900_limit100": {
+  "status": 200,
+  "count": 100
+ },
+ "header_names_by_call_group": {
+  "accept-ranges": [
+   "cover",
+   "follows",
+   "manga",
+   "page",
+   "random",
+   "rating",
+   "recent",
+   "stats"
+  ],
+  "access-control-allow-credentials": [
+   "cover",
+   "follows",
+   "manga",
+   "order",
+   "page",
+   "random",
+   "rating",
+   "recent",
+   "stats"
+  ],
+  "access-control-expose-headers": [
+   "cover",
+   "follows",
+   "manga",
+   "order",
+   "page",
+   "random",
+   "rating",
+   "recent",
+   "stats"
+  ],
+  "alt-svc": [
+   "cover",
+   "follows",
+   "manga",
+   "order",
+   "page",
+   "random",
+   "rating",
+   "recent",
+   "stats"
+  ],
+  "cache-control": [
+   "cover",
+   "follows",
+   "manga",
+   "order",
+   "page",
+   "random",
+   "rating",
+   "recent",
+   "stats"
+  ],
+  "cross-origin-embedder-policy": [
+   "cover",
+   "follows",
+   "manga",
+   "order",
+   "page",
+   "random",
+   "rating",
+   "recent",
+   "stats"
+  ],
+  "cross-origin-opener-policy": [
+   "cover",
+   "follows",
+   "manga",
+   "order",
+   "page",
+   "random",
+   "rating",
+   "recent",
+   "stats"
+  ],
+  "cross-origin-resource-policy": [
+   "cover",
+   "follows",
+   "manga",
+   "order",
+   "page",
+   "random",
+   "rating",
+   "recent",
+   "stats"
+  ],
+  "md-edge-crs": [
+   "cover",
+   "follows",
+   "manga",
+   "order",
+   "page",
+   "random",
+   "rating",
+   "recent",
+   "stats"
+  ],
+  "md-progressive-rollout-bucket": [
+   "cover",
+   "follows",
+   "manga",
+   "order",
+   "page",
+   "random",
+   "rating",
+   "recent",
+   "stats"
+  ],
+  "permissions-policy": [
+   "cover",
+   "follows",
+   "manga",
+   "order",
+   "page",
+   "random",
+   "rating",
+   "recent",
+   "stats"
+  ],
+  "referrer-policy": [
+   "cover",
+   "follows",
+   "manga",
+   "order",
+   "page",
+   "random",
+   "rating",
+   "recent",
+   "stats"
+  ],
+  "server": [
+   "cover",
+   "follows",
+   "manga",
+   "order",
+   "page",
+   "random",
+   "rating",
+   "recent",
+   "stats"
+  ],
+  "strict-transport-security": [
+   "cover",
+   "follows",
+   "manga",
+   "order",
+   "page",
+   "random",
+   "rating",
+   "recent",
+   "stats"
+  ],
+  "transfer-encoding": [
+   "cover",
+   "follows",
+   "order",
+   "page",
+   "rating",
+   "recent",
+   "stats"
+  ],
+  "vary": [
+   "cover",
+   "follows",
+   "manga",
+   "order",
+   "page",
+   "random",
+   "rating",
+   "recent",
+   "stats"
+  ],
+  "via": [
+   "cover",
+   "follows",
+   "manga",
+   "order",
+   "page",
+   "random",
+   "rating",
+   "recent",
+   "stats"
+  ],
+  "x-cache": [
+   "cover",
+   "follows",
+   "manga",
+   "order",
+   "page",
+   "random",
+   "rating",
+   "recent",
+   "stats"
+  ],
+  "x-cache-age": [
+   "manga",
+   "stats"
+  ],
+  "x-cache-hits": [
+   "manga",
+   "stats"
+  ],
+  "x-cache-rid": [
+   "manga",
+   "stats"
+  ],
+  "x-content-type-options": [
+   "cover",
+   "follows",
+   "manga",
+   "order",
+   "page",
+   "random",
+   "rating",
+   "recent",
+   "stats"
+  ],
+  "x-frame-options": [
+   "cover",
+   "follows",
+   "manga",
+   "order",
+   "page",
+   "random",
+   "rating",
+   "recent",
+   "stats"
+  ],
+  "x-md-be-rsau": [
+   "order",
+   "page"
+  ],
+  "x-ratelimit-limit": [
+   "random"
+  ],
+  "x-ratelimit-remaining": [
+   "random"
+  ],
+  "x-ratelimit-retry-after": [
+   "random"
+  ],
+  "x-ratelimit-retry-in": [
+   "random"
+  ],
+  "x-request-id": [
+   "*"
+  ],
+  "x-xss-protection": [
+   "cover",
+   "follows",
+   "manga",
+   "order",
+   "page",
+   "random",
+   "rating",
+   "recent",
+   "stats"
+  ]
+ },
+ "headers_manga_list": {
+  "content-type": "application/json",
+  "cache-control": "max-age=15, public, s-maxage=2592000, stale-while-revalidate=15",
+  "date": "Wed, 02 Dec 2026 20:36:36 GMT",
+  "x-cache": "MISS",
+  "accept-ranges": "bytes",
+  "transfer-encoding": "chunked",
+  "access-control-allow-credentials": "true",
+  "access-control-expose-headers": "*",
+  "vary": "Origin",
+  "md-edge-crs": "Tk9ORQ",
+  "server": "MangaDex",
+  "via": "HTTP/1.1 EU-WEST-U2x1",
+  "x-request-id": "01a23879-2fd8-7329-9480-2dfcc8ccd0bc",
+  "permissions-policy": "fullscreen=(self)",
+  "referrer-policy": "strict-origin",
+  "x-content-type-options": "nosniff",
+  "x-xss-protection": "1; mode=block",
+  "x-frame-options": "DENY",
+  "cross-origin-embedder-policy": "unsafe-none",
+  "cross-origin-opener-policy": "same-origin-allow-popups",
+  "cross-origin-resource-policy": "cross-origin",
+  "strict-transport-security": "max-age=63072000; includeSubDomains; preload",
+  "alt-svc": "h3=\":443\"; ma=86400",
+  "md-progressive-rollout-bucket": "2371538158",
+  "connection": "close"
+ },
+ "headers_manga_random": {
+  "content-type": "application/json",
+  "cache-control": "no-cache, private",
+  "date": "Wed, 02 Dec 2026 20:37:30 GMT",
+  "x-ratelimit-remaining": "59",
+  "x-ratelimit-retry-after": "1796243850",
+  "x-ratelimit-limit": "60",
+  "x-ratelimit-retry-in": "0",
+  "x-cache": "MISS",
+  "accept-ranges": "bytes",
+  "content-length": "2014",
+  "access-control-allow-credentials": "true",
+  "access-control-expose-headers": "*",
+  "vary": "Origin",
+  "md-edge-crs": "Tk9ORQ",
+  "server": "MangaDex",
+  "via": "HTTP/1.1 EU-WEST-U2x1",
+  "x-request-id": "01a2387a-04e9-7f93-9ebb-ff65d53ece6d",
+  "permissions-policy": "fullscreen=(self)",
+  "referrer-policy": "strict-origin",
+  "x-content-type-options": "nosniff",
+  "x-xss-protection": "1; mode=block",
+  "x-frame-options": "DENY",
+  "cross-origin-embedder-policy": "unsafe-none",
+  "cross-origin-opener-policy": "same-origin-allow-popups",
+  "cross-origin-resource-policy": "cross-origin",
+  "strict-transport-security": "max-age=63072000; includeSubDomains; preload",
+  "alt-svc": "h3=\":443\"; ma=86400",
+  "md-progressive-rollout-bucket": "2371538158",
+  "connection": "close"
+ },
+ "headers_400": {
+  "content-type": "application/json",
+  "cache-control": "no-cache, private",
+  "date": "Wed, 02 Dec 2026 20:37:26 GMT",
+  "x-cache": "MISS",
+  "content-length": "432",
+  "access-control-allow-credentials": "true",
+  "access-control-expose-headers": "*",
+  "vary": "Origin",
+  "md-edge-crs": "Tk9ORQ",
+  "x-md-be-rsau": "1",
+  "server": "MangaDex",
+  "via": "HTTP/1.1 EU-WEST-U2x1",
+  "x-request-id": "01a23879-f676-70ee-a36f-f2419f16e3f0",
+  "permissions-policy": "fullscreen=(self)",
+  "referrer-policy": "strict-origin",
+  "x-content-type-options": "nosniff",
+  "x-xss-protection": "1; mode=block",
+  "x-frame-options": "DENY",
+  "cross-origin-embedder-policy": "unsafe-none",
+  "cross-origin-opener-policy": "same-origin-allow-popups",
+  "cross-origin-resource-policy": "cross-origin",
+  "strict-transport-security": "max-age=63072000; includeSubDomains; preload",
+  "alt-svc": "h3=\":443\"; ma=86400",
+  "md-progressive-rollout-bucket": "2371538158",
+  "connection": "close"
+ },
+ "links_sample_works": 382,
+ "links_key_counts": {
+  "raw": 324,
+  "al": 301,
+  "mu": 290,
+  "mal": 270,
+  "ap": 252,
+  "kt": 248,
+  "bw": 199,
+  "amz": 177,
+  "engtl": 156,
+  "bl": 155,
+  "ebj": 153,
+  "cdj": 83,
+  "nu": 70,
+  "(links null or empty)": 9
+ },
+ "links_value_forms": {
+  "al": {
+   "digits": 301
+  },
+  "mu": {
+   "other": 290
+  },
+  "mal": {
+   "digits": 270
+  },
+  "engtl": {
+   "url:sevenseasentertainment.com": 26,
+   "url:viz.com": 20,
+   "url:yenpress.com": 17,
+   "url:mangaplus.shueisha.co.jp": 14,
+   "url:kmanga.kodansha.com": 12,
+   "url:webtoons.com": 9,
+   "url:kodansha.us": 9,
+   "url:global.manga-up.com": 9,
+   "url:j-novel.club": 7,
+   "url:onepeacebooks.com": 6,
+   "url:x.com": 3,
+   "url:tappytoon.com": 3,
+   "url:namicomi.com": 3,
+   "url:omoi.com": 2,
+   "url:alpha-manga.com": 2,
+   "url:tapas.io": 2,
+   "url:mangamillion.shueisha.co.jp": 1,
+   "url:inklorebooks.com": 1,
+   "url:penguinrandomhouse.com": 1,
+   "url:denpa.pub": 1,
+   "url:aloha.store": 1,
+   "url:coolmic.me": 1,
+   "url:store.udonentertainment.com": 1,
+   "url:emaqi.com": 1,
+   "url:kaitenbooks.com": 1,
+   "url:comics.inkr.com": 1,
+   "url:bookwalker.com": 1,
+   "url:aethonwebcomics.com": 1
+  },
+  "ap": {
+   "other": 252
+  },
+  "bl": {
+   "digits": 155
+  },
+  "bw": {
+   "series/<n>": 195,
+   "other": 4
+  },
+  "kt": {
+   "digits": 228,
+   "other": 20
+  },
+  "amz": {
+   "url:amazon.co.jp": 177
+  },
+  "cdj": {
+   "url:cdjapan.co.jp": 83
+  },
+  "ebj": {
+   "url:ebookjapan.yahoo.co.jp": 153
+  },
+  "raw": {
+   "url:comic-walker.com": 46,
+   "url:pocket.shonenmagazine.com": 16,
+   "url:shonenjumpplus.com": 16,
+   "url:pixiv.net": 13,
+   "url:comic.naver.com": 12,
+   "url:comic-gardo.com": 11,
+   "url:twitter.com": 10,
+   "url:comic.pixiv.net": 10,
+   "url:yanmaga.jp": 10,
+   "url:sunday-webry.com": 10,
+   "url:page.kakao.com": 8,
+   "url:tonarinoyj.jp": 8,
+   "url:magazine.jp.square-enix.com": 6,
+   "url:ynjn.jp": 5,
+   "url:alphapolis.co.jp": 5,
+   "url:seiga.nicovideo.jp": 5,
+   "url:manga.nicovideo.jp": 5,
+   "url:manga.bilibili.com": 4,
+   "url:manga-up.com": 4,
+   "url:afternoon.kodansha.co.jp": 4,
+   "url:123hon.com": 4,
+   "url:to-corona-ex.com": 4,
+   "url:daysneo.com": 4,
+   "url:x.com": 4,
+   "url:comic-action.com": 3,
+   "url:comic-days.com": 3,
+   "url:ichicomi.com": 3,
+   "url:ac.qq.com": 3,
+   "url:comicride.jp": 3,
+   "url:kuragebunch.com": 3,
+   "url:ganma.jp": 3,
+   "url:ganganonline.com": 2,
+   "url:jumpsq.shueisha.co.jp": 2,
+   "url:comic-fuz.com": 2,
+   "url:youngjump.jp": 2,
+   "url:bigcomicbros.net": 2,
+   "url:shonenjump.com": 2,
+   "url:kuaikanmanhua.com": 2,
+   "url:shonen-sirius.com": 2,
+   "url:websunday.net": 2,
+   "url:firecross.jp": 2,
+   "url:magcomi.com": 2,
+   "url:gaugau.futabanet.jp": 2,
+   "url:rimacomiplus.jp": 2,
+   "url:comic.k-manga.jp": 1,
+   "url:akitashoten.co.jp": 1,
+   "url:web-ace.jp": 1,
+   "url:ultra.shueisha.co.jp": 1,
+   "url:kurage-bunch.com": 1,
+   "url:promo.kadokawa.co.jp": 1,
+   "url:championcross.jp": 1,
+   "url:youngchampion.jp": 1,
+   "url:morning.kodansha.co.jp": 1,
+   "url:shueisha.co.jp": 1,
+   "url:shodensha.co.jp": 1,
+   "url:harta.jp": 1,
+   "url:flow-er.co.jp": 1,
+   "url:takecomic.jp": 1,
+   "url:3lion.younganimal.com": 1,
+   "url:comico.jp": 1,
+   "url:bigcomics.jp": 1,
+   "url:over-lap.co.jp": 1,
+   "url:hanayume.com": 1,
+   "url:mangacross.jp": 1,
+   "url:piccoma.com": 1,
+   "url:comic-zenon.com": 1,
+   "url:comic-boost.com": 1,
+   "url:comic-earthstar.com": 1,
+   "url:comics.shogakukan.co.jp": 1,
+   "url:ichijinsha.co.jp": 1,
+   "url:online.ichijinsha.co.jp": 1,
+   "url:storia.takeshobo.co.jp": 1,
+   "url:ichijin-plus.com": 1,
+   "url:urasunday.com": 1,
+   "url:shogakukan-comic.jp": 1,
+   "url:7irocomics.jp": 1,
+   "url:dengekidaioh.jp": 1,
+   "url:zerosumonline.com": 1,
+   "url:azuki.co": 1,
+   "url:sp.manga.nicovideo.jp": 1,
+   "url:younganimal.com": 1,
+   "url:spi-net.jp": 1,
+   "url:shiori-on.com": 1,
+   "url:nikkan-spa.jp": 1,
+   "url:cycomi.com": 1,
+   "url:ridibooks.com": 1,
+   "url:creators.mechacomic.jp": 1,
+   "url:mangaplus-creators.jp": 1,
+   "url:manga-one.com": 1,
+   "url:mangabox.ink": 1,
+   "url:comic-porta.com": 1,
+   "url:rookie.shonenjump.com": 1,
+   "url:m.kuaikanmanhua.com": 1,
+   "url:booth.pm": 1,
+   "url:cmoa.jp": 1,
+   "url:asu-kam.stores.jp": 1,
+   "url:fliptru.com.br": 1
+  },
+  "nu": {
+   "other": 70
+  }
+ },
+ "links_examples": {
+  "al | digits": [
+   "31706",
+   "119247"
+  ],
+  "amz | url:amazon.co.jp": [
+   "https://www.amazon.co.jp/dp/B08Y8DYKS4",
+   "https://www.amazon.co.jp/dp/B09JNPGR34"
+  ],
+  "ap | other": [
+   "uma-musume-cinderella-grey",
+   "veil"
+  ],
+  "bl | digits": [
+   "894605",
+   "899341"
+  ],
+  "bw | other": [
+   "de05097a69-6278-4363-8669-cb11170a7a2a",
+   "de2889b5b5-a8f4-402f-89a7-fcd696c05c85"
+  ],
+  "bw | series/<n>": [
+   "series/284416/list",
+   "series/227672/list"
+  ],
+  "cdj | url:cdjapan.co.jp": [
+   "https://www.cdjapan.co.jp/product/NEOBK-2564313",
+   "https://www.cdjapan.co.jp/product/NEOBK-2997897"
+  ],
+  "ebj | url:ebookjapan.yahoo.co.jp": [
+   "https://ebookjapan.yahoo.co.jp/books/621318",
+   "https://ebookjapan.yahoo.co.jp/books/621065"
+  ],
+  "engtl | url:aethonwebcomics.com": [
+   "https://aethonwebcomics.com/webcomics/shadow-slave-notepic-bonus-edition/"
+  ],
+  "engtl | url:aloha.store": [
+   "https://aloha.store/collections/manhua-bl/products/little-mushroom-vol-1"
+  ],
+  "engtl | url:alpha-manga.com": [
+   "https://www.alpha-manga.com/manga/48000051",
+   "https://www.alpha-manga.com/manga/995000294"
+  ],
+  "engtl | url:bookwalker.com": [
+   "https://bookwalker.com/series/3XWHHWA8JSCG"
+  ],
+  "engtl | url:comics.inkr.com": [
+   "https://comics.inkr.com/title/2254-rent-a-girlfriend"
+  ],
+  "engtl | url:coolmic.me": [
+   "https://coolmic.me/titles/631"
+  ],
+  "engtl | url:denpa.pub": [
+   "https://denpa.pub/book/march-comes-in-like-a-lion-volume-1"
+  ],
+  "engtl | url:emaqi.com": [
+   "https://emaqi.com/manga/anjo-the-mischievous-gal"
+  ],
+  "engtl | url:global.manga-up.com": [
+   "https://global.manga-up.com/manga/649",
+   "https://global.manga-up.com/manga/132"
+  ],
+  "engtl | url:inklorebooks.com": [
+   "https://inklorebooks.com/ikoku-nikki/"
+  ],
+  "engtl | url:j-novel.club": [
+   "https://j-novel.club/series/an-archdemon-s-dilemma-how-to-love-your-elf-bride-manga",
+   "https://j-novel.club/series/now-i-m-a-demon-lord-happily-ever-after-with-monster-girls-in-my-dungeon-manga"
+  ],
+  "engtl | url:kaitenbooks.com": [
+   "https://www.kaitenbooks.com/loner-life-in-another-world"
+  ],
+  "engtl | url:kmanga.kodansha.com": [
+   "https://kmanga.kodansha.com/title/10071",
+   "https://kmanga.kodansha.com/title/10215/episode/323180"
+  ],
+  "engtl | url:kodansha.us": [
+   "https://kodansha.us/series/the-fragrant-flower-blooms-with-dignity/",
+   "https://kodansha.us/series/the-moon-on-a-rainy-night/"
+  ],
+  "engtl | url:mangamillion.shueisha.co.jp": [
+   "https://mangamillion.shueisha.co.jp/en/title/538"
+  ],
+  "engtl | url:mangaplus.shueisha.co.jp": [
+   "https://mangaplus.shueisha.co.jp/titles/100020",
+   "https://mangaplus.shueisha.co.jp/titles/100015"
+  ],
+  "engtl | url:namicomi.com": [
+   "https://namicomi.com/t/TskhpWce?utm_source=md",
+   "https://namicomi.com/t/QVMJW3hu?utm_source=md"
+  ],
+  "engtl | url:omoi.com": [
+   "https://www.omoi.com/series/walking-home-with-you",
+   "https://www.omoi.com/series/that-time-i-got-reincarnated-as-a-slime"
+  ],
+  "engtl | url:onepeacebooks.com": [
+   "https://onepeacebooks.com/jt/Akurei.html",
+   "https://www.onepeacebooks.com/jt/NewGate.html"
+  ],
+  "engtl | url:penguinrandomhouse.com": [
+   "https://www.penguinrandomhouse.com/series/0TT/tune-in-to-the-midnight-heart/"
+  ],
+  "engtl | url:sevenseasentertainment.com": [
+   "https://sevenseasentertainment.com/series/the-summer-you-were-there",
+   "https://sevenseasentertainment.com/series/they-are-still-being-shaken-this-morning/"
+  ],
+  "engtl | url:store.udonentertainment.com": [
+   "https://store.udonentertainment.com/products/more-than-a-married-couple-but-not-lovers-volume-1-standard-edition"
+  ],
+  "engtl | url:tapas.io": [
+   "https://tapas.io/series/beware-the-villainess/info",
+   "https://tapas.io/series/villains-are-destined-to-die/info"
+  ],
+  "engtl | url:tappytoon.com": [
+   "https://www.tappytoon.com/en/book/i-love-amy",
+   "https://www.tappytoon.com/en/book/hopeless-desire-of-witch"
+  ],
+  "engtl | url:viz.com": [
+   "https://www.viz.com/manga-books/manga/jojo-s-bizarre-adventure-part-7-steel-ball-run/all",
+   "https://www.viz.com/jojo-s-bizarre-adventure"
+  ],
+  "engtl | url:webtoons.com": [
+   "https://www.webtoons.com/en/fantasy/on-the-way-to-meet-mom/list?title_no=7525",
+   "https://www.webtoons.com/en/fantasy/the-greatest-estate-developer/list?title_no=3596"
+  ],
+  "engtl | url:x.com": [
+   "https://x.com/yenpress/status/2035039937104367797",
+   "https://x.com/blitz_crystal"
+  ],
+  "engtl | url:yenpress.com": [
+   "https://yenpress.com/series/delicious-in-dungeon",
+   "https://yenpress.com/series/sasaki-and-miyano"
+  ],
+  "kt | digits": [
+   "63156",
+   "58427"
+  ],
+  "kt | other": [
+   "on-the-way-to-see-mom",
+   "you-shou-yan"
+  ],
+  "mal | digits": [
+   "1706",
+   "133431"
+  ],
+  "mu | other": [
+   "22jigcm",
+   "yyirxzd"
+  ],
+  "nu | other": [
+   "the-greatest-estate-designer",
+   "otonari-no-tenshi-sama-ni-itsu-no-ma-ni-ka-dame-ningen-ni-sareteita-ken-wn"
+  ],
+  "raw | url:123hon.com": [
+   "https://www.123hon.com/nova/web-comic/yamiotilastboss/",
+   "https://www.123hon.com/nova/web-comic/vivi/"
+  ],
+  "raw | url:3lion.younganimal.com": [
+   "http://3lion.younganimal.com/"
+  ],
+  "raw | url:7irocomics.jp": [
+   "https://7irocomics.jp/comics/content022/"
+  ],
+  "raw | url:ac.qq.com": [
+   "https://ac.qq.com/Comic/comicInfo/id/646279",
+   "https://ac.qq.com/Comic/comicInfo/id/646277"
+  ],
+  "raw | url:afternoon.kodansha.co.jp": [
+   "https://afternoon.kodansha.co.jp/c/medalist",
+   "https://afternoon.kodansha.co.jp/c/skiptoloafer/"
+  ],
+  "raw | url:akitashoten.co.jp": [
+   "https://www.akitashoten.co.jp/series/12862"
+  ],
+  "raw | url:alphapolis.co.jp": [
+   "https://www.alphapolis.co.jp/manga/official/48000051",
+   "https://www.alphapolis.co.jp/manga/official/428000082"
+  ],
+  "raw | url:asu-kam.stores.jp": [
+   "https://asu-kam.stores.jp/items/6560c7a053ebeb60fbf0932f"
+  ],
+  "raw | url:azuki.co": [
+   "https://www.azuki.co/series/granny-girl-hinata-chan"
+  ],
+  "raw | url:bigcomicbros.net": [
+   "https://bigcomicbros.net/work/6196/",
+   "https://bigcomicbros.net/comic/kimiha_insomnia/"
+  ],
+  "raw | url:bigcomics.jp": [
+   "https://bigcomics.jp/series/ed6abb572575e"
+  ],
+  "raw | url:booth.pm": [
+   "https://booth.pm/en/items/9214520"
+  ],
+  "raw | url:championcross.jp": [
+   "https://championcross.jp/series/5424068a938fc/"
+  ],
+  "raw | url:cmoa.jp": [
+   "https://www.cmoa.jp/title/322230/"
+  ],
+  "raw | url:comic-action.com": [
+   "https://comic-action.com/episode/4856001361584756651",
+   "https://comic-action.com/episode/12207421984440039179"
+  ],
+  "raw | url:comic-boost.com": [
+   "https://comic-boost.com/content/00290001"
+  ],
+  "raw | url:comic-days.com": [
+   "https://comic-days.com/episode/10834108156628735743",
+   "https://comic-days.com/episode/13932016480029559862"
+  ],
+  "raw | url:comic-earthstar.com": [
+   "https://comic-earthstar.com/episode/14079602755509009373"
+  ],
+  "raw | url:comic-fuz.com": [
+   "https://comic-fuz.com/manga/72",
+   "https://comic-fuz.com/manga/4042"
+  ],
+  "raw | url:comic-gardo.com": [
+   "https://comic-gardo.com/episode/3269754496561212617",
+   "https://comic-gardo.com/episode/10834108156661738245"
+  ],
+  "raw | url:comic-porta.com": [
+   "https://comic-porta.com/series/8812/"
+  ],
+  "raw | url:comic-walker.com": [
+   "https://comic-walker.com/detail/KC_003331_S",
+   "https://comic-walker.com/detail/KC_000393_S?episodeType=first"
+  ],
+  "raw | url:comic-zenon.com": [
+   "https://comic-zenon.com/episode/3269754496757270339"
+  ],
+  "raw | url:comic.k-manga.jp": [
+   "https://comic.k-manga.jp/title/118143/pv"
+  ],
+  "raw | url:comic.naver.com": [
+   "https://comic.naver.com/webtoon/list?titleId=834369",
+   "https://comic.naver.com/webtoon/list?titleId=777767"
+  ],
+  "raw | url:comic.pixiv.net": [
+   "https://comic.pixiv.net/works/7077",
+   "https://comic.pixiv.net/works/2195"
+  ],
+  "raw | url:comico.jp": [
+   "https://www.comico.jp/comic/23"
+  ],
+  "raw | url:comicride.jp": [
+   "https://comicride.jp/series/8749d353508b5",
+   "https://comicride.jp/series/f77308354d149"
+  ],
+  "raw | url:comics.shogakukan.co.jp": [
+   "https://comics.shogakukan.co.jp/book?isbn=9784091285164"
+  ],
+  "raw | url:creators.mechacomic.jp": [
+   "https://creators.mechacomic.jp/title/16002"
+  ],
+  "raw | url:cycomi.com": [
+   "https://cycomi.com/title/231"
+  ],
+  "raw | url:daysneo.com": [
+   "https://daysneo.com/works/b798f691f33beaf267dfbd3dc9c56d20.html",
+   "https://daysneo.com/works/4af814b51ba934a8d5054343d500904e.html"
+  ],
+  "raw | url:dengekidaioh.jp": [
+   "https://dengekidaioh.jp/product/shiroganesan/"
+  ],
+  "raw | url:firecross.jp": [
+   "https://firecross.jp/ebook/series/281",
+   "https://firecross.jp/ebook/series/645"
+  ],
+  "raw | url:fliptru.com.br": [
+   "https://fliptru.com.br/comic/saykondoin-especial-de-natal"
+  ],
+  "raw | url:flow-er.co.jp": [
+   "https://www.flow-er.co.jp/nshop/detail/42"
+  ],
+  "raw | url:ganganonline.com": [
+   "https://www.ganganonline.com/title/2019",
+   "https://www.ganganonline.com/title/1303"
+  ],
+  "raw | url:ganma.jp": [
+   "https://ganma.jp/galyome",
+   "https://ganma.jp/web/magazine/moriagaranai"
+  ],
+  "raw | url:gaugau.futabanet.jp": [
+   "https://gaugau.futabanet.jp/list/work/ZyuuCP5ElXTvLuCLluM36YoUL",
+   "https://gaugau.futabanet.jp/list/work/5dcea82e7765611358000000"
+  ],
+  "raw | url:hanayume.com": [
+   "https://hanayume.com/episodes/aec412b773f68"
+  ],
+  "raw | url:harta.jp": [
+   "https://www.harta.jp/articles/001016.html"
+  ],
+  "raw | url:ichicomi.com": [
+   "https://ichicomi.com/episode/2550912965923204442",
+   "https://ichicomi.com/episode/2550912965923202772"
+  ],
+  "raw | url:ichijin-plus.com": [
+   "https://ichijin-plus.com/comics/162549721432577"
+  ],
+  "raw | url:ichijinsha.co.jp": [
+   "https://www.ichijinsha.co.jp/yurihime/title/雨水汐/女ともだちと結婚してみた。"
+  ],
+  "raw | url:jumpsq.shueisha.co.jp": [
+   "http://jumpsq.shueisha.co.jp/rensai/konoototomare/",
+   "https://jumpsq.shueisha.co.jp/rensai/sensoukyoushitu/"
+  ],
+  "raw | url:kuaikanmanhua.com": [
+   "https://www.kuaikanmanhua.com/web/topic/13625/",
+   "https://www.kuaikanmanhua.com/web/topic/17650/"
+  ],
+  "raw | url:kurage-bunch.com": [
+   "http://www.kurage-bunch.com/manga/shojoshumatsu"
+  ],
+  "raw | url:kuragebunch.com": [
+   "https://kuragebunch.com/episode/10834108156629370790",
+   "https://kuragebunch.com/episode/2550689798311486961"
+  ],
+  "raw | url:m.kuaikanmanhua.com": [
+   "https://m.kuaikanmanhua.com/mobile/28396"
+  ],
+  "raw | url:magazine.jp.square-enix.com": [
+   "https://magazine.jp.square-enix.com/mangaup/original/tendame/",
+   "https://magazine.jp.square-enix.com/yg/introduction/sonobisque"
+  ],
+  "raw | url:magcomi.com": [
+   "https://magcomi.com/episode/10834108156766450183",
+   "https://magcomi.com/episode/13933686331761434251"
+  ],
+  "raw | url:manga-one.com": [
+   "https://manga-one.com/manga/28660/chapter/360856?type=chapter&sort_type=desc&page=1&limit=10"
+  ],
+  "raw | url:manga-up.com": [
+   "https://www.manga-up.com/titles/19",
+   "https://www.manga-up.com/titles/356"
+  ],
+  "raw | url:manga.bilibili.com": [
+   "https://manga.bilibili.com/detail/mc29329",
+   "https://manga.bilibili.com/detail/mc28222"
+  ],
+  "raw | url:manga.nicovideo.jp": [
+   "https://manga.nicovideo.jp/comic/44795",
+   "https://manga.nicovideo.jp/comic/66377"
+  ],
+  "raw | url:mangabox.ink": [
+   "https://mangabox.ink/blog/20261127new-release-asatou"
+  ],
+  "raw | url:mangacross.jp": [
+   "https://mangacross.jp/comics/yabai"
+  ],
+  "raw | url:mangaplus-creators.jp": [
+   "https://mangaplus-creators.jp/titles/yf2608120433100024409163"
+  ],
+  "raw | url:morning.kodansha.co.jp": [
+   "https://morning.kodansha.co.jp/c/tongariboushi"
+  ],
+  "raw | url:nikkan-spa.jp": [
+   "https://nikkan-spa.jp/2137822"
+  ],
+  "raw | url:online.ichijinsha.co.jp": [
+   "https://online.ichijinsha.co.jp/zerosum/comic/mari"
+  ],
+  "raw | url:over-lap.co.jp": [
+   "https://over-lap.co.jp/Form/Product/ProductDetail.aspx?shop=0&pid=ZG0026&vid=&cat=CGS&swrd="
+  ],
+  "raw | url:page.kakao.com": [
+   "https://page.kakao.com/content/50866481",
+   "https://page.kakao.com/home/51185123"
+  ],
+  "raw | url:piccoma.com": [
+   "https://piccoma.com/web/product/30277?etype=episode"
+  ],
+  "raw | url:pixiv.net": [
+   "https://www.pixiv.net/user/35099436/series/202591",
+   "https://www.pixiv.net/user/5218812/series/177556"
+  ],
+  "raw | url:pocket.shonenmagazine.com": [
+   "https://pocket.shonenmagazine.com/episode/3269754496548746310",
+   "https://pocket.shonenmagazine.com/episode/10834108156664007671"
+  ],
+  "raw | url:promo.kadokawa.co.jp": [
+   "https://promo.kadokawa.co.jp/bungo/"
+  ],
+  "raw | url:ridibooks.com": [
+   "https://ridibooks.com/books/6344000001"
+  ],
+  "raw | url:rimacomiplus.jp": [
+   "https://rimacomiplus.jp/betsuma/series/629baaa32d4b5",
+   "https://rimacomiplus.jp/betsuma/series/dbeff0dfb4af1"
+  ],
+  "raw | url:rookie.shonenjump.com": [
+   "https://rookie.shonenjump.com/series/pGBIkZl8sOs"
+  ],
+  "raw | url:seiga.nicovideo.jp": [
+   "http://seiga.nicovideo.jp/comic/33785",
+   "http://seiga.nicovideo.jp/comic/33512"
+  ],
+  "raw | url:shiori-on.com": [
+   "https://shiori-on.com/product/mataocha"
+  ],
+  "raw | url:shodensha.co.jp": [
+   "https://www.shodensha.co.jp/ikokunikki/"
+  ],
+  "raw | url:shogakukan-comic.jp": [
+   "https://shogakukan-comic.jp/book?isbn=9784091251251"
+  ],
+  "raw | url:shonen-sirius.com": [
+   "https://shonen-sirius.com/series/sirius/slime",
+   "http://shonen-sirius.com/series/sirius/dungeonsherpa/"
+  ],
+  "raw | url:shonenjump.com": [
+   "https://www.shonenjump.com/j/rensai/saiki.html",
+   "https://www.shonenjump.com/j/rensai/chainsaw.html"
+  ],
+  "raw | url:shonenjumpplus.com": [
+   "https://shonenjumpplus.com/episode/3269632237275906867",
+   "https://shonenjumpplus.com/episode/10833519556325021794"
+  ],
+  "raw | url:shueisha.co.jp": [
+   "https://www.shueisha.co.jp/books/search/search.html?seriesid=107241"
+  ],
+  "raw | url:sp.manga.nicovideo.jp": [
+   "https://sp.manga.nicovideo.jp/comic/34317"
+  ],
+  "raw | url:spi-net.jp": [
+   "http://spi-net.jp/weekly/comic067.html"
+  ],
+  "raw | url:storia.takeshobo.co.jp": [
+   "https://storia.takeshobo.co.jp/manga/asmodeus/"
+  ],
+  "raw | url:sunday-webry.com": [
+   "https://www.sunday-webry.com/detail.php?title_id=1093",
+   "https://www.sunday-webry.com/episode/3269754496548997902"
+  ],
+  "raw | url:takecomic.jp": [
+   "https://takecomic.jp/series/3f846451aff2d"
+  ],
+  "raw | url:to-corona-ex.com": [
+   "https://to-corona-ex.com/comics/227351209148611",
+   "https://to-corona-ex.com/comics/274942086480116"
+  ],
+  "raw | url:tonarinoyj.jp": [
+   "https://tonarinoyj.jp/episode/13932016480028985383",
+   "https://tonarinoyj.jp/episode/13933686331626273051"
+  ],
+  "raw | url:twitter.com": [
+   "https://twitter.com/ngntrtr",
+   "https://twitter.com/agu_knzm/status/1512998788025110532"
+  ],
+  "raw | url:ultra.shueisha.co.jp": [
+   "https://ultra.shueisha.co.jp/manga/the-jojo-lands"
+  ],
+  "raw | url:urasunday.com": [
+   "https://urasunday.com/title/2047"
+  ],
+  "raw | url:web-ace.jp": [
+   "https://web-ace.jp/shonenace/contents/778/"
+  ],
+  "raw | url:websunday.net": [
+   "https://websunday.net/rensai/komisan/",
+   "https://websunday.net/rensai/tonikaku"
+  ],
+  "raw | url:x.com": [
+   "https://x.com/shonen_sunday/status/2127780257956778470",
+   "https://x.com/yoshikawa_01120/status/1915021824523669705"
+  ],
+  "raw | url:yanmaga.jp": [
+   "https://yanmaga.jp/comics/雨夜の月",
+   "https://yanmaga.jp/c/the_fable/"
+  ],
+  "raw | url:ynjn.jp": [
+   "https://ynjn.jp/app/title?tid=1180",
+   "https://ynjn.jp/allEpisodeList/9613"
+  ],
+  "raw | url:younganimal.com": [
+   "https://younganimal.com/series/94d9f27c19815"
+  ],
+  "raw | url:youngchampion.jp": [
+   "https://youngchampion.jp/series/61cda1dd15752"
+  ],
+  "raw | url:youngjump.jp": [
+   "https://youngjump.jp/manga/usogui/",
+   "https://youngjump.jp/goldenkamuy/"
+  ],
+  "raw | url:zerosumonline.com": [
+   "https://zerosumonline.com/detail/lastame-tts"
+  ]
+ },
+ "officialLinks": {
+  "officialLinks key present": 382,
+  "officialLinks non empty": 1
+ },
+ "links_types_seen": [
+  "dict"
+ ],
+ "cover_art_in_list": [
+  {
+   "id": "f86a2db4-1d01-44e2-b6f3-0fff41709268",
+   "type": "cover_art",
+   "attributes": {
+    "description": "",
+    "volume": "24",
+    "fileName": "92e82cbb-de1e-47f0-a3ae-22f480a59994.jpg",
+    "locale": "ja",
+    "createdAt": "2023-08-06T09:47:10+00:00",
+    "updatedAt": "2023-08-06T09:47:10+00:00",
+    "version": 1
+   }
+  }
+ ],
+ "detail_top_follows": {
+  "id": "32d76d19-8a05-4db0-9fc2-e0b0648fe9d0",
+  "title": "Na Honjaman Level-Up",
+  "attribute_keys": [
+   "altTitles",
+   "availableTranslatedLanguages",
+   "chapterNumbersResetOnNewVolume",
+   "contentRating",
+   "createdAt",
+   "description",
+   "isLocked",
+   "lastChapter",
+   "lastVolume",
+   "latestUploadedChapter",
+   "links",
+   "officialLinks",
+   "originalLanguage",
+   "publicationDemographic",
+   "state",
+   "status",
+   "tags",
+   "title",
+   "updatedAt",
+   "version",
+   "year"
+  ],
+  "links": {
+   "al": "105398",
+   "ap": "solo-leveling",
+   "kt": "54114",
+   "mu": "6z1uqw7",
+   "mal": "121496",
+   "raw": "https://page.kakao.com/content/50866481"
+  },
+  "officialLinks": null,
+  "relationships": [
+   {
+    "type": "author",
+    "attr_keys": [
+     "biography",
+     "booth",
+     "createdAt",
+     "fanBox",
+     "fantia",
+     "imageUrl",
+     "melonBook",
+     "name",
+     "namicomi",
+     "naver",
+     "nicoVideo",
+     "pixiv",
+     "skeb",
+     "tumblr",
+     "twitter",
+     "updatedAt",
+     "version",
+     "website",
+     "weibo",
+     "youtube"
+    ]
+   },
+   {
+    "type": "author",
+    "attr_keys": [
+     "biography",
+     "booth",
+     "createdAt",
+     "fanBox",
+     "fantia",
+     "imageUrl",
+     "melonBook",
+     "name",
+     "namicomi",
+     "naver",
+     "nicoVideo",
+     "pixiv",
+     "skeb",
+     "tumblr",
+     "twitter",
+     "updatedAt",
+     "version",
+     "website",
+     "weibo",
+     "youtube"
+    ]
+   },
+   {
+    "type": "author",
+    "attr_keys": [
+     "biography",
+     "booth",
+     "createdAt",
+     "fanBox",
+     "fantia",
+     "imageUrl",
+     "melonBook",
+     "name",
+     "namicomi",
+     "naver",
+     "nicoVideo",
+     "pixiv",
+     "skeb",
+     "tumblr",
+     "twitter",
+     "updatedAt",
+     "version",
+     "website",
+     "weibo",
+     "youtube"
+    ]
+   },
+   {
+    "type": "artist",
+    "attr_keys": [
+     "biography",
+     "booth",
+     "createdAt",
+     "fanBox",
+     "fantia",
+     "imageUrl",
+     "melonBook",
+     "name",
+     "namicomi",
+     "naver",
+     "nicoVideo",
+     "pixiv",
+     "skeb",
+     "tumblr",
+     "twitter",
+     "updatedAt",
+     "version",
+     "website",
+     "weibo",
+     "youtube"
+    ]
+   },
+   {
+    "type": "artist",
+    "attr_keys": [
+     "biography",
+     "booth",
+     "createdAt",
+     "fanBox",
+     "fantia",
+     "imageUrl",
+     "melonBook",
+     "name",
+     "namicomi",
+     "naver",
+     "nicoVideo",
+     "pixiv",
+     "skeb",
+     "tumblr",
+     "twitter",
+     "updatedAt",
+     "version",
+     "website",
+     "weibo",
+     "youtube"
+    ]
+   },
+   {
+    "type": "cover_art",
+    "attr_keys": [
+     "createdAt",
+     "description",
+     "fileName",
+     "locale",
+     "updatedAt",
+     "version",
+     "volume"
+    ]
+   },
+   {
+    "type": "manga",
+    "attr_keys": []
+   },
+   {
+    "type": "manga",
+    "attr_keys": []
+   },
+   {
+    "type": "manga",
+    "attr_keys": []
+   },
+   {
+    "type": "manga",
+    "attr_keys": []
+   },
+   {
+    "type": "manga",
+    "attr_keys": []
+   },
+   {
+    "type": "manga",
+    "attr_keys": []
+   },
+   {
+    "type": "manga",
+    "attr_keys": []
+   }
+  ]
+ },
+ "cover_list": {
+  "total": 9,
+  "fileName_extensions": {
+   "jpg": 9
+  },
+  "attribute_keys": [
+   "createdAt",
+   "description",
+   "fileName",
+   "locale",
+   "updatedAt",
+   "version",
+   "volume"
+  ]
+ },
+ "detail_pornographic": {
+  "status": 200,
+  "contentRating": "pornographic"
+ }
+}

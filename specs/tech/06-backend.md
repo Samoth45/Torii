@@ -92,6 +92,11 @@ apps/api/src/
 - **Feature flags** : `SOURCE_JIKAN=enabled|disabled`, `SOURCES_MODE=live|fixtures` (SRC-04).
 - **Jikan** : l'API publique `api.jikan.moe` est **arrêtée depuis le 01/10/2026** (V-02, E-13). « Jikan » désigne ici le **contrat d'API Jikan v4** ; l'adaptateur vise une instance dont l'adresse est configurable (`JIKAN_BASE_URL`). L'instance (service tiers ou auto-hébergée), ses limites et ses conditions sont choisies par V-08, puis un ADR ; V-08 fixe aussi la valeur de `JIKAN_BASE_URL`. Une instance absente ou en panne déclenche le repli d'ADR-014 (R-10).
 - **MangaDex** : `contentRating[]` toujours explicite (`safe`, `suggestive`, + `erotica` si PREF-02), car le défaut de l'API inclut `erotica`. L'adaptateur **rejette toute réponse dont `attributes.contentRating` vaut `pornographic`** (traitée comme introuvable), et toute réponse `erotica` quand PREF-02 est inactif. C'est indispensable pour `GET /manga/{id}`, qui ne filtre pas (D-40, V-02 § 5).
+  - **Requêtes** (V-07) : `includes[]=cover_art` pour lire `fileName`, listes comprises ; classements `order[rating]=desc` (DISC-05) et `order[followedCount]=desc` (DISC-06) ; recherche par titre avec `order[relevance]=desc` (le défaut est le dernier chapitre publié) ; `offset + limit ≤ 10 000` et `limit ≤ 100`. Accès groupés, pour éviter les « abusive patterns » : `ids[]` (100 au plus) et `GET /statistics/manga?manga[]=…` (100 identifiants testés).
+  - **Note MangaDex** = `statistics.rating.bayesian`, arrondie à 2 décimales : elle n'est pas dans `GET /manga`, et c'est elle qui détermine l'ordre du tri.
+  - **Liens officiels** (DISPO-03) : `engtl`, `raw`, `amz`, `ebj`, `cdj`, `bw` (préfixé par `https://bookwalker.jp/`) et les valeurs d'`officialLinks` ; URL `https` seulement, domaines `mangadex.org` exclus ; autres clés ignorées, dont `bl` (non documentée). `links` peut valoir `{}` ou `null`.
+  - **Erreurs** : un 400 peut avoir un corps en texte brut (`limit` > 100) ; un 429 ou un 403 met la source en pause (4.4).
+  - **Couverture** : l'adaptateur rend `cover_file` ; l'API construit l'URL relais signée (`/img/md/{sig}/{mangaId}/{fileName}.{256|512}.jpg`, HMAC avec `IMAGE_PROXY_SECRET`, D-45) pour les seules œuvres acceptées.
 - **Démarrage à froid** : rien de lourd au démarrage ; clients Drizzle et Redis créés paresseusement.
 
 ### 6.4 Recommandations : algorithme (D-10, ADR-019)

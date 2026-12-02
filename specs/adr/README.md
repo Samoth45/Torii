@@ -20,7 +20,7 @@
 **Architecture complète : 28 décisions acceptées.** Cahier v1.3, [[specs-techniques]] v1.4 et [[backlog]] v1.2 rédigés et revus deux fois ; prochaine étape : T-100 (dépôt et copie des docs), puis jalon M0 (vérifications).
 
 ## Vue d'ensemble (architecture complète)
-- **Navigateur** : Next.js + **Dexie.js** (IndexedDB) = stockage local de la liste, des préférences et du journal d'activité, file d'opérations à synchroniser, état des imports. Images chargées directement depuis les CDN des sources. Sentry (erreurs front, sans cookie).
+- **Navigateur** : Next.js + **Dexie.js** (IndexedDB) = stockage local de la liste, des préférences et du journal d'activité, file d'opérations à synchroniser, état des imports. Images chargées directement depuis les CDN des sources, sauf les couvertures MangaDex, servies par une route relais du front (ADR-018, amendement V-07). Sentry (erreurs front, sans cookie).
 - **Vercel** (région Paris) : projet `web` (Next.js) + projet `api` (NestJS), même domaine via le proxy Next.js (`proxy.ts`) qui ajoute un secret et l'IP du visiteur ; cron Vercel quotidien (purges, production uniquement). Recette stable sur la branche `staging`.
 - **Supabase** (région Paris) : Postgres 17 seul, schéma `app`, accès via **Drizzle** (`packages/db`). Socle anime (tables séparées), nos ajouts, données utilisateurs, minimum durable pour les manga des listes, tables de supervision (`job_runs`, `server_errors`).
 - **Upstash** (UE, Francfort) : Redis (cache des sources, cache des recos, limitation de débit entrante et sortante).

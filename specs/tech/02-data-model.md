@@ -209,13 +209,13 @@ create table app.manga_snapshots (
   mangadex_id     uuid not null unique,
   default_title   text not null,
   titles          jsonb not null default '{}',   -- {"en": "...", "fr": "..."}
-  cover_url       text,
+  cover_file      text,                          -- fileName MangaDex de la couverture (relation cover_art) ; URL relais construite à la lecture (D-45)
   tags            text[] not null default '{}',  -- identifiants de tags MangaDex
   chapter_count   int,
   status          text,                          -- ongoing, completed, hiatus, cancelled
   demographic     text,
   year            int,
-  mangadex_rating numeric(4,2),
+  mangadex_rating numeric(4,2),                  -- statistics.rating.bayesian (GET /statistics/manga), arrondie (V-07)
   refreshed_at    timestamptz not null
 );
 create index on app.manga_snapshots using gin (tags);

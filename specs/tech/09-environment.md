@@ -11,6 +11,8 @@ Validées au démarrage par un schéma Zod (`common/config`) : l'app refuse de d
 | `PROXY_SECRET` | valeur locale | valeur de test | secret recette | secret recette | secret prod |
 | `AUTH_ENABLED` | `true` | `true` | **`false`** | `true` | `true` |
 | `VERCEL_PROTECTION_BYPASS` | — | — | jeton d'automatisation du projet api de recette | jeton d'automatisation du projet api de recette | — |
+| `IMAGE_PROXY_SECRET` (= api ; signature des URL de couverture, D-45) | valeur locale | valeur de test | secret recette | secret recette | secret prod |
+| `MANGADEX_USER_AGENT` (= api ; route relais des couvertures) | `Torii-dev/0.1 (contact)` | — | `…-staging` | `…-staging` | `…/1.0 (contact)` |
 | `NEXT_PUBLIC_SENTRY_DSN` | vide | vide | vide | DSN (`staging`) | DSN (`prod`) |
 | `SENTRY_AUTH_TOKEN` (build) | — | — | — | secret | secret |
 
@@ -31,6 +33,7 @@ Validées au démarrage par un schéma Zod (`common/config`) : l'app refuse de d
 | `RATE_LIMIT_SALT` | aléatoire | aléatoire | secret | secret |
 | `TMDB_API_TOKEN` | jeton perso | — | jeton | jeton |
 | `MANGADEX_USER_AGENT` | `Torii-dev/0.1 (contact)` | — | `…-staging` | `…/1.0 (contact)` |
+| `IMAGE_PROXY_SECRET` (= web ; signature des URL de couverture, D-45) | valeur locale | valeur de test | secret recette | secret prod |
 | `SOURCES_MODE` | `live` ou `fixtures` | **`fixtures`** (obligatoire) | `live` | `live` |
 | `SOURCE_JIKAN` | `enabled` | `enabled` | `enabled` | `enabled` |
 | `JIKAN_BASE_URL` | instance retenue par V-08 | — (fixtures) | instance V-08 | instance V-08 |

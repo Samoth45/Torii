@@ -1,0 +1,36 @@
+{
+  "_fixture": {
+    "source": "api.mangadex.org",
+    "request": "https://api.mangadex.org/statistics/manga/1044287a-73df-48d0-b0b2-5327f32dd651",
+    "status": 200,
+    "recorded": "2026-12-02",
+    "note": "réduite, voir README.md"
+  },
+  "result": "ok",
+  "statistics": {
+    "1044287a-73df-48d0-b0b2-5327f32dd651": {
+      "comments": {
+        "threadId": 23004,
+        "repliesCount": 176
+      },
+      "follows": 92953,
+      "rating": {
+        "average": 9.7147,
+        "bayesian": 9.707180820477596,
+        "distribution": {
+          "1": 353,
+          "2": 18,
+          "3": 11,
+          "4": 9,
+          "5": 32,
+          "6": 44,
+          "7": 167,
+          "8": 676,
+          "9": 2129,
+          "10": 23793
+        }
+      },
+      "unavailableChaptersCount": 0
+    }
+  }
+}

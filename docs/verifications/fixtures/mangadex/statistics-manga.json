@@ -1,0 +1,48 @@
+{
+  "_fixture": {
+    "source": "api.mangadex.org",
+    "request": "https://api.mangadex.org/statistics/manga?manga%5B%5D=1044287a-73df-48d0-b0b2-5327f32dd651&manga%5B%5D=a9dd451c-3c45-4d66-a818-4e1b78855838&manga%5B%5D=0d4b349e-b7a2-4d63-9ce0-f864e790c4a2",
+    "status": 200,
+    "recorded": "2026-12-02",
+    "note": "extrait de la requête sur les 100 premières œuvres du tri par note (3 œuvres gardées)"
+  },
+  "result": "ok",
+  "statistics": {
+    "1044287a-73df-48d0-b0b2-5327f32dd651": {
+      "comments": {
+        "threadId": 23004,
+        "repliesCount": 176
+      },
+      "follows": 92953,
+      "rating": {
+        "average": 9.7147,
+        "bayesian": 9.707180820477596
+      },
+      "unavailableChaptersCount": 0
+    },
+    "a9dd451c-3c45-4d66-a818-4e1b78855838": {
+      "comments": {
+        "threadId": 683808,
+        "repliesCount": 41
+      },
+      "follows": 20775,
+      "rating": {
+        "average": 9.7437,
+        "bayesian": 9.691539532050074
+      },
+      "unavailableChaptersCount": 0
+    },
+    "0d4b349e-b7a2-4d63-9ce0-f864e790c4a2": {
+      "comments": {
+        "threadId": 425658,
+        "repliesCount": 40
+      },
+      "follows": 34522,
+      "rating": {
+        "average": 9.7103,
+        "bayesian": 9.668792530859024
+      },
+      "unavailableChaptersCount": 0
+    }
+  }
+}

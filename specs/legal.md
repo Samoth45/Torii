@@ -57,7 +57,7 @@ Un **sous-traitant** est un prestataire qui traite des données personnelles **p
 | **GitHub** *(à partir du lancement public, ADR-023)* | stockage des sauvegardes **chiffrées** de la base (dépôt privé) | copie chiffrée de la base | — (données illisibles sans la clé) |
 
 - **Discord** n'est **pas** un sous-traitant : c'est un **responsable de traitement distinct** (l'utilisateur s'authentifie chez lui), à mentionner comme tel.
-- **Destinataires techniques à mentionner** : les **CDN d'images** (images du socle anime, MangaDex, TMDB) reçoivent l'adresse IP du visiteur, car les images sont chargées directement depuis leurs serveurs (ADR-018).
+- **Destinataires techniques à mentionner** : les **CDN d'images du socle anime et de TMDB** reçoivent l'adresse IP du visiteur, car ces images sont chargées directement depuis leurs serveurs (ADR-018). Les **couvertures MangaDex** passent par notre hébergeur (Vercel, route relais) : MangaDex ne reçoit que l'adresse de Vercel, jamais celle du visiteur (ADR-018 amendé, V-07).
 
 ## Hébergement : précisions
 - **Vercel** :
