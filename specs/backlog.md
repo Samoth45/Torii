@@ -146,6 +146,7 @@ Chaque vérification produit une note `docs/verifications/V-xx.md` (constat, sou
 
 ### V-08 — Jikan : choix de l'instance, limites et conditions
 - **Objectif** : **choisir l'instance** qui remplace l'API publique Jikan, arrêtée le 01/10/2026 (jikan-me/jikan-rest#613, V-02). Relever ses limites de débit et ses conditions d'usage, et la disponibilité des titres français, des relations typées et de la classification.
+- **Résultat (03/12)** : **Tenrai API** retenue (ADR-029), seule au schéma Jikan v4 complet, titre français compris ; pas d'instance de secours (repli d'ADR-014) ; `JIKAN_BASE_URL=https://api.tenrai.org/v1`, jeton sortant 2 req/s, pause sur 429 ; cache 7 j / 30 j inchangé ; crédit « MyAnimeList, via Tenrai API ». Jikan-Edge, auto-hébergement et API MAL v2 écartés. Écarts E-50 à E-56 acceptés et reportés. Voir `docs/verifications/V-08.md`.
 - **Note (V-02, 29/11)** : candidats relevés, sans recommandation pour le produit.
   - **Tenrai API** (`api.tenrai.org/v1`, spec OpenAPI v1.0.46) : schéma Jikan v4 en snake_case. Limites sans clé : 4 req/s et 120 req/min. Conditions (04/07/2026) : usage commercial, cache et stockage permis, aucun engagement de disponibilité. Certains endpoints exigent une clé serveur réservée aux mécènes Patreon (`/anime/ids`). Utilisé par V-02 sans incident : 337 appels.
   - **Jikan-Edge** (`jikan.lucashdo.com`, MIT) : même surface fonctionnelle que Jikan v4, mais réponses en camelCase sous `{ data, meta }`, donc **pas le même schéma**. Lit MAL à la demande (cache de 6 h, copie périmée servie en cas de panne). Limites : 30 req/10 s et 60 req/min. Auto-hébergeable sur Cloudflare Workers (l'offre gratuite limite le CPU à 10 ms par requête, insuffisant pour les routes lourdes d'après leur documentation).
@@ -464,10 +465,10 @@ Avant toute tâche de ce jalon : lire le README du design system ([[design-front
 - **Taille** : M
 
 ### T-307 — Enrichissement anime via Jikan
-- **Objectif** : adaptateur Jikan (contrat Jikan v4, instance retenue par V-08, adresse `JIKAN_BASE_URL`) et `GET /anime/:id/enrichment` : titres EN/FR, synopsis EN, relations typées, personnages, staff ; chaque bloc peut être `null`.
+- **Objectif** : adaptateur Jikan (contrat Jikan v4, instance Tenrai API retenue par V-08, adresse `JIKAN_BASE_URL`) et `GET /anime/:id/enrichment` : titres EN/FR, synopsis EN, relations typées, personnages, staff ; chaque bloc peut être `null`.
 - **Exigences** : CAT-04, CAT-07, LANG-02, LANG-03, SRC-04
-- **Réf.** : ADR-014, ADR-015, V-08.
-- **CA** : fixtures de V-08 déplacées ; Jikan désactivé ou en panne → blocs `null`, fiche utilisable ; relations vers des œuvres absentes du catalogue renvoyées sans lien.
+- **Réf.** : ADR-014, ADR-015, ADR-029, specs 4.4, 6.3, V-08.
+- **CA** : fixtures de `docs/verifications/fixtures/jikan/` (Tenrai) déplacées ; 3 appels par fiche au cache vide (`/full`, `/characters`, `/staff`) ; champs inconnus ignorés ; pause sur 429 (4.4) ; bloc `attributions` « MyAnimeList (via Tenrai) » ; Jikan désactivé ou en panne → blocs `null`, fiche utilisable ; relations vers des œuvres absentes du catalogue renvoyées sans lien.
 - **Tests** : `[CAT-07][SRC-04] details render without characters when Jikan is disabled` ; `[CAT-04] relation to a work outside the catalog has no link` ; `[LANG-02] default title alone when localized titles are unavailable` ; `[LANG-03] synopsis falls back to the other interface language`.
 - **Dépend de** : T-305, V-08
 - **Taille** : M

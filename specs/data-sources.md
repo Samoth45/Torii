@@ -51,7 +51,7 @@ Le back appelle l'API externe à la demande et ne garde les réponses qu'en cach
 
 ### Enrichissement (proxy + cache court)
 - **TMDB** : synopsis FR/EN, images, « Où regarder » par pays (attribution à JustWatch).
-- **Jikan** (optionnel) : titres anglais et français, synopsis anglais, relations typées, personnages, staff. Derrière un adaptateur + feature flag. **L'API publique est arrêtée depuis le 01/10/2026** : l'adaptateur vise le contrat Jikan v4 sur une instance à choisir (V-08, PO-17).
+- **Jikan** (optionnel) : titres anglais et français, synopsis anglais, relations typées, personnages, staff. Derrière un adaptateur + feature flag. **L'API publique est arrêtée depuis le 01/10/2026** : l'adaptateur vise le contrat Jikan v4 sur l'instance **Tenrai API** (V-08, ADR-029).
 - **Wikidata** (CC0) : plus tard.
 
 ## Manga
@@ -94,11 +94,11 @@ Le back appelle l'API externe à la demande et ne garde les réponses qu'en cach
 - Les fiches doivent tolérer des **données partielles**.
 - **Personnages et staff** : via Jikan (optionnel), **non bloquants**.
 - **Recommandations** : listes de nos utilisateurs + métadonnées (tags du socle anime, tags MangaDex mis en cache).
-- Page **« Sources et attributions »** obligatoire (ODbL cedya77 + manami, TMDB/JustWatch, Jikan/MAL, MangaDex, Wikidata, Anime-Lists et ScudLee/anime-lists).
+- Page **« Sources et attributions »** obligatoire (ODbL cedya77 + manami, TMDB/JustWatch, MyAnimeList via Tenrai API, MangaDex, Wikidata, Anime-Lists et ScudLee/anime-lists).
 
 ## À vérifier (tâches du jalon M0)
 - Schéma exact du fork cedya77 (V-01).
 - Fribb/anime-lists (licence, mapping vers TMDB) : **fait** (V-03).
 - Conditions de l'API TMDB (V-09).
 - Limites de débit MangaDex et valeur par défaut de `contentRating` : **fait** (V-02). Tri, liens et images : **fait** (V-07).
-- Remplaçant de l'API publique Jikan, ses limites et ses conditions (V-08).
+- Remplaçant de l'API publique Jikan, ses limites et ses conditions : **fait** (V-08, ADR-029 : Tenrai API).

@@ -1,0 +1,466 @@
+{
+ "_fixture": {
+  "request": "GET https://api.tenrai.org/v1/anime/16498/full",
+  "status": 200,
+  "fetched_at": "2026-12-03T21:38:19Z",
+  "headers": {
+   "content-type": "application/json; charset=utf-8",
+   "cache-control": "public, max-age=600, s-maxage=21600",
+   "etag": "W/\"full-9ttrmkTzTa-iFun3YBrSOD62lxTv5yu8gnYCvY9IrwQ\""
+  },
+  "reduced": "synopsis et background tronqués à 120 caractères ; relations : 4 groupes, 2 entrées au plus"
+ },
+ "data": {
+  "mal_id": 16498,
+  "url": "https://myanimelist.net/anime/16498/Shingeki_no_Kyojin",
+  "images": {
+   "jpg": {
+    "image_url": "https://cdn.myanimelist.net/images/anime/10/47347.jpg",
+    "small_image_url": "https://cdn.myanimelist.net/images/anime/10/47347t.jpg",
+    "large_image_url": "https://cdn.myanimelist.net/images/anime/10/47347l.jpg"
+   },
+   "webp": {
+    "image_url": "https://cdn.myanimelist.net/images/anime/10/47347.webp",
+    "small_image_url": "https://cdn.myanimelist.net/images/anime/10/47347t.webp",
+    "large_image_url": "https://cdn.myanimelist.net/images/anime/10/47347l.webp"
+   }
+  },
+  "trailer": {
+   "youtube_id": "LHtdKWJdif4",
+   "url": "https://www.youtube.com/watch?v=LHtdKWJdif4",
+   "embed_url": "https://www.youtube-nocookie.com/embed/LHtdKWJdif4?enablejsapi=1&wmode=opaque&autoplay=1",
+   "images": {
+    "image_url": "https://img.youtube.com/vi/LHtdKWJdif4/default.jpg",
+    "small_image_url": "https://img.youtube.com/vi/LHtdKWJdif4/sddefault.jpg",
+    "medium_image_url": "https://img.youtube.com/vi/LHtdKWJdif4/mqdefault.jpg",
+    "large_image_url": "https://img.youtube.com/vi/LHtdKWJdif4/hqdefault.jpg",
+    "maximum_image_url": "https://img.youtube.com/vi/LHtdKWJdif4/maxresdefault.jpg"
+   },
+   "title": "TVアニメ「進撃の巨人」PV 第2弾",
+   "views": 2655256,
+   "likes": null,
+   "dislikes": 68,
+   "comment_count": null,
+   "published_at": "2013-03-31T11:04:53+00:00",
+   "duration": "PT31S",
+   "privacy_status": "public",
+   "region_restriction": null,
+   "embeddable": true
+  },
+  "approved": true,
+  "titles": [
+   {
+    "type": "Default",
+    "title": "Shingeki no Kyojin"
+   },
+   {
+    "type": "Japanese",
+    "title": "進撃の巨人"
+   },
+   {
+    "type": "English",
+    "title": "Attack on Titan"
+   },
+   {
+    "type": "German",
+    "title": "Attack on Titan"
+   },
+   {
+    "type": "Spanish",
+    "title": "Ataque a los Titanes"
+   },
+   {
+    "type": "French",
+    "title": "L'Attaque des Titans"
+   },
+   {
+    "type": "Synonym",
+    "title": "AoT"
+   },
+   {
+    "type": "Synonym",
+    "title": "SnK"
+   }
+  ],
+  "title": "Shingeki no Kyojin",
+  "title_english": "Attack on Titan",
+  "title_japanese": "進撃の巨人",
+  "title_synonyms": [
+   "AoT",
+   "SnK"
+  ],
+  "type": "TV",
+  "source": "Manga",
+  "episodes": 25,
+  "status": "Finished Airing",
+  "airing": false,
+  "aired": {
+   "from": "2013-04-07T00:00:00+00:00",
+   "to": "2013-09-29T00:00:00+00:00",
+   "prop": {
+    "from": {
+     "day": 7,
+     "month": 4,
+     "year": 2013
+    },
+    "to": {
+     "day": 29,
+     "month": 9,
+     "year": 2013
+    }
+   },
+   "string": "Apr 7, 2013 to Sep 29, 2013"
+  },
+  "duration": "24 min per ep",
+  "rating": "R - 17+ (violence & profanity)",
+  "score": 8.58,
+  "scored_by": 3133212,
+  "rank": 128,
+  "popularity": 1,
+  "members": 4461117,
+  "favorites": 193847,
+  "synopsis": "Centuries ago, mankind was slaughtered to near extinction by monstrous humanoid creatures called Titans, forcing humans …",
+  "background": "Shingeki no Kyojin adapts content from the first eight volumes of Hajime Isayama's award-winning manga of the same name.…",
+  "season": "spring",
+  "year": 2013,
+  "broadcast": {
+   "day": "Sundays",
+   "time": "01:58",
+   "timezone": "Asia/Tokyo",
+   "string": "Sundays at 01:58 (JST)"
+  },
+  "producers": [
+   {
+    "mal_id": 10,
+    "type": "anime",
+    "name": "Production I.G",
+    "url": "https://myanimelist.net/anime/producer/10/Production_IG"
+   },
+   {
+    "mal_id": 53,
+    "type": "anime",
+    "name": "Dentsu",
+    "url": "https://myanimelist.net/anime/producer/53/Dentsu"
+   },
+   {
+    "mal_id": 143,
+    "type": "anime",
+    "name": "Mainichi Broadcasting System",
+    "url": "https://myanimelist.net/anime/producer/143/Mainichi_Broadcasting_System"
+   },
+   {
+    "mal_id": 144,
+    "type": "anime",
+    "name": "Pony Canyon",
+    "url": "https://myanimelist.net/anime/producer/144/Pony_Canyon"
+   },
+   {
+    "mal_id": 159,
+    "type": "anime",
+    "name": "Kodansha",
+    "url": "https://myanimelist.net/anime/producer/159/Kodansha"
+   },
+   {
+    "mal_id": 1557,
+    "type": "anime",
+    "name": "Pony Canyon Enterprises",
+    "url": "https://myanimelist.net/anime/producer/1557/Pony_Canyon_Enterprises"
+   }
+  ],
+  "licensors": [
+   {
+    "mal_id": 102,
+    "type": "anime",
+    "name": "Funimation",
+    "url": "https://myanimelist.net/anime/producer/102/Funimation"
+   }
+  ],
+  "studios": [
+   {
+    "mal_id": 858,
+    "type": "anime",
+    "name": "Wit Studio",
+    "url": "https://myanimelist.net/anime/producer/858/Wit_Studio"
+   }
+  ],
+  "genres": [
+   {
+    "mal_id": 1,
+    "type": "anime",
+    "name": "Action",
+    "url": "https://myanimelist.net/anime/genre/1/Action"
+   },
+   {
+    "mal_id": 46,
+    "type": "anime",
+    "name": "Award Winning",
+    "url": "https://myanimelist.net/anime/genre/46/Award_Winning"
+   },
+   {
+    "mal_id": 8,
+    "type": "anime",
+    "name": "Drama",
+    "url": "https://myanimelist.net/anime/genre/8/Drama"
+   },
+   {
+    "mal_id": 41,
+    "type": "anime",
+    "name": "Suspense",
+    "url": "https://myanimelist.net/anime/genre/41/Suspense"
+   }
+  ],
+  "explicit_genres": [],
+  "themes": [
+   {
+    "mal_id": 58,
+    "type": "anime",
+    "name": "Gore",
+    "url": "https://myanimelist.net/anime/genre/58/Gore"
+   },
+   {
+    "mal_id": 38,
+    "type": "anime",
+    "name": "Military",
+    "url": "https://myanimelist.net/anime/genre/38/Military"
+   },
+   {
+    "mal_id": 76,
+    "type": "anime",
+    "name": "Survival",
+    "url": "https://myanimelist.net/anime/genre/76/Survival"
+   }
+  ],
+  "demographics": [
+   {
+    "mal_id": 27,
+    "type": "anime",
+    "name": "Shounen",
+    "url": "https://myanimelist.net/anime/genre/27/Shounen"
+   }
+  ],
+  "relations": [
+   {
+    "relation": "Sequel",
+    "entry": [
+     {
+      "mal_id": 25777,
+      "type": "anime",
+      "name": "Shingeki no Kyojin Season 2",
+      "url": "https://myanimelist.net/anime/25777/Shingeki_no_Kyojin_Season_2",
+      "media_type": "TV",
+      "images": {
+       "jpg": {
+        "image_url": "https://cdn.myanimelist.net/images/anime/4/84177.jpg",
+        "small_image_url": "https://cdn.myanimelist.net/images/anime/4/84177t.jpg",
+        "large_image_url": "https://cdn.myanimelist.net/images/anime/4/84177l.jpg"
+       },
+       "webp": {
+        "image_url": "https://cdn.myanimelist.net/images/anime/4/84177.webp",
+        "small_image_url": "https://cdn.myanimelist.net/images/anime/4/84177t.webp",
+        "large_image_url": "https://cdn.myanimelist.net/images/anime/4/84177l.webp"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "relation": "Adaptation",
+    "entry": [
+     {
+      "mal_id": 23390,
+      "type": "manga",
+      "name": "Shingeki no Kyojin",
+      "url": "https://myanimelist.net/manga/23390/Shingeki_no_Kyojin",
+      "media_type": "Manga",
+      "images": {
+       "jpg": {
+        "image_url": "https://cdn.myanimelist.net/images/manga/2/37846.jpg",
+        "small_image_url": "https://cdn.myanimelist.net/images/manga/2/37846t.jpg",
+        "large_image_url": "https://cdn.myanimelist.net/images/manga/2/37846l.jpg"
+       },
+       "webp": {
+        "image_url": "https://cdn.myanimelist.net/images/manga/2/37846.webp",
+        "small_image_url": "https://cdn.myanimelist.net/images/manga/2/37846t.webp",
+        "large_image_url": "https://cdn.myanimelist.net/images/manga/2/37846l.webp"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "relation": "Side Story",
+    "entry": [
+     {
+      "mal_id": 18397,
+      "type": "anime",
+      "name": "Shingeki no Kyojin OVA",
+      "url": "https://myanimelist.net/anime/18397/Shingeki_no_Kyojin_OVA",
+      "media_type": "OVA",
+      "images": {
+       "jpg": {
+        "image_url": "https://cdn.myanimelist.net/images/anime/9/59221.jpg",
+        "small_image_url": "https://cdn.myanimelist.net/images/anime/9/59221t.jpg",
+        "large_image_url": "https://cdn.myanimelist.net/images/anime/9/59221l.jpg"
+       },
+       "webp": {
+        "image_url": "https://cdn.myanimelist.net/images/anime/9/59221.webp",
+        "small_image_url": "https://cdn.myanimelist.net/images/anime/9/59221t.webp",
+        "large_image_url": "https://cdn.myanimelist.net/images/anime/9/59221l.webp"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "relation": "Spin-Off",
+    "entry": [
+     {
+      "mal_id": 25781,
+      "type": "anime",
+      "name": "Shingeki no Kyojin: Kuinaki Sentaku",
+      "url": "https://myanimelist.net/anime/25781/Shingeki_no_Kyojin__Kuinaki_Sentaku",
+      "media_type": "OVA",
+      "images": {
+       "jpg": {
+        "image_url": "https://cdn.myanimelist.net/images/anime/8/69497.jpg",
+        "small_image_url": "https://cdn.myanimelist.net/images/anime/8/69497t.jpg",
+        "large_image_url": "https://cdn.myanimelist.net/images/anime/8/69497l.jpg"
+       },
+       "webp": {
+        "image_url": "https://cdn.myanimelist.net/images/anime/8/69497.webp",
+        "small_image_url": "https://cdn.myanimelist.net/images/anime/8/69497t.webp",
+        "large_image_url": "https://cdn.myanimelist.net/images/anime/8/69497l.webp"
+       }
+      }
+     },
+     {
+      "mal_id": 31374,
+      "type": "anime",
+      "name": "Shingeki! Kyojin Chuugakkou",
+      "url": "https://myanimelist.net/anime/31374/Shingeki_Kyojin_Chuugakkou",
+      "media_type": "TV",
+      "images": {
+       "jpg": {
+        "image_url": "https://cdn.myanimelist.net/images/anime/3/75467.jpg",
+        "small_image_url": "https://cdn.myanimelist.net/images/anime/3/75467t.jpg",
+        "large_image_url": "https://cdn.myanimelist.net/images/anime/3/75467l.jpg"
+       },
+       "webp": {
+        "image_url": "https://cdn.myanimelist.net/images/anime/3/75467.webp",
+        "small_image_url": "https://cdn.myanimelist.net/images/anime/3/75467t.webp",
+        "large_image_url": "https://cdn.myanimelist.net/images/anime/3/75467l.webp"
+       }
+      }
+     }
+    ]
+   }
+  ],
+  "theme": {
+   "openings": [
+    "1: \"Guren no Yumiya (紅蓮の弓矢)\" by Linked Horizon (eps 1-13)",
+    "2: \"Jiyuu no Tsubasa (自由の翼)\" by Linked Horizon (eps 14-25)"
+   ],
+   "endings": [
+    "1: \"Utsukushiki Zankoku na Sekai (美しき残酷な世界)\" by Yoko Hikasa (eps 1-13)",
+    "2: \"great escape\" by Cinema Staff (eps 14-25)"
+   ]
+  },
+  "external": [
+   {
+    "name": "Official Site",
+    "url": "http://shingeki.tv/season1/"
+   },
+   {
+    "name": "@anime_shingeki",
+    "url": "https://twitter.com/anime_shingeki"
+   },
+   {
+    "name": "AniDB",
+    "url": "https://anidb.net/perl-bin/animedb.pl?show=anime&aid=9541"
+   },
+   {
+    "name": "ANN",
+    "url": "https://www.animenewsnetwork.com/encyclopedia/anime.php?id=14950"
+   },
+   {
+    "name": "Wikipedia",
+    "url": "http://en.wikipedia.org/wiki/Attack_on_Titan"
+   },
+   {
+    "name": "Wikipedia",
+    "url": "https://ja.wikipedia.org/wiki/%E9%80%B2%E6%92%83%E3%81%AE%E5%B7%A8%E4%BA%BA"
+   },
+   {
+    "name": "Syoboi",
+    "url": "https://cal.syoboi.jp/tid/2935"
+   }
+  ],
+  "streaming": [
+   {
+    "name": "Crunchyroll",
+    "url": "https://click.justwatch.com/a?cx=eyJzY2hlbWEiOiJpZ2x1OmNvbS5zbm93cGxvd2FuYWx5dGljcy5zbm93cGxvdy9jb250ZXh0cy9qc29uc2NoZW1hLzEtMC0wIiwiZGF0YSI6W3sic2NoZW1hIjoiaWdsdTpjb20uanVzdHdhdGNoL2NsaWNrb3V0X2NvbnRleHQvanNvbnNjaGVtYS8xLTMtMiIsImRhdGEiOnsicHJvdmlkZXIiOiJDcnVuY2h5cm9sbCIsIm1vbmV0aXphdGlvblR5cGUiOiJmbGF0cmF0ZSIsInByZXNlbnRhdGlvblR5cGUiOiJoZCIsImN1cnJlbmN5IjoiVVNEIiwicGFydG5lcklkIjoyNDkwLCJwcm92aWRlcklkIjoyODMsImNsaWNrb3V0VHlwZSI6Imp3LWNvbnRlbnQtcGFydG5lci1leHBvcnQtYXBpIn19LHsic2NoZW1hIjoiaWdsdTpjb20uanVzdHdhdGNoL3RpdGxlX2NvbnRleHQvanNvbnNjaGVtYS8xLTMtMCIsImRhdGEiOnsidGl0bGVJZCI6MjA2ODIsIm9iamVjdFR5cGUiOiJzaG93IiwiandFbnRpdHlJZCI6InRzMjA2ODIiLCJzZWFzb25OdW1iZXIiOjEsImp3UmF3RW50aXR5SWQiOiJ0c3MyMTg3MCJ9fV19&r=https%3A%2F%2Fcrunchyroll.pxf.io%2Fxk92Nv%3Fu%3Dhttps%253A%252F%252Fwww.crunchyroll.com%252Fwatch%252FGJWUQ2038%26subId3%3Djustappsvod&uct_country=us"
+   },
+   {
+    "name": "Apple TV Store",
+    "url": "https://click.justwatch.com/a?cx=eyJzY2hlbWEiOiJpZ2x1OmNvbS5zbm93cGxvd2FuYWx5dGljcy5zbm93cGxvdy9jb250ZXh0cy9qc29uc2NoZW1hLzEtMC0wIiwiZGF0YSI6W3sic2NoZW1hIjoiaWdsdTpjb20uanVzdHdhdGNoL2NsaWNrb3V0X2NvbnRleHQvanNvbnNjaGVtYS8xLTMtMiIsImRhdGEiOnsicHJvdmlkZXIiOiJBcHBsZSBUViBTdG9yZSIsIm1vbmV0aXphdGlvblR5cGUiOiJidXkiLCJwcmVzZW50YXRpb25UeXBlIjoiaGQiLCJjdXJyZW5jeSI6IlVTRCIsInByaWNlIjoyNC45OSwicGFydG5lcklkIjoyNDkwLCJwcm92aWRlcklkIjoyLCJjbGlja291dFR5cGUiOiJqdy1jb250ZW50LXBhcnRuZXItZXhwb3J0LWFwaSJ9fSx7InNjaGVtYSI6ImlnbHU6Y29tLmp1c3R3YXRjaC90aXRsZV9jb250ZXh0L2pzb25zY2hlbWEvMS0zLTAiLCJkYXRhIjp7InRpdGxlSWQiOjIwNjgyLCJvYmplY3RUeXBlIjoic2hvdyIsImp3RW50aXR5SWQiOiJ0czIwNjgyIiwic2Vhc29uTnVtYmVyIjoxLCJqd1Jhd0VudGl0eUlkIjoidHNzMjE4NzAifX1dfQ&r=https%3A%2F%2Ftv.apple.com%2Fus%2Fshow%2Fattack-on-titan%2Fumc.cmc.1o8bhtjzw43b5sxvfr1g2qc5%3Fat%3D1000l3V2%26ct%3Dapp_tv%26itscg%3D30200%26itsct%3Djustwatch_tv&uct_country=us"
+   },
+   {
+    "name": "Hulu",
+    "url": "https://click.justwatch.com/a?cx=eyJzY2hlbWEiOiJpZ2x1OmNvbS5zbm93cGxvd2FuYWx5dGljcy5zbm93cGxvdy9jb250ZXh0cy9qc29uc2NoZW1hLzEtMC0wIiwiZGF0YSI6W3sic2NoZW1hIjoiaWdsdTpjb20uanVzdHdhdGNoL2NsaWNrb3V0X2NvbnRleHQvanNvbnNjaGVtYS8xLTMtMiIsImRhdGEiOnsicHJvdmlkZXIiOiJIdWx1IiwibW9uZXRpemF0aW9uVHlwZSI6ImZsYXRyYXRlIiwicHJlc2VudGF0aW9uVHlwZSI6ImhkIiwiY3VycmVuY3kiOiJVU0QiLCJwYXJ0bmVySWQiOjI0OTAsInByb3ZpZGVySWQiOjE1LCJjbGlja291dFR5cGUiOiJqdy1jb250ZW50LXBhcnRuZXItZXhwb3J0LWFwaSJ9fSx7InNjaGVtYSI6ImlnbHU6Y29tLmp1c3R3YXRjaC90aXRsZV9jb250ZXh0L2pzb25zY2hlbWEvMS0zLTAiLCJkYXRhIjp7InRpdGxlSWQiOjIwNjgyLCJvYmplY3RUeXBlIjoic2hvdyIsImp3RW50aXR5SWQiOiJ0czIwNjgyIiwic2Vhc29uTnVtYmVyIjoxLCJqd1Jhd0VudGl0eUlkIjoidHNzMjE4NzAifX1dfQ&r=https%3A%2F%2Fwww.hulu.com%2Fwatch%2Fad4b7bd5-3102-4a67-9362-ee12cbcb4e84&uct_country=us"
+   },
+   {
+    "name": "Google Play Movies",
+    "url": "https://click.justwatch.com/a?cx=eyJzY2hlbWEiOiJpZ2x1OmNvbS5zbm93cGxvd2FuYWx5dGljcy5zbm93cGxvdy9jb250ZXh0cy9qc29uc2NoZW1hLzEtMC0wIiwiZGF0YSI6W3sic2NoZW1hIjoiaWdsdTpjb20uanVzdHdhdGNoL2NsaWNrb3V0X2NvbnRleHQvanNvbnNjaGVtYS8xLTMtMiIsImRhdGEiOnsicHJvdmlkZXIiOiJHb29nbGUgUGxheSBNb3ZpZXMiLCJtb25ldGl6YXRpb25UeXBlIjoiYnV5IiwicHJlc2VudGF0aW9uVHlwZSI6InNkIiwiY3VycmVuY3kiOiJVU0QiLCJwcmljZSI6MzQuOTksInBhcnRuZXJJZCI6MjQ5MCwicHJvdmlkZXJJZCI6MywiY2xpY2tvdXRUeXBlIjoianctY29udGVudC1wYXJ0bmVyLWV4cG9ydC1hcGkifX0seyJzY2hlbWEiOiJpZ2x1OmNvbS5qdXN0d2F0Y2gvdGl0bGVfY29udGV4dC9qc29uc2NoZW1hLzEtMy0wIiwiZGF0YSI6eyJ0aXRsZUlkIjoyMDY4Miwib2JqZWN0VHlwZSI6InNob3ciLCJqd0VudGl0eUlkIjoidHMyMDY4MiIsInNlYXNvbk51bWJlciI6MSwiandSYXdFbnRpdHlJZCI6InRzczIxODcwIn19XX0&r=https%3A%2F%2Fplay.google.com%2Fstore%2Ftv%2Fshow%3Fcdid%3Dtvseason-oyKCzndfzM0%26gl%3DUS%26hl%3Den%26id%3DciLkrYy4Mrk&uct_country=us"
+   },
+   {
+    "name": "Netflix",
+    "url": "https://www.netflix.com/title/70299043"
+   },
+   {
+    "name": "Amazon Prime Video",
+    "url": "https://click.justwatch.com/a?cx=eyJzY2hlbWEiOiJpZ2x1OmNvbS5zbm93cGxvd2FuYWx5dGljcy5zbm93cGxvdy9jb250ZXh0cy9qc29uc2NoZW1hLzEtMC0wIiwiZGF0YSI6W3sic2NoZW1hIjoiaWdsdTpjb20uanVzdHdhdGNoL2NsaWNrb3V0X2NvbnRleHQvanNvbnNjaGVtYS8xLTMtMiIsImRhdGEiOnsicHJvdmlkZXIiOiJBbWF6b24gUHJpbWUgVmlkZW8iLCJtb25ldGl6YXRpb25UeXBlIjoiZnJlZSIsInByZXNlbnRhdGlvblR5cGUiOiJoZCIsImN1cnJlbmN5IjoiSlBZIiwicGFydG5lcklkIjoyNDkwLCJwcm92aWRlcklkIjo5LCJjbGlja291dFR5cGUiOiJqdy1jb250ZW50LXBhcnRuZXItZXhwb3J0LWFwaSJ9fSx7InNjaGVtYSI6ImlnbHU6Y29tLmp1c3R3YXRjaC90aXRsZV9jb250ZXh0L2pzb25zY2hlbWEvMS0zLTAiLCJkYXRhIjp7InRpdGxlSWQiOjIwNjgyLCJvYmplY3RUeXBlIjoic2hvdyIsImp3RW50aXR5SWQiOiJ0czIwNjgyIiwic2Vhc29uTnVtYmVyIjoxLCJqd1Jhd0VudGl0eUlkIjoidHNzMjE4NzAifX1dfQ&r=https%3A%2F%2Fwatch.amazon.co.jp%2Fdetail%3Fgti%3Damzn1.dv.gti.d5a58b7d-c53c-43d3-98a1-066a8cd4bd33&uct_country=jp"
+   },
+   {
+    "name": "FOD",
+    "url": "https://click.justwatch.com/a?cx=eyJzY2hlbWEiOiJpZ2x1OmNvbS5zbm93cGxvd2FuYWx5dGljcy5zbm93cGxvdy9jb250ZXh0cy9qc29uc2NoZW1hLzEtMC0wIiwiZGF0YSI6W3sic2NoZW1hIjoiaWdsdTpjb20uanVzdHdhdGNoL2NsaWNrb3V0X2NvbnRleHQvanNvbnNjaGVtYS8xLTMtMiIsImRhdGEiOnsicHJvdmlkZXIiOiJGT0QiLCJtb25ldGl6YXRpb25UeXBlIjoiZmxhdHJhdGUiLCJwcmVzZW50YXRpb25UeXBlIjoiaGQiLCJjdXJyZW5jeSI6IkpQWSIsInBhcnRuZXJJZCI6MjQ5MCwicHJvdmlkZXJJZCI6MjY4MywiY2xpY2tvdXRUeXBlIjoianctY29udGVudC1wYXJ0bmVyLWV4cG9ydC1hcGkifX0seyJzY2hlbWEiOiJpZ2x1OmNvbS5qdXN0d2F0Y2gvdGl0bGVfY29udGV4dC9qc29uc2NoZW1hLzEtMy0wIiwiZGF0YSI6eyJ0aXRsZUlkIjoyMDY4Miwib2JqZWN0VHlwZSI6InNob3ciLCJqd0VudGl0eUlkIjoidHMyMDY4MiIsInNlYXNvbk51bWJlciI6MSwiandSYXdFbnRpdHlJZCI6InRzczIxODcwIn19XX0&r=https%3A%2F%2Ffod.fujitv.co.jp%2Ftitle%2F5503%2F5503120001%2F&uct_country=jp"
+   },
+   {
+    "name": "U-NEXT",
+    "url": "https://click.justwatch.com/a?cx=eyJzY2hlbWEiOiJpZ2x1OmNvbS5zbm93cGxvd2FuYWx5dGljcy5zbm93cGxvdy9jb250ZXh0cy9qc29uc2NoZW1hLzEtMC0wIiwiZGF0YSI6W3sic2NoZW1hIjoiaWdsdTpjb20uanVzdHdhdGNoL2NsaWNrb3V0X2NvbnRleHQvanNvbnNjaGVtYS8xLTMtMiIsImRhdGEiOnsicHJvdmlkZXIiOiJVLU5FWFQiLCJtb25ldGl6YXRpb25UeXBlIjoiZmxhdHJhdGUiLCJwcmVzZW50YXRpb25UeXBlIjoiaGQiLCJjdXJyZW5jeSI6IkpQWSIsInBhcnRuZXJJZCI6MjQ5MCwicHJvdmlkZXJJZCI6ODQsImNsaWNrb3V0VHlwZSI6Imp3LWNvbnRlbnQtcGFydG5lci1leHBvcnQtYXBpIn19LHsic2NoZW1hIjoiaWdsdTpjb20uanVzdHdhdGNoL3RpdGxlX2NvbnRleHQvanNvbnNjaGVtYS8xLTMtMCIsImRhdGEiOnsidGl0bGVJZCI6MjA2ODIsIm9iamVjdFR5cGUiOiJzaG93IiwiandFbnRpdHlJZCI6InRzMjA2ODIiLCJzZWFzb25OdW1iZXIiOjEsImp3UmF3RW50aXR5SWQiOiJ0c3MyMTg3MCJ9fV19&r=https%3A%2F%2Fvideo.unext.jp%2Fepisode%2FSID0002648%2FED00059868&uct_country=jp"
+   },
+   {
+    "name": "Watcha",
+    "url": "https://click.justwatch.com/a?cx=eyJzY2hlbWEiOiJpZ2x1OmNvbS5zbm93cGxvd2FuYWx5dGljcy5zbm93cGxvdy9jb250ZXh0cy9qc29uc2NoZW1hLzEtMC0wIiwiZGF0YSI6W3sic2NoZW1hIjoiaWdsdTpjb20uanVzdHdhdGNoL2NsaWNrb3V0X2NvbnRleHQvanNvbnNjaGVtYS8xLTMtMiIsImRhdGEiOnsicHJvdmlkZXIiOiJXYXRjaGEiLCJtb25ldGl6YXRpb25UeXBlIjoiZmxhdHJhdGUiLCJwcmVzZW50YXRpb25UeXBlIjoiaGQiLCJjdXJyZW5jeSI6IktSVyIsInBhcnRuZXJJZCI6MjQ5MCwicHJvdmlkZXJJZCI6OTcsImNsaWNrb3V0VHlwZSI6Imp3LWNvbnRlbnQtcGFydG5lci1leHBvcnQtYXBpIn19LHsic2NoZW1hIjoiaWdsdTpjb20uanVzdHdhdGNoL3RpdGxlX2NvbnRleHQvanNvbnNjaGVtYS8xLTMtMCIsImRhdGEiOnsidGl0bGVJZCI6MjA2ODIsIm9iamVjdFR5cGUiOiJzaG93IiwiandFbnRpdHlJZCI6InRzMjA2ODIiLCJzZWFzb25OdW1iZXIiOjEsImp3UmF3RW50aXR5SWQiOiJ0c3MyMTg3MCJ9fV19&r=https%3A%2F%2Fwatcha.com%2Fcontents%2FtRXJ2ml&uct_country=kr"
+   },
+   {
+    "name": "Animation Digital Network",
+    "url": "https://click.justwatch.com/a?cx=eyJzY2hlbWEiOiJpZ2x1OmNvbS5zbm93cGxvd2FuYWx5dGljcy5zbm93cGxvdy9jb250ZXh0cy9qc29uc2NoZW1hLzEtMC0wIiwiZGF0YSI6W3sic2NoZW1hIjoiaWdsdTpjb20uanVzdHdhdGNoL2NsaWNrb3V0X2NvbnRleHQvanNvbnNjaGVtYS8xLTMtMiIsImRhdGEiOnsicHJvdmlkZXIiOiJBbmltYXRpb24gRGlnaXRhbCBOZXR3b3JrIiwibW9uZXRpemF0aW9uVHlwZSI6ImZsYXRyYXRlIiwicHJlc2VudGF0aW9uVHlwZSI6ImhkIiwiY3VycmVuY3kiOiJFVVIiLCJwYXJ0bmVySWQiOjI0OTAsInByb3ZpZGVySWQiOjQxNSwiY2xpY2tvdXRUeXBlIjoianctY29udGVudC1wYXJ0bmVyLWV4cG9ydC1hcGkifX0seyJzY2hlbWEiOiJpZ2x1OmNvbS5qdXN0d2F0Y2gvdGl0bGVfY29udGV4dC9qc29uc2NoZW1hLzEtMy0wIiwiZGF0YSI6eyJ0aXRsZUlkIjoyMDY4Miwib2JqZWN0VHlwZSI6InNob3ciLCJqd0VudGl0eUlkIjoidHMyMDY4MiIsInNlYXNvbk51bWJlciI6MSwiandSYXdFbnRpdHlJZCI6InRzczIxODcwIn19XX0&r=https%3A%2F%2Fanimationdigitalnetwork.com%2Fde%2Fvideo%2F662-attack-on-titan%2F13073-folge-1&uct_country=de"
+   },
+   {
+    "name": "Sky Store",
+    "url": "https://click.justwatch.com/a?cx=eyJzY2hlbWEiOiJpZ2x1OmNvbS5zbm93cGxvd2FuYWx5dGljcy5zbm93cGxvdy9jb250ZXh0cy9qc29uc2NoZW1hLzEtMC0wIiwiZGF0YSI6W3sic2NoZW1hIjoiaWdsdTpjb20uanVzdHdhdGNoL2NsaWNrb3V0X2NvbnRleHQvanNvbnNjaGVtYS8xLTMtMiIsImRhdGEiOnsicHJvdmlkZXIiOiJTa3kgU3RvcmUiLCJtb25ldGl6YXRpb25UeXBlIjoiYnV5IiwicHJlc2VudGF0aW9uVHlwZSI6ImhkIiwiY3VycmVuY3kiOiJHQlAiLCJwcmljZSI6NDIuOTksInBhcnRuZXJJZCI6MjQ5MCwicHJvdmlkZXJJZCI6MTMwLCJjbGlja291dFR5cGUiOiJqdy1jb250ZW50LXBhcnRuZXItZXhwb3J0LWFwaSJ9fSx7InNjaGVtYSI6ImlnbHU6Y29tLmp1c3R3YXRjaC90aXRsZV9jb250ZXh0L2pzb25zY2hlbWEvMS0zLTAiLCJkYXRhIjp7InRpdGxlSWQiOjIwNjgyLCJvYmplY3RUeXBlIjoic2hvdyIsImp3RW50aXR5SWQiOiJ0czIwNjgyIiwic2Vhc29uTnVtYmVyIjoxLCJqd1Jhd0VudGl0eUlkIjoidHNzMjE4NzAifX1dfQ&r=https%3A%2F%2Fwww.skystore.com%2Fproduct%2Fattack-on-titan-season-1%2F0829b7aa-6b7f-48c0-9cf5-38a2f64f2519&uct_country=gb"
+   },
+   {
+    "name": "Shahid VIP",
+    "url": "https://click.justwatch.com/a?cx=eyJzY2hlbWEiOiJpZ2x1OmNvbS5zbm93cGxvd2FuYWx5dGljcy5zbm93cGxvdy9jb250ZXh0cy9qc29uc2NoZW1hLzEtMC0wIiwiZGF0YSI6W3sic2NoZW1hIjoiaWdsdTpjb20uanVzdHdhdGNoL2NsaWNrb3V0X2NvbnRleHQvanNvbnNjaGVtYS8xLTMtMiIsImRhdGEiOnsicHJvdmlkZXIiOiJTaGFoaWQgVklQIiwibW9uZXRpemF0aW9uVHlwZSI6ImZsYXRyYXRlIiwicHJlc2VudGF0aW9uVHlwZSI6InNkIiwiY3VycmVuY3kiOiJBRUQiLCJwYXJ0bmVySWQiOjI0OTAsInByb3ZpZGVySWQiOjE3MTUsImNsaWNrb3V0VHlwZSI6Imp3LWNvbnRlbnQtcGFydG5lci1leHBvcnQtYXBpIn19LHsic2NoZW1hIjoiaWdsdTpjb20uanVzdHdhdGNoL3RpdGxlX2NvbnRleHQvanNvbnNjaGVtYS8xLTMtMCIsImRhdGEiOnsidGl0bGVJZCI6MjA2ODIsIm9iamVjdFR5cGUiOiJzaG93IiwiandFbnRpdHlJZCI6InRzMjA2ODIiLCJzZWFzb25OdW1iZXIiOjEsImp3UmF3RW50aXR5SWQiOiJ0c3MyMTg3MCJ9fV19&r=https%3A%2F%2Fshahid.mbc.net%2Fen%2Fplayer%2Fepisodes%2FAttack-On-Titan%3A-The-Final-Season-recap-season-1-episode-6%2Fid-1009262&uct_country=ae"
+   },
+   {
+    "name": "Vidio",
+    "url": "https://click.justwatch.com/a?cx=eyJzY2hlbWEiOiJpZ2x1OmNvbS5zbm93cGxvd2FuYWx5dGljcy5zbm93cGxvdy9jb250ZXh0cy9qc29uc2NoZW1hLzEtMC0wIiwiZGF0YSI6W3sic2NoZW1hIjoiaWdsdTpjb20uanVzdHdhdGNoL2NsaWNrb3V0X2NvbnRleHQvanNvbnNjaGVtYS8xLTMtMiIsImRhdGEiOnsicHJvdmlkZXIiOiJWaWRpbyIsIm1vbmV0aXphdGlvblR5cGUiOiJmbGF0cmF0ZSIsInByZXNlbnRhdGlvblR5cGUiOiJoZCIsImN1cnJlbmN5IjoiSURSIiwicGFydG5lcklkIjoyNDkwLCJwcm92aWRlcklkIjo0ODksImNsaWNrb3V0VHlwZSI6Imp3LWNvbnRlbnQtcGFydG5lci1leHBvcnQtYXBpIn19LHsic2NoZW1hIjoiaWdsdTpjb20uanVzdHdhdGNoL3RpdGxlX2NvbnRleHQvanNvbnNjaGVtYS8xLTMtMCIsImRhdGEiOnsidGl0bGVJZCI6MjA2ODIsIm9iamVjdFR5cGUiOiJzaG93IiwiandFbnRpdHlJZCI6InRzMjA2ODIiLCJzZWFzb25OdW1iZXIiOjEsImp3UmF3RW50aXR5SWQiOiJ0c3MyMTg3MCJ9fV19&r=https%3A%2F%2Fwww.vidio.com%2Fwatch%2F7390243-attack-on-titan-musim-terakhir-bagian-tiga-babak-pertama&uct_country=id"
+   },
+   {
+    "name": "Kinopoisk",
+    "url": "https://click.justwatch.com/a?cx=eyJzY2hlbWEiOiJpZ2x1OmNvbS5zbm93cGxvd2FuYWx5dGljcy5zbm93cGxvdy9jb250ZXh0cy9qc29uc2NoZW1hLzEtMC0wIiwiZGF0YSI6W3sic2NoZW1hIjoiaWdsdTpjb20uanVzdHdhdGNoL2NsaWNrb3V0X2NvbnRleHQvanNvbnNjaGVtYS8xLTMtMiIsImRhdGEiOnsicHJvdmlkZXIiOiJLaW5vcG9pc2siLCJtb25ldGl6YXRpb25UeXBlIjoiZmxhdHJhdGUiLCJwcmVzZW50YXRpb25UeXBlIjoiaGQiLCJjdXJyZW5jeSI6IlJVQiIsInBhcnRuZXJJZCI6MjQ5MCwicHJvdmlkZXJJZCI6MTE3LCJjbGlja291dFR5cGUiOiJqdy1jb250ZW50LXBhcnRuZXItZXhwb3J0LWFwaSJ9fSx7InNjaGVtYSI6ImlnbHU6Y29tLmp1c3R3YXRjaC90aXRsZV9jb250ZXh0L2pzb25zY2hlbWEvMS0zLTAiLCJkYXRhIjp7InRpdGxlSWQiOjIwNjgyLCJvYmplY3RUeXBlIjoic2hvdyIsImp3RW50aXR5SWQiOiJ0czIwNjgyIiwic2Vhc29uTnVtYmVyIjoxLCJqd1Jhd0VudGl0eUlkIjoidHNzMjE4NzAifX1dfQ&r=https%3A%2F%2Fhd.kinopoisk.ru%2Ffilm%2F4e408995ea402cafb36eaab1d1b9ba0a&uct_country=ru"
+   },
+   {
+    "name": "SFR Play",
+    "url": "https://click.justwatch.com/a?cx=eyJzY2hlbWEiOiJpZ2x1OmNvbS5zbm93cGxvd2FuYWx5dGljcy5zbm93cGxvdy9jb250ZXh0cy9qc29uc2NoZW1hLzEtMC0wIiwiZGF0YSI6W3sic2NoZW1hIjoiaWdsdTpjb20uanVzdHdhdGNoL2NsaWNrb3V0X2NvbnRleHQvanNvbnNjaGVtYS8xLTMtMiIsImRhdGEiOnsicHJvdmlkZXIiOiJTRlIgUGxheSIsIm1vbmV0aXphdGlvblR5cGUiOiJmbGF0cmF0ZSIsInByZXNlbnRhdGlvblR5cGUiOiJoZCIsImN1cnJlbmN5IjoiRVVSIiwicGFydG5lcklkIjoyNDkwLCJwcm92aWRlcklkIjoxOTMsImNsaWNrb3V0VHlwZSI6Imp3LWNvbnRlbnQtcGFydG5lci1leHBvcnQtYXBpIn19LHsic2NoZW1hIjoiaWdsdTpjb20uanVzdHdhdGNoL3RpdGxlX2NvbnRleHQvanNvbnNjaGVtYS8xLTMtMCIsImRhdGEiOnsidGl0bGVJZCI6MjA2ODIsIm9iamVjdFR5cGUiOiJzaG93IiwiandFbnRpdHlJZCI6InRzMjA2ODIiLCJzZWFzb25OdW1iZXIiOjEsImp3UmF3RW50aXR5SWQiOiJ0c3MyMTg3MCJ9fV19&r=https%3A%2F%2Ftv.sfr.fr%2Fvod%2Finfo-programmes%2Fattack-on-titan%2FProduct%3A%3ANEUF_W9_P_W9R03M430034787&uct_country=fr"
+   },
+   {
+    "name": "Shahid",
+    "url": "https://shahid.mbc.net/en/series/Attack-On-Titan/series-922170"
+   }
+  ],
+  "moreinfo": "Episode 25 was previewed at a screening at Marunouchi Piccadilly on September 28, 2013. Regular broadcasting of episode 25 took place after midnight, a few hours later."
+ }
+}

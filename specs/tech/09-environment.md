@@ -36,7 +36,7 @@ Validées au démarrage par un schéma Zod (`common/config`) : l'app refuse de d
 | `IMAGE_PROXY_SECRET` (= web ; signature des URL de couverture, D-45) | valeur locale | valeur de test | secret recette | secret prod |
 | `SOURCES_MODE` | `live` ou `fixtures` | **`fixtures`** (obligatoire) | `live` | `live` |
 | `SOURCE_JIKAN` | `enabled` | `enabled` | `enabled` | `enabled` |
-| `JIKAN_BASE_URL` | instance retenue par V-08 | — (fixtures) | instance V-08 | instance V-08 |
+| `JIKAN_BASE_URL` (contrat Jikan v4 ; instance : Tenrai, ADR-029) | `https://api.tenrai.org/v1` | — (fixtures) | `https://api.tenrai.org/v1` | `https://api.tenrai.org/v1` |
 | `SENTRY_DSN` | vide | vide | DSN | DSN |
 
 ### 9.3 apps/jobs et GitHub Actions (secrets)

@@ -1,0 +1,60 @@
+{
+ "_fixture": {
+  "request": "GET https://api.tenrai.org/v1/anime/52991/staff",
+  "status": 200,
+  "fetched_at": "2026-12-03T21:38:39Z",
+  "headers": {
+   "content-type": "application/json; charset=utf-8",
+   "cache-control": "public, max-age=600, s-maxage=21600",
+   "etag": "W/\"xKS9TJKOonlNFmdDORsPg33EzH4=\""
+  },
+  "reduced": "3 personnes"
+ },
+ "data": [
+  {
+   "person": {
+    "mal_id": 68439,
+    "url": "https://myanimelist.net/people/68439/Haruka_Aoki",
+    "images": {
+     "jpg": {
+      "image_url": "https://cdn.myanimelist.net/images/questionmark_23.gif"
+     }
+    },
+    "name": "Aoki, Haruka"
+   },
+   "positions": [
+    "Producer"
+   ]
+  },
+  {
+   "person": {
+    "mal_id": 65387,
+    "url": "https://myanimelist.net/people/65387/Yuukou_Itou",
+    "images": {
+     "jpg": {
+      "image_url": "https://cdn.myanimelist.net/images/questionmark_23.gif"
+     }
+    },
+    "name": "Itou, Yuukou"
+   },
+   "positions": [
+    "Producer"
+   ]
+  },
+  {
+   "person": {
+    "mal_id": 68440,
+    "url": "https://myanimelist.net/people/68440/Naoki_Iwasa",
+    "images": {
+     "jpg": {
+      "image_url": "https://cdn.myanimelist.net/images/questionmark_23.gif"
+     }
+    },
+    "name": "Iwasa, Naoki"
+   },
+   "positions": [
+    "Producer"
+   ]
+  }
+ ]
+}
