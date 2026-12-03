@@ -1,0 +1,911 @@
+[
+ {
+  "instance": "tenrai",
+  "n": 1,
+  "label": "seasons-now",
+  "url": "https://api.tenrai.org/v1/seasons/now?limit=25",
+  "status": 200,
+  "elapsed_s": 0.172,
+  "bytes": 107270
+ },
+ {
+  "instance": "tenrai",
+  "n": 2,
+  "label": "1-full",
+  "url": "https://api.tenrai.org/v1/anime/1/full",
+  "status": 200,
+  "elapsed_s": 0.125,
+  "bytes": 17549
+ },
+ {
+  "instance": "edge",
+  "n": 1,
+  "label": "1-full",
+  "url": "https://jikan.lucashdo.com/v1/anime/1/full",
+  "status": 200,
+  "elapsed_s": 0.203,
+  "bytes": 13636
+ },
+ {
+  "instance": "tenrai",
+  "n": 3,
+  "label": "1-characters",
+  "url": "https://api.tenrai.org/v1/anime/1/characters",
+  "status": 200,
+  "elapsed_s": 0.094,
+  "bytes": 201184
+ },
+ {
+  "instance": "edge",
+  "n": 2,
+  "label": "1-characters",
+  "url": "https://jikan.lucashdo.com/v1/anime/1/characters",
+  "status": 200,
+  "elapsed_s": 1.703,
+  "bytes": 97883
+ },
+ {
+  "instance": "tenrai",
+  "n": 4,
+  "label": "1-staff",
+  "url": "https://api.tenrai.org/v1/anime/1/staff",
+  "status": 200,
+  "elapsed_s": 0.078,
+  "bytes": 30946
+ },
+ {
+  "instance": "edge",
+  "n": 3,
+  "label": "1-staff",
+  "url": "https://jikan.lucashdo.com/v1/anime/1/staff",
+  "status": 200,
+  "elapsed_s": 0.343,
+  "bytes": 16832
+ },
+ {
+  "instance": "tenrai",
+  "n": 5,
+  "label": "1-relations",
+  "url": "https://api.tenrai.org/v1/anime/1/relations",
+  "status": 200,
+  "elapsed_s": 0.109,
+  "bytes": 3287
+ },
+ {
+  "instance": "edge",
+  "n": 4,
+  "label": "1-relations",
+  "url": "https://jikan.lucashdo.com/v1/anime/1/relations",
+  "status": 200,
+  "elapsed_s": 0.188,
+  "bytes": 565
+ },
+ {
+  "instance": "tenrai",
+  "n": 6,
+  "label": "199-full",
+  "url": "https://api.tenrai.org/v1/anime/199/full",
+  "status": 200,
+  "elapsed_s": 0.109,
+  "bytes": 30983
+ },
+ {
+  "instance": "edge",
+  "n": 5,
+  "label": "199-full",
+  "url": "https://jikan.lucashdo.com/v1/anime/199/full",
+  "status": 200,
+  "elapsed_s": 1.547,
+  "bytes": 30058
+ },
+ {
+  "instance": "tenrai",
+  "n": 7,
+  "label": "199-characters",
+  "url": "https://api.tenrai.org/v1/anime/199/characters",
+  "status": 200,
+  "elapsed_s": 0.078,
+  "bytes": 42874
+ },
+ {
+  "instance": "edge",
+  "n": 6,
+  "label": "199-characters",
+  "url": "https://jikan.lucashdo.com/v1/anime/199/characters",
+  "status": 200,
+  "elapsed_s": 1.11,
+  "bytes": 21991
+ },
+ {
+  "instance": "tenrai",
+  "n": 8,
+  "label": "199-staff",
+  "url": "https://api.tenrai.org/v1/anime/199/staff",
+  "status": 200,
+  "elapsed_s": 0.109,
+  "bytes": 21418
+ },
+ {
+  "instance": "edge",
+  "n": 7,
+  "label": "199-staff",
+  "url": "https://jikan.lucashdo.com/v1/anime/199/staff",
+  "status": 200,
+  "elapsed_s": 0.219,
+  "bytes": 12596
+ },
+ {
+  "instance": "tenrai",
+  "n": 9,
+  "label": "199-relations",
+  "url": "https://api.tenrai.org/v1/anime/199/relations",
+  "status": 200,
+  "elapsed_s": 0.063,
+  "bytes": 11
+ },
+ {
+  "instance": "edge",
+  "n": 8,
+  "label": "199-relations",
+  "url": "https://jikan.lucashdo.com/v1/anime/199/relations",
+  "status": 200,
+  "elapsed_s": 0.203,
+  "bytes": 109
+ },
+ {
+  "instance": "tenrai",
+  "n": 10,
+  "label": "32281-full",
+  "url": "https://api.tenrai.org/v1/anime/32281/full",
+  "status": 200,
+  "elapsed_s": 0.062,
+  "bytes": 37976
+ },
+ {
+  "instance": "edge",
+  "n": 9,
+  "label": "32281-full",
+  "url": "https://jikan.lucashdo.com/v1/anime/32281/full",
+  "status": 200,
+  "elapsed_s": 1.688,
+  "bytes": 34868
+ },
+ {
+  "instance": "tenrai",
+  "n": 11,
+  "label": "32281-characters",
+  "url": "https://api.tenrai.org/v1/anime/32281/characters",
+  "status": 200,
+  "elapsed_s": 0.079,
+  "bytes": 35819
+ },
+ {
+  "instance": "edge",
+  "n": 10,
+  "label": "32281-characters",
+  "url": "https://jikan.lucashdo.com/v1/anime/32281/characters",
+  "status": 200,
+  "elapsed_s": 1.11,
+  "bytes": 18304
+ },
+ {
+  "instance": "tenrai",
+  "n": 12,
+  "label": "32281-staff",
+  "url": "https://api.tenrai.org/v1/anime/32281/staff",
+  "status": 200,
+  "elapsed_s": 0.093,
+  "bytes": 24535
+ },
+ {
+  "instance": "edge",
+  "n": 11,
+  "label": "32281-staff",
+  "url": "https://jikan.lucashdo.com/v1/anime/32281/staff",
+  "status": 200,
+  "elapsed_s": 0.203,
+  "bytes": 14567
+ },
+ {
+  "instance": "tenrai",
+  "n": 13,
+  "label": "32281-relations",
+  "url": "https://api.tenrai.org/v1/anime/32281/relations",
+  "status": 200,
+  "elapsed_s": 0.079,
+  "bytes": 2559
+ },
+ {
+  "instance": "edge",
+  "n": 12,
+  "label": "32281-relations",
+  "url": "https://jikan.lucashdo.com/v1/anime/32281/relations",
+  "status": 200,
+  "elapsed_s": 0.172,
+  "bytes": 448
+ },
+ {
+  "instance": "tenrai",
+  "n": 14,
+  "label": "578-full",
+  "url": "https://api.tenrai.org/v1/anime/578/full",
+  "status": 200,
+  "elapsed_s": 0.093,
+  "bytes": 8740
+ },
+ {
+  "instance": "edge",
+  "n": 13,
+  "label": "578-full",
+  "url": "https://jikan.lucashdo.com/v1/anime/578/full",
+  "status": 200,
+  "elapsed_s": 0.282,
+  "bytes": 7403
+ },
+ {
+  "instance": "tenrai",
+  "n": 15,
+  "label": "578-characters",
+  "url": "https://api.tenrai.org/v1/anime/578/characters",
+  "status": 200,
+  "elapsed_s": 0.093,
+  "bytes": 17015
+ },
+ {
+  "instance": "edge",
+  "n": 14,
+  "label": "578-characters",
+  "url": "https://jikan.lucashdo.com/v1/anime/578/characters",
+  "status": 200,
+  "elapsed_s": 1.047,
+  "bytes": 9350
+ },
+ {
+  "instance": "tenrai",
+  "n": 16,
+  "label": "578-staff",
+  "url": "https://api.tenrai.org/v1/anime/578/staff",
+  "status": 200,
+  "elapsed_s": 0.109,
+  "bytes": 11201
+ },
+ {
+  "instance": "edge",
+  "n": 15,
+  "label": "578-staff",
+  "url": "https://jikan.lucashdo.com/v1/anime/578/staff",
+  "status": 200,
+  "elapsed_s": 0.172,
+  "bytes": 6707
+ },
+ {
+  "instance": "tenrai",
+  "n": 17,
+  "label": "578-relations",
+  "url": "https://api.tenrai.org/v1/anime/578/relations",
+  "status": 200,
+  "elapsed_s": 0.078,
+  "bytes": 11
+ },
+ {
+  "instance": "edge",
+  "n": 16,
+  "label": "578-relations",
+  "url": "https://jikan.lucashdo.com/v1/anime/578/relations",
+  "status": 200,
+  "elapsed_s": 0.235,
+  "bytes": 109
+ },
+ {
+  "instance": "tenrai",
+  "n": 18,
+  "label": "1535-full",
+  "url": "https://api.tenrai.org/v1/anime/1535/full",
+  "status": 200,
+  "elapsed_s": 0.078,
+  "bytes": 22464
+ },
+ {
+  "instance": "edge",
+  "n": 17,
+  "label": "1535-full",
+  "url": "https://jikan.lucashdo.com/v1/anime/1535/full",
+  "status": 200,
+  "elapsed_s": 0.172,
+  "bytes": 21871
+ },
+ {
+  "instance": "tenrai",
+  "n": 19,
+  "label": "1535-characters",
+  "url": "https://api.tenrai.org/v1/anime/1535/characters",
+  "status": 200,
+  "elapsed_s": 0.109,
+  "bytes": 145561
+ },
+ {
+  "instance": "edge",
+  "n": 18,
+  "label": "1535-characters",
+  "url": "https://jikan.lucashdo.com/v1/anime/1535/characters",
+  "status": 200,
+  "elapsed_s": 0.343,
+  "bytes": 72554
+ },
+ {
+  "instance": "tenrai",
+  "n": 20,
+  "label": "1535-staff",
+  "url": "https://api.tenrai.org/v1/anime/1535/staff",
+  "status": 200,
+  "elapsed_s": 0.093,
+  "bytes": 56291
+ },
+ {
+  "instance": "edge",
+  "n": 19,
+  "label": "1535-staff",
+  "url": "https://jikan.lucashdo.com/v1/anime/1535/staff",
+  "status": 200,
+  "elapsed_s": 0.297,
+  "bytes": 32152
+ },
+ {
+  "instance": "tenrai",
+  "n": 21,
+  "label": "1535-relations",
+  "url": "https://api.tenrai.org/v1/anime/1535/relations",
+  "status": 200,
+  "elapsed_s": 0.078,
+  "bytes": 1278
+ },
+ {
+  "instance": "edge",
+  "n": 20,
+  "label": "1535-relations",
+  "url": "https://jikan.lucashdo.com/v1/anime/1535/relations",
+  "status": 200,
+  "elapsed_s": 0.172,
+  "bytes": 262
+ },
+ {
+  "instance": "tenrai",
+  "n": 22,
+  "label": "16498-full",
+  "url": "https://api.tenrai.org/v1/anime/16498/full",
+  "status": 200,
+  "elapsed_s": 0.094,
+  "bytes": 27474
+ },
+ {
+  "instance": "edge",
+  "n": 21,
+  "label": "16498-full",
+  "url": "https://jikan.lucashdo.com/v1/anime/16498/full",
+  "status": 200,
+  "elapsed_s": 0.219,
+  "bytes": 18900
+ },
+ {
+  "instance": "tenrai",
+  "n": 23,
+  "label": "16498-characters",
+  "url": "https://api.tenrai.org/v1/anime/16498/characters",
+  "status": 200,
+  "elapsed_s": 0.109,
+  "bytes": 149561
+ },
+ {
+  "instance": "edge",
+  "n": 22,
+  "label": "16498-characters",
+  "url": "https://jikan.lucashdo.com/v1/anime/16498/characters",
+  "status": 200,
+  "elapsed_s": 0.656,
+  "bytes": 74555
+ },
+ {
+  "instance": "tenrai",
+  "n": 24,
+  "label": "16498-staff",
+  "url": "https://api.tenrai.org/v1/anime/16498/staff",
+  "status": 200,
+  "elapsed_s": 0.078,
+  "bytes": 56439
+ },
+ {
+  "instance": "edge",
+  "n": 23,
+  "label": "16498-staff",
+  "url": "https://jikan.lucashdo.com/v1/anime/16498/staff",
+  "status": 200,
+  "elapsed_s": 0.312,
+  "bytes": 32297
+ },
+ {
+  "instance": "tenrai",
+  "n": 25,
+  "label": "16498-relations",
+  "url": "https://api.tenrai.org/v1/anime/16498/relations",
+  "status": 200,
+  "elapsed_s": 0.063,
+  "bytes": 8453
+ },
+ {
+  "instance": "edge",
+  "n": 24,
+  "label": "16498-relations",
+  "url": "https://jikan.lucashdo.com/v1/anime/16498/relations",
+  "status": 200,
+  "elapsed_s": 0.219,
+  "bytes": 1318
+ },
+ {
+  "instance": "tenrai",
+  "n": 26,
+  "label": "20-full",
+  "url": "https://api.tenrai.org/v1/anime/20/full",
+  "status": 200,
+  "elapsed_s": 0.078,
+  "bytes": 41560
+ },
+ {
+  "instance": "edge",
+  "n": 25,
+  "label": "20-full",
+  "url": "https://jikan.lucashdo.com/v1/anime/20/full",
+  "status": 200,
+  "elapsed_s": 0.203,
+  "bytes": 35824
+ },
+ {
+  "instance": "tenrai",
+  "n": 27,
+  "label": "20-characters",
+  "url": "https://api.tenrai.org/v1/anime/20/characters",
+  "status": 200,
+  "elapsed_s": 0.266,
+  "bytes": 500668
+ },
+ {
+  "instance": "edge",
+  "n": 26,
+  "label": "20-characters",
+  "url": "https://jikan.lucashdo.com/v1/anime/20/characters",
+  "status": 200,
+  "elapsed_s": 0.578,
+  "bytes": 255508
+ },
+ {
+  "instance": "tenrai",
+  "n": 28,
+  "label": "20-staff",
+  "url": "https://api.tenrai.org/v1/anime/20/staff",
+  "status": 200,
+  "elapsed_s": 0.141,
+  "bytes": 72342
+ },
+ {
+  "instance": "edge",
+  "n": 27,
+  "label": "20-staff",
+  "url": "https://jikan.lucashdo.com/v1/anime/20/staff",
+  "status": 200,
+  "elapsed_s": 0.891,
+  "bytes": 39593
+ },
+ {
+  "instance": "tenrai",
+  "n": 29,
+  "label": "20-relations",
+  "url": "https://api.tenrai.org/v1/anime/20/relations",
+  "status": 200,
+  "elapsed_s": 0.094,
+  "bytes": 8088
+ },
+ {
+  "instance": "edge",
+  "n": 28,
+  "label": "20-relations",
+  "url": "https://jikan.lucashdo.com/v1/anime/20/relations",
+  "status": 200,
+  "elapsed_s": 0.187,
+  "bytes": 1340
+ },
+ {
+  "instance": "tenrai",
+  "n": 30,
+  "label": "21-full",
+  "url": "https://api.tenrai.org/v1/anime/21/full",
+  "status": 200,
+  "elapsed_s": 0.078,
+  "bytes": 93420
+ },
+ {
+  "instance": "edge",
+  "n": 29,
+  "label": "21-full",
+  "url": "https://jikan.lucashdo.com/v1/anime/21/full",
+  "status": 200,
+  "elapsed_s": 0.187,
+  "bytes": 38515
+ },
+ {
+  "instance": "tenrai",
+  "n": 31,
+  "label": "21-characters",
+  "url": "https://api.tenrai.org/v1/anime/21/characters",
+  "status": 200,
+  "elapsed_s": 0.109,
+  "bytes": 2372745
+ },
+ {
+  "instance": "edge",
+  "n": 30,
+  "label": "21-characters",
+  "url": "https://jikan.lucashdo.com/v1/anime/21/characters",
+  "status": 200,
+  "elapsed_s": 0.703,
+  "bytes": 1149961
+ },
+ {
+  "instance": "tenrai",
+  "n": 32,
+  "label": "21-staff",
+  "url": "https://api.tenrai.org/v1/anime/21/staff",
+  "status": 200,
+  "elapsed_s": 0.078,
+  "bytes": 151257
+ },
+ {
+  "instance": "edge",
+  "n": 31,
+  "label": "21-staff",
+  "url": "https://jikan.lucashdo.com/v1/anime/21/staff",
+  "status": 200,
+  "elapsed_s": 0.437,
+  "bytes": 78297
+ },
+ {
+  "instance": "tenrai",
+  "n": 33,
+  "label": "21-relations",
+  "url": "https://api.tenrai.org/v1/anime/21/relations",
+  "status": 200,
+  "elapsed_s": 0.094,
+  "bytes": 63491
+ },
+ {
+  "instance": "edge",
+  "n": 32,
+  "label": "21-relations",
+  "url": "https://jikan.lucashdo.com/v1/anime/21/relations",
+  "status": 200,
+  "elapsed_s": 0.203,
+  "bytes": 9961
+ },
+ {
+  "instance": "tenrai",
+  "n": 34,
+  "label": "52991-full",
+  "url": "https://api.tenrai.org/v1/anime/52991/full",
+  "status": 200,
+  "elapsed_s": 0.078,
+  "bytes": 22061
+ },
+ {
+  "instance": "edge",
+  "n": 33,
+  "label": "52991-full",
+  "url": "https://jikan.lucashdo.com/v1/anime/52991/full",
+  "status": 200,
+  "elapsed_s": 0.188,
+  "bytes": 17686
+ },
+ {
+  "instance": "tenrai",
+  "n": 35,
+  "label": "52991-characters",
+  "url": "https://api.tenrai.org/v1/anime/52991/characters",
+  "status": 200,
+  "elapsed_s": 0.078,
+  "bytes": 131705
+ },
+ {
+  "instance": "edge",
+  "n": 34,
+  "label": "52991-characters",
+  "url": "https://jikan.lucashdo.com/v1/anime/52991/characters",
+  "status": 200,
+  "elapsed_s": 0.265,
+  "bytes": 66156
+ },
+ {
+  "instance": "tenrai",
+  "n": 36,
+  "label": "52991-staff",
+  "url": "https://api.tenrai.org/v1/anime/52991/staff",
+  "status": 200,
+  "elapsed_s": 0.094,
+  "bytes": 83550
+ },
+ {
+  "instance": "edge",
+  "n": 35,
+  "label": "52991-staff",
+  "url": "https://jikan.lucashdo.com/v1/anime/52991/staff",
+  "status": 200,
+  "elapsed_s": 0.281,
+  "bytes": 46817
+ },
+ {
+  "instance": "tenrai",
+  "n": 37,
+  "label": "52991-relations",
+  "url": "https://api.tenrai.org/v1/anime/52991/relations",
+  "status": 200,
+  "elapsed_s": 0.078,
+  "bytes": 3273
+ },
+ {
+  "instance": "edge",
+  "n": 36,
+  "label": "52991-relations",
+  "url": "https://jikan.lucashdo.com/v1/anime/52991/relations",
+  "status": 200,
+  "elapsed_s": 0.188,
+  "bytes": 521
+ },
+ {
+  "instance": "tenrai",
+  "n": 38,
+  "label": "11617-full",
+  "url": "https://api.tenrai.org/v1/anime/11617/full",
+  "status": 200,
+  "elapsed_s": 0.093,
+  "bytes": 15054
+ },
+ {
+  "instance": "edge",
+  "n": 37,
+  "label": "11617-full",
+  "url": "https://jikan.lucashdo.com/v1/anime/11617/full",
+  "status": 200,
+  "elapsed_s": 0.172,
+  "bytes": 11047
+ },
+ {
+  "instance": "tenrai",
+  "n": 39,
+  "label": "11617-characters",
+  "url": "https://api.tenrai.org/v1/anime/11617/characters",
+  "status": 200,
+  "elapsed_s": 0.063,
+  "bytes": 54511
+ },
+ {
+  "instance": "edge",
+  "n": 38,
+  "label": "11617-characters",
+  "url": "https://jikan.lucashdo.com/v1/anime/11617/characters",
+  "status": 200,
+  "elapsed_s": 0.313,
+  "bytes": 25084
+ },
+ {
+  "instance": "tenrai",
+  "n": 40,
+  "label": "11617-staff",
+  "url": "https://api.tenrai.org/v1/anime/11617/staff",
+  "status": 200,
+  "elapsed_s": 0.125,
+  "bytes": 43893
+ },
+ {
+  "instance": "edge",
+  "n": 39,
+  "label": "11617-staff",
+  "url": "https://jikan.lucashdo.com/v1/anime/11617/staff",
+  "status": 200,
+  "elapsed_s": 0.203,
+  "bytes": 25013
+ },
+ {
+  "instance": "tenrai",
+  "n": 41,
+  "label": "11617-relations",
+  "url": "https://api.tenrai.org/v1/anime/11617/relations",
+  "status": 200,
+  "elapsed_s": 0.094,
+  "bytes": 3209
+ },
+ {
+  "instance": "edge",
+  "n": 40,
+  "label": "11617-relations",
+  "url": "https://jikan.lucashdo.com/v1/anime/11617/relations",
+  "status": 200,
+  "elapsed_s": 0.172,
+  "bytes": 541
+ },
+ {
+  "instance": "tenrai",
+  "n": 42,
+  "label": "527-full",
+  "url": "https://api.tenrai.org/v1/anime/527/full",
+  "status": 200,
+  "elapsed_s": 0.093,
+  "bytes": 96575
+ },
+ {
+  "instance": "edge",
+  "n": 41,
+  "label": "527-full",
+  "url": "https://jikan.lucashdo.com/v1/anime/527/full",
+  "status": 200,
+  "elapsed_s": 0.328,
+  "bytes": 31035
+ },
+ {
+  "instance": "tenrai",
+  "n": 43,
+  "label": "527-characters",
+  "url": "https://api.tenrai.org/v1/anime/527/characters",
+  "status": 200,
+  "elapsed_s": 0.219,
+  "bytes": 836243
+ },
+ {
+  "instance": "edge",
+  "n": 42,
+  "label": "527-characters",
+  "url": "https://jikan.lucashdo.com/v1/anime/527/characters",
+  "status": 200,
+  "elapsed_s": 2.609,
+  "bytes": 408348
+ },
+ {
+  "instance": "tenrai",
+  "n": 44,
+  "label": "527-staff",
+  "url": "https://api.tenrai.org/v1/anime/527/staff",
+  "status": 200,
+  "elapsed_s": 0.11,
+  "bytes": 41798
+ },
+ {
+  "instance": "edge",
+  "n": 43,
+  "label": "527-staff",
+  "url": "https://jikan.lucashdo.com/v1/anime/527/staff",
+  "status": 200,
+  "elapsed_s": 0.438,
+  "bytes": 23232
+ },
+ {
+  "instance": "tenrai",
+  "n": 45,
+  "label": "527-relations",
+  "url": "https://api.tenrai.org/v1/anime/527/relations",
+  "status": 200,
+  "elapsed_s": 0.094,
+  "bytes": 74064
+ },
+ {
+  "instance": "edge",
+  "n": 44,
+  "label": "527-relations",
+  "url": "https://jikan.lucashdo.com/v1/anime/527/relations",
+  "status": 200,
+  "elapsed_s": 0.172,
+  "bytes": 10299
+ },
+ {
+  "instance": "tenrai",
+  "n": 46,
+  "label": "61469-full",
+  "url": "https://api.tenrai.org/v1/anime/61469/full",
+  "status": 200,
+  "elapsed_s": 0.109,
+  "bytes": 8655
+ },
+ {
+  "instance": "edge",
+  "n": 45,
+  "label": "61469-full",
+  "url": "https://jikan.lucashdo.com/v1/anime/61469/full",
+  "status": 200,
+  "elapsed_s": 0.187,
+  "bytes": 5767
+ },
+ {
+  "instance": "tenrai",
+  "n": 47,
+  "label": "61469-characters",
+  "url": "https://api.tenrai.org/v1/anime/61469/characters",
+  "status": 200,
+  "elapsed_s": 0.11,
+  "bytes": 55306
+ },
+ {
+  "instance": "edge",
+  "n": 46,
+  "label": "61469-characters",
+  "url": "https://jikan.lucashdo.com/v1/anime/61469/characters",
+  "status": 200,
+  "elapsed_s": 0.203,
+  "bytes": 26717
+ },
+ {
+  "instance": "tenrai",
+  "n": 48,
+  "label": "61469-staff",
+  "url": "https://api.tenrai.org/v1/anime/61469/staff",
+  "status": 200,
+  "elapsed_s": 0.11,
+  "bytes": 12518
+ },
+ {
+  "instance": "edge",
+  "n": 47,
+  "label": "61469-staff",
+  "url": "https://jikan.lucashdo.com/v1/anime/61469/staff",
+  "status": 200,
+  "elapsed_s": 0.187,
+  "bytes": 7095
+ },
+ {
+  "instance": "tenrai",
+  "n": 49,
+  "label": "61469-relations",
+  "url": "https://api.tenrai.org/v1/anime/61469/relations",
+  "status": 200,
+  "elapsed_s": 0.078,
+  "bytes": 1439
+ },
+ {
+  "instance": "edge",
+  "n": 48,
+  "label": "61469-relations",
+  "url": "https://jikan.lucashdo.com/v1/anime/61469/relations",
+  "status": 200,
+  "elapsed_s": 0.172,
+  "bytes": 334
+ },
+ {
+  "instance": "tenrai",
+  "n": 50,
+  "label": "52991-full-again",
+  "url": "https://api.tenrai.org/v1/anime/52991/full",
+  "status": 200,
+  "elapsed_s": 0.078,
+  "bytes": 22061
+ },
+ {
+  "instance": "edge",
+  "n": 49,
+  "label": "52991-full-again",
+  "url": "https://jikan.lucashdo.com/v1/anime/52991/full",
+  "status": 200,
+  "elapsed_s": 0.172,
+  "bytes": 17686
+ },
+ {
+  "instance": "tenrai",
+  "n": 51,
+  "label": "404-not-found",
+  "url": "https://api.tenrai.org/v1/anime/999999999/full",
+  "status": 404,
+  "elapsed_s": 0.062,
+  "bytes": 216
+ },
+ {
+  "instance": "edge",
+  "n": 50,
+  "label": "404-not-found",
+  "url": "https://jikan.lucashdo.com/v1/anime/999999999/full",
+  "status": 404,
+  "elapsed_s": 0.719,
+  "bytes": 126
+ }
+]

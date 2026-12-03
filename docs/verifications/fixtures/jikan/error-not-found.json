@@ -1,0 +1,16 @@
+{
+ "_fixture": {
+  "request": "GET https://api.tenrai.org/v1/anime/999999999/full",
+  "status": 404,
+  "fetched_at": "2026-12-03T21:39:02Z",
+  "headers": {
+   "content-type": "application/json; charset=utf-8"
+  },
+  "reduced": "aucune"
+ },
+ "status": 404,
+ "type": "ResourceNotFoundException",
+ "message": "Anime with ID 999999999 not found.",
+ "error": "The requested resource does not exist in our database or the ID is invalid.",
+ "path": "/v1/anime/999999999/full"
+}

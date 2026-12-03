@@ -1,0 +1,1057 @@
+{
+ "sample": [
+  {
+   "mal_id": 1,
+   "title": "Cowboy Bebop",
+   "why": "ancienne série (1998)",
+   "tenrai": {
+    "default_title": "Cowboy Bebop",
+    "english": "Cowboy Bebop",
+    "french": null,
+    "title_types": [
+     "Default",
+     "English",
+     "Japanese"
+    ],
+    "synopsis_chars": 1030,
+    "relations": 5,
+    "relation_types": [
+     "Adaptation",
+     "Side Story",
+     "Summary"
+    ],
+    "relations_endpoint": 5,
+    "characters": 126,
+    "staff": 121,
+    "rating": "R - 17+ (violence & profanity)",
+    "genres": [
+     "Action",
+     "Award Winning",
+     "Sci-Fi"
+    ],
+    "explicit_genres": [],
+    "themes": [
+     "Adult Cast",
+     "Space"
+    ]
+   },
+   "edge": {
+    "default_title": "Cowboy Bebop",
+    "english": "Cowboy Bebop",
+    "french": null,
+    "synonyms": [],
+    "synopsis_chars": 1030,
+    "relations": 5,
+    "relation_types": [
+     "Adaptation",
+     "Side Story",
+     "Summary"
+    ],
+    "relations_endpoint": 5,
+    "characters": 126,
+    "staff": 121,
+    "staff_distinct_people": 121,
+    "rating": "R - 17+ (violence & profanity)",
+    "genres": [
+     "Action",
+     "Award Winning",
+     "Sci-Fi"
+    ],
+    "themes": [
+     "Adult Cast",
+     "Space"
+    ],
+    "meta": {
+     "cached": true,
+     "stale": false,
+     "refreshFailed": false,
+     "fetchedAt": "2026-12-03T18:12:55.990Z"
+    },
+    "french_anywhere": false,
+    "english_matches_tenrai": true
+   }
+  },
+  {
+   "mal_id": 199,
+   "title": "Sen to Chihiro no Kamikakushi",
+   "why": "film, titre français connu",
+   "tenrai": {
+    "default_title": "Sen to Chihiro no Kamikakushi",
+    "english": "Spirited Away",
+    "french": "Le Voyage de Chihiro",
+    "title_types": [
+     "Default",
+     "English",
+     "French",
+     "German",
+     "Japanese",
+     "Spanish",
+     "Synonym"
+    ],
+    "synopsis_chars": 822,
+    "relations": 0,
+    "relation_types": [],
+    "relations_endpoint": 0,
+    "characters": 18,
+    "staff": 90,
+    "rating": "PG - Children",
+    "genres": [
+     "Adventure",
+     "Award Winning",
+     "Fantasy"
+    ],
+    "explicit_genres": [],
+    "themes": [
+     "Mythology"
+    ]
+   },
+   "edge": {
+    "default_title": "Sen to Chihiro no Kamikakushi",
+    "english": "Spirited Away",
+    "french": null,
+    "synonyms": [
+     "Sen and Chihiro's Spiriting Away"
+    ],
+    "synopsis_chars": 827,
+    "relations": 0,
+    "relation_types": [],
+    "relations_endpoint": 0,
+    "characters": 18,
+    "staff": 91,
+    "staff_distinct_people": 91,
+    "rating": "PG - Children",
+    "genres": [
+     "Adventure",
+     "Award Winning",
+     "Fantasy"
+    ],
+    "themes": [
+     "Mythology"
+    ],
+    "meta": {
+     "cached": false,
+     "stale": false,
+     "refreshFailed": false,
+     "fetchedAt": "2026-12-03T21:37:56.652Z"
+    },
+    "french_anywhere": false,
+    "english_matches_tenrai": true
+   }
+  },
+  {
+   "mal_id": 32281,
+   "title": "Kimi no Na wa.",
+   "why": "film récent",
+   "tenrai": {
+    "default_title": "Kimi no Na wa.",
+    "english": "Your Name.",
+    "french": "Your Name.",
+    "title_types": [
+     "Default",
+     "English",
+     "French",
+     "German",
+     "Japanese",
+     "Spanish"
+    ],
+    "synopsis_chars": 849,
+    "relations": 4,
+    "relation_types": [
+     "Adaptation",
+     "Other"
+    ],
+    "relations_endpoint": 4,
+    "characters": 15,
+    "staff": 103,
+    "rating": "PG-13 - Teens 13 or older",
+    "genres": [
+     "Award Winning",
+     "Drama"
+    ],
+    "explicit_genres": [],
+    "themes": []
+   },
+   "edge": {
+    "default_title": "Kimi no Na wa.",
+    "english": "Your Name.",
+    "french": null,
+    "synonyms": [],
+    "synopsis_chars": 849,
+    "relations": 4,
+    "relation_types": [
+     "Adaptation",
+     "Other"
+    ],
+    "relations_endpoint": 4,
+    "characters": 15,
+    "staff": 105,
+    "staff_distinct_people": 105,
+    "rating": "PG-13 - Teens 13 or older",
+    "genres": [
+     "Award Winning",
+     "Drama"
+    ],
+    "themes": [],
+    "meta": {
+     "cached": false,
+     "stale": false,
+     "refreshFailed": false,
+     "fetchedAt": "2026-12-03T21:38:04.293Z"
+    },
+    "french_anywhere": true,
+    "english_matches_tenrai": true
+   }
+  },
+  {
+   "mal_id": 578,
+   "title": "Hotaru no Haka",
+   "why": "film ancien, titre français connu",
+   "tenrai": {
+    "default_title": "Hotaru no Haka",
+    "english": "Grave of the Fireflies",
+    "french": "Le Tombeau des Lucioles",
+    "title_types": [
+     "Default",
+     "English",
+     "French",
+     "German",
+     "Japanese",
+     "Spanish",
+     "Synonym"
+    ],
+    "synopsis_chars": 868,
+    "relations": 0,
+    "relation_types": [],
+    "relations_endpoint": 0,
+    "characters": 7,
+    "staff": 47,
+    "rating": "PG-13 - Teens 13 or older",
+    "genres": [
+     "Drama"
+    ],
+    "explicit_genres": [],
+    "themes": [
+     "Historical"
+    ]
+   },
+   "edge": {
+    "default_title": "Hotaru no Haka",
+    "english": "Grave of the Fireflies",
+    "french": null,
+    "synonyms": [
+     "Tombstone for Fireflies"
+    ],
+    "synopsis_chars": 868,
+    "relations": 0,
+    "relation_types": [],
+    "relations_endpoint": 0,
+    "characters": 7,
+    "staff": 48,
+    "staff_distinct_people": 48,
+    "rating": "PG-13 - Teens 13 or older",
+    "genres": [
+     "Drama"
+    ],
+    "themes": [
+     "Historical"
+    ],
+    "meta": {
+     "cached": true,
+     "stale": true,
+     "refreshFailed": false,
+     "fetchedAt": "2026-12-03T11:35:05.018Z"
+    },
+    "french_anywhere": false,
+    "english_matches_tenrai": true
+   }
+  },
+  {
+   "mal_id": 1535,
+   "title": "Death Note",
+   "why": "titre par défaut = titre anglais (LANG-02 CA2)",
+   "tenrai": {
+    "default_title": "Death Note",
+    "english": "Death Note",
+    "french": null,
+    "title_types": [
+     "Default",
+     "English",
+     "Japanese",
+     "Synonym"
+    ],
+    "synopsis_chars": 1041,
+    "relations": 2,
+    "relation_types": [
+     "Adaptation",
+     "Summary"
+    ],
+    "relations_endpoint": 2,
+    "characters": 76,
+    "staff": 231,
+    "rating": "R - 17+ (violence & profanity)",
+    "genres": [
+     "Supernatural",
+     "Suspense"
+    ],
+    "explicit_genres": [],
+    "themes": [
+     "Psychological"
+    ]
+   },
+   "edge": {
+    "default_title": "Death Note",
+    "english": "Death Note",
+    "french": null,
+    "synonyms": [
+     "DN"
+    ],
+    "synopsis_chars": 1041,
+    "relations": 2,
+    "relation_types": [
+     "Adaptation",
+     "Summary"
+    ],
+    "relations_endpoint": 2,
+    "characters": 76,
+    "staff": 235,
+    "staff_distinct_people": 235,
+    "rating": "R - 17+ (violence & profanity)",
+    "genres": [
+     "Supernatural",
+     "Suspense"
+    ],
+    "themes": [
+     "Psychological"
+    ],
+    "meta": {
+     "cached": true,
+     "stale": false,
+     "refreshFailed": false,
+     "fetchedAt": "2026-12-03T19:11:38.938Z"
+    },
+    "french_anywhere": false,
+    "english_matches_tenrai": true
+   }
+  },
+  {
+   "mal_id": 16498,
+   "title": "Shingeki no Kyojin",
+   "why": "titre français connu, nombreuses suites",
+   "tenrai": {
+    "default_title": "Shingeki no Kyojin",
+    "english": "Attack on Titan",
+    "french": "L'Attaque des Titans",
+    "title_types": [
+     "Default",
+     "English",
+     "French",
+     "German",
+     "Japanese",
+     "Spanish",
+     "Synonym"
+    ],
+    "synopsis_chars": 1157,
+    "relations": 13,
+    "relation_types": [
+     "Adaptation",
+     "Character",
+     "Other",
+     "Sequel",
+     "Side Story",
+     "Spin-Off",
+     "Summary"
+    ],
+    "relations_endpoint": 13,
+    "characters": 77,
+    "staff": 222,
+    "rating": "R - 17+ (violence & profanity)",
+    "genres": [
+     "Action",
+     "Award Winning",
+     "Drama",
+     "Suspense"
+    ],
+    "explicit_genres": [],
+    "themes": [
+     "Gore",
+     "Military",
+     "Survival"
+    ]
+   },
+   "edge": {
+    "default_title": "Shingeki no Kyojin",
+    "english": "Attack on Titan",
+    "french": null,
+    "synonyms": [
+     "AoT",
+     "SnK"
+    ],
+    "synopsis_chars": 1157,
+    "relations": 13,
+    "relation_types": [
+     "Adaptation",
+     "Character",
+     "Other",
+     "Sequel",
+     "Side Story",
+     "Spin-Off",
+     "Summary"
+    ],
+    "relations_endpoint": 13,
+    "characters": 77,
+    "staff": 228,
+    "staff_distinct_people": 228,
+    "rating": "R - 17+ (violence & profanity)",
+    "genres": [
+     "Action",
+     "Award Winning",
+     "Drama",
+     "Suspense"
+    ],
+    "themes": [
+     "Gore",
+     "Military",
+     "Survival"
+    ],
+    "meta": {
+     "cached": true,
+     "stale": false,
+     "refreshFailed": false,
+     "fetchedAt": "2026-12-03T20:47:53.086Z"
+    },
+    "french_anywhere": false,
+    "english_matches_tenrai": true
+   }
+  },
+  {
+   "mal_id": 20,
+   "title": "Naruto",
+   "why": "beaucoup de relations",
+   "tenrai": {
+    "default_title": "Naruto",
+    "english": "Naruto",
+    "french": null,
+    "title_types": [
+     "Default",
+     "English",
+     "Japanese",
+     "Synonym"
+    ],
+    "synopsis_chars": 1101,
+    "relations": 12,
+    "relation_types": [
+     "Adaptation",
+     "Other",
+     "Sequel",
+     "Side Story"
+    ],
+    "relations_endpoint": 12,
+    "characters": 270,
+    "staff": 277,
+    "rating": "PG-13 - Teens 13 or older",
+    "genres": [
+     "Action",
+     "Adventure",
+     "Fantasy"
+    ],
+    "explicit_genres": [],
+    "themes": [
+     "Martial Arts"
+    ]
+   },
+   "edge": {
+    "default_title": "Naruto",
+    "english": "Naruto",
+    "french": null,
+    "synonyms": [
+     "NARUTO"
+    ],
+    "synopsis_chars": 1101,
+    "relations": 12,
+    "relation_types": [
+     "Adaptation",
+     "Other",
+     "Sequel",
+     "Side Story"
+    ],
+    "relations_endpoint": 12,
+    "characters": 286,
+    "staff": 279,
+    "staff_distinct_people": 279,
+    "rating": "PG-13 - Teens 13 or older",
+    "genres": [
+     "Action",
+     "Adventure",
+     "Fantasy"
+    ],
+    "themes": [
+     "Martial Arts"
+    ],
+    "meta": {
+     "cached": true,
+     "stale": false,
+     "refreshFailed": false,
+     "fetchedAt": "2026-12-03T19:11:00.435Z"
+    },
+    "french_anywhere": false,
+    "english_matches_tenrai": true
+   }
+  },
+  {
+   "mal_id": 21,
+   "title": "One Piece",
+   "why": "beaucoup de relations, en cours",
+   "tenrai": {
+    "default_title": "One Piece",
+    "english": "One Piece",
+    "french": null,
+    "title_types": [
+     "Default",
+     "English",
+     "Japanese",
+     "Synonym"
+    ],
+    "synopsis_chars": 1111,
+    "relations": 95,
+    "relation_types": [
+     "Adaptation",
+     "Alternative Version",
+     "Character",
+     "Other",
+     "Side Story",
+     "Summary"
+    ],
+    "relations_endpoint": 95,
+    "characters": 1482,
+    "staff": 554,
+    "rating": "PG-13 - Teens 13 or older",
+    "genres": [
+     "Action",
+     "Adventure",
+     "Fantasy"
+    ],
+    "explicit_genres": [],
+    "themes": []
+   },
+   "edge": {
+    "default_title": "One Piece",
+    "english": "One Piece",
+    "french": null,
+    "synonyms": [
+     "OP"
+    ],
+    "synopsis_chars": 1111,
+    "relations": 95,
+    "relation_types": [
+     "Adaptation",
+     "Alternative Version",
+     "Character",
+     "Other",
+     "Side Story",
+     "Summary"
+    ],
+    "relations_endpoint": 95,
+    "characters": 1483,
+    "staff": 554,
+    "staff_distinct_people": 554,
+    "rating": "PG-13 - Teens 13 or older",
+    "genres": [
+     "Action",
+     "Adventure",
+     "Fantasy"
+    ],
+    "themes": [],
+    "meta": {
+     "cached": true,
+     "stale": false,
+     "refreshFailed": false,
+     "fetchedAt": "2026-12-03T19:00:17.767Z"
+    },
+    "french_anywhere": false,
+    "english_matches_tenrai": true
+   }
+  },
+  {
+   "mal_id": 52991,
+   "title": "Sousou no Frieren",
+   "why": "série récente (2023)",
+   "tenrai": {
+    "default_title": "Sousou no Frieren",
+    "english": "Frieren: Beyond Journey's End",
+    "french": null,
+    "title_types": [
+     "Default",
+     "English",
+     "Japanese",
+     "Synonym"
+    ],
+    "synopsis_chars": 1093,
+    "relations": 5,
+    "relation_types": [
+     "Adaptation",
+     "Other",
+     "Sequel",
+     "Side Story"
+    ],
+    "relations_endpoint": 5,
+    "characters": 63,
+    "staff": 337,
+    "rating": "PG-13 - Teens 13 or older",
+    "genres": [
+     "Adventure",
+     "Award Winning",
+     "Drama",
+     "Fantasy"
+    ],
+    "explicit_genres": [],
+    "themes": []
+   },
+   "edge": {
+    "default_title": "Sousou no Frieren",
+    "english": "Frieren: Beyond Journey's End",
+    "french": null,
+    "synonyms": [
+     "Frieren at the Funeral",
+     "Frieren The Slayer"
+    ],
+    "synopsis_chars": 1093,
+    "relations": 5,
+    "relation_types": [
+     "Adaptation",
+     "Other",
+     "Sequel",
+     "Side Story"
+    ],
+    "relations_endpoint": 5,
+    "characters": 63,
+    "staff": 339,
+    "staff_distinct_people": 339,
+    "rating": "PG-13 - Teens 13 or older",
+    "genres": [
+     "Adventure",
+     "Award Winning",
+     "Drama",
+     "Fantasy"
+    ],
+    "themes": [],
+    "meta": {
+     "cached": true,
+     "stale": false,
+     "refreshFailed": false,
+     "fetchedAt": "2026-12-03T20:09:22.463Z"
+    },
+    "french_anywhere": false,
+    "english_matches_tenrai": true
+   }
+  },
+  {
+   "mal_id": 11617,
+   "title": "High School DxD",
+   "why": "classification R+ (ADR-018)",
+   "tenrai": {
+    "default_title": "High School DxD",
+    "english": "High School DxD",
+    "french": null,
+    "title_types": [
+     "Default",
+     "English",
+     "German",
+     "Japanese",
+     "Synonym"
+    ],
+    "synopsis_chars": 863,
+    "relations": 5,
+    "relation_types": [
+     "Adaptation",
+     "Sequel",
+     "Side Story"
+    ],
+    "relations_endpoint": 5,
+    "characters": 45,
+    "staff": 179,
+    "rating": "R+ - Mild Nudity",
+    "genres": [
+     "Action",
+     "Comedy",
+     "Romance",
+     "Supernatural",
+     "Ecchi"
+    ],
+    "explicit_genres": [],
+    "themes": [
+     "Harem",
+     "Mythology",
+     "School"
+    ]
+   },
+   "edge": {
+    "default_title": "High School DxD",
+    "english": "High School DxD",
+    "french": null,
+    "synonyms": [
+     "Highschool DxD"
+    ],
+    "synopsis_chars": 870,
+    "relations": 5,
+    "relation_types": [
+     "Adaptation",
+     "Sequel",
+     "Side Story"
+    ],
+    "relations_endpoint": 5,
+    "characters": 45,
+    "staff": 181,
+    "staff_distinct_people": 181,
+    "rating": "R+ - Mild Nudity",
+    "genres": [
+     "Action",
+     "Comedy",
+     "Romance",
+     "Supernatural",
+     "Ecchi"
+    ],
+    "themes": [
+     "Harem",
+     "Mythology",
+     "School"
+    ],
+    "meta": {
+     "cached": true,
+     "stale": false,
+     "refreshFailed": false,
+     "fetchedAt": "2026-12-03T20:42:47.858Z"
+    },
+    "french_anywhere": false,
+    "english_matches_tenrai": true
+   }
+  },
+  {
+   "mal_id": 527,
+   "title": "Pokemon",
+   "why": "classification enfants, très long",
+   "tenrai": {
+    "default_title": "Pokemon",
+    "english": "Pokémon",
+    "french": "Pokémon",
+    "title_types": [
+     "Default",
+     "English",
+     "French",
+     "German",
+     "Japanese",
+     "Spanish",
+     "Synonym"
+    ],
+    "synopsis_chars": 1224,
+    "relations": 115,
+    "relation_types": [
+     "Adaptation",
+     "Alternative Setting",
+     "Character",
+     "Other",
+     "Sequel",
+     "Side Story",
+     "Summary"
+    ],
+    "relations_endpoint": 115,
+    "characters": 489,
+    "staff": 165,
+    "rating": "PG - Children",
+    "genres": [
+     "Action",
+     "Adventure",
+     "Comedy",
+     "Fantasy"
+    ],
+    "explicit_genres": [],
+    "themes": []
+   },
+   "edge": {
+    "default_title": "Pokemon",
+    "english": "Pokémon",
+    "french": null,
+    "synonyms": [
+     "Pocket Monsters",
+     "Indigo League",
+     "Adventures on the Orange Islands",
+     "The Johto Journeys",
+     "Johto League Champions",
+     "Master Quest"
+    ],
+    "synopsis_chars": 1293,
+    "relations": 115,
+    "relation_types": [
+     "Adaptation",
+     "Alternative Setting",
+     "Character",
+     "Other",
+     "Sequel",
+     "Side Story",
+     "Summary"
+    ],
+    "relations_endpoint": 115,
+    "characters": 489,
+    "staff": 166,
+    "staff_distinct_people": 166,
+    "rating": "PG - Children",
+    "genres": [
+     "Action",
+     "Adventure",
+     "Comedy",
+     "Fantasy"
+    ],
+    "themes": [],
+    "meta": {
+     "cached": true,
+     "stale": true,
+     "refreshFailed": false,
+     "fetchedAt": "2026-12-03T10:07:38.595Z"
+    },
+    "french_anywhere": true,
+    "english_matches_tenrai": true
+   }
+  },
+  {
+   "mal_id": 61469,
+   "title": "Steel Ball Run: JoJo no Kimyou na Bouken",
+   "why": "saison en cours (choisie à l'exécution)",
+   "tenrai": {
+    "default_title": "Steel Ball Run: JoJo no Kimyou na Bouken",
+    "english": "Steel Ball Run: JoJo's Bizarre Adventure",
+    "french": null,
+    "title_types": [
+     "Default",
+     "English",
+     "Japanese",
+     "Synonym"
+    ],
+    "synopsis_chars": 1190,
+    "relations": 2,
+    "relation_types": [
+     "Adaptation",
+     "Prequel"
+    ],
+    "relations_endpoint": 2,
+    "characters": 36,
+    "staff": 52,
+    "rating": "R - 17+ (violence & profanity)",
+    "genres": [
+     "Action",
+     "Adventure",
+     "Mystery",
+     "Supernatural"
+    ],
+    "explicit_genres": [],
+    "themes": [
+     "Historical",
+     "Racing"
+    ]
+   },
+   "edge": {
+    "default_title": "Steel Ball Run: JoJo no Kimyou na Bouken",
+    "english": "Steel Ball Run: JoJo's Bizarre Adventure",
+    "french": null,
+    "synonyms": [
+     "JoJo's Bizarre Adventure Part 7: Steel Ball Run",
+     "JoJo no Kimyou na Bouken Part 7: Steel Ball Run",
+     "SBR"
+    ],
+    "synopsis_chars": 1190,
+    "relations": 2,
+    "relation_types": [
+     "Adaptation",
+     "Prequel"
+    ],
+    "relations_endpoint": 2,
+    "characters": 36,
+    "staff": 52,
+    "staff_distinct_people": 52,
+    "rating": "R - 17+ (violence & profanity)",
+    "genres": [
+     "Action",
+     "Adventure",
+     "Mystery",
+     "Supernatural"
+    ],
+    "themes": [
+     "Historical",
+     "Racing"
+    ],
+    "meta": {
+     "cached": true,
+     "stale": false,
+     "refreshFailed": false,
+     "fetchedAt": "2026-12-03T16:00:08.253Z"
+    },
+    "french_anywhere": false,
+    "english_matches_tenrai": true
+   }
+  }
+ ],
+ "schema_vs_jikan_v4": {
+  "tenrai": {
+   "anime_full": {
+    "missing": [],
+    "extra": [
+     "moreinfo"
+    ]
+   },
+   "characters_item": {
+    "missing": [],
+    "extra": [
+     "favorites"
+    ]
+   },
+   "staff_item": {
+    "missing": [],
+    "extra": []
+   },
+   "relation": {
+    "missing": [],
+    "extra": []
+   },
+   "mal_url": {
+    "missing": [],
+    "extra": [
+     "images",
+     "media_type"
+    ]
+   },
+   "top_level": [
+    "data"
+   ]
+  },
+  "edge": {
+   "anime_full": {
+    "missing": [
+     "approved",
+     "explicit_genres",
+     "external",
+     "mal_id",
+     "scored_by",
+     "theme",
+     "title_english",
+     "title_japanese",
+     "title_synonyms",
+     "titles"
+    ],
+    "extra": [
+     "externalLinks",
+     "fetchedAt",
+     "imageUrl",
+     "malId",
+     "scoredBy",
+     "themeSongs",
+     "titleEnglish",
+     "titleJapanese",
+     "titleSynonyms"
+    ]
+   },
+   "characters_item": {
+    "missing": [
+     "character",
+     "voice_actors"
+    ],
+    "extra": [
+     "favorites",
+     "imageUrl",
+     "malId",
+     "name",
+     "voiceActors"
+    ]
+   },
+   "staff_item": {
+    "missing": [
+     "person",
+     "positions"
+    ],
+    "extra": [
+     "imageUrl",
+     "malId",
+     "name",
+     "role"
+    ]
+   },
+   "relation": {
+    "missing": [
+     "entry"
+    ],
+    "extra": [
+     "malId",
+     "title",
+     "type"
+    ]
+   },
+   "top_level": [
+    "data",
+    "meta"
+   ]
+  }
+ },
+ "headers": {
+  "tenrai": {
+   "cache-control": [
+    "public, max-age=600, s-maxage=10800",
+    "public, max-age=600, s-maxage=21600"
+   ],
+   "etag": [
+    "…"
+   ],
+   "x-cache": [
+    "MISS"
+   ],
+   "x-cache-rule": [
+    "pass-through"
+   ],
+   "x-nginx-cache": [
+    "HIT",
+    "MISS"
+   ],
+   "cf-cache-status": [
+    "DYNAMIC",
+    "MISS"
+   ]
+  },
+  "edge": {
+   "cache-control": [
+    "no-store",
+    "public, max-age=0, stale-while-revalidate=21600",
+    "public, max-age=12098, stale-while-revalidate=21600",
+    "public, max-age=12103, stale-while-revalidate=21600",
+    "public, max-age=1265, stale-while-revalidate=21600",
+    "public, max-age=1269, stale-while-revalidate=21600"
+   ],
+   "etag": [
+    "…"
+   ],
+   "x-cache-status": [
+    "error",
+    "hit",
+    "miss",
+    "stale"
+   ]
+  }
+ },
+ "statuses": {
+  "tenrai": {
+   "200": 50,
+   "404": 1
+  },
+  "edge": {
+   "200": 49,
+   "404": 1
+  }
+ },
+ "timing": {
+  "tenrai": {
+   "n": 51,
+   "median_s": 0.093,
+   "max_s": 0.266
+  },
+  "edge": {
+   "n": 50,
+   "median_s": 0.219,
+   "max_s": 2.609
+  }
+ }
+}

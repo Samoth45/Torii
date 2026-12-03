@@ -1,0 +1,62 @@
+[
+ {
+  "mal_id": 1,
+  "title": "Cowboy Bebop",
+  "why": "ancienne série (1998)"
+ },
+ {
+  "mal_id": 199,
+  "title": "Sen to Chihiro no Kamikakushi",
+  "why": "film, titre français connu"
+ },
+ {
+  "mal_id": 32281,
+  "title": "Kimi no Na wa.",
+  "why": "film récent"
+ },
+ {
+  "mal_id": 578,
+  "title": "Hotaru no Haka",
+  "why": "film ancien, titre français connu"
+ },
+ {
+  "mal_id": 1535,
+  "title": "Death Note",
+  "why": "titre par défaut = titre anglais (LANG-02 CA2)"
+ },
+ {
+  "mal_id": 16498,
+  "title": "Shingeki no Kyojin",
+  "why": "titre français connu, nombreuses suites"
+ },
+ {
+  "mal_id": 20,
+  "title": "Naruto",
+  "why": "beaucoup de relations"
+ },
+ {
+  "mal_id": 21,
+  "title": "One Piece",
+  "why": "beaucoup de relations, en cours"
+ },
+ {
+  "mal_id": 52991,
+  "title": "Sousou no Frieren",
+  "why": "série récente (2023)"
+ },
+ {
+  "mal_id": 11617,
+  "title": "High School DxD",
+  "why": "classification R+ (ADR-018)"
+ },
+ {
+  "mal_id": 527,
+  "title": "Pokemon",
+  "why": "classification enfants, très long"
+ },
+ {
+  "mal_id": 61469,
+  "title": "Steel Ball Run: JoJo no Kimyou na Bouken",
+  "why": "saison en cours (choisie à l'exécution)"
+ }
+]
