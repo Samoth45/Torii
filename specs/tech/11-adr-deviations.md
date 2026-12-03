@@ -20,7 +20,7 @@
 | RLS sur `works` pour l'API | ADR-005 | précisé |
 | Classement adulte du socle figé dans une liste, sans appel MAL à l'import ; reclassement complet (D-39) | ADR-018 | amendé |
 | Rejet des réponses MangaDex `pornographic` par l'adaptateur (D-40) | ADR-018 | précisé |
-| API publique Jikan arrêtée le 01/10/2026 : contrat Jikan v4, instance à choisir (V-08) | ADR-014, ADR-015 | en attente de V-08 |
+| API publique Jikan arrêtée le 01/10/2026 : contrat Jikan v4, instance Tenrai API, sans secours (V-08) | ADR-014, ADR-015, ADR-029 | traité (V-08, ADR-029) |
 | Couvertures MangaDex servies par une route relais signée du front, mise en cache au CDN de Vercel ; chargement direct conservé pour les autres images (D-45, V-07) | ADR-018 | amendé |
 | Manga : recherche par titre triée par pertinence avant la vérification de `links.mal` (V-07) | ADR-017 | précisé |
 | Couverture des manga stockée par nom de fichier MangaDex, pas par URL (D-45, V-07) | ADR-015 | précisé |

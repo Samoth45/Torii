@@ -455,7 +455,7 @@ Chaque écran gère quatre états en plus du nominal : **chargement**, **vide**,
 **LEG-01 — Mentions légales** · **MVP** — nom de l'éditeur, un moyen de contact, nom, adresse et téléphone de l'hébergeur (LCEN art. 1-1).
 **LEG-02 — Politique de confidentialité** · **MVP** — traitements, bases légales, durée de conservation (2 ans d'inactivité), **sous-traitants** (Vercel, Supabase, Upstash, Sentry ; GitHub à partir du lancement public ; pour Sentry : IP reçue pour l'acheminement des rapports sans être conservée, et transferts hors UE encadrés par son DPA, V-05), **destinataires techniques** (CDN d'images du socle anime et de TMDB, qui reçoivent l'adresse IP ; les couvertures MangaDex passent par Vercel, et MangaDex ne reçoit pas l'IP du visiteur, V-07), Discord comme responsable de traitement distinct, droits et adresse de contact dédiée.
 **LEG-03 — CGU** · **MVP** — CGU simples (sans contenus utilisateurs publics au MVP), mention de la purge à 2 ans.
-**LEG-04 — Sources et attributions** · **MVP** — page listant chaque source avec sa licence et l'attribution exigée : anime-offline-database (cedya77) **et** manami-project (ODbL 1.0 / DbCL 1.0, avec lien vers la publication de nos modifications, ADR-016), TMDB (**logo TMDB approuvé** et mention « This website uses TMDB and the TMDB APIs but is not endorsed, certified, or otherwise approved by TMDB. », API Terms of Use § 3, formulation finale par V-09), JustWatch, Jikan/MAL, MangaDex, **Wikidata** (CC0, citation demandée) et **Anime-Lists/anime-lists**, issu de ScudLee/anime-lists (correspondances anime → TMDB, utilisées **sans licence explicite**, retirées sur simple demande à l'adresse de contact de LEG-02 ; V-03 § 14.4, § 15).
+**LEG-04 — Sources et attributions** · **MVP** — page listant chaque source avec sa licence et l'attribution exigée : anime-offline-database (cedya77) **et** manami-project (ODbL 1.0 / DbCL 1.0, avec lien vers la publication de nos modifications, ADR-016), TMDB (**logo TMDB approuvé** et mention « This website uses TMDB and the TMDB APIs but is not endorsed, certified, or otherwise approved by TMDB. », API Terms of Use § 3, formulation finale par V-09), JustWatch, **MyAnimeList via Tenrai API** (attribution non exigée par Tenrai, « appréciée » ; texte : V-08 § 9.3, avec mention de non-affiliation ; ADR-029), MangaDex, **Wikidata** (CC0, citation demandée) et **Anime-Lists/anime-lists**, issu de ScudLee/anime-lists (correspondances anime → TMDB, utilisées **sans licence explicite**, retirées sur simple demande à l'adresse de contact de LEG-02 ; V-03 § 14.4, § 15).
 **LEG-05 — Accès aux pages légales** · **MVP** — accessibles depuis toutes les pages (pied de page, ou menu du compte sur mobile), en FR et EN.
 - CA commun : aucune bannière cookies n'est affichée ; aucun traceur non exempté n'est déposé (Sentry compris).
 
@@ -586,7 +586,7 @@ Les limites de débit documentées de chaque source sont respectées en toutes c
 - **CTR-LIC-01** : socle anime sous ODbL 1.0 / DbCL 1.0 → attribution à cedya77 **et** manami-project ; socle stocké sans modification, nos modifications séparées et publiées sous ODbL (ADR-016).
 - **CTR-LIC-02** : MangaDex → crédit visible, aucune pub, aucun service payant, dons autorisés ; pas de lecture de chapitres.
 - **CTR-LIC-03** : TMDB → attribution (logo et mention, LEG-04), cache **6 mois au plus** pour toute information obtenue par l'API (API Terms of Use 1.C, V-03) ; disponibilités → attribution JustWatch.
-- **CTR-LIC-04** : Jikan/MAL → crédit (MyAnimeList, et l'instance retenue par V-08 selon ses conditions). (Wikidata, CC0, attribution de courtoisie le jour où il sera utilisé.)
+- **CTR-LIC-04** : MyAnimeList → crédit « MyAnimeList, via Tenrai API », avec mention de non-affiliation (Tenrai : attribution appréciée, non exigée ; cache et stockage permis ; pas d'API concurrente, ce que Torii n'est pas ; V-08, ADR-029). (Wikidata, CC0, attribution de courtoisie le jour où il sera utilisé.)
 - **CTR-LIC-05** : MangaBaka exclu comme source.
 
 ### 5.3 CTR-LEG — Contraintes légales
@@ -699,7 +699,7 @@ erDiagram
 | PO-14 | Coordonnées de Vercel Inc. ; région Paris chez Upstash | Régions décidées (ADR-022) ; Upstash vérifié : Paris indisponible, Francfort retenu (V-06) ; coordonnées de Vercel à vérifier | LEG-01, NFR-RGPD-06 |
 | PO-15 | Conditions développeur Discord (stockage des données reçues) | À vérifier | ACC-03 |
 | PO-16 | Sans e-mail, aucun canal pour prévenir les utilisateurs (incident, changement de CGU) : message dans l'app | Accepté de fait | LEG-03, futures notifications |
-| PO-17 | Remplaçant de l'API publique Jikan, arrêtée le 01/10/2026 (service tiers au contrat Jikan v4 ou instance auto-hébergée) | À décider (V-08, puis ADR) | CAT-04, CAT-07, LANG-02, LANG-03, LEG-04 |
+| PO-17 | Remplaçant de l'API publique Jikan, arrêtée le 01/10/2026 (service tiers au contrat Jikan v4 ou instance auto-hébergée) | **Résolu** : Tenrai API (ADR-029, V-08) | CAT-04, CAT-07, LANG-02, LANG-03, LEG-04 |
 
 ---
 
@@ -716,7 +716,7 @@ erDiagram
 | R-07 | DISPO-01 | Mapping anime → TMDB incomplet, ou retrait d'Anime-Lists | Approche ADR-017 amendée (D-41). Sans Anime-Lists, les populaires passent de 99,5 % à 74,5 % (V-03). Repli : « disponibilités de la série », sinon « disponibilité inconnue ». |
 | R-08 | SYNC-07 | Déconnexion bloquante impraticable hors-ligne | **Tranché** : déconnexion forcée possible avec export automatique (SYNC-07 CA4) |
 | R-09 | CTR-TECH-06 | Fork cedya77 non pérenne ou schéma inadapté | Plan B athanasso via changement d'adaptateur |
-| R-10 | CAT-07, LANG-02 | Jikan indisponible ou conditions incompatibles | **Réalisé pour l'instance publique** (arrêtée le 01/10/2026, V-02) ; remplaçant à choisir (PO-17, V-08). Repli inchangé : titre par défaut seul, pas de personnages/staff (ADR-014) |
+| R-10 | CAT-07, LANG-02 | Jikan indisponible ou conditions incompatibles | **Réalisé pour l'instance publique** (arrêtée le 01/10/2026, V-02) ; **remplaçant : Tenrai API** (sans engagement de disponibilité ; PO-17, ADR-029). Repli inchangé : titre par défaut seul, pas de personnages/staff (ADR-014) ; si Tenrai disparaît, `SOURCE_JIKAN=disabled` |
 | R-11 | ACC-03 | Un seul fournisseur OAuth trop limitant | Modèle prêt pour plusieurs fournisseurs / passkeys (ADR-007) |
 | R-12 | DISC-06 | Tendances sans base pertinente au lancement | **Appliqué** : « Populaire » = saison en cours et précédente (anime), follows MangaDex (manga) |
 

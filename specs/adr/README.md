@@ -17,7 +17,7 @@
 6. **Organisation du code back** (ADR-027) ✅
 7. **Conventions de nommage** (ADR-028) ✅
 
-**Architecture complète : 28 décisions acceptées.** Cahier v1.3, [[specs-techniques]] v1.4 et [[backlog]] v1.2 rédigés et revus deux fois ; prochaine étape : T-100 (dépôt et copie des docs), puis jalon M0 (vérifications).
+**Architecture complète : 29 décisions acceptées** (ADR-029 ajouté par V-08, 03/12/2026). Cahier v1.3, [[specs-techniques]] v1.4 et [[backlog]] v1.2 rédigés et revus deux fois ; prochaine étape : T-100 (dépôt et copie des docs), puis jalon M0 (vérifications).
 
 ## Vue d'ensemble (architecture complète)
 - **Navigateur** : Next.js + **Dexie.js** (IndexedDB) = stockage local de la liste, des préférences et du journal d'activité, file d'opérations à synchroniser, état des imports. Images chargées directement depuis les CDN des sources, sauf les couvertures MangaDex, servies par une route relais du front (ADR-018, amendement V-07). Sentry (erreurs front, sans cookie).
@@ -26,7 +26,7 @@
 - **Upstash** (UE, Francfort) : Redis (cache des sources, cache des recos, limitation de débit entrante et sortante).
 - **GitHub Actions** : CI/CD (tests, migrations, déploiement), import hebdomadaire du socle anime (`apps/jobs`), contrôle quotidien des jobs ; sauvegardes à partir du lancement public.
 - **Sentry** (région UE) : suivi d'erreurs front et API.
-- **Sources** : cedya77/anime-offline-database (socle anime), MangaDex (manga, proxy), TMDB (« Où regarder » + synopsis FR), Jikan (titres, synopsis EN, personnages, staff). Wikidata : plus tard (specs D-33), sauf pour la correspondance anime → TMDB, avec Anime-Lists/anime-lists utilisé sans licence (ADR-017, amendement V-03, specs D-41).
+- **Sources** : cedya77/anime-offline-database (socle anime), MangaDex (manga, proxy), TMDB (« Où regarder » + synopsis FR), Jikan via **Tenrai API** (titres, synopsis EN, personnages, staff ; ADR-029). Wikidata : plus tard (specs D-33), sauf pour la correspondance anime → TMDB, avec Anime-Lists/anime-lists utilisé sans licence (ADR-017, amendement V-03, specs D-41).
 - **Discord** : fournisseur OAuth (scope `identify`).
 - **Code** : domaine pur dans `packages/domain` (partagé client/serveur), accès aux données dans `packages/db`, back hybride hexagonal / en couches, CQRS léger (ADR-027) ; identifiants en anglais (ADR-028).
 

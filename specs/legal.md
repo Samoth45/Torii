@@ -83,7 +83,7 @@ Un **sous-traitant** est un prestataire qui traite des données personnelles **p
 - Mentions légales.
 - Politique de confidentialité (traitements, bases légales, durée de 2 ans sans requête authentifiée, sous-traitants, destinataires techniques, fournisseur OAuth, droits, contact).
 - CGU (simples tant qu'il n'y a pas de social).
-- Sources et attributions (socle anime cedya77 et manami-project sous ODbL, TMDB avec son logo et sa mention, JustWatch, Jikan/MAL, MangaDex, Wikidata, Anime-Lists/anime-lists et ScudLee/anime-lists, dont il est issu). Pour Anime-Lists : « utilisés sans licence explicite, retirés sur simple demande » (V-03 § 14.4).
+- Sources et attributions (socle anime cedya77 et manami-project sous ODbL, TMDB avec son logo et sa mention, JustWatch, MyAnimeList via Tenrai API (non affilié à l'un ou l'autre ; texte : V-08 § 9.3), MangaDex, Wikidata, Anime-Lists/anime-lists et ScudLee/anime-lists, dont il est issu). Pour Anime-Lists : « utilisés sans licence explicite, retirés sur simple demande » (V-03 § 14.4).
 
 ## Check-list légale du lancement public
 - Sauvegardes en place et restauration testée (ADR-023).
