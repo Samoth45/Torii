@@ -99,6 +99,6 @@ Le back appelle l'API externe à la demande et ne garde les réponses qu'en cach
 ## À vérifier (tâches du jalon M0)
 - Schéma exact du fork cedya77 (V-01).
 - Fribb/anime-lists (licence, mapping vers TMDB) : **fait** (V-03).
-- Conditions de l'API TMDB (V-09).
+- Conditions de l'API TMDB : **fait** (V-09 : 6 mois au plus, identifiants tirés de l'API compris ; mention des API Terms of Use ; dons soumis à l'accord écrit de TMDB).
 - Limites de débit MangaDex et valeur par défaut de `contentRating` : **fait** (V-02). Tri, liens et images : **fait** (V-07).
 - Remplaçant de l'API publique Jikan, ses limites et ses conditions : **fait** (V-08, ADR-029 : Tenrai API).

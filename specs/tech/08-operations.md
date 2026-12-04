@@ -21,6 +21,7 @@
 3. Sessions expirées ou révoquées depuis plus de 7 j.
 4. Appareils `last_seen_at < now() − 200 j`.
 5. `server_errors` > 30 j ; `job_runs` > 180 j ; `manga_snapshots` dont `refreshed_at < now() − 30 j` **et** qu'aucune entrée visible (`not isDeleted`) ne référence (les lignes `works` et `external_ids` sont conservées).
+6. Informations TMDB (API Terms of Use 1.C, V-09) : `anime_tmdb_links` dont `tmdb_fetched_at < now() − 6 mois` → ligne `search` supprimée ; autre origine : `tmdb_season` et `tmdb_fetched_at` remis à `null` (2.4).
 Par lots de 1 000, trace dans `job_runs` ; < 60 s attendu.
 
 ### 8.3 `vercel.json`

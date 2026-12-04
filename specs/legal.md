@@ -42,6 +42,8 @@
   - suivi d'erreurs : **pas d'IP, pas de géolocalisation, pas de contenu de liste, pas de cookie** dans les rapports **stockés** par Sentry. Sentry reçoit l'adresse IP de connexion pour acheminer le rapport et ne la conserve pas (V-05).
 - **Durée de conservation** : **suppression automatique après 2 ans sans aucune requête authentifiée**, synchronisation automatique comprise (ACC-07). Elle est annoncée dans la politique de confidentialité et dans les CGU. Sans e-mail (OAuth `identify`), il n'y a pas de préavis individuel → **job planifié** de purge. Durées techniques : journal d'erreurs serveur 30 jours, exécutions des jobs 180 jours, appareils inactifs 200 jours (specs D-17).
 - **Registre des traitements** : obligatoire quelle que soit la taille de l'organisme. Ici, un fichier court dans le repo (comptes, appareils synchronisés, synchronisation, journal d'activité, logs de sécurité, limitation de débit, suivi d'erreurs, recos anonymes ; **sauvegardes ajoutées au lancement public**).
+- **Incident touchant des données Discord** : prévenir aussi Discord, rapidement (Developer Terms 5.c), en plus de la CNIL et des personnes quand la loi l'impose.
+- **Fin de licence ou arrêt de Torii** : fin de la licence TMDB (API Terms of Use 1.D) ou arrêt → vider les clés TMDB de Redis et les informations tirées de l'API dans `anime_tmdb_links` (lignes `search`, numéros de saison convertis) ; fin des conditions Discord (Developer Terms 9.b) ou arrêt → supprimer `auth_identities` et les pseudos (V-09 E-67).
 - **Sécurité (art. 32 RGPD)** : mesures proportionnées au risque, dont la capacité à rétablir les données en cas d'incident → sauvegardes quotidiennes chiffrées, restauration testée chaque mois, **en place avant l'ouverture à de vrais utilisateurs** (ADR-023). Avant cela, la base ne contient que des données de test.
 - **Référence** : Guide RGPD du développeur de la CNIL — https://www.cnil.fr/fr/guide-rgpd-du-developpeur
 
@@ -69,9 +71,16 @@ Un **sous-traitant** est un prestataire qui traite des données personnelles **p
 - **Fonctions serverless Vercel** : région d'exécution configurée en UE (possible sur l'offre gratuite, une seule région). Les logs Vercel (IP, etc.) sont couverts par le DPA et le DPF.
 
 ## Connexion via Discord (et autres fournisseurs OAuth)
-- **Scope `identify` seul** : on reçoit l'identifiant Discord, le nom d'utilisateur et l'avatar. **Pas d'e-mail** (il faut le scope `email` pour l'avoir).
+- **Scope `identify` seul** : on reçoit l'identifiant Discord, le nom d'utilisateur (`username`, `discriminator`), le nom affiché (`global_name`), l'avatar et quelques champs de profil facultatifs (`locale`, `mfa_enabled`, `flags`, bannière, couleur…). **Pas d'e-mail** (il faut le scope `email` pour l'avoir). On ne garde que l'identifiant et le pseudo (`global_name`, sinon `username`), recopié à chaque connexion ; aucun jeton (V-09 § 4.1, § 4.2).
 - Discord recommande lui-même de ne demander que les scopes nécessaires.
 - **Avantages** : pas de mot de passe à stocker ou sécuriser, très peu de données personnelles. On stocke uniquement l'identifiant du fournisseur + un pseudo.
+- **Conditions développeur de Discord** (Developer Terms et Developer Policy, en vigueur depuis le 08/07/2024, V-09) :
+  - données utilisées pour la seule connexion ; ni profilage, ni vente, ni communication à des régies ou courtiers ; partage limité aux prestataires (engagés par écrit, DPA), à la loi et aux demandes de l'utilisateur (export) ;
+  - conservation tant que le compte existe ; suppression quand l'utilisateur le demande (ACC-06, contact), après 2 ans d'inactivité (ACC-07), à la demande de Discord ou à l'arrêt de Torii ;
+  - **politique de confidentialité liée dans le portail Discord**, pour l'appli de test et pour l'appli de prod ;
+  - retrait de l'autorisation ou suppression du compte Discord : aucun événement fiable pour une simple connexion OAuth, aucune obligation de supprimer ; la politique de confidentialité dit que cela ne supprime pas le compte Torii ;
+  - application non destinée aux moins de 13 ans (ou à l'âge minimum du pays) ; contenu pour adultes réservé aux majeurs (PREF-02 CA1).
+- **Marque Discord** : bouton « Se connecter avec Discord » / « Sign in with Discord » avec le logo officiel non modifié ; aucun autre emprunt au style de Discord ; « discord » jamais dans le nom ni le domaine de Torii ; rien ne doit suggérer un partenariat (charte de marque, Developer Terms 8.b ; V-09 § 4.6).
 - **Contrepartie de l'absence d'e-mail** :
   - impossible de prévenir un utilisateur (suppression pour inactivité, incident de sécurité, changement des CGU) ;
   - la récupération de compte passe entièrement par le fournisseur.
@@ -81,21 +90,24 @@ Un **sous-traitant** est un prestataire qui traite des données personnelles **p
 
 ## Pages à prévoir dans l'app
 - Mentions légales.
-- Politique de confidentialité (traitements, bases légales, durée de 2 ans sans requête authentifiée, sous-traitants, destinataires techniques, fournisseur OAuth, droits, contact).
-- CGU (simples tant qu'il n'y a pas de social).
-- Sources et attributions (socle anime cedya77 et manami-project sous ODbL, TMDB avec son logo et sa mention, JustWatch, MyAnimeList via Tenrai API (non affilié à l'un ou l'autre ; texte : V-08 § 9.3), MangaDex, Wikidata, Anime-Lists/anime-lists et ScudLee/anime-lists, dont il est issu). Pour Anime-Lists : « utilisés sans licence explicite, retirés sur simple demande » (V-03 § 14.4).
+- Politique de confidentialité (traitements, bases légales, durée de 2 ans sans requête authentifiée, sous-traitants, destinataires techniques, fournisseur OAuth, droits, contact). Paragraphe « Connexion via Discord » : accès `identify` seul, données transmises par Discord et données gardées, Discord responsable distinct, modification ou suppression (bouton, contact), retrait de l'accès dans Discord sans effet sur le compte Torii, signalement d'un problème par l'adresse de contact (V-09 § 5.3). Son URL est saisie dans le portail Discord de chaque appli (Developer Terms 5.a).
+- CGU (simples tant qu'il n'y a pas de social) : la création d'un compte suppose de remplir les conditions d'âge de Discord ; aucune publicité ni fonction payante ; dons seulement après accord écrit de TMDB.
+- Sources et attributions (socle anime cedya77 et manami-project sous ODbL, TMDB avec son logo et sa mention (textes : V-09 § 5.1), JustWatch (V-09 § 5.2), mention de non-affiliation à Discord (V-09 § 5.3), JustWatch, MyAnimeList via Tenrai API (non affilié à l'un ou l'autre ; texte : V-08 § 9.3), MangaDex, Wikidata, Anime-Lists/anime-lists et ScudLee/anime-lists, dont il est issu). Pour Anime-Lists : « utilisés sans licence explicite, retirés sur simple demande » (V-03 § 14.4).
 
 ## Check-list légale du lancement public
 - Sauvegardes en place et restauration testée (ADR-023).
 - GitHub ajouté aux sous-traitants et « sauvegardes » au registre.
 - Pages légales en ligne et à jour (mentions, confidentialité, CGU, sources).
-- DPA vérifiés (Vercel, Supabase, Upstash, Sentry, GitHub).
+- DPA vérifiés (Vercel, Supabase, Upstash, Sentry, GitHub), y compris l'engagement écrit de n'utiliser les données Discord que pour Torii (Developer Terms 12.a) ; chiffrement au repos de Supabase vérifié (Developer Terms 5.c).
+- URL de la politique de confidentialité saisie dans le portail de l'appli Discord de prod.
+- Pas de dons sans accord écrit de TMDB (V-09 § 3.4).
 - Usage d'Anime-Lists/anime-lists réévalué (V-03 § 14.4, C6) : projet toujours non commercial, aucune objection d'un mainteneur, aucune licence publiée entre-temps.
 
 ## Plus tard (phase social)
 - Les reviews et contenus publics font de l'app un **hébergeur de contenus d'utilisateurs** : il faudra un système de signalement, de la modération et des CGU renforcées (LCEN, DSA).
+- Événement Discord `APPLICATION_DEAUTHORIZED` (retrait de l'autorisation) : examiné par V-09, **non retenu** (envoi non garanti pour une simple connexion OAuth ; supprimer des listes sans geste explicite de l'utilisateur surprendrait plus qu'il ne protège).
 
 ## À vérifier
 - Coordonnées exactes de Vercel Inc. pour les mentions légales (T-901).
 - *(Région Upstash et DPA d'Upstash relevés par V-06 : Francfort, DPA d'avril 2025. DPA de Sentry relevé et configuration navigateur sans traceur vérifiée par V-05.)*
-- Conditions développeur de Discord (stockage des données utilisateur reçues, V-09).
+- *(Conditions développeur de Discord relues par V-09, 04/12/2026.)*

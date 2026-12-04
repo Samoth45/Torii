@@ -167,6 +167,7 @@ Chaque vérification produit une note `docs/verifications/V-xx.md` (constat, sou
   - déjà relevé : cache de 6 mois au plus (API ToU 1.C), logo et mention obligatoires (§ 3), usage non commercial gratuit, attribution JustWatch ;
   - reste à trancher : un identifiant TMDB nu est-il du « TMDB Content » soumis aux 6 mois ? Quelle mention retenir (API ToU ou FAQ) ? (V-03 § 2.4, § 9.2).
 - **CA** : obligations relevées (texte d'attribution, logo, durée de cache) ; incompatibilités éventuelles signalées.
+- **Résultat (04/12)** : TMDB — limite de 6 mois appliquée aux identifiants et numéros de saison tirés de l'API (`tmdb_fetched_at`, revalidation à 5 mois, purge à 6 mois ; Wikidata, Anime-Lists et saisies manuelles hors limite) ; mention des API Terms of Use, en anglais, sur la page Sources ; JustWatch en texte ; pas de publicité ni de fonction payante, dons après accord écrit de TMDB. Discord (Developer Terms et Policy du 08/07/2024) — identifiant et pseudo gardés tant que le compte existe, pseudo recopié à chaque connexion, politique de confidentialité liée dans le portail de chaque appli, retrait de l'autorisation sans effet ; URLs à joker refusées, `http://localhost` accepté ; confirmation « 18 ans ou plus » pour le contenu érotique. Écarts E-57 à E-67 acceptés et reportés. Voir `docs/verifications/V-09.md`.
 - **Tests** : —
 - **Dépend de** : —
 - **Taille** : S
@@ -278,7 +279,8 @@ Chaque vérification produit une note `docs/verifications/V-xx.md` (constat, sou
   - un merge sur `main` applique les migrations de prod puis déploie l'API puis le front ;
   - `SOURCES_MODE=fixtures` forcé en CI ; Dependabot, CodeQL et détection de secrets activés ;
   - migrations appliquées par le **pooler en mode session (port 5432)** (specs 8.4, modèle : annexe A de V-04) ; « Enforce SSL » activé sur les projets Supabase de recette et de prod (D-42) ;
-  - base Upstash réglée selon 8.6 : Francfort, éviction activée, variables posées à la main dans les deux projets Vercel ; **latence Redis et point d'entrée `global-latency.upstash.io` mesurés depuis une fonction `cdg1`** et notés dans `docs/` (V-06 § 3.1).
+  - base Upstash réglée selon 8.6 : Francfort, éviction activée, variables posées à la main dans les deux projets Vercel ; **latence Redis et point d'entrée `global-latency.upstash.io` mesurés depuis une fonction `cdg1`** et notés dans `docs/` (V-06 § 3.1) ;
+  - appli Discord de test : deux URLs de redirection (localhost et recette, 9.2), nom et description exacts, URL de la politique de confidentialité de recette saisie dans le portail (V-09 § 4.2, § 4.4).
 - **Tests** : `[NFR-MAINT-02] CI refuses to run without fixtures mode` (job qui échoue si `SOURCES_MODE` n'est pas `fixtures`) ; test de fumée après `deploy-staging` : `/api/health` via le domaine de recette, et `[NFR-SEC-03] staging sees the real visitor ip and ignores a forged header` (déclaré dans `review-requirements.json`, exécuté par `deploy-staging.yml`). Si l'IP n'est pas la bonne, appliquer le repli de D-26 (`x-real-ip`).
 - **Dépend de** : T-102, T-106, T-107, T-108
 - **Taille** : M
@@ -476,7 +478,7 @@ Avant toute tâche de ce jalon : lire le README du design system ([[design-front
 ### T-308 — TMDB : disponibilités et correspondances
 - **Objectif** : adaptateur TMDB (disponibilités par pays, synopsis FR, bannière) et correspondance anime → TMDB : lecture de `anime_tmdb_links`, chargée par T-302, recherche titre + année à la demande quand elle est vide (D-41).
 - **Exigences** : DISPO-01, LANG-03, UI-09
-- **Réf.** : ADR-015, ADR-017, D-41, specs 2.4, V-03 (§ 5.3, § 6.2, § 7.3, § 14.4), V-09.
+- **Réf.** : ADR-015, ADR-017, D-41, specs 2.4, 4.4, V-03 (§ 5.3, § 6.2, § 7.3, § 14.4), V-09 (§ 2.1, § 3).
 - **CA** :
   - plateformes du pays demandé, et attribution JustWatch fournie ;
   - anime sans correspondance → « disponibilité inconnue » ;
@@ -484,7 +486,9 @@ Avant toute tâche de ce jalon : lire le README du design system ([[design-front
   - film rattaché à `tv:… S0` → recherche `movie` (DISPO-01 CA5) ;
   - recherche selon la règle de V-03 § 7.3 : titre ou synonyme normalisé, année ±1, `original_language = ja`, autre endpoint seulement si le premier ne donne rien, aucun candidat `movie` pour une œuvre `TV`. Le résultat est mémorisé dans `anime_tmdb_links` (`search`, `verified = false`), et un échec reste en cache 7 j ;
   - `tmdb_season_id` converti en numéro de saison par `/tv/{id}` au premier usage ;
-  - correspondance `search` de plus de 6 mois revalidée ;
+  - `tmdb_fetched_at` posé par la recherche, la conversion de saison et la revalidation ; revalidation au-delà de 5 mois (2.4, V-09) ;
+  - bloc `attributions` : TMDB pour le synopsis et la bannière, JustWatch pour les disponibilités ; `results.{pays}.link` renvoyé pour le lien « Voir sur TMDB » ; images en `https`, jamais copiées sur nos serveurs ;
+  - pause sur 429 TMDB (4.4) ;
   - synopsis de la saison pour une suite, jamais celui de la série (LANG-03 CA1).
 - **Tests** : `[DISPO-01] platforms are listed for the selected country` ; `[DISPO-01] unmapped anime reports unknown availability` ; `[UI-09] banner url is returned when TMDB has one` ; `[LANG-03] French synopsis comes from TMDB` ; `[DISPO-01] season providers are used when the season has some` ; `[DISPO-01] series providers are labelled when the season has none` ; `[DISPO-01] movie attached to season 0 is searched as a movie` ; `[DISPO-01] search rejects a movie candidate for a TV work` ; `[LANG-03] sequel shows the season synopsis, never the series one`.
 - **Dépend de** : T-302, T-305, V-03, V-09
@@ -493,8 +497,8 @@ Avant toute tâche de ce jalon : lire le README du design system ([[design-front
 ### T-309 — Fiche anime
 - **Objectif** : page `/anime/[id]` (Server Component) avec `WorkHeader`, champs du socle, îlot d'enrichissement, `WhereToWatch`, `RelationList`, `CharacterList`, `AttributionNote`.
 - **Exigences** : CAT-01, CAT-03, CAT-04, CAT-08, DISPO-02, UI-09, NFR-PERF-02
-- **Réf.** : specs 7.1–7.3.
-- **CA** : champs absents omis ; bannière ou fond flouté ; bloc « Où regarder » avec sélecteur de pays si non défini ; crédit des sources ; quatre états d'écran ; LCP < 2,5 s en profil mobile.
+- **Réf.** : specs 7.1–7.3, V-09 § 5.
+- **CA** : champs absents omis ; bannière ou fond flouté (fichier TMDB affiché sans modification) ; bloc « Où regarder » avec sélecteur de pays si non défini et mention « Données de disponibilité : JustWatch » (DISPO-01 CA2), lien facultatif « Voir sur TMDB » ; crédit des sources, dont « Synopsis et images : TMDB » ; quatre états d'écran ; LCP < 2,5 s en profil mobile.
 - **Tests** : `[CAT-01] missing fields are omitted` ; `[CAT-03] details page renders a work with partial data` ; `[CAT-04] related work in the catalog links to its page` ; `[CAT-08] details show data attributions` ; `[DISPO-02] country selector appears when no country is set` ; `[UI-09] blurred cover background without banner` ; `[NFR-PERF-02] details page LCP under 2.5s` (Playwright, profil mobile).
 - **Dépend de** : T-206, T-208, T-307, T-308
 - **Taille** : M
@@ -606,8 +610,8 @@ Avant toute tâche de ce jalon : lire le README du design system ([[design-front
 - **Objectif** : `/settings` : pays, contenu érotique, langue, thème, densité (stockés dans Dexie, cookies `locale` et `theme`).
 - **Exigences** : PREF-01, PREF-02, PREF-03, PREF-04, PREF-05, DISPO-02
 - **Réf.** : D-13, D-14, specs 3, 7.1.
-- **CA** : contenu érotique désactivé par défaut ; pays pré-sélectionné depuis la langue du navigateur, sans géolocalisation ; changements appliqués immédiatement.
-- **Tests** : `[PREF-02] erotica is off by default` ; `[PREF-01] country can be changed at any time` ; `[PREF-03] language can be changed in settings` ; `[PREF-04] theme can be changed in settings` ; `[PREF-05] density can be changed in settings` ; `[DISPO-02] country is preselected from browser language without geolocation`.
+- **CA** : contenu érotique désactivé par défaut, activable seulement après confirmation « 18 ans ou plus » (PREF-02 CA1, V-09 E-66) ; pays pré-sélectionné depuis la langue du navigateur, sans géolocalisation ; changements appliqués immédiatement.
+- **Tests** : `[PREF-02] erotica is off by default` ; `[PREF-02] enabling erotica requires age confirmation` ; `[PREF-01] country can be changed at any time` ; `[PREF-03] language can be changed in settings` ; `[PREF-04] theme can be changed in settings` ; `[PREF-05] density can be changed in settings` ; `[DISPO-02] country is preselected from browser language without geolocation`.
 - **Dépend de** : T-402, T-203, T-111
 - **Taille** : M
 
@@ -665,17 +669,17 @@ Avant toute tâche de ce jalon : lire le README du design system ([[design-front
 ### T-502 — Connexion Discord et sessions
 - **Objectif** : flux OAuth (state, PKCE, scope `identify`), création/récupération de l'utilisateur, session hachée, cookie `__Host-sid`, `SessionGuard`, prolongation et `last_active_at`.
 - **Exigences** : ACC-03, NFR-SEC-01, NFR-SEC-05
-- **Réf.** : ADR-007, D-03, specs 4.3, V-09.
-- **CA** : URL d'autorisation avec `identify` seulement ; `state` invalide → refus ; jeton Discord jamais stocké ; cookie HttpOnly, Secure, SameSite=Lax ; session prolongée au plus une fois par 24 h, plafond 180 j ; connexion fonctionnelle en local et en recette (domaine fixe).
-- **Tests** : `[ACC-03] authorization request asks only for identify` ; `[ACC-03] invalid state is rejected` ; `[NFR-SEC-01] session cookie is HttpOnly and never in local storage` ; `[NFR-SEC-05] client secret never reaches the browser` ; tests de prolongation et d'expiration (intégration, Discord simulé).
+- **Réf.** : ADR-007, D-03, specs 4.3, V-09 (§ 4.2, § 4.5).
+- **CA** : URL d'autorisation avec `identify` seulement ; `state` invalide → refus ; échange du code en `application/x-www-form-urlencoded`, secret en HTTP Basic ; jetons d'accès et de rafraîchissement jamais stockés ; seuls l'identifiant et le pseudo (`global_name`, sinon `username`, tronqué à 64) gardés, pseudo recopié à chaque connexion (ACC-03 CA3) ; aucun autre champ Discord conservé ni journalisé ; 429 ou 5xx de Discord → `/auth/error`, sans nouvel essai ; **vérification manuelle** avec l'appli de test qu'un `code_verifier` faux est refusé, résultat noté dans ADR-007 ; cookie HttpOnly, Secure, SameSite=Lax ; session prolongée au plus une fois par 24 h, plafond 180 j ; connexion fonctionnelle en local et en recette (domaine fixe).
+- **Tests** : `[ACC-03] authorization request asks only for identify` ; `[ACC-03] invalid state is rejected` ; `[ACC-03] display name is refreshed at each sign-in` ; `[NFR-SEC-01] session cookie is HttpOnly and never in local storage` ; `[NFR-SEC-05] client secret never reaches the browser` ; tests de prolongation et d'expiration (intégration, Discord simulé).
 - **Dépend de** : T-501, T-113
 - **Taille** : L (découper : flux OAuth, puis sessions et guard)
 
 ### T-503 — Compte : profil et déconnexion serveur
 - **Objectif** : `GET /me`, `POST /auth/logout` (révocation), bouton de connexion et menu du compte dans la `TopBar`.
 - **Exigences** : ACC-08, NFR-SEC-01
-- **Réf.** : specs 4.3.
-- **CA** : session révoquée inutilisable immédiatement.
+- **Réf.** : specs 4.3, V-09 § 4.6.
+- **CA** : session révoquée inutilisable immédiatement ; bouton « Se connecter avec Discord » / « Sign in with Discord » avec le logo officiel de Discord non modifié, sans autre emprunt au style de Discord.
 - **Tests** : `[ACC-08][NFR-SEC-01] revoked session is rejected`.
 - **Dépend de** : T-502, T-207
 - **Taille** : S
@@ -891,7 +895,7 @@ Avant toute tâche de ce jalon : lire le README du design system ([[design-front
 - **Objectif** : mentions légales, politique de confidentialité, CGU, sources et attributions (MDX FR/EN).
 - **Exigences** : LEG-01, LEG-02, LEG-03, LEG-04, ACC-07 (CA3), CTR-LEG-03
 - **Réf.** : [[cadre-legal]], ADR-016, V-09.
-- **CA** : contenu conforme à `specs/legal.md` (sous-traitants, destinataires techniques, Discord, purge après 2 ans sans requête authentifiée) ; **nom, adresse et téléphone de Vercel Inc.** relevés sur leur site et datés ; attributions ODbL avec lien vers la publication ; aucune bannière cookies.
+- **CA** : contenu conforme à `specs/legal.md` (sous-traitants, destinataires techniques, Discord, purge après 2 ans sans requête authentifiée) ; textes de V-09 § 5 (logo et mention TMDB, JustWatch, non-affiliation à Discord, paragraphe « Connexion via Discord » de la politique de confidentialité) ; CGU : conditions d'âge de Discord, aucune publicité ni fonction payante ; **nom, adresse et téléphone de Vercel Inc.** relevés sur leur site et datés ; attributions ODbL avec lien vers la publication ; aucune bannière cookies.
 - **Tests** : `[LEG-01] legal notice shows publisher and host details` ; `[LEG-04] attributions page lists every source and license` ; `[LEG-02] privacy policy lists processors` (test de contenu) ; `[LEG-03] terms mention the two-year deletion` ; `[ACC-07] privacy policy announces deletion after two years without authenticated request` ; `[CTR-LEG-03] no cookie banner is shown`.
 - **Dépend de** : T-209
 - **Taille** : M
@@ -906,10 +910,10 @@ Avant toute tâche de ce jalon : lire le README du design system ([[design-front
 - **Taille** : S
 
 ### T-903 — Purges quotidiennes
-- **Objectif** : `/internal/cleanup` (rôle `app_jobs`) et cron Vercel : comptes inactifs, tombstones, sessions, appareils, tables techniques, snapshots non référencés.
-- **Exigences** : ACC-07, NFR-RGPD-04, NFR-OPS-01
+- **Objectif** : `/internal/cleanup` (rôle `app_jobs`) et cron Vercel : comptes inactifs, tombstones, sessions, appareils, tables techniques, snapshots non référencés, informations TMDB de plus de 6 mois (8.2, étape 6).
+- **Exigences** : ACC-07, NFR-RGPD-04, NFR-OPS-01, CTR-LIC-03
 - **Réf.** : ADR-024, D-04, D-05, D-17, specs 8.2.
-- **CA** : compte inactif depuis plus de 2 ans supprimé ; compte actif par la seule synchro conservé ; seules les entrées supprimées au sens de `isDeleted` et plus vieilles que 90 jours sont purgées ; `tombstones_purged_through` mis à jour ; résumés de manga purgés selon specs 8.2 (non rafraîchis depuis 30 jours et sans entrée visible), lignes `works` et `external_ids` des manga conservées ; droits de `app_jobs` conformes à specs 2.2 ; exécution tracée.
+- **CA** : compte inactif depuis plus de 2 ans supprimé ; compte actif par la seule synchro conservé ; seules les entrées supprimées au sens de `isDeleted` et plus vieilles que 90 jours sont purgées ; `tombstones_purged_through` mis à jour ; résumés de manga purgés selon specs 8.2 (non rafraîchis depuis 30 jours et sans entrée visible), lignes `works` et `external_ids` des manga conservées ; lignes `anime_tmdb_links` dont `tmdb_fetched_at` a plus de 6 mois purgées selon 2.4 (V-09) ; droits de `app_jobs` conformes à specs 2.2 ; exécution tracée.
 - **Tests** : `[ACC-07] account inactive for two years is deleted` ; `[ACC-07] account active through sync only is kept` ; `[NFR-RGPD-04] technical tables are purged after their retention period` ; `[NFR-OPS-01] cleanup run is recorded`.
 - **Dépend de** : T-504, T-107
 - **Taille** : M
@@ -955,7 +959,7 @@ Avant toute tâche de ce jalon : lire le README du design system ([[design-front
 - **Taille** : M
 
 ### T-1002 — Mise à jour légale du lancement
-- **Objectif** : ajouter GitHub aux sous-traitants et les sauvegardes au registre ; vérifier les DPA (Vercel, Supabase, Upstash, Sentry, GitHub).
+- **Objectif** : ajouter GitHub aux sous-traitants et les sauvegardes au registre ; vérifier les DPA (Vercel, Supabase, Upstash, Sentry, GitHub), dont l'engagement de n'utiliser les données Discord que pour Torii (Developer Terms 12.a), et le chiffrement au repos de Supabase (Developer Terms 5.c) ; procédures d'incident et de fin de licence de `specs/legal.md` (V-09 E-67).
 - **Exigences** : NFR-RGPD-05 (revue), LEG-02 (revue)
 - **Réf.** : `specs/legal.md` (check-list légale).
 - **CA** : politique de confidentialité et registre à jour ; DPA notés dans `docs/` (Upstash : relevé par V-06, version d'avril 2025, à revérifier) ; inscription aux notifications de sous-traitants de trust.upstash.com vérifiée (8.6).
@@ -976,7 +980,7 @@ Avant toute tâche de ce jalon : lire le README du design system ([[design-front
 - **Objectif** : domaine, application Discord de production, variables d'environnement de prod, premier import du socle en prod, vérification de bout en bout.
 - **Exigences** : NFR-RGPD-06 (revue), NFR-SEC-05
 - **Réf.** : ADR-022, ADR-025, specs 9.
-- **CA** : parcours invité et compte vérifiés en prod ; régions confirmées ; aucun secret de recette en prod.
+- **CA** : parcours invité et compte vérifiés en prod ; régions confirmées ; aucun secret de recette en prod ; appli Discord de prod : URL de redirection de prod seule, nom et description exacts, URL de la politique de confidentialité de prod saisie dans le portail (V-09 § 4.2).
 - **Tests** : `[NFR-SEC-05] production bundle contains no secret` ; suite Playwright de fumée contre la prod (sans écriture de données réelles hors compte de test ; déclarée dans `review-requirements.json`).
 - **Dépend de** : T-1003
 - **Taille** : S
