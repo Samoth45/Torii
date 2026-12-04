@@ -337,7 +337,7 @@ Avant toute tâche de ce jalon : lire le README du design system ([[design-front
 - **Taille** : M
 
 ### T-202 — Storybook
-- **Objectif** : Storybook 10 dans `packages/ui` (addons a11y et themes, viewport 360 px par défaut), tests des stories via Vitest et axe en CI.
+- **Objectif** : Storybook 11 dans `packages/ui` (addons a11y et themes, viewport 360 px par défaut), tests des stories via Vitest et axe en CI.
 - **Exigences** : NFR-MAINT-06, NFR-A11Y-04
 - **Réf.** : ADR-026, specs 7.5, V-10.
 - **CA** : `pnpm storybook` et `pnpm test-storybook` fonctionnent ; une violation axe fait échouer la CI ; Storybook statique publié en artefact.
