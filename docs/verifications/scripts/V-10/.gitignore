@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.next/
+storybook-static/
+*.tsbuildinfo
+.turbo/
+.cache/
+.eslintcache
+next-env.d.ts
+pnpm-lock.yaml
+results/
+__screenshots__/
