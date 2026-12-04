@@ -20,7 +20,7 @@
 ## 1. Contexte, objectifs, public visé
 
 ### 1.1 Contexte
-Application web publique de suivi d'anime et de manga, inspirée d'AniList. Projet personnel, **non commercial** : aucune publicité, aucun service payant, des dons éventuels pour couvrir l'hébergement et le domaine. Hébergement sur des **offres 100 % gratuites**.
+Application web publique de suivi d'anime et de manga, inspirée d'AniList. Projet personnel, **non commercial** : aucune publicité, aucun service payant, des dons éventuels pour couvrir l'hébergement et le domaine, **après accord écrit de TMDB** (ses conditions interdisent de tirer des revenus de ses données et ne parlent pas des dons, V-09 § 3.4). Hébergement sur des **offres 100 % gratuites**.
 
 ### 1.2 Objectifs
 - **O1 — Apprentissage** : progresser en développement assisté par agent IA (Claude Code), en Spec-Driven Development, et sur des technologies peu maîtrisées.
@@ -256,7 +256,7 @@ Les stats sont disponibles en mode invité comme en mode compte (calculées sur 
 **DISPO-01 — Où regarder (anime)** · **MVP (révisable, R-07)**
 La fiche anime liste les plateformes légales de streaming, location ou achat **pour le pays choisi par l'utilisateur** (PREF-01).
 - CA1 : Étant donné le pays « France », quand j'ouvre la fiche d'un anime disponible sur une plateforme en France, alors cette plateforme est listée.
-- CA2 : L'attribution JustWatch est affichée à côté du bloc.
+- CA2 : La mention « Données de disponibilité : JustWatch » (EN : « Availability data: JustWatch ») est affichée dans le bloc, en texte, sans logo (V-09 § 5.2).
 - CA3 : Étant donné un anime sans correspondance avec la source de disponibilités, alors le bloc indique « disponibilité inconnue », sans erreur.
 - CA4 : Étant donné un anime rattaché à une saison TMDB, quand la saison a des plateformes pour le pays, alors ce sont elles qui sont listées. Sinon, ce sont celles de la série, avec la mention « disponibilités de la série » (V-03, specs D-41).
 - CA5 : Étant donné un film que la correspondance rattache aux spéciaux (saison 0) d'une série, quand une fiche film TMDB est trouvée par la recherche vérifiée, alors ce sont les plateformes du film qui sont listées (V-03 § 6.2).
@@ -306,9 +306,10 @@ Toutes les fonctionnalités MVP sont utilisables sans compte. Les données reste
 - CA1 : En mode invité, un avertissement visible explique le risque de perte (vidage du navigateur, navigation privée) et donne accès à l'export (IO-05).
 
 **ACC-03 — Connexion OAuth Discord** · **MVP**
-Connexion via Discord avec le scope minimal `identify`. Aucun e-mail ni mot de passe n'est demandé ni stocké. Le serveur ne conserve que l'identifiant du fournisseur et un pseudo ; le jeton d'accès Discord n'est pas conservé après la connexion.
+Connexion via Discord avec le scope minimal `identify`. Aucun e-mail ni mot de passe n'est demandé ni stocké. Le serveur ne conserve que l'identifiant du fournisseur et un pseudo ; les jetons Discord (accès et rafraîchissement) ne sont pas conservés après la connexion. Le pseudo est le nom affiché Discord (`global_name`), sinon le nom d'utilisateur, **recopié à chaque connexion** (Developer Terms 5.b : mise à jour à la demande de l'utilisateur) ; aucun autre champ reçu (avatar, langue, etc.) n'est conservé ni journalisé (V-09 § 4.2).
 - CA1 : (vérifiable en revue) la demande d'autorisation Discord ne contient que le scope `identify`.
 - CA2 : Une connexion dont le paramètre anti-falsification (`state`) ne correspond pas est refusée.
+- CA3 : Étant donné un utilisateur qui a changé son nom affiché sur Discord, quand il se reconnecte, alors son pseudo Torii est mis à jour.
 
 **ACC-04 — Inscription avec données locales** · **MVP**
 - CA1 : Étant donné un invité avec une liste locale, quand il crée un compte, alors toute sa liste (journal d'activité compris) est transférée vers le compte, sans perte.
@@ -375,6 +376,7 @@ Le local-first ne concerne que les données privées (entrées, préférences, j
 
 **PREF-01 — Pays** · **MVP** — réglage du pays utilisé par « Où regarder ». Modifiable à tout moment.
 **PREF-02 — Contenu érotique** · **MVP** — désactivé par défaut ; activable par l'utilisateur (voir DISC-07).
+- CA1 : Activer le contenu érotique demande de confirmer avoir 18 ans ou plus (déclaration sans vérification ; Discord Developer Policy, règle 10 ; V-09 E-66). Sans confirmation, la préférence reste désactivée.
 **PREF-03 — Langue de l'interface** · **MVP** — FR ou EN (voir LANG-01).
 **PREF-04 — Thème** · **MVP** — sombre (défaut) ou clair (voir UI-01).
 **PREF-05 — Densité de la liste** · **MVP** — cartes ou lignes compactes (voir LIST-08).
@@ -455,7 +457,7 @@ Chaque écran gère quatre états en plus du nominal : **chargement**, **vide**,
 **LEG-01 — Mentions légales** · **MVP** — nom de l'éditeur, un moyen de contact, nom, adresse et téléphone de l'hébergeur (LCEN art. 1-1).
 **LEG-02 — Politique de confidentialité** · **MVP** — traitements, bases légales, durée de conservation (2 ans d'inactivité), **sous-traitants** (Vercel, Supabase, Upstash, Sentry ; GitHub à partir du lancement public ; pour Sentry : IP reçue pour l'acheminement des rapports sans être conservée, et transferts hors UE encadrés par son DPA, V-05), **destinataires techniques** (CDN d'images du socle anime et de TMDB, qui reçoivent l'adresse IP ; les couvertures MangaDex passent par Vercel, et MangaDex ne reçoit pas l'IP du visiteur, V-07), Discord comme responsable de traitement distinct, droits et adresse de contact dédiée.
 **LEG-03 — CGU** · **MVP** — CGU simples (sans contenus utilisateurs publics au MVP), mention de la purge à 2 ans.
-**LEG-04 — Sources et attributions** · **MVP** — page listant chaque source avec sa licence et l'attribution exigée : anime-offline-database (cedya77) **et** manami-project (ODbL 1.0 / DbCL 1.0, avec lien vers la publication de nos modifications, ADR-016), TMDB (**logo TMDB approuvé** et mention « This website uses TMDB and the TMDB APIs but is not endorsed, certified, or otherwise approved by TMDB. », API Terms of Use § 3, formulation finale par V-09), JustWatch, **MyAnimeList via Tenrai API** (attribution non exigée par Tenrai, « appréciée » ; texte : V-08 § 9.3, avec mention de non-affiliation ; ADR-029), MangaDex, **Wikidata** (CC0, citation demandée) et **Anime-Lists/anime-lists**, issu de ScudLee/anime-lists (correspondances anime → TMDB, utilisées **sans licence explicite**, retirées sur simple demande à l'adresse de contact de LEG-02 ; V-03 § 14.4, § 15).
+**LEG-04 — Sources et attributions** · **MVP** — page listant chaque source avec sa licence et l'attribution exigée : anime-offline-database (cedya77) **et** manami-project (ODbL 1.0 / DbCL 1.0, avec lien vers la publication de nos modifications, ADR-016), TMDB (**logo TMDB approuvé**, non modifié, moins visible que celui de Torii, avec un lien vers themoviedb.org ; mention « This website uses TMDB and the TMDB APIs but is not endorsed, certified, or otherwise approved by TMDB. », API Terms of Use § 3, en anglais mot pour mot sur les deux langues, suivie d'une traduction sur la page française ; V-09 § 5.1), JustWatch (« Les disponibilités (« Où regarder ») proviennent de JustWatch, via l'API de TMDB. » ; V-09 § 5.2), **MyAnimeList via Tenrai API** (attribution non exigée par Tenrai, « appréciée » ; texte : V-08 § 9.3, avec mention de non-affiliation ; ADR-029), MangaDex, **Wikidata** (CC0, citation demandée) et **Anime-Lists/anime-lists**, issu de ScudLee/anime-lists (correspondances anime → TMDB, utilisées **sans licence explicite**, retirées sur simple demande à l'adresse de contact de LEG-02 ; V-03 § 14.4, § 15).
 **LEG-05 — Accès aux pages légales** · **MVP** — accessibles depuis toutes les pages (pied de page, ou menu du compte sur mobile), en FR et EN.
 - CA commun : aucune bannière cookies n'est affichée ; aucun traceur non exempté n'est déposé (Sentry compris).
 
@@ -585,7 +587,7 @@ Les limites de débit documentées de chaque source sont respectées en toutes c
 ### 5.2 CTR-LIC — Licences et attributions
 - **CTR-LIC-01** : socle anime sous ODbL 1.0 / DbCL 1.0 → attribution à cedya77 **et** manami-project ; socle stocké sans modification, nos modifications séparées et publiées sous ODbL (ADR-016).
 - **CTR-LIC-02** : MangaDex → crédit visible, aucune pub, aucun service payant, dons autorisés ; pas de lecture de chapitres.
-- **CTR-LIC-03** : TMDB → attribution (logo et mention, LEG-04), cache **6 mois au plus** pour toute information obtenue par l'API (API Terms of Use 1.C, V-03) ; disponibilités → attribution JustWatch.
+- **CTR-LIC-03** : TMDB → attribution (logo et mention, LEG-04 ; nom « TMDB » ou « The Movie Database »), cache **6 mois au plus** pour toute information obtenue par l'API, identifiants et numéros de saison compris (API Terms of Use 1.C, V-03, V-09 ; specs 2.4) ; images affichées sans modification des fichiers ; aucune publicité ni fonction payante ; dons soumis à l'accord écrit de TMDB (V-09 § 3.4) ; disponibilités → attribution JustWatch.
 - **CTR-LIC-04** : MyAnimeList → crédit « MyAnimeList, via Tenrai API », avec mention de non-affiliation (Tenrai : attribution appréciée, non exigée ; cache et stockage permis ; pas d'API concurrente, ce que Torii n'est pas ; V-08, ADR-029). (Wikidata, CC0, attribution de courtoisie le jour où il sera utilisé.)
 - **CTR-LIC-05** : MangaBaka exclu comme source.
 
@@ -694,10 +696,10 @@ erDiagram
 | PO-09 | Commentaire personnel sur une entrée | **Résolu** : MVP (LIST-09, H-08) | Modèle EntréeDeListe |
 | PO-10 | Schéma exact du socle cedya77 (durée, studios, tags, contenu adulte) | **Vérifié** : schéma relevé par V-01 ; contenu adulte classé par tags et corrections tirées de MAL (V-02, D-39) | CAT-01, STAT-01, SRC-05 |
 | PO-11 | Licences et couverture du mapping anime → TMDB (Fribb, athanasso) | **Vérifié** (V-03, 29/11) : Fribb n'a pas de licence et athanasso en recopie les identifiants TMDB. Ordre retenu : Wikidata (CC0), puis Anime-Lists, la source de Fribb, lu directement et sans licence (risque jugé faible, conditions de V-03 § 14.4, § 15), puis recherche vérifiée (ADR-017 amendé, D-41). | DISPO-01, LANG-03 |
-| PO-12 | Conditions de l'API TMDB | Partiellement vérifié (V-03 : cache de 6 mois au plus, logo et mention obligatoires, usage non commercial gratuit ; ADR-015 amendé) ; relecture complète à faire (V-09 : identifiants nus et 6 mois, formulation de la mention) | DISPO-01, CTR-LIC-03 |
+| PO-12 | Conditions de l'API TMDB | **Vérifié** (V-03, V-09, 04/12) : cache de 6 mois au plus, y compris pour les identifiants tirés de l'API (2.4) ; mention des API Terms of Use ; usage non commercial ; dons à faire confirmer par écrit par TMDB | DISPO-01, CTR-LIC-03 |
 | PO-13 | Limites de débit MangaDex et `contentRating` | **Vérifié** (V-02, 29/11) : environ 5 req/s par IP, `User-Agent` obligatoire ; défaut `contentRating` = `safe`, `suggestive`, `erotica` ; `GET /manga/{id}` non filtré → rejet par l'adaptateur (D-40, SRC-05 CA3) | SRC-05, SRC-06 |
 | PO-14 | Coordonnées de Vercel Inc. ; région Paris chez Upstash | Régions décidées (ADR-022) ; Upstash vérifié : Paris indisponible, Francfort retenu (V-06) ; coordonnées de Vercel à vérifier | LEG-01, NFR-RGPD-06 |
-| PO-15 | Conditions développeur Discord (stockage des données reçues) | À vérifier | ACC-03 |
+| PO-15 | Conditions développeur Discord (stockage des données reçues) | **Vérifié** (V-09, 04/12 ; Developer Terms et Policy du 08/07/2024) : identifiant et pseudo gardés tant que le compte existe, pseudo mis à jour à chaque connexion, politique de confidentialité liée dans le portail Discord | ACC-03 |
 | PO-16 | Sans e-mail, aucun canal pour prévenir les utilisateurs (incident, changement de CGU) : message dans l'app | Accepté de fait | LEG-03, futures notifications |
 | PO-17 | Remplaçant de l'API publique Jikan, arrêtée le 01/10/2026 (service tiers au contrat Jikan v4 ou instance auto-hébergée) | **Résolu** : Tenrai API (ADR-029, V-08) | CAT-04, CAT-07, LANG-02, LANG-03, LEG-04 |
 

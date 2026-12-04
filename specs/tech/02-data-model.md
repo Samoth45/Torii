@@ -14,7 +14,7 @@
 |---|---|---|
 | `postgres` (propriétaire) | migrations (CI) | tout ; jamais utilisé par l'app |
 | `app_api` | API (requêtes utilisateur) | `SELECT` catalogue ; CRUD tables utilisateur **sous RLS** ; `INSERT/UPDATE` `works` **sous RLS limitée aux manga** (`origin = 'mangadex'`, 2.4), `manga_snapshots`, `external_ids` ; `INSERT/UPDATE` `anime_tmdb_links` **sous RLS** : lignes `search` seulement, plus la conversion `tmdb_season_id` → `tmdb_season` sur toutes les lignes (D-41, politiques écrites par T-301) ; `INSERT` `server_errors` ; `EXECUTE` `app.auth_*` |
-| `app_jobs` | API, `/api/internal/cleanup` | suppressions et mises à jour sur les tables utilisateur via des politiques `TO app_jobs` ; `SELECT/DELETE` `manga_snapshots` et `server_errors` ; `INSERT/UPDATE/DELETE` `job_runs` |
+| `app_jobs` | API, `/api/internal/cleanup` | suppressions et mises à jour sur les tables utilisateur via des politiques `TO app_jobs` ; `SELECT/DELETE` `manga_snapshots` et `server_errors` ; `SELECT/UPDATE/DELETE` `anime_tmdb_links` (purge des informations TMDB de plus de 6 mois, 8.2, V-09) ; `INSERT/UPDATE/DELETE` `job_runs` |
 | `app_import` | `apps/jobs` via GitHub Actions (import du socle, contrôle) | écriture tables du socle et tables de travail `anime_dataset_load_*`, `works`, `external_ids`, `anime_tmdb_links` (lignes `wikidata` et `mapping`), `anime_title_search`, `tag_classifications`, `adult_overrides`, `tag_frequencies`, `tag_corpus`, `job_runs` ; lecture `catalog_corrections` ; **aucun accès** aux tables utilisateur |
 | `app_backup` *(lancement public)* | `pg_dump` depuis le dépôt privé `backups` | lecture seule du schéma `app` |
 
@@ -250,6 +250,7 @@ create table app.anime_tmdb_links (
   verified        boolean not null,    -- false pour une correspondance trouvée par recherche, tant qu'elle n'est pas confirmée
   mapping_ref     text,                -- 'wikidata:Q…' ; 'anime-lists:<sha du fichier>' ; null pour search et manual
   checked_at      timestamptz not null,
+  tmdb_fetched_at timestamptz,         -- dernière information obtenue de l'API TMDB pour cette ligne (recherche, conversion de saison, revalidation) ; null si rien n'en vient (V-09)
   check (tmdb_kind = 'tv' or (tmdb_season is null and tmdb_season_id is null and episode_offset is null))
 );
 create index on app.anime_tmdb_links (tmdb_kind, tmdb_id);
@@ -257,7 +258,10 @@ create index on app.anime_tmdb_links (tmdb_kind, tmdb_id);
 - **Priorité** : `manual` > `wikidata` > `mapping` > `search`. Une ligne n'est remplacée que par une origine de rang supérieur, ou par la même origine quand la valeur change. Le job supprime une ligne `wikidata` ou `mapping` dont la source ne donne plus rien. Il ne le fait que si cette source a été lue avec succès (6.5, étape 6).
 - **`mapping` = Anime-Lists/anime-lists, lu directement, sans licence** (V-03 § 14, § 15). Ces lignes ne sont **jamais republiées** : ni dans `modifications.jsonl`, ni dans un export, ni dans le dépôt. Elles disparaissent en une requête (`delete … where origin = 'mapping'`) si leur retrait est demandé ou si `TMDB_MAPPING_ANIME_LISTS = disabled`.
 - **Wikidata** est sous CC0 et ne donne pas de décalage. Le décalage d'Anime-Lists n'est repris que si Anime-Lists désigne la même série et la même saison.
-- **`search`** : `checked_at` de plus de 6 mois → revalidation à la prochaine consultation (conditions TMDB, ADR-015 amendé).
+- **Limite de 6 mois des conditions TMDB** (API Terms of Use 1.C, V-09 § 2.1) : un identifiant ou un numéro de saison **obtenu par l'API** est une information tirée de TMDB. `tmdb_fetched_at` est posé par la recherche (lignes `search`), par la conversion `tmdb_season_id` → `tmdb_season` et par chaque revalidation (appel `/tv/{id}` ou `/movie/{id}`).
+  - **Revalidation** à la prochaine consultation quand `tmdb_fetched_at` a plus de **5 mois** : la ligne est confirmée (nouvelle date) ou supprimée si la fiche TMDB n'existe plus.
+  - **Purge quotidienne** (8.2) quand `tmdb_fetched_at` a plus de **6 mois** : ligne `search` supprimée (nouvelle recherche au prochain usage) ; autre ligne : `tmdb_season` et `tmdb_fetched_at` remis à `null` (nouvelle conversion au prochain usage).
+  - Les lignes `wikidata`, `mapping` et `manual` n'ont pas de limite pour leur identifiant : il vient d'un tiers ou du site, pas de l'API (V-09 § 2.1).
 - Les lignes `works` d'un manga ne sont **jamais supprimées** par les purges (seuls les `manga_snapshots` non référencés le sont), pour que les correspondances MAL → MangaDex restent mémorisées (ADR-017).
 
 **Corrections manuelles (fichier de modifications ODbL, ADR-016)** :
@@ -278,7 +282,7 @@ Le fichier publié sous ODbL (`modifications.jsonl`) est généré à chaque imp
 ```sql
 create table app.users (
   id                        uuid primary key default gen_random_uuid(),
-  display_name              text not null check (char_length(display_name) between 1 and 64),
+  display_name              text not null check (char_length(display_name) between 1 and 64),  -- global_name Discord, sinon username, recopié à chaque connexion (ACC-03, V-09)
   created_at                timestamptz not null default now(),
   last_active_at            timestamptz not null default now(),   -- ACC-07
   sync_version              bigint not null default 0,            -- D-07

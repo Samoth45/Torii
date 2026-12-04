@@ -26,7 +26,8 @@
 | Couverture des manga stockée par nom de fichier MangaDex, pas par URL (D-45, V-07) | ADR-015 | précisé |
 | Correspondance anime → TMDB : table dédiée ; Wikidata, puis Anime-Lists, lu directement et sans licence, aux conditions de V-03 § 14 et § 15, puis recherche (D-41) | ADR-017, ADR-016 | amendé |
 | Wikidata au MVP pour la seule correspondance anime → TMDB (D-33 amendé) | ADR-014 | amendé |
-| Cache TMDB : 6 mois au plus (conditions de l'API, V-03) | ADR-015 | amendé |
+| Cache TMDB : 6 mois au plus (conditions de l'API, V-03), identifiants et numéros de saison tirés de l'API compris, purge quotidienne (V-09, 2.4, 8.2) | ADR-015 | amendé |
+| Flux OAuth Discord : détails de l'échange, jetons jetés, pseudo recopié, PKCE à vérifier, retrait d'autorisation sans effet (V-09) | ADR-007 | précisé |
 | Pooler en mode transaction : `prepare: false` vérifié, `max_pipeline: 1` ajouté, postgres.js 4.2.x (D-42, V-04) | ADR-012 | amendé |
 | TLS exigé (« Enforce SSL » et `ssl: 'require'`), CI par le pooler en mode session (D-42, V-04) | ADR-005 | amendé |
 | Sentry navigateur : `dataCollection` à la place de `sendDefaultPii`, sessions et tracing retirés, nettoyage de l'IP et de la géolocalisation côté Sentry (D-43, V-05) | ADR-024 | amendé |

@@ -26,7 +26,7 @@ Validées au démarrage par un schéma Zod (`common/config`) : l'app refuse de d
 | `UPSTASH_REDIS_REST_URL` / `_TOKEN` | serverless-redis-http | Testcontainers (serverless-redis-http) | Upstash (base unique, Francfort, posée à la main : 8.6) | Upstash (base unique, Francfort, posée à la main : 8.6) |
 | `REDIS_PREFIX` | `dev` | `ci` | `staging` | `prod` |
 | `DISCORD_CLIENT_ID` / `_SECRET` | appli Discord de test | factice (OAuth simulé) | appli Discord de test | appli Discord de prod |
-| `DISCORD_REDIRECT_URI` | `http://localhost:3000/api/auth/discord/callback` | — | `https://torii-staging.vercel.app/api/auth/discord/callback` | `https://torii.vercel.app/api/auth/discord/callback` |
+| `DISCORD_REDIRECT_URI` (même valeur à l'autorisation et à l'échange du code ; appli de test : deux URLs enregistrées, localhost en `http` acceptée par le portail, V-09 § 4.4) | `http://localhost:3000/api/auth/discord/callback` | — | `https://torii-staging.vercel.app/api/auth/discord/callback` | `https://torii.vercel.app/api/auth/discord/callback` |
 | `COOKIE_SECRET` | aléatoire | aléatoire | secret | secret |
 | `PROXY_SECRET` | = web | = web | = web | = web |
 | `CRON_SECRET` | aléatoire | aléatoire | secret | secret |
