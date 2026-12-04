@@ -101,9 +101,9 @@ Chaque état a sa **story Storybook** (NFR-MAINT-06).
 - Typographie : utilitaires générés depuis les styles du design system (`text-display`, `text-h1`, `text-body-strong`, `text-small`, `text-caption`…).
 
 ### 7.5 Storybook
-- Dans `packages/ui` : **Storybook 10.6** (React + Vite), addons **a11y** et **themes** (`data-theme` dark/light), viewport mobile 360 px par défaut.
+- Dans `packages/ui` : **Storybook 11.0** (React + Vite), addons **a11y** et **themes** (`data-theme` dark/light), viewport mobile 360 px par défaut.
 - Une story par état (`Default`, `Loading`, `Empty`, `Error`, `Offline`, variantes) ; `*.stories.tsx` à côté de chaque composant.
-- CI : tests des stories via **`@storybook/addon-vitest`** (rendu + `play`) et **axe** sur chaque story ; échec sur violation (NFR-A11Y-04, NFR-MAINT-06). Compatibilité Storybook 10.6 ↔ Vitest 5 vérifiée par V-10.
+- CI : tests des stories via **`@storybook/addon-vitest`** (rendu + `play`) et **axe** sur chaque story ; échec sur violation (NFR-A11Y-04, NFR-MAINT-06). Compatibilité Storybook 11.0 ↔ Vitest 5 vérifiée par V-10 (rendu, `play`, échec sur violation axe avec `parameters.a11y.test: 'error'`). Docgen : `react-docgen` par défaut (indépendant de la version de TypeScript).
 
 ### 7.6 Images, polices, observabilité
 - `<img>` natifs (pas d'optimisation Next.js, ADR-018), `loading="lazy"`, `decoding="async"`, `referrerpolicy="no-referrer"`.
