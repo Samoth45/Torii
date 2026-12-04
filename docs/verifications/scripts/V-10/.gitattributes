@@ -1,0 +1,2 @@
+# Les fichiers sont exécutés ou lus dans un conteneur Linux : fins de ligne LF.
+* text=auto eol=lf
