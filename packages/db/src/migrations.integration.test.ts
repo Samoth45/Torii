@@ -30,7 +30,7 @@ describe('migrations', () => {
   });
 
   it('[ADR-012] migrations applied again change nothing', async () => {
-    await migrateDatabase(database.url, false);
+    await migrateDatabase(database.url);
     const [applied] = await admin<{ count: number }[]>`
       select count(*)::int as count from drizzle.__drizzle_migrations`;
     expect(applied?.count).toBe(2);

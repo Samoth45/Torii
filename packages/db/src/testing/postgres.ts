@@ -43,11 +43,11 @@ export const startTestDatabase = async (
     .start();
   const address = `${container.getHost()}:${container.getMappedPort(5432)}/postgres`;
   const url = `postgres://postgres:${PASSWORD}@${address}`;
-  const migrate = options.migrate ?? ((target: string) => migrateDatabase(target, false));
+  const migrate = options.migrate ?? ((target: string) => migrateDatabase(target));
   try {
     if (migrate) {
       await migrate(url);
-      await setLocalRolePasswords(url, false);
+      await setLocalRolePasswords(url);
     }
   } catch (error) {
     await container.stop();

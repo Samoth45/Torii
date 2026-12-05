@@ -7,5 +7,5 @@ import { sslFor } from '../dist/ssl.js';
 const url = process.env.MIGRATION_DATABASE_URL;
 if (!url) throw new Error('MIGRATION_DATABASE_URL is not set');
 if (sslFor(url) !== false) throw new Error('db:local-roles only runs on a local database');
-await setLocalRolePasswords(url, false);
+await setLocalRolePasswords(url);
 console.log('app_api, app_jobs, app_import: local passwords set');

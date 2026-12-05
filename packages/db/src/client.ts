@@ -25,14 +25,13 @@ export interface DbConnectionOptions {
 export interface DbClientOptions {
   readonly kind: DbClientKind;
   readonly url: string;
-  /** Defaults to `'require'`, except for a database on this machine (`sslFor`). */
-  readonly ssl?: SslMode;
   /** Import only: connections of the import pool (1 to 3, measured by T-302). */
   readonly max?: number;
 }
 
 export const connectionOptions = (options: DbClientOptions): DbConnectionOptions => {
-  const ssl = options.ssl ?? sslFor(options.url);
+  // Not an option: TLS is required for every database that is not on this machine (D-42).
+  const ssl = sslFor(options.url);
   switch (options.kind) {
     case 'api':
       return { prepare: false, max_pipeline: 1, max: 5, query_timeout: QUERY_TIMEOUT_SECONDS, ssl };

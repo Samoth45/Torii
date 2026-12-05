@@ -5,5 +5,5 @@ export type { Db, DbClient, DbClientKind, DbClientOptions, DbConnectionOptions }
 export { DrizzleTransaction } from './transaction.js';
 export type { DbTransaction } from './transaction.js';
 export { MIGRATIONS_FOLDER, migrateDatabase } from './migrate.js';
-export { sslFor } from './ssl.js';
+export { sslFor, withSslMode } from './ssl.js';
 export type { SslMode } from './ssl.js';

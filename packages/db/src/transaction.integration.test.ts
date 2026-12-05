@@ -47,7 +47,7 @@ beforeAll(async () => {
   } finally {
     await admin.end();
   }
-  api = createDbClient({ kind: 'api', url: database.urlFor('app_api'), ssl: false });
+  api = createDbClient({ kind: 'api', url: database.urlFor('app_api') });
   transaction = new DrizzleTransaction(api.db);
   await transaction.run(userA, (tx) => tx.insert(rlsProbes).values({ userId: userA, label: 'a' }));
   await transaction.run(userB, (tx) => tx.insert(rlsProbes).values({ userId: userB, label: 'b' }));
@@ -118,7 +118,7 @@ describe('Transaction adapter', () => {
     // V-04 § 4 (06-set-config-leak.mjs) with app_api: several pools, more transactions than
     // connections, so each connection serves several users, rolled back transactions included.
     const pools = Array.from({ length: 3 }, () =>
-      createDbClient({ kind: 'api', url: database.urlFor('app_api'), ssl: false }),
+      createDbClient({ kind: 'api', url: database.urlFor('app_api') }),
     );
     const failures: string[] = [];
     try {

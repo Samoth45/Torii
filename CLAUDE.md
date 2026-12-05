@@ -75,6 +75,9 @@ Each app/package has its own CLAUDE.md, loaded when you work there.
   Postgres stays on 17 (Supabase); TypeScript stays on 6.0.x, one version for the repo through the
   pnpm catalog (`catalog:`), until the tools support 7.1 (V-10). pnpm 12: packages allowed to run
   install scripts are listed in `allowBuilds` (`pnpm-workspace.yaml`).
+- **Staging and production databases**: Never run a command that writes to the staging or
+  production database (migrations, scripts, SQL) without the user's explicit approval for that
+  command. Diagnose with read-only queries first.
 - **Secrets**: never in code, fixtures or logs. Use `.env.example` for new variables and add them
   to the env schema (`apps/*/src/**/config`).
 

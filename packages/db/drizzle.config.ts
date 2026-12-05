@@ -5,13 +5,15 @@ import { existsSync } from 'node:fs';
 
 import { defineConfig } from 'drizzle-kit';
 
-import { sslFor } from './src/ssl.js';
+import { withSslMode } from './src/ssl.js';
 
 // Local development reads the root .env (from .env.example); CI passes the variable itself.
 const envFile = new URL('../../.env', import.meta.url);
 if (existsSync(envFile)) process.loadEnvFile(envFile);
 
-const url = process.env['MIGRATION_DATABASE_URL'] ?? '';
+// TLS goes in the URL (`sslmode=require`): with a url, drizzle-kit ignores `dbCredentials.ssl`.
+const configured = process.env['MIGRATION_DATABASE_URL'];
+const url = configured ? withSslMode(configured) : '';
 
 export default defineConfig({
   dialect: 'postgresql',
@@ -19,7 +21,7 @@ export default defineConfig({
   out: './drizzle',
   schemaFilter: ['app'],
   migrations: { schema: 'drizzle', table: '__drizzle_migrations' },
-  dbCredentials: { url, ssl: url ? sslFor(url) : false },
+  dbCredentials: { url },
   strict: true,
   verbose: true,
 });

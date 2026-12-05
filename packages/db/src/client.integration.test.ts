@@ -44,7 +44,7 @@ beforeAll(async () => {
   } finally {
     await admin.end();
   }
-  api = createDbClient({ kind: 'api', url: database.urlFor('app_api'), ssl: false });
+  api = createDbClient({ kind: 'api', url: database.urlFor('app_api') });
 });
 
 afterAll(async () => {
