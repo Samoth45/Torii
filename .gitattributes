@@ -1,0 +1,10 @@
+# LF line endings everywhere, including on Windows hosts (T-101).
+* text=auto eol=lf
+
+# Binary files: no line-ending conversion, no textual diff.
+*.png binary
+*.jpg binary
+*.webp binary
+*.ico binary
+*.woff2 binary
+*.zst binary
