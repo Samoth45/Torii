@@ -42,7 +42,7 @@ RUN chmod 755 /usr/local/bin/init-firewall.sh /usr/local/bin/fix-volume-owners.s
  && chmod 0440 /etc/sudoers.d/torii
 
 # Mount points of the named volumes, created with the right owner so new volumes inherit it.
-RUN mkdir -p /home/node/.claude /home/node/.config/gh /home/node/.local/share/pnpm/store /home/node/.local/bin /commandhistory \
+RUN mkdir -p /home/node/.claude /home/node/.config/gh /home/node/.local/bin /commandhistory \
  && chown -R node:node /home/node /commandhistory
 
 USER node

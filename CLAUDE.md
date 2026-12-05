@@ -53,6 +53,7 @@ Each app/package has its own CLAUDE.md, loaded when you work there.
 - **Language** (ADR-028): all identifiers in English (tables, columns, enum values, endpoints,
   URLs, error codes, types, files, translation keys, test names). Business terms follow
   `specs/glossary.md`; add new terms there. Specs and UI copy stay French/English as written.
+- French prose (docs, README, PR descriptions, UI copy): no semicolons; use short sentences or commas instead.
 - **Traceability** (ADR-026): every test name starts with the requirement ID(s) it verifies,
   e.g. `it('[SYNC-04] latest score wins')`. For every controlled ID of the task (plain ID or
   `ID (CAn)`, not `(prép.)` / `(revue)`), the PR must add or modify at least one test with that ID.

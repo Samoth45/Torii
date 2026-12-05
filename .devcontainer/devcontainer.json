@@ -10,7 +10,6 @@
   "workspaceFolder": "${localWorkspaceFolder}",
   "mounts": [
     "source=torii-node-modules-${localWorkspaceFolderBasename},target=${localWorkspaceFolder}/node_modules,type=volume",
-    "source=torii-pnpm-store-${localWorkspaceFolderBasename},target=/home/node/.local/share/pnpm/store,type=volume",
     "source=torii-claude-config,target=/home/node/.claude,type=volume",
     "source=torii-gh-config,target=/home/node/.config/gh,type=volume",
     "source=torii-bash-history,target=/commandhistory,type=volume"

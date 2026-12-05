@@ -3,7 +3,7 @@
 # Runs as root through sudo; the only accepted argument is the workspace node_modules mount point.
 set -euo pipefail
 
-for dir in /home/node/.claude /home/node/.config/gh /home/node/.local/share/pnpm/store /commandhistory; do
+for dir in /home/node/.claude /home/node/.config/gh /commandhistory; do
   chown node:node "$dir"
 done
 

@@ -53,6 +53,8 @@ description: Start or resume a backlog task (T-xxx or V-xx) - read only what the
 - Specs updated in the same branch when the work reveals a gap or a decision (`specs/`, new `D-xx`).
 - New environment variables in `.env.example` and the env schema; new personal data in
   `docs/processing-register.md` (T-902) and the privacy page.
+- Last task of a milestone (see the milestone table in `specs/backlog.md`): update the milestone
+  status in the "Avancement" table of `README.md` in the same branch.
 - `git status` clean; no secret, `.env` or real source response committed.
 
 ## 7. PR description (only when asked to open the PR)
