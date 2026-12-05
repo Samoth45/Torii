@@ -16,7 +16,8 @@
   - **Branche** : `--branch`, sinon `GITHUB_HEAD_REF` dans une PR, sinon la branche courante.
   - **par tâche** (bloquant dans `pnpm check` depuis T-108, en CI **à partir de T-109**) : la tâche est déduite du nom de branche `task/T-xxx-…` ; pour chaque identifiant contrôlé de sa ligne « Exigences », la PR doit **ajouter ou modifier au moins un test** dont le nom porte cet identifiant (diff de la PR), et ce test doit passer ;
   - **global** : échec si une exigence MVP n'a aucun test — en avertissement jusqu'à M10, bloquant ensuite (`--strict`, T-1003).
-- **Branches non contrôlées** : `dependabot/*`, `staging` (PR `staging` → `main`), `main`, et les branches `task/V-xx-…` (vérifications sans code). Toute autre branche qui n'est pas `task/T-xxx-…` échoue.
+- **Branches non contrôlées** : `dependabot/*`, `staging` (PR `staging` → `main`), `main`, les branches `task/V-xx-…` (vérifications sans code) et les branches `fix/T-xxx-…`. Toute autre branche qui n'est pas `task/T-xxx-…` échoue.
+- **Correctif d'une tâche déjà fusionnée** (règle du 05/12/2026, T-109) : branche `fix/T-xxx-<slug>`, PR vers `staging`. Le contrôle par tâche ne s'y applique pas, puisque les identifiants contrôlés ont été couverts par la PR de la tâche. Le contrôle des étiquettes et la matrice globale s'appliquent toujours. Un correctif qui change le comportement attendu d'une exigence modifie aussi son test. Un nouveau besoin passe par une nouvelle tâche du backlog, pas par une branche `fix/`.
 - **Grammaire de la ligne « Exigences »** du backlog :
   - `ID` seul (ex. `SYNC-04`) : contrôlé ;
   - `ID (prép.)` : la tâche prépare l'exigence, son test arrive dans une tâche ultérieure → non contrôlé ;
