@@ -1,0 +1,10 @@
+# Documents written by hand, outside the formatter (French specs and notes, exported design system)
+specs/
+docs/
+design/
+
+# Generated
+pnpm-lock.yaml
+dist/
+coverage/
+.turbo/

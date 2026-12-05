@@ -1,0 +1,45 @@
+// Torii dev container (specs D-46). Default configuration: firewall off.
+// The "Torii (firewall)" configuration in firewall/ is the same container with the outbound firewall on.
+// Open the repository from the WSL 2 file system (not from a Windows drive): the workspace is mounted
+// at the same path as on the host, which T-105 needs to share the host's Docker.
+{
+  "name": "Torii",
+  "build": { "dockerfile": "Dockerfile" },
+  "remoteUser": "node",
+  "workspaceMount": "source=${localWorkspaceFolder},target=${localWorkspaceFolder},type=bind",
+  "workspaceFolder": "${localWorkspaceFolder}",
+  "mounts": [
+    "source=torii-node-modules-${localWorkspaceFolderBasename},target=${localWorkspaceFolder}/node_modules,type=volume",
+    "source=torii-claude-config,target=/home/node/.claude,type=volume",
+    "source=torii-gh-config,target=/home/node/.config/gh,type=volume",
+    "source=torii-bash-history,target=/commandhistory,type=volume"
+  ],
+  "containerEnv": {
+    "CLAUDE_CONFIG_DIR": "/home/node/.claude",
+    "TORII_FIREWALL": "off"
+  },
+  "forwardPorts": [3000, 4000],
+  "portsAttributes": {
+    "3000": { "label": "web" },
+    "4000": { "label": "api" }
+  },
+  "postCreateCommand": "bash .devcontainer/post-create.sh",
+  "postStartCommand": "bash .devcontainer/post-start.sh",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "anthropic.claude-code",
+        "dbaeumer.vscode-eslint",
+        "esbenp.prettier-vscode",
+        "vitest.explorer"
+      ],
+      "settings": {
+        "editor.formatOnSave": true,
+        "editor.defaultFormatter": "esbenp.prettier-vscode",
+        "editor.codeActionsOnSave": { "source.fixAll.eslint": "explicit" },
+        "files.eol": "\n",
+        "terminal.integrated.defaultProfile.linux": "bash"
+      }
+    }
+  }
+}

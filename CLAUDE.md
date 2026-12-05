@@ -1,0 +1,85 @@
+# Torii
+
+Anime & manga tracker inspired by AniList, local-first, FR/EN. Portfolio project built with
+Spec-Driven Development: every change starts from a backlog task and its requirement IDs.
+
+## How to work on a task
+
+1. Read the task in `specs/backlog.md` (only that task) and the requirements it lists in
+   `specs/requirements.md` (search by ID, e.g. `SYNC-04`). Do not read whole spec files.
+2. Read only the spec sections, decisions and ADRs named in the task's "Réf." line
+   (`specs/tech/NN-*.md`, `D-xx` in `specs/tech/01-decisions.md`, `specs/adr/ADR-NNN.md`).
+3. If the task, the specs and the code disagree, stop and ask. Never guess a business rule.
+4. Work on a branch named `task/T-xxx-<slug>` (or `task/V-xx-<slug>`), opened as a PR to `staging`;
+   `staging` is merged to `main` by PR. CI reads the task from the branch name.
+5. Write tests first for each requirement ID, then the code. One task = one branch = one PR.
+6. Before finishing: `pnpm check` must pass, including the task traceability check (T-108).
+   Report any spec gap in the PR description and update `specs/` in the same PR.
+
+Use the `start-task` skill for the full checklist.
+
+## Commands
+
+- Dev environment: VS Code "Dev Containers: Reopen in Container" (`.devcontainer/`, specs D-46).
+  Every `pnpm` command runs inside the container. If `DEVCONTAINER` is not `true`, stop and ask:
+  never run pnpm on the host.
+- `pnpm install` / `pnpm build` / `pnpm lint` (ESLint + Prettier check) / `pnpm typecheck` / `pnpm test`
+- `pnpm format` — format with Prettier
+- `pnpm check` — lint + dependency rules + typecheck + unit tests + task traceability (run before every PR).
+  Dependency rules are wired by T-102 and traceability by T-108; until then they print a notice.
+- Single package: `pnpm --filter @torii/<name> <script>` (e.g. `pnpm --filter @torii/domain test`)
+- Added by later tasks (do not assume they exist before): `docker compose up -d` and Testcontainers
+  helpers (T-105) · `pnpm dev` (T-104, T-107; web 3000, api 4000) · `pnpm db:*` Drizzle migrations
+  (T-106) · `pnpm requirements` / `pnpm traceability` (T-108) · `pnpm tokens` (T-201) ·
+  `pnpm storybook` / `pnpm test-storybook` (T-202).
+
+## Repo map
+
+- `apps/web` Next.js 16 front · `apps/api` NestJS 12 API · `apps/jobs` GitHub Actions scripts (dataset import)
+- `packages/shared` Zod schemas, types, error codes, `Result`
+- `packages/domain` pure business logic shared by browser and server
+- `packages/db` Drizzle schema, migrations, clients, `Transaction` adapter (no NestJS)
+- `packages/ui` components, Storybook, design tokens
+- `packages/config` shared TypeScript, ESLint, Prettier and Vitest configs
+- `specs/` requirements, glossary, technical specs (one file per section), ADRs (ADR-001 … ADR-029),
+  backlog, design and legal docs — the source of truth
+- `design/` design system export (README, tokens, components)
+- `.devcontainer/` the dev container (D-46) · `.claude/` rules and skills for Claude Code
+
+Each app/package has its own CLAUDE.md, loaded when you work there.
+
+## Rules that always apply
+
+- **Language** (ADR-028): all identifiers in English (tables, columns, enum values, endpoints,
+  URLs, error codes, types, files, translation keys, test names). Business terms follow
+  `specs/glossary.md`; add new terms there. Specs and UI copy stay French/English as written.
+- French prose (docs, README, PR descriptions, UI copy): no semicolons; use short sentences or commas instead.
+- **Traceability** (ADR-026): every test name starts with the requirement ID(s) it verifies,
+  e.g. `it('[SYNC-04] latest score wins')`. For every controlled ID of the task (plain ID or
+  `ID (CAn)`, not `(prép.)` / `(revue)`), the PR must add or modify at least one test with that ID.
+- **Layers** (ADR-027): `packages/domain` imports only `packages/shared`; `application/` code
+  never imports NestJS, Drizzle, Redis or HTTP clients; `apps/jobs` never imports `apps/api`.
+  `pnpm check` enforces it with dependency-cruiser (T-102); never weaken a rule to make it pass.
+- **Errors**: expected failures return `Result`; only unexpected ones throw. The server never
+  sends human-readable messages, only stable error codes from `packages/shared/src/errors.ts`.
+- **UI**: no hard-coded user-facing text; every new component ships with stories for all states.
+- **Versions** (specs 0.1): use the latest stable release, checked with `npm view <pkg> dist-tags`
+  at install time, never from memory, and pinned exactly. No beta, RC or canary. Exceptions:
+  Postgres stays on 17 (Supabase); TypeScript stays on 6.0.x, one version for the repo through the
+  pnpm catalog (`catalog:`), until the tools support 7.1 (V-10). pnpm 12: packages allowed to run
+  install scripts are listed in `allowBuilds` (`pnpm-workspace.yaml`).
+- **Secrets**: never in code, fixtures or logs. Use `.env.example` for new variables and add them
+  to the env schema (`apps/*/src/**/config`).
+
+## Never
+
+- Call real external sources (MangaDex, Jikan/Tenrai, TMDB, Wikidata, Anime-Lists, Discord) in
+  tests or CI: use recorded fixtures (`SOURCES_MODE=fixtures`).
+- Call the AniList API, or add chapter reading, scanlation links or scanlation groups.
+- Request or store pornographic content; MangaDex `contentRating` is always explicit.
+- Log, cache or send to Sentry personal data, list contents or request bodies of sync,
+  imports or recommendations.
+- Use Supabase Auth, PostgREST, Realtime or Storage; the database is plain Postgres.
+- Edit generated files (`tokens.css`, `requirements.json`, Drizzle snapshots, `pnpm-lock.yaml`) by hand.
+- Add a dependency without checking it is maintained and its licence is compatible.
+- Commit, push or open a PR unless asked.

@@ -1,0 +1,40 @@
+# apps/web — Next.js 16
+
+Skeleton only until T-107 (Next.js app, `proxy.ts`, cover relay route).
+
+## Before any screen
+
+Read the design system rules (`packages/ui/README.md` from T-201, `design/README.md` before)
+and the screen's row in `specs/tech/07-frontend.md` (route, rendering mode, required states).
+
+## Rendering
+
+- Public pages (details, discover, seasons, rankings, legal): Server Components.
+- Private pages (list, stats, settings, import): Client Components reading Dexie via
+  `useLiveQuery`; never fetch private data from the server for display. Only exception:
+  the account identity from `GET /me` (display name in the top bar and settings).
+- API calls from the client go through TanStack Query hooks in `src/features/<domain>/`.
+- `proxy.ts` (Next.js 16 name for middleware) rewrites `/api/*` to the API with `x-proxy-secret`
+  and `x-client-ip` (from `ipAddress()` of `@vercel/functions`, D-26), plus the Vercel protection
+  bypass on staging and previews; do not call the API origin directly. With `AUTH_ENABLED=false`
+  (PR previews), hide every sign-in entry point.
+
+## Structure
+
+- `src/app/` routes only (thin) · `src/features/<domain>/` containers, hooks, Dexie access
+- `src/local/` Dexie database and repositories · `src/sync/` sync engine
+- Presentational components live in `packages/ui`, not here.
+
+## Every screen
+
+- Handles loading, empty, error and offline states (UI-11), mobile first (360 px).
+- All text through next-intl (`messages/fr.json`, `messages/en.json`); error codes via `errors.<CODE>`.
+- Forms: react-hook-form + the same Zod schema as the server.
+- Images (specs 7.6): native `<img>` (no `next/image` optimization, ADR-018) with
+  `loading="lazy"`, `decoding="async"`, `referrerpolicy="no-referrer"` and a neutral fallback.
+  Dataset CDNs and TMDB images load directly (CSP `img-src` list in 7.6). MangaDex covers only
+  through the relay route `/img/md/{sig}/{mangaId}/{fileName}.{256|512}.jpg` (D-45): it is outside
+  the `proxy.ts` matcher, checks the HMAC signature, forwards no visitor header (no IP, `Referer`,
+  cookie or `Via`) and turns MangaDex's placeholder into a `502`.
+- Writes made by an import or by the guest-to-account migration carry `origin: 'import'` or
+  `'migration'`: they never create activity (specs D-25).

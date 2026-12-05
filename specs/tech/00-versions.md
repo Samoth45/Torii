@@ -11,6 +11,7 @@ Relevé du 04/12/2026 par V-10 (`docs/verifications/V-10.md` : versions, dates, 
 | Outil | Version | Remarque |
 |---|---|---|
 | Node.js | **26 LTS** (`engines.node: "26.x"`) | LTS depuis le 28/10/2026 ; runtime par défaut des fonctions Vercel |
+| Image de développement | `node:26.14.0-trixie@sha256:7cac8c49096be811e6fd4b965ace0998580f863837b09ad882cc236c461ac48a` | dev container (D-46) ; digest d'index multi-arch relevé le 05/12/2026 |
 | pnpm | **12.26.x** (`packageManager: "pnpm@12.26.0"`) | réécrit en Rust depuis la 12.0 ; vérifier le tag (`latest-12`). Les scripts d'installation autorisés se déclarent par `allowBuilds` dans `pnpm-workspace.yaml` (`onlyBuiltDependencies` est ignoré : `ERR_PNPM_IGNORED_BUILDS`) |
 | Turborepo | **2.11.x** | 2.11.13 au 04/12 |
 | TypeScript | **6.0.x** (6.0.3), une seule version pour tout le repo (catalogue pnpm) | décision V-10 : TypeScript 7.0 n'a pas d'API programmatique ; typescript-eslint (« does not support TS 7.0 ») et la CLI NestJS (builders tsc et SWC) refusent de démarrer, dependency-cruiser perd des dépendances. Le montage côte à côte (`@typescript/native` + `@typescript/typescript6`) fonctionne mais n'est pas retenu. Les outils visent **7.1** (en RC au 04/12) : Dependabot ignore `typescript` ≥ 7 ; le passage à la 7.1 stable sera une tâche dédiée qui rejoue la matrice de V-10 |

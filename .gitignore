@@ -1,1 +1,22 @@
+# Dependencies
+node_modules/
+
+# Build output and caches
+dist/
+build/
+.next/
+.turbo/
+coverage/
+*.tsbuildinfo
+
+# Environment: only .env.example is committed
 .env
+.env.*
+!.env.example
+
+# Personal Claude Code instructions
+CLAUDE.local.md
+
+# OS and editor noise
+.DS_Store
+Thumbs.db

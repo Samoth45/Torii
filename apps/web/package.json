@@ -1,0 +1,25 @@
+{
+  "name": "@torii/web",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Next.js 16 front (skeleton, T-107)",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@torii/config": "workspace:*",
+    "eslint": "10.16.0",
+    "typescript": "catalog:",
+    "vitest": "5.1.2"
+  }
+}
