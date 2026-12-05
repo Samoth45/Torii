@@ -7,10 +7,14 @@ paths:
   - "**/test/**"
 ---
 
-- Test names start with requirement IDs: `[LIST-04] score must be an integer between 1 and 10`.
-  Descriptions in English. Every controlled requirement of the current task needs at least one test
-  added or modified by the PR (CI checks it from the branch name `task/T-xxx-…`, from T-109). A test
-  that runs outside `ci.yml` is declared in `specs/review-requirements.json` with the workflow that runs it.
+- Test names start with the ID(s) of what they verify. A requirement test carries the requirement ID:
+  `[LIST-04] score must be an integer between 1 and 10`. A test of a technical decision carries the
+  decision ID, `[D-xx]` or `[ADR-xxx]`: `[ADR-027] transaction port rolls back on exception`. Never tag
+  a test with a requirement it does not verify. Descriptions in English. Traceability counts
+  requirement IDs only (`D-xx` / `ADR-xxx` tags are ignored): every controlled requirement of the
+  current task needs at least one test that really verifies it, added or modified by the PR (CI
+  checks it from the branch name `task/T-xxx-…`, from T-109). A test that runs outside `ci.yml` is
+  declared in `specs/review-requirements.json` with the workflow that runs it.
 - Unit tests live next to the code (`src/**/*.test.ts`) and use the shared Vitest config
   (`@torii/config/vitest`). Import `describe`, `it`, `expect` from `vitest` (no globals).
 - No real network: sources use recorded fixtures in `apps/api/test/fixtures/<source>/`;

@@ -265,8 +265,9 @@ Chaque vérification produit une note `docs/verifications/V-xx.md` (constat, sou
   - branches non contrôlées : `task/V-xx-…`, `dependabot/*`, `staging`, `main` ; toute autre branche échoue ;
   - `review-requirements.json` accepte les exigences vérifiées en revue et les tests exécutés hors de `ci.yml` (avec le workflow concerné) ;
   - le contrôle par tâche devient bloquant quand la CI existe (T-109) ;
-  - la matrice globale est publiée en artefact CI ; en avertissement jusqu'à M10, bloquante avec `--strict` (activé par T-1003).
-- **Tests** : `[NFR-MAINT-01] task check fails when a task requirement has no new test` ; `[NFR-MAINT-01] requirements line with an unknown form fails` ; `[NFR-MAINT-01] global matrix lists uncovered requirements` (sur des fixtures).
+  - la matrice globale est publiée en artefact CI ; en avertissement jusqu'à M10, bloquante avec `--strict` (activé par T-1003) ;
+  - convention exigence ou décision (specs 10, T-106) : les étiquettes `[D-xx]` et `[ADR-xxx]` des noms de tests sont reconnues et ignorées. Elles ne couvrent aucune exigence, ni dans le contrôle par tâche ni dans la matrice globale, et ne font pas échouer le script.
+- **Tests** : `[NFR-MAINT-01] task check fails when a task requirement has no new test` ; `[NFR-MAINT-01] decision tags do not cover a requirement` ; `[NFR-MAINT-01] requirements line with an unknown form fails` ; `[NFR-MAINT-01] global matrix lists uncovered requirements` (sur des fixtures).
 - **Dépend de** : T-101
 - **Taille** : M
 
@@ -280,6 +281,7 @@ Chaque vérification produit une note `docs/verifications/V-xx.md` (constat, sou
   - un push sur `staging` applique les migrations de recette puis déploie l'API puis le front sur les domaines fixes de recette ; la connexion Discord fonctionne en recette ; le proxy de recette passe la protection des déploiements Vercel avec le jeton d'automatisation ;
   - un merge sur `main` applique les migrations de prod puis déploie l'API puis le front ;
   - `SOURCES_MODE=fixtures` forcé en CI ; Dependabot, CodeQL et détection de secrets activés ;
+  - les tests d'intégration (`pnpm test:integration`, Testcontainers) s'exécutent dans `ci.yml` sur une base migrée par `startTestDatabase()` (report de T-106 : « migrations appliquées en CI ») ;
   - migrations appliquées par le **pooler en mode session (port 5432)** (specs 8.4, modèle : annexe A de V-04) ; « Enforce SSL » activé sur les projets Supabase de recette et de prod (D-42) ;
   - base Upstash réglée selon 8.6 : Francfort, éviction activée, variables posées à la main dans les deux projets Vercel ; **latence Redis et point d'entrée `global-latency.upstash.io` mesurés depuis une fonction `cdg1`** et notés dans `docs/` (V-06 § 3.1) ;
   - appli Discord de test : deux URLs de redirection (localhost et recette, 9.2), nom et description exacts, URL de la politique de confidentialité de recette saisie dans le portail (V-09 § 4.2, § 4.4).

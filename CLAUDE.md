@@ -32,8 +32,8 @@ Use the `start-task` skill for the full checklist.
 - `docker compose up -d` — local Postgres 17, Redis and serverless-redis-http (reach them at `host.docker.internal`)
 - `pnpm test:integration` — integration tests (`*.integration.test.ts`, Testcontainers, needs Docker; not in `pnpm check`).
   Helpers: `startTestDatabase()` (`@torii/db/testing`), `startTestRedis()` (`apps/api/test/support/redis.ts`)
-- Added by later tasks (do not assume they exist before): `pnpm dev` (T-104, T-107; web 3000, api 4000) · `pnpm db:*` Drizzle migrations
-  (T-106) · `pnpm requirements` / `pnpm traceability` (T-108) · `pnpm tokens` (T-201) ·
+- Added by later tasks (do not assume they exist before): `pnpm dev` (T-104, T-107; web 3000, api 4000) · `pnpm --filter @torii/db db:*` Drizzle
+  migrations (T-106, see `packages/db/CLAUDE.md`) · `pnpm requirements` / `pnpm traceability` (T-108) · `pnpm tokens` (T-201) ·
   `pnpm storybook` / `pnpm test-storybook` (T-202).
 
 ## Repo map
@@ -57,9 +57,13 @@ Each app/package has its own CLAUDE.md, loaded when you work there.
   URLs, error codes, types, files, translation keys, test names). Business terms follow
   `specs/glossary.md`; add new terms there. Specs and UI copy stay French/English as written.
 - French prose (docs, README, PR descriptions, UI copy): no semicolons; use short sentences or commas instead.
-- **Traceability** (ADR-026): every test name starts with the requirement ID(s) it verifies,
-  e.g. `it('[SYNC-04] latest score wins')`. For every controlled ID of the task (plain ID or
-  `ID (CAn)`, not `(prép.)` / `(revue)`), the PR must add or modify at least one test with that ID.
+- **Traceability** (ADR-026, specs 10): every test name starts with the ID(s) of what it verifies.
+  A test of a requirement carries the requirement ID, e.g. `it('[SYNC-04] latest score wins')`.
+  A test of a technical decision carries the decision ID instead, `[D-xx]` or `[ADR-xxx]`
+  (e.g. `[ADR-027] transaction port rolls back on exception`): never tag a test with a requirement
+  it does not verify. Traceability counts requirement IDs only and ignores `D-xx` / `ADR-xxx` tags.
+  For every controlled ID of the task (plain ID or `ID (CAn)`, not `(prép.)` / `(revue)`), the PR
+  must add or modify at least one test that really verifies that requirement.
 - **Layers** (ADR-027): `packages/domain` imports only `packages/shared`; `application/` code
   never imports NestJS, Drizzle, Redis or HTTP clients; `apps/jobs` never imports `apps/api`.
   `pnpm check` enforces it with dependency-cruiser (T-102); never weaken a rule to make it pass.
@@ -71,6 +75,9 @@ Each app/package has its own CLAUDE.md, loaded when you work there.
   Postgres stays on 17 (Supabase); TypeScript stays on 6.0.x, one version for the repo through the
   pnpm catalog (`catalog:`), until the tools support 7.1 (V-10). pnpm 12: packages allowed to run
   install scripts are listed in `allowBuilds` (`pnpm-workspace.yaml`).
+- **Staging and production databases**: Never run a command that writes to the staging or
+  production database (migrations, scripts, SQL) without the user's explicit approval for that
+  command. Diagnose with read-only queries first.
 - **Secrets**: never in code, fixtures or logs. Use `.env.example` for new variables and add them
   to the env schema (`apps/*/src/**/config`).
 

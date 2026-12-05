@@ -2,7 +2,7 @@
   "name": "@torii/db",
   "version": "0.0.0",
   "private": true,
-  "description": "Drizzle schema, migrations, clients, Transaction adapter (T-106)",
+  "description": "Drizzle schema, migrations, clients, Transaction adapter",
   "type": "module",
   "exports": {
     ".": {
@@ -19,17 +19,23 @@
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "test:integration": "vitest run --config vitest.integration.config.ts"
+    "test:integration": "vitest run --config vitest.integration.config.ts",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "drizzle-kit migrate",
+    "db:check": "drizzle-kit check",
+    "db:local-roles": "node --env-file-if-exists=../../.env scripts/local-roles.mjs"
   },
   "devDependencies": {
     "@torii/config": "workspace:*",
     "@types/node": "26.6.11",
+    "drizzle-kit": "0.31.11",
     "eslint": "10.16.0",
     "testcontainers": "12.2.2",
     "typescript": "catalog:",
     "vitest": "5.1.2"
   },
   "dependencies": {
+    "drizzle-orm": "0.45.4",
     "postgres": "4.2.0"
   }
 }
