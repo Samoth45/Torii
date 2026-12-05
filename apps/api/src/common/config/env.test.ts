@@ -1,0 +1,42 @@
+import { describe, expect, it } from 'vitest';
+
+import { InvalidEnvError, parseEnv } from './env.js';
+
+const validEnv = {
+  APP_ENV: 'dev',
+  APP_ORIGIN: 'http://localhost:3000',
+  DATABASE_URL: 'postgres://app_api:secret-api@localhost:54322/postgres',
+  JOBS_DATABASE_URL: 'postgres://app_jobs:secret-jobs@localhost:54322/postgres',
+  UPSTASH_REDIS_REST_URL: 'http://localhost:8079',
+  UPSTASH_REDIS_REST_TOKEN: 'secret-token',
+  REDIS_PREFIX: 'dev',
+};
+
+describe('environment', () => {
+  it('[ADR-027] parses a complete environment, with port 4000 by default', () => {
+    const config = parseEnv(validEnv);
+    expect(config).toMatchObject({ ...validEnv, PORT: 4000 });
+    expect(parseEnv({ ...validEnv, PORT: '8080' }).PORT).toBe(8080);
+  });
+
+  it('[ADR-027] refuses to start when a variable is missing or invalid, naming it without its value', () => {
+    const { DATABASE_URL: _missing, ...withoutDatabase } = validEnv;
+    const env = { ...withoutDatabase, APP_ENV: 'production', UPSTASH_REDIS_REST_TOKEN: '' };
+
+    const run = () => parseEnv(env);
+
+    expect(run).toThrow(InvalidEnvError);
+    expect(run).toThrow(/APP_ENV, DATABASE_URL, UPSTASH_REDIS_REST_TOKEN/);
+    try {
+      run();
+    } catch (error) {
+      expect(String(error)).not.toMatch(/secret|production/);
+    }
+  });
+
+  it('[ADR-027] accepts only postgres URLs for the databases', () => {
+    expect(() => parseEnv({ ...validEnv, JOBS_DATABASE_URL: 'mysql://x@localhost/db' })).toThrow(
+      /JOBS_DATABASE_URL/,
+    );
+  });
+});
