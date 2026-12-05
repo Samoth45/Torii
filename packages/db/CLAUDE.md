@@ -1,6 +1,15 @@
 # packages/db — Drizzle schema, migrations, clients
 
-Skeleton only until T-106 (Drizzle, schema `app`, roles, `Transaction` port).
+Drizzle 0.45 + postgres.js 4 (T-106). Exports: `schema`, `createDbClient({ kind, url })`
+(`api` / `jobs` / `import`, options in `connectionOptions`), `DrizzleTransaction` (adapter of the
+`Transaction` port, sets `app.user_id`), `migrateDatabase`. `@torii/db/testing`: `startTestDatabase()`
+(migrated by default, `urlFor('app_api')`).
+
+- Scripts: `db:generate` (after a schema change), `db:generate --custom --name <x>` (roles,
+  policies, functions by hand), `db:migrate` (`MIGRATION_DATABASE_URL`, read from the root `.env`
+  locally), `db:check`, `db:local-roles` (local passwords of the application roles).
+- Roles are created without a password; never put a secret in a migration (specs 2.2, 8.4).
+- Separate statements of a hand-written migration with `--> statement-breakpoint`.
 
 - The only place that defines tables (schema `app`) and migrations (`drizzle/`); used by `apps/api` and `apps/jobs`.
 - No NestJS, no HTTP, no business rules: schema, client factory, `Transaction` adapter (sets `app.user_id`).

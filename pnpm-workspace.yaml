@@ -8,8 +8,10 @@ catalog:
   typescript: 6.0.3
 
 # Install scripts (pnpm 12). Denied: not needed by Testcontainers (T-105). ssh2 falls back to
-# JavaScript, cpu-features is optional, protobufjs only checks versions.
+# JavaScript, cpu-features is optional, protobufjs only checks versions. esbuild (drizzle-kit, T-106)
+# takes its binary from its optional platform package, its install script only checks it.
 allowBuilds:
   cpu-features: false
+  esbuild: false
   protobufjs: false
   ssh2: false

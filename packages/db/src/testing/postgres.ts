@@ -1,6 +1,10 @@
-// Postgres for integration tests (T-105): one empty database per test suite, same image as
-// docker-compose.yml and Supabase (Postgres 17). Call in beforeAll, stop in afterAll.
+// Postgres for integration tests (T-105, T-106): one migrated database per test suite, same image
+// as docker-compose.yml and Supabase (Postgres 17). Call in beforeAll, stop in afterAll.
 import { GenericContainer, Wait } from 'testcontainers';
+
+import { migrateDatabase } from '../migrate.js';
+import { APP_ROLES, setLocalRolePasswords } from './roles.js';
+import type { AppRole } from './roles.js';
 
 export const POSTGRES_IMAGE = 'supabase/postgres:17.12.0.006';
 
@@ -9,12 +13,14 @@ const PASSWORD = 'postgres';
 export interface TestDatabase {
   /** Connection URL of the `postgres` role, as on Supabase. */
   readonly url: string;
+  /** Connection URL of an application role (migrated database only). */
+  urlFor(role: AppRole): string;
   stop(): Promise<void>;
 }
 
 export interface TestDatabaseOptions {
-  /** Applies the migrations to the empty database (wired to the Drizzle migrations by T-106). */
-  migrate?: (url: string) => Promise<void>;
+  /** Applies the migrations of `drizzle/` (default), another function, or nothing (`false`). */
+  migrate?: false | ((url: string) => Promise<void>);
 }
 
 export const startTestDatabase = async (
@@ -35,12 +41,27 @@ export const startTestDatabase = async (
     })
     .withWaitStrategy(Wait.forAll([Wait.forHealthCheck(), Wait.forListeningPorts()]))
     .start();
-  const url = `postgres://postgres:${PASSWORD}@${container.getHost()}:${container.getMappedPort(5432)}/postgres`;
+  const address = `${container.getHost()}:${container.getMappedPort(5432)}/postgres`;
+  const url = `postgres://postgres:${PASSWORD}@${address}`;
+  const migrate = options.migrate ?? ((target: string) => migrateDatabase(target, false));
   try {
-    await options.migrate?.(url);
+    if (migrate) {
+      await migrate(url);
+      await setLocalRolePasswords(url, false);
+    }
   } catch (error) {
     await container.stop();
     throw error;
   }
-  return { url, stop: async () => void (await container.stop()) };
+  return {
+    url,
+    urlFor: (role) => {
+      if (!migrate || !APP_ROLES.includes(role)) throw new Error(`No login for ${role}`);
+      return `postgres://${role}:${role}@${address}`;
+    },
+    stop: async () => void (await container.stop()),
+  };
 };
+
+export { APP_ROLES } from './roles.js';
+export type { AppRole } from './roles.js';
