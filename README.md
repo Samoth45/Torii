@@ -25,9 +25,32 @@ Ces documents font foi : toute évolution passe par une modification de `specs/`
 
 Next.js 16 · NestJS 12 · PostgreSQL 17 (Supabase) · Redis (Upstash) · Drizzle · Dexie · Tailwind CSS + shadcn/ui · Vercel · monorepo pnpm + Turborepo.
 
+## Environnement de développement
+
+Le développement se fait dans un **dev container** (`.devcontainer/`, décision D-46) : Node 26, pnpm, GitHub CLI et Claude Code y sont installés. Cet environnement fait foi : les commandes `pnpm` se lancent dans le conteneur, jamais sur la machine hôte.
+
+**Prérequis** : Docker (Docker Desktop sous Windows, avec le moteur WSL 2), VS Code et l'extension Dev Containers.
+
+**Ouvrir le projet**
+
+1. Sous Windows, cloner le dépôt **dans le système de fichiers WSL 2** (par exemple `~/dev/torii` dans Ubuntu), pas sur un disque Windows (`C:\`, `D:\`) : le dépôt est monté dans le conteneur au même chemin que sur l'hôte, ce dont les tests d'intégration (T-105) ont besoin.
+2. Ouvrir ce dossier dans VS Code depuis WSL (`code .`), puis lancer **« Dev Containers: Reopen in Container »** et choisir la configuration **« Torii »**.
+3. À la création, le conteneur lance `pnpm install`. Vérifier ensuite que tout passe :
+
+   ```sh
+   pnpm build && pnpm check
+   ```
+
+**Se connecter (une seule fois)** : la configuration de Claude Code et celle de GitHub CLI sont gardées dans des volumes Docker et survivent à la reconstruction du conteneur.
+
+- Claude Code : lancer `claude` dans le terminal du conteneur et suivre la connexion.
+- GitHub CLI : `gh auth login`.
+
+**Pare-feu sortant** : désactivé par défaut. Pour lancer Claude Code sans demande de permission, rouvrir le projet avec la configuration **« Torii (firewall) »** (« Dev Containers: Reopen in Container », puis ce choix) : même image et mêmes volumes, mais seules les adresses de `.devcontainer/allowed-domains.txt` (et GitHub) sont joignables. Après une modification de cette liste, reconstruire le conteneur (« Dev Containers: Rebuild Container »).
+
 ## État
 
-Phase de mise en place (jalon M0 : vérifications). Le code arrive avec les tâches T-101 et suivantes.
+Jalon M1 (socle technique) : le monorepo pnpm + Turborepo est en place (T-101), avec des squelettes d'apps et de packages ; le code arrive avec les tâches suivantes.
 
 ## Licence
 

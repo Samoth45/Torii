@@ -16,12 +16,14 @@
 │   ├── db/               schéma Drizzle, migrations, fabrique de clients, adapter Transaction (sans NestJS) — D-30
 │   ├── ui/               composants (primitives shadcn + composants métier) + Storybook + tokens
 │   └── config/           tsconfig, ESLint, Prettier, dependency-cruiser, Vitest partagés
+├── .devcontainer/        dev container : Dockerfile, devcontainer.json, pare-feu — l'environnement qui fait foi (D-46)
+├── .claude/              règles (rules/) et skills de Claude Code (T-101)
 ├── design/               export du design system (README, tokens.json, composants) — D-32
 ├── specs/                D-32 : le repo fait foi après T-100 (correspondance en fin de section 1)
 │   ├── requirements.md         cahier des charges (copie ; source des identifiants d'exigences)
 │   ├── glossary.md             glossaire FR → code (section 0.2)
 │   ├── tech/                   ce document, une section par fichier (00-versions.md … 11-adr-deviations.md)
-│   ├── adr/                    un fichier par ADR (ADR-001.md … ADR-028.md)
+│   ├── adr/                    un fichier par ADR (ADR-001.md … ADR-029.md)
 │   ├── backlog.md
 │   ├── design.md, legal.md, scope.md, data-sources.md
 │   ├── requirements.json       généré (`pnpm requirements`)

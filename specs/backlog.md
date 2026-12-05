@@ -188,9 +188,10 @@ Chaque vérification produit une note `docs/verifications/V-xx.md` (constat, sou
 ### T-101 — Initialisation du monorepo
 - **Objectif** : créer le monorepo pnpm + Turborepo avec `apps/web`, `apps/api`, `apps/jobs`, `packages/shared`, `packages/domain`, `packages/db`, `packages/ui`, `packages/config`, et la configuration partagée (TypeScript, ESLint, Prettier, Vitest).
 - **Exigences** : NFR-MAINT-01 (prép.)
-- **Réf.** : ADR-001, ADR-028, D-30, D-32, specs 0.1, 6.1.
+- **Réf.** : ADR-001, ADR-028, D-30, D-32, D-46, specs 0.1, 6.1.
 - **CA** :
   - `pnpm install`, `pnpm build`, `pnpm lint`, `pnpm test` fonctionnent à la racine ; `engines.node: "26.x"` ; versions vérifiées sur le registre et épinglées ;
+  - dev container `.devcontainer/` (D-46) ; les commandes ci-dessus passent **dans le conteneur** ;
   - fichiers d'instructions mis en place selon [[claude-md]] (CLAUDE.md racine et par zone, `.claude/rules/`, skills `start-task`, `new-ui-component`, `new-migration`) ; chargement conditionnel des règles vérifié avec `/memory` (une règle `paths` doit apparaître seulement après lecture d'un fichier correspondant) ;
   - commande `pnpm check` (lint + règles de dépendances + types + tests unitaires + traçabilité) ;
   - **`.gitattributes`** à la racine : `* text=auto eol=lf`, et binaires déclarés (`*.png`, `*.jpg`, `*.webp`, `*.ico`, `*.woff2`, `*.zst` en `binary`). Cela donne des fins de ligne LF partout, y compris sur un poste Windows, et les scripts `.sh` restent exécutables par bash. Prettier est réglé sur `endOfLine: "lf"`. Les fichiers déjà commités sont renormalisés (`git add --renormalize .`) dans un commit séparé, et `git status` est propre après un nouveau clone sous Windows.
@@ -229,8 +230,8 @@ Chaque vérification produit une note `docs/verifications/V-xx.md` (constat, sou
 ### T-105 — Environnement local et conteneurs de test
 - **Objectif** : `docker-compose.yml` (Postgres 17 `supabase/postgres`, Redis, `serverless-redis-http`) et helpers Testcontainers réutilisables par tous les tests d'intégration.
 - **Exigences** : NFR-MAINT-02 (prép.)
-- **Réf.** : ADR-025, D-23, specs 6.1.
-- **CA** : `docker compose up` démarre l'environnement ; un helper fournit une base migrée et un Redis vides par suite de tests ; documentation dans le README.
+- **Réf.** : ADR-025, D-23, D-46, specs 6.1.
+- **CA** : `docker compose up` démarre l'environnement ; un helper fournit une base migrée et un Redis vides par suite de tests ; documentation dans le README ; s'exécute dans le dev container (D-46) : feature `docker-outside-of-docker` (Docker de l'hôte), `TESTCONTAINERS_HOST_OVERRIDE=host.docker.internal`, `host.docker.internal` ouvert dans le pare-feu ; les montages de `docker-compose.yml` restent dans le dépôt (monté au même chemin que sur l'hôte).
 - **Tests** : test d'intégration qui démarre les conteneurs, exécute une requête et une commande Redis.
 - **Dépend de** : T-101
 - **Taille** : S
