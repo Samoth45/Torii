@@ -1,6 +1,15 @@
 # apps/api — NestJS 12 on Vercel Functions
 
-Skeleton only until T-104 (NestJS app, env validation, error filter, `/health`).
+Since T-104: `main.ts` → `parseEnv` (`common/config/env.ts`, refuses to start on a missing variable) →
+`createApp` (`app.factory.ts`, global prefix `/api`). `pnpm dev` runs `dist/main.js` on port 4000 with the root `.env`.
+
+- New environment variable: add it to `envSchema` and to `.env.example` in the same PR.
+- Inject with `@Inject(TOKEN)` or `@Inject(Class)` on every constructor parameter: Vitest does not
+  emit decorator metadata. Tokens: `APP_CONFIG`, `DB`, `JOBS_DB` (`DbClient`), `REDIS`.
+- Errors: `common/errors/` (global filter, `ApiError`, `resultToHttp`, validation pipe that gives
+  `VALIDATION_FAILED` with `details.paths`). Routes whose body holds list contents use
+  `@UseInterceptors(NoBodyLoggingInterceptor)`.
+- HTTP tests start the app with `listen(0)` and call it with `fetch` (no supertest).
 
 Serverless: no in-memory state, no background process, no WebSocket, 300 s max per request.
 Durable data in Postgres (via `packages/db`), cache and rate limits in Redis. Lazy-create clients (cold starts).

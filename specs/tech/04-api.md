@@ -11,7 +11,9 @@
   ```json
   { "error": { "code": "SCORE_OUT_OF_RANGE", "details": { "field": "score" } } }
   ```
-- **Validation** : schémas Zod de `packages/shared`, branchés sur la validation Standard Schema de NestJS 12 → `400 VALIDATION_FAILED` avec les chemins fautifs dans `details`.
+- **Validation** : schémas Zod de `packages/shared`, branchés sur la validation Standard Schema de NestJS 12 → `400 VALIDATION_FAILED` avec les chemins fautifs dans `details.paths` (segments joints par des points, ex. `["entries.0.score"]`, chaîne vide pour la racine, T-104).
+- **Erreurs du framework** (T-104) : route absente → `404 NOT_FOUND`, JSON illisible → `400 VALIDATION_FAILED` sans `details`, corps au-delà de la limite d'Express (100 ko par défaut, à relever par route quand l'entrée l'exige) → `413 BATCH_TOO_LARGE`. Toute autre exception donne `500 INTERNAL_ERROR` sans `details`. Le journal ne garde que le nom de l'erreur, la pile et le gabarit de route, jamais le message ni le corps.
+- **Préfixe** (T-104) : l'app NestJS monte ses routes sous `/api` (`setGlobalPrefix`). Le proxy transmet donc le chemin sans le modifier, et `/health` se joint par `/api/health`.
 - **En-têtes de sécurité** (front et API) : CSP stricte (images depuis `'self'`, dont les couvertures MangaDex servies par la route relais, et depuis les CDN listés en 7.6 ; `connect-src` limité à `'self'` et au domaine d'ingestion Sentry du DSN, 7.6), `X-Content-Type-Options`, `Referrer-Policy: strict-origin-when-cross-origin`, `Permissions-Policy` restrictive.
 
 ### 4.2 Codes d'erreur (`packages/shared/src/errors.ts`)
