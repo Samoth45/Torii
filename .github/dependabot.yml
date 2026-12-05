@@ -1,0 +1,29 @@
+# Dependabot (ADR-025, specs 0.1, T-109): version updates as PRs to staging, like every change.
+version: 2
+updates:
+  - package-ecosystem: npm # pnpm workspace (pnpm-lock.yaml)
+    directory: /
+    target-branch: staging
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 10
+    ignore:
+      # TypeScript stays on 6.0.x until the tools support 7.1 (specs 0.1, V-10).
+      - dependency-name: typescript
+        versions: ['>=7']
+    groups:
+      nestjs:
+        patterns: ['@nestjs/*']
+      next-react:
+        patterns: ['next', 'react', 'react-dom', '@types/react', '@types/react-dom']
+  - package-ecosystem: github-actions
+    # Workflows, and the local composite actions that also pin actions.
+    directories: ['/', '/.github/actions/*']
+    target-branch: staging
+    schedule:
+      interval: weekly
+  - package-ecosystem: docker # dev container image (D-46)
+    directory: /.devcontainer
+    target-branch: staging
+    schedule:
+      interval: weekly

@@ -1,0 +1,61 @@
+# Builds one Vercel project in GitHub Actions and deploys the prebuilt output (vercel pull → build →
+# deploy --prebuilt), then optionally points a fixed domain to it (staging, D-28). Automatic Git
+# deployments are off (`git.deploymentEnabled: false` in vercel.json): every deployment comes from
+# here (ADR-025, specs 8.1, T-109). Expects the workspace already installed (../setup).
+name: vercel-deploy
+description: Build and deploy one Vercel project with the Vercel CLI
+inputs:
+  token:
+    description: VERCEL_TOKEN
+    required: true
+  org-id:
+    description: VERCEL_ORG_ID (team of the projects)
+    required: true
+  project-id:
+    description: VERCEL_PROJECT_ID_WEB or VERCEL_PROJECT_ID_API
+    required: true
+  production:
+    description: '"true" for a production deployment (deploy.yml), otherwise a preview one'
+    default: 'false'
+  runtime-env:
+    description: Space-separated NAME=value pairs added at runtime (no secrets, e.g. APP_ENV=preview)
+    default: ''
+  alias:
+    description: Fixed domain to assign to the deployment (staging), without protocol
+    default: ''
+outputs:
+  url:
+    description: URL of the deployment
+    value: ${{ steps.deploy.outputs.url }}
+runs:
+  using: composite
+  steps:
+    - id: deploy
+      shell: bash
+      env:
+        VERCEL_TOKEN: ${{ inputs.token }}
+        VERCEL_ORG_ID: ${{ inputs.org-id }}
+        VERCEL_PROJECT_ID: ${{ inputs.project-id }}
+        PRODUCTION: ${{ inputs.production }}
+        RUNTIME_ENV: ${{ inputs.runtime-env }}
+        ALIAS: ${{ inputs.alias }}
+      run: |
+        set -euo pipefail
+        if [ "$PRODUCTION" = "true" ]; then
+          environment=production; prod=(--prod)
+        else
+          environment=preview; prod=()
+        fi
+        runtime=()
+        for pair in $RUNTIME_ENV; do runtime+=(--env "$pair"); done
+
+        pnpm exec vercel pull --yes --environment="$environment" --token="$VERCEL_TOKEN"
+        pnpm exec vercel build "${prod[@]}" --token="$VERCEL_TOKEN"
+        url=$(pnpm exec vercel deploy --prebuilt "${prod[@]}" "${runtime[@]}" --token="$VERCEL_TOKEN")
+        echo "url=$url" >> "$GITHUB_OUTPUT"
+        echo "Deployment: $url" >> "$GITHUB_STEP_SUMMARY"
+
+        if [ -n "$ALIAS" ]; then
+          pnpm exec vercel alias set "$url" "$ALIAS" --scope="$VERCEL_ORG_ID" --token="$VERCEL_TOKEN"
+          echo "Alias: https://$ALIAS" >> "$GITHUB_STEP_SUMMARY"
+        fi

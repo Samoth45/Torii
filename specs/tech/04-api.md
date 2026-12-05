@@ -3,7 +3,7 @@
 ## 4. Contrat de l'API
 
 ### 4.1 Règles générales
-- Base : `https://<origine de l'app>/api` (D-02, D-37 : `torii.vercel.app` en prod). JSON UTF-8 en `camelCase`. Dates `YYYY-MM-DD`, horodatages en **millisecondes epoch**.
+- Base : `https://<origine de l'app>/api` (D-02, D-37 : `torii-app.vercel.app` en prod). JSON UTF-8 en `camelCase`. Dates `YYYY-MM-DD`, horodatages en **millisecondes epoch**.
 - **Authentification** : cookie `__Host-sid` ; `401 AUTH_REQUIRED` si absent ou invalide. Le guard met à jour `last_active_at` au plus une fois par 24 h.
 - **CSRF** : `SameSite=Lax` + en-tête `x-requested-with: torii` exigé sur toute requête qui modifie l'état + vérification d'`Origin` = `APP_ORIGIN`.
 - **IP du visiteur** : lue dans `x-client-ip`, posé par le proxy, et seulement si `x-proxy-secret` est valide (D-26). Une valeur qui n'est pas une adresse IPv4 ou IPv6 est ignorée. Le proxy retire toujours le `x-client-ip` envoyé par le visiteur.
@@ -105,6 +105,7 @@ Un code n'est **jamais réutilisé** avec un autre sens (NFR-MAINT-05). Traducti
 |---|---|---|---|
 | GET | `/health` | secret de proxy | `{ postgres: 'ok'|'down', redis: 'ok'|'down' }` (200 / 503) |
 | GET | `/internal/cleanup` | `Bearer CRON_SECRET` | purges (8.2), trace dans `job_runs` |
+| GET | `/diagnostics/client-ip` | secret de proxy + `x-diagnostics-token` | `{ ip: string \| null }`, `Cache-Control: no-store`. Absente en prod, `404 NOT_FOUND` sans le bon jeton (D-47) |
 
 ### 4.4 Limitation de débit
 Entrante (`@upstash/ratelimit`, fenêtre glissante, `analytics: false`, limiteurs créés hors du handler pour garder le cache éphémère des refus), sur les routes sensibles uniquement. Coût : 5 commandes facturées par appel accepté, 3 par refus, 0 par refus servi par le cache éphémère (V-06 § 6) :

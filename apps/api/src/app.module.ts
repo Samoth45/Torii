@@ -7,6 +7,7 @@ import type { AppConfig } from './common/config/env.js';
 import { DbModule } from './common/db/db.module.js';
 import { ErrorsModule } from './common/errors/errors.module.js';
 import { SecurityModule } from './common/security/security.module.js';
+import { DiagnosticsModule } from './diagnostics/diagnostics.module.js';
 import { HealthModule } from './health/health.module.js';
 
 @Module({})
@@ -21,6 +22,8 @@ export class AppModule {
         ErrorsModule,
         SecurityModule,
         HealthModule,
+        // Never registered in production: the route does not exist there (D-47).
+        ...(config.APP_ENV === 'prod' ? [] : [DiagnosticsModule]),
       ],
     };
   }

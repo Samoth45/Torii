@@ -1,0 +1,7 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "regions": ["cdg1"],
+  "buildCommand": "cd ../.. && pnpm --filter @torii/api... run build",
+  "git": { "deploymentEnabled": false },
+  "crons": [{ "path": "/api/internal/cleanup", "schedule": "0 3 * * *" }]
+}

@@ -22,6 +22,11 @@ export const envSchema = z.object({
   PROXY_SECRET: secret,
   /** `Authorization: Bearer` of the Vercel cron on `/api/internal/*` (D-02, ADR-024). */
   CRON_SECRET: secret,
+  /**
+   * `x-diagnostics-token` of `GET /api/diagnostics/client-ip` (D-47): staging and CI secret, never
+   * set in production, where the route is not even registered. Empty counts as absent.
+   */
+  DIAGNOSTICS_TOKEN: z.preprocess((value) => (value === '' ? undefined : value), secret.optional()),
   /** Port of `node dist/main.js` (`pnpm dev`: 4000). */
   PORT: z.coerce.number().int().min(1).max(65_535).default(4000),
 });

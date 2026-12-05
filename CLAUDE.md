@@ -38,6 +38,9 @@ Use the `start-task` skill for the full checklist.
 - Added by later tasks (do not assume they exist before): `pnpm dev` (api 4000 since T-104, web 3000 since T-107) · `pnpm --filter @torii/db db:*` Drizzle
   migrations (T-106, see `packages/db/CLAUDE.md`) · `pnpm tokens` (T-201) ·
   `pnpm storybook` / `pnpm test-storybook` (T-202).
+- CI/CD (T-109): `.github/workflows/` (`checks.yml` shared by `ci.yml`, `deploy-staging.yml`, `deploy.yml`).
+  `pnpm ci:fixtures-mode` fails unless `SOURCES_MODE=fixtures`. `pnpm --filter @torii/api test:smoke`
+  runs only in `deploy-staging.yml`. Manual cloud settings: `docs/operations/environments.md`.
 
 ## Repo map
 

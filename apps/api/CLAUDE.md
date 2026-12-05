@@ -13,6 +13,8 @@ Since T-104: `main.ts` → `parseEnv` (`common/config/env.ts`, refuses to start 
 - Global guards (`common/security/`, T-107): `ProxySecretGuard` (every route but `/internal/*`) and
   `CronGuard` (`/internal/*`). The visitor IP is `clientIpOf(request)`, undefined without a valid proxy
   secret. Tests calling the app send `x-proxy-secret`.
+- `GET /api/diagnostics/client-ip` (D-47): staging smoke test only, never registered when `APP_ENV=prod`,
+  404 without `x-diagnostics-token`. Smoke tests: `test/smoke/*.smoke.test.ts` (`pnpm test:smoke`).
 
 Serverless: no in-memory state, no background process, no WebSocket, 300 s max per request.
 Durable data in Postgres (via `packages/db`), cache and rate limits in Redis. Lazy-create clients (cold starts).
