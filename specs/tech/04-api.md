@@ -62,7 +62,7 @@ Un code n'est **jamais réutilisé** avec un autre sens (NFR-MAINT-05). Traducti
 | Méthode | Route | Sortie |
 |---|---|---|
 | GET | `/catalog/search` `?q&type=anime|manga|all&format&status&year&season&genres&exclude&demographic&studio&sort&page` | `{ results: WorkSummary[], page, hasMore }` — anime : Postgres ; manga : MangaDex (proxy + cache) |
-| GET | `/anime/:id` | `AnimeDetails` (socle + nos décisions, sans enrichissement) |
+| GET | `/anime/:id` | `AnimeDetails` (socle + nos décisions, sans enrichissement), avec `state`, voir l'état de l'œuvre ci-dessous |
 | GET | `/anime/:id/enrichment?locale&country` | `{ titles, synopsis, bannerUrl, typedRelations, characters, staff, availability, attributions }` — chaque bloc peut être `null` (CAT-07, DISPO-01 CA3) |
 | GET | `/anime/seasons/:year/:season` | `WorkSummary[]` (DISC-03) |
 | GET | `/anime/rankings?format&year&page` | DISC-04 |
@@ -74,6 +74,11 @@ Un code n'est **jamais réutilisé** avec un autre sens (NFR-MAINT-05). Traducti
 | GET | `/tags?source` | classification des tags (filtres, libellés FR/EN) |
 | POST | `/works/summaries` | `{ ids: string[] ≤ 100 }` → `WorkSummary[]` (alimente `works` dans Dexie) |
 
+- **`GET /anime/:id` selon l'état de l'œuvre** (`works.state`, 2.4) :
+  - `active` : `200`
+  - `merged` : `200` avec `state: 'merged'` et `mergedInto` (identifiant de l'œuvre cible). La page `/anime/[id]` redirige en `308` vers `/anime/{mergedInto}` (T-309)
+  - `retired` : `200` avec `state: 'retired'`. La page reste consultable, avec la mention « retirée du catalogue » (SRC-01 CA1 : les entrées des listes restent)
+  - `excluded` : `404 WORK_NOT_FOUND` (4.2).
 - Paramètre `?erotica=1` seulement si la préférence est activée ; sinon le contenu `erotica` est filtré (DISC-07). Le pornographique n'est jamais renvoyé.
 - Réponses publiques : `Cache-Control: public, s-maxage=300, stale-while-revalidate=3600`.
 
