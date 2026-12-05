@@ -16,6 +16,8 @@ Validées au démarrage par un schéma Zod (`common/config`) : l'app refuse de d
 | `NEXT_PUBLIC_SENTRY_DSN` | vide | vide | vide | DSN (`staging`) | DSN (`prod`) |
 | `SENTRY_AUTH_TOKEN` (build) | — | — | — | secret | secret |
 
+Le front valide ses variables serveur au démarrage (`apps/web/src/config/env.ts`, appelé par `instrumentation.ts`, T-107), avec les mêmes règles que l'API (noms sans valeurs, variables ajoutées par chaque tâche). `VERCEL_PROTECTION_BYPASS` est exigé en recette et dans les aperçus seulement. `MANGADEX_USER_AGENT` est exigé partout sauf en CI. Les secrets (`PROXY_SECRET`, `IMAGE_PROXY_SECRET`, `CRON_SECRET`) font au moins 32 caractères.
+
 ### 9.2 apps/api
 | Variable | Dev | CI | Recette | Prod |
 |---|---|---|---|---|
@@ -40,7 +42,7 @@ Validées au démarrage par un schéma Zod (`common/config`) : l'app refuse de d
 | `SENTRY_DSN` | vide | vide | DSN | DSN |
 | `PORT` (facultatif, `node dist/main.js`) | `4000` (défaut) | — (tests : port libre) | — | — |
 
-L'API valide ses variables au démarrage (`apps/api/src/common/config/env.ts`) et refuse de démarrer si l'une manque ou est invalide. Le message nomme les variables, jamais leurs valeurs. Le schéma n'exige que les variables déjà utilisées par le code (T-104 : `APP_ENV`, `APP_ORIGIN`, `DATABASE_URL`, `JOBS_DATABASE_URL`, `UPSTASH_REDIS_REST_URL` / `_TOKEN`, `REDIS_PREFIX`). Chaque tâche ajoute les siennes au schéma et à `.env.example`.
+L'API valide ses variables au démarrage (`apps/api/src/common/config/env.ts`) et refuse de démarrer si l'une manque ou est invalide. Le message nomme les variables, jamais leurs valeurs. Le schéma n'exige que les variables déjà utilisées par le code (T-104 : `APP_ENV`, `APP_ORIGIN`, `DATABASE_URL`, `JOBS_DATABASE_URL`, `UPSTASH_REDIS_REST_URL` / `_TOKEN`, `REDIS_PREFIX`, puis T-107 : `PROXY_SECRET`, `CRON_SECRET`, d'au moins 32 caractères). Chaque tâche ajoute les siennes au schéma et à `.env.example`.
 
 ### 9.3 apps/jobs et GitHub Actions (secrets)
 | Secret | Usage |
