@@ -213,7 +213,7 @@ Chaque vérification produit une note `docs/verifications/V-xx.md` (constat, sou
 - **Exigences** : NFR-MAINT-05, NFR-I18N-04, LIST-02, LIST-04, LIST-05, LIST-09
 - **Réf.** : ADR-027, D-11, D-25, specs 3.2, 4.2, 5.1.
 - **CA** : schémas exportés et typés ; un code par ligne du tableau 4.2 ; test qui échoue si un code est supprimé ou change de statut HTTP (instantané).
-- **CA (types)** : définit aussi en Zod les types cités par les specs sans définition (specs 3.2), avec `ServerEntry` de même forme que `LocalEntry` (`fieldUpdatedAt`, `deletedAt`) plus `version`.
+- **CA (types)** : définit aussi en Zod les types cités par les specs sans définition (specs 3.2), avec `ServerEntry` de même forme que `LocalEntry` (`fieldUpdatedAt`, `deletedAt`) plus `version`. `LocalImport`, `ImportItem`, `AnimeDetails` et `MangaDetails` sont reportés à T-606, T-304 et T-306 (aucun champ dans les specs).
 - **Tests** : `[LIST-04] score must be an integer between 1 and 10` ; `[LIST-05] finished date before started date is rejected` ; `[LIST-09] comment longer than 2000 characters is rejected` ; `[LIST-02] unknown status is rejected` ; `[NFR-MAINT-05] error codes are stable` ; `[NFR-I18N-04] error code definitions carry no message text`.
 - **Dépend de** : T-101
 - **Taille** : S
@@ -440,12 +440,13 @@ Avant toute tâche de ce jalon : lire le README du design system ([[design-front
 - **Dépend de** : T-302, V-02
 - **Taille** : S
 
-### T-304 — Recherche anime
-- **Objectif** : requête CQRS de recherche (plein texte + trigrammes sur `anime_title_search`) et endpoint `GET /catalog/search` (partie anime, filtres de DISC-02).
-- **Exigences** : DISC-01, DISC-02, NFR-PERF-03
-- **Réf.** : ADR-013, specs 4.3.
+### T-304 — Recherche et fiche anime (API)
+- **Objectif** : requête CQRS de recherche (plein texte + trigrammes sur `anime_title_search`) et endpoint `GET /catalog/search` (partie anime, filtres de DISC-02). Requête CQRS et endpoint `GET /anime/:id` (`AnimeDetails` : socle + nos décisions, sans enrichissement, 4.3), par symétrie avec le manga (endpoint dans T-306, page dans T-310).
+- **Exigences** : DISC-01, DISC-02, NFR-PERF-03, CAT-01 (prép.)
+- **Réf.** : ADR-013, specs 3.2, 4.2, 4.3.
 - **CA** : résultat en moins de 1 s sur le catalogue complet ; filtres combinables ; pagination ; contenu `erotica` filtré sans `?erotica=1`, `excluded` jamais renvoyé.
-- **Tests** : `[DISC-01] search finds a work by romaji, English or French title` ; `[DISC-01] one-letter typo still matches` ; `[DISC-02] combined filters all apply` ; `[NFR-PERF-03] search answers under one second on the full catalog` (intégration avec la release réelle, hors CI rapide).
+- **CA (fiche)** : définit `AnimeDetails` en Zod dans `packages/shared` (report de T-103) et complète specs 3.2. Réponse selon l'état de l'œuvre (4.3) : `merged` → `200` avec `state` et `mergedInto`, `retired` → `200` avec `state`, `excluded` → `404 WORK_NOT_FOUND`.
+- **Tests** : `[DISC-01] search finds a work by romaji, English or French title` ; `[DISC-01] one-letter typo still matches` ; `[DISC-02] combined filters all apply` ; `[NFR-PERF-03] search answers under one second on the full catalog` (intégration avec la release réelle, hors CI rapide) ; `[CAT-01] excluded work details answer WORK_NOT_FOUND` ; `[CAT-01] merged work details carry the target work` ; `[CAT-01] retired work details stay available with their state` (intégration API).
 - **Dépend de** : T-302
 - **Taille** : M
 
@@ -463,6 +464,7 @@ Avant toute tâche de ce jalon : lire le README du design system ([[design-front
 - **Exigences** : CAT-02, CAT-05, SRC-03 (prép.), DISPO-03
 - **Réf.** : D-09, D-45, ADR-015, specs 2.4, 4.3, 6.3, V-07.
 - **CA** : aucun lien ni information de chapitre ou de scantrad ; liens officiels non localisés (clés retenues en 6.3) ; `manga_snapshots.cover_file` (nom de fichier, pas d'URL) et `mangadex_rating` bayésienne ; recherche par titre avec `order[relevance]=desc` ; aucune création de snapshot par la simple consultation.
+- **CA (types, report de T-103)** : définit `MangaDetails` en Zod dans `packages/shared` (réponse de `GET /manga/:mangadexId`) et complète specs 3.2.
 - **Tests** : `[CAT-02] manga details show authors linking to their works` ; `[CAT-02] no chapter or scanlation data is exposed` ; `[CAT-05] author endpoint lists the author's manga` ; `[DISPO-03] only official links are listed`.
 - **Dépend de** : T-305
 - **Taille** : M
@@ -500,8 +502,9 @@ Avant toute tâche de ce jalon : lire le README du design system ([[design-front
 - **Exigences** : CAT-01, CAT-03, CAT-04, CAT-08, DISPO-02, UI-09, NFR-PERF-02
 - **Réf.** : specs 7.1–7.3, V-09 § 5.
 - **CA** : champs absents omis ; bannière ou fond flouté (fichier TMDB affiché sans modification) ; bloc « Où regarder » avec sélecteur de pays si non défini et mention « Données de disponibilité : JustWatch » (DISPO-01 CA2), lien facultatif « Voir sur TMDB » ; crédit des sources, dont « Synopsis et images : TMDB » ; quatre états d'écran ; LCP < 2,5 s en profil mobile.
-- **Tests** : `[CAT-01] missing fields are omitted` ; `[CAT-03] details page renders a work with partial data` ; `[CAT-04] related work in the catalog links to its page` ; `[CAT-08] details show data attributions` ; `[DISPO-02] country selector appears when no country is set` ; `[UI-09] blurred cover background without banner` ; `[NFR-PERF-02] details page LCP under 2.5s` (Playwright, profil mobile).
-- **Dépend de** : T-206, T-208, T-307, T-308
+- **CA (état de l'œuvre, 4.3)** : une œuvre fusionnée redirige en `308` vers `/anime/{mergedInto}`. Une œuvre retirée reste consultable avec la mention « retirée du catalogue » (SRC-01 CA1).
+- **Tests** : `[CAT-01] missing fields are omitted` ; `[CAT-03] details page renders a work with partial data` ; `[CAT-04] related work in the catalog links to its page` ; `[CAT-08] details show data attributions` ; `[DISPO-02] country selector appears when no country is set` ; `[UI-09] blurred cover background without banner` ; `[NFR-PERF-02] details page LCP under 2.5s` (Playwright, profil mobile) ; `[CAT-01] merged work page redirects to the target work` ; `[CAT-01] retired work page shows the removed from catalog notice`.
+- **Dépend de** : T-206, T-208, T-304, T-307, T-308
 - **Taille** : M
 
 ### T-310 — Fiche manga
@@ -822,6 +825,7 @@ Avant toute tâche de ce jalon : lire le README du design system ([[design-front
 - **Exigences** : IO-01, IO-02, IO-03, NFR-PERF-04, STAT-04
 - **Réf.** : D-08, D-25, specs 7.1, 7.3.
 - **CA** : navigation possible pendant l'import ; un `429` met l'import en pause jusqu'au `Retry-After` ; reprise là où il s'était arrêté ; choix « remplacer tout / garder les miennes » une seule fois ; rapport importées / ignorées / non reconnues ; l'import ne crée aucune activité (les stats d'évolution utilisent les dates des entrées).
+- **CA (types, report de T-103)** : définit `LocalImport` et `ImportItem` en Zod dans `packages/shared` (tables Dexie `imports` et `importItems`, 3.1, état de l'import dans le navigateur, D-08) et complète specs 3.2.
 - **Tests** : `[IO-01] interrupted import resumes where it stopped` ; `[IO-02] report lists unrecognized titles` ; `[IO-02] unrecognized entry can be matched manually` ; `[IO-03] conflict choice applies to the whole import` ; `[NFR-PERF-04] 1000-entry import does not block the interface` ; `[STAT-04] MAL import adds no activity`.
 - **Dépend de** : T-402, T-604, T-605, T-208
 - **Taille** : L (découper : moteur de lots et reprise, puis interface et rapport)
@@ -994,7 +998,7 @@ Générée par script à partir du cahier v1.3 : chaque exigence MVP a au moins 
 
 | Exigence | Tâches |
 |---|---|
-| CAT-01 | T-309, T-403 |
+| CAT-01 | T-304, T-309, T-403 |
 | CAT-02 | T-306, T-310 |
 | CAT-03 | T-107, T-206, T-309, T-315, T-401 |
 | CAT-04 | T-307, T-309 |
