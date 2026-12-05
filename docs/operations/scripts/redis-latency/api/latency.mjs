@@ -24,7 +24,8 @@ export async function GET(request) {
   for (let i = 0; i < 5; i++) {
     try {
       const [next] = await dns.resolveCname(name);
-      cnames.push(next.endsWith('upstash.io') ? next : 'other');
+      // Shows only Upstash names (the label before `.upstash.io` is theirs, not ours).
+      cnames.push(next.endsWith('.upstash.io') ? next : 'other');
       name = next;
     } catch {
       break;
