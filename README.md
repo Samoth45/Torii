@@ -130,17 +130,17 @@ Cloner le dépôt où l'on veut, l'ouvrir dans VS Code, puis **« Dev Containers
 
 Commandes disponibles :
 
-| Commande                              | Rôle                                                                                |
-| ------------------------------------- | ----------------------------------------------------------------------------------- |
-| `pnpm install`                        | installe les dépendances                                                            |
-| `pnpm build`                          | compile les apps et packages                                                        |
-| `pnpm lint`                           | ESLint et vérification Prettier                                                     |
-| `pnpm typecheck`                      | vérification des types                                                              |
-| `pnpm test`                           | tests unitaires (Vitest)                                                            |
-| `pnpm check`                          | lint, règles de dépendances, types, tests et traçabilité : à lancer avant chaque PR |
-| `pnpm --filter @torii/<nom> <script>` | un seul package                                                                     |
+| Commande                              | Rôle                                                                                 |
+| ------------------------------------- | ------------------------------------------------------------------------------------ |
+| `pnpm install`                        | installe les dépendances                                                             |
+| `pnpm build`                          | compile les apps et packages                                                         |
+| `pnpm lint`                           | ESLint, vérification Prettier et règles de dépendances (dependency-cruiser)          |
+| `pnpm typecheck`                      | vérification des types                                                               |
+| `pnpm test`                           | tests unitaires (Vitest)                                                             |
+| `pnpm check`                          | lint (avec les règles de dépendances), types, tests et traçabilité : avant chaque PR |
+| `pnpm --filter @torii/<nom> <script>` | un seul package                                                                      |
 
-Pas encore disponibles : la base et le Redis locaux (`docker compose`) et les tests d'intégration (T-105), l'app en local avec `pnpm dev` (T-104 pour l'API, T-107 pour le front), les migrations (T-106), le contrôle des règles de dépendances (T-102) et de traçabilité (T-108), les tokens (T-201), Storybook (T-202) et la CI (T-109).
+Pas encore disponibles : la base et le Redis locaux (`docker compose`) et les tests d'intégration (T-105), l'app en local avec `pnpm dev` (T-104 pour l'API, T-107 pour le front), les migrations (T-106), le contrôle de traçabilité (T-108), les tokens (T-201), Storybook (T-202) et la CI (T-109).
 
 **Pare-feu sortant (option)** : désactivé par défaut. La configuration **« Torii (firewall) »** (même image et mêmes volumes, avec `TORII_FIREWALL=on`) ne laisse sortir que les adresses de [`.devcontainer/allowed-domains.txt`](.devcontainer/allowed-domains.txt) et GitHub. Elle sert surtout à lancer Claude Code sans demande de permission. Après une modification de la liste, reconstruire le conteneur (« Dev Containers: Rebuild Container »).
 

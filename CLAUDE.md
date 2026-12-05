@@ -23,10 +23,11 @@ Use the `start-task` skill for the full checklist.
 - Dev environment: VS Code "Dev Containers: Reopen in Container" (`.devcontainer/`, specs D-46).
   Every `pnpm` command runs inside the container. If `DEVCONTAINER` is not `true`, stop and ask:
   never run pnpm on the host.
-- `pnpm install` / `pnpm build` / `pnpm lint` (ESLint + Prettier check) / `pnpm typecheck` / `pnpm test`
+- `pnpm install` / `pnpm build` / `pnpm lint` (ESLint + Prettier check + dependency rules) / `pnpm typecheck` / `pnpm test`
 - `pnpm format` — format with Prettier
-- `pnpm check` — lint + dependency rules + typecheck + unit tests + task traceability (run before every PR).
-  Dependency rules are wired by T-102 and traceability by T-108; until then they print a notice.
+- `pnpm check` — lint (with dependency rules) + typecheck + unit tests + task traceability (run before every PR).
+  Traceability is wired by T-108; until then it prints a notice.
+- `pnpm deps:check` — dependency rules only (dependency-cruiser, `packages/config/dependency-cruiser.js`).
 - Single package: `pnpm --filter @torii/<name> <script>` (e.g. `pnpm --filter @torii/domain test`)
 - Added by later tasks (do not assume they exist before): `docker compose up -d` and Testcontainers
   helpers (T-105) · `pnpm dev` (T-104, T-107; web 3000, api 4000) · `pnpm db:*` Drizzle migrations
