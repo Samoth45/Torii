@@ -138,9 +138,19 @@ Commandes disponibles :
 | `pnpm typecheck`                      | vérification des types                                                               |
 | `pnpm test`                           | tests unitaires (Vitest)                                                             |
 | `pnpm check`                          | lint (avec les règles de dépendances), types, tests et traçabilité : avant chaque PR |
+| `pnpm test:integration`               | tests d'intégration (Testcontainers, Docker requis)                                  |
 | `pnpm --filter @torii/<nom> <script>` | un seul package                                                                      |
 
-Pas encore disponibles : la base et le Redis locaux (`docker compose`) et les tests d'intégration (T-105), l'app en local avec `pnpm dev` (T-104 pour l'API, T-107 pour le front), les migrations (T-106), le contrôle de traçabilité (T-108), les tokens (T-201), Storybook (T-202) et la CI (T-109).
+Pas encore disponibles : l'app en local avec `pnpm dev` (T-104 pour l'API, T-107 pour le front), les migrations (T-106), le contrôle de traçabilité (T-108), les tokens (T-201), Storybook (T-202) et la CI (T-109).
+
+**Base et Redis locaux** (T-105) : `docker compose up -d` démarre Postgres 17 (`supabase/postgres`, comme Supabase), Redis et `serverless-redis-http` (émule l'API REST d'Upstash, D-23). Le conteneur de développement utilise le Docker de l'hôte (feature `docker-outside-of-docker`) : après la mise à jour de `.devcontainer/`, reconstruire le conteneur. Depuis le conteneur, les ports publiés se joignent par `host.docker.internal` :
+
+| Service                         | Adresse depuis le conteneur                                        |
+| ------------------------------- | ------------------------------------------------------------------ |
+| Postgres                        | `postgres://postgres:postgres@host.docker.internal:54322/postgres` |
+| Redis (API REST, façon Upstash) | `http://host.docker.internal:8079`, jeton `local-redis-token`      |
+
+`docker compose down` arrête tout, `docker compose down -v` efface aussi les données. Les tests d'intégration (`*.integration.test.ts`, `pnpm test:integration`) démarrent leurs propres conteneurs vides par suite de tests (Testcontainers, `TESTCONTAINERS_HOST_OVERRIDE=host.docker.internal`) : `startTestDatabase()` de `@torii/db/testing` et `startTestRedis()` de `apps/api/test/support/redis.ts`.
 
 **Pare-feu sortant (option)** : désactivé par défaut. La configuration **« Torii (firewall) »** (même image et mêmes volumes, avec `TORII_FIREWALL=on`) ne laisse sortir que les adresses de [`.devcontainer/allowed-domains.txt`](.devcontainer/allowed-domains.txt) et GitHub. Elle sert surtout à lancer Claude Code sans demande de permission. Après une modification de la liste, reconstruire le conteneur (« Dev Containers: Rebuild Container »).
 

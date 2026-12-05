@@ -29,8 +29,10 @@ Use the `start-task` skill for the full checklist.
   Traceability is wired by T-108; until then it prints a notice.
 - `pnpm deps:check` — dependency rules only (dependency-cruiser, `packages/config/dependency-cruiser.js`).
 - Single package: `pnpm --filter @torii/<name> <script>` (e.g. `pnpm --filter @torii/domain test`)
-- Added by later tasks (do not assume they exist before): `docker compose up -d` and Testcontainers
-  helpers (T-105) · `pnpm dev` (T-104, T-107; web 3000, api 4000) · `pnpm db:*` Drizzle migrations
+- `docker compose up -d` — local Postgres 17, Redis and serverless-redis-http (reach them at `host.docker.internal`)
+- `pnpm test:integration` — integration tests (`*.integration.test.ts`, Testcontainers, needs Docker; not in `pnpm check`).
+  Helpers: `startTestDatabase()` (`@torii/db/testing`), `startTestRedis()` (`apps/api/test/support/redis.ts`)
+- Added by later tasks (do not assume they exist before): `pnpm dev` (T-104, T-107; web 3000, api 4000) · `pnpm db:*` Drizzle migrations
   (T-106) · `pnpm requirements` / `pnpm traceability` (T-108) · `pnpm tokens` (T-201) ·
   `pnpm storybook` / `pnpm test-storybook` (T-202).
 

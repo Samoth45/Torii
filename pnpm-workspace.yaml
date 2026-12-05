@@ -6,3 +6,10 @@ packages:
 # TypeScript 7.0 is excluded until the tools support 7.1 (Dependabot ignores typescript >= 7, T-109).
 catalog:
   typescript: 6.0.3
+
+# Install scripts (pnpm 12). Denied: not needed by Testcontainers (T-105). ssh2 falls back to
+# JavaScript, cpu-features is optional, protobufjs only checks versions.
+allowBuilds:
+  cpu-features: false
+  protobufjs: false
+  ssh2: false

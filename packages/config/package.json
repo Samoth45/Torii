@@ -13,6 +13,10 @@
       "types": "./prettier.d.ts",
       "default": "./prettier.js"
     },
+    "./vitest-integration": {
+      "types": "./vitest.d.ts",
+      "default": "./vitest-integration.js"
+    },
     "./vitest": {
       "types": "./vitest.d.ts",
       "default": "./vitest.js"

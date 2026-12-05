@@ -8,19 +8,28 @@
     ".": {
       "types": "./dist/index.d.ts",
       "default": "./dist/index.js"
+    },
+    "./testing": {
+      "types": "./dist/testing/postgres.d.ts",
+      "default": "./dist/testing/postgres.js"
     }
   },
   "scripts": {
     "build": "tsc -p tsconfig.build.json",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
-    "test": "vitest run"
+    "test": "vitest run",
+    "test:integration": "vitest run --config vitest.integration.config.ts"
   },
   "devDependencies": {
     "@torii/config": "workspace:*",
     "@types/node": "26.6.11",
     "eslint": "10.16.0",
+    "testcontainers": "12.2.2",
     "typescript": "catalog:",
     "vitest": "5.1.2"
+  },
+  "dependencies": {
+    "postgres": "4.2.0"
   }
 }
