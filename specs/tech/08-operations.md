@@ -34,6 +34,7 @@ Par lots de 1 000, trace dans `job_runs` ; < 60 s attendu.
 - **« Enforce SSL » activé** (Database settings) : sans ce réglage, le pooler accepte les connexions en clair (V-04 § 3.4). Les clients se connectent tous avec `ssl: 'require'` (2.10).
 - Secrets des workflows : `MIGRATION_DATABASE_URL_*` et `IMPORT_DATABASE_URL_*` pointent vers le **pooler en mode session (port 5432)** ; la connexion directe (IPv6 seulement) échoue depuis les runners GitHub (V-04 § 5).
 - Variables de l'API (`DATABASE_URL`, `JOBS_DATABASE_URL`) : pooler en **mode transaction (port 6543)**, utilisateur `<rôle>.<project-ref>`.
+- **Mots de passe des rôles applicatifs** (T-106) : la migration crée `app_api`, `app_jobs` et `app_import` sans mot de passe. Après la première migration d'un projet, le poser une fois dans l'éditeur SQL de Supabase (`alter role app_api password '…'`, un mot de passe aléatoire par rôle et par projet), puis le reporter dans la variable ou le secret correspondant. Le changer de la même façon.
 
 ### 8.5 Réglages Sentry (organisation, donc recette et prod)
 Posés au niveau de l'**organisation** (Organization Settings > Security & Privacy), car ils l'emportent sur ceux des projets. Ils complètent la configuration du SDK (7.6), qui ne peut pas les remplacer (V-05 § 5) :
