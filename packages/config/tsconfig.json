@@ -2,7 +2,11 @@
   "extends": "./tsconfig.base.json",
   "compilerOptions": {
     "types": ["node"],
-    "noEmit": true
+    "noEmit": true,
+    // The traceability scripts run as TypeScript in Node (type stripping, T-108): `.ts` imports,
+    // erasable syntax only.
+    "allowImportingTsExtensions": true,
+    "erasableSyntaxOnly": true
   },
   "include": ["src", "*.d.ts"]
 }

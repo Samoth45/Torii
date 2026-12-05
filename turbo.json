@@ -17,12 +17,14 @@
       "dependsOn": ["^build"]
     },
     "test": {
-      "dependsOn": ["^build"]
+      "dependsOn": ["^build"],
+      "outputs": ["test-results/vitest.json"]
     },
     "test:integration": {
       "dependsOn": ["^build"],
       "cache": false,
-      "passThroughEnv": ["DOCKER_HOST", "TESTCONTAINERS_*"]
+      "passThroughEnv": ["DOCKER_HOST", "TESTCONTAINERS_*"],
+      "outputs": ["test-results/vitest-integration.json"]
     }
   }
 }

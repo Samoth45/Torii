@@ -95,7 +95,7 @@ Le projet est développé avec [Claude Code](https://code.claude.com/), en parta
 
 Le travail est découpé dans le [backlog](specs/backlog.md) en tâches `T-xxx` (et vérifications `V-xx`), chacune avec ses exigences, ses références, ses critères d'acceptation et ses tests attendus. **Une tâche = une branche `task/T-xxx-…` = une PR** vers `staging`, puis `staging` vers `main`. Les vérifications de M0 ont confronté les specs à la réalité des sources et des outils avant d'écrire le code. Leurs comptes rendus sont dans [`docs/verifications/`](docs/verifications/).
 
-**Traçabilité exigence → test** ([ADR-026](specs/adr/ADR-026.md)) : chaque test commence par l'identifiant de l'exigence qu'il vérifie (`it('[SYNC-04] latest score wins')`). Une PR doit ajouter ou modifier au moins un test pour chaque exigence contrôlée de sa tâche, et la CI le vérifiera à partir de T-109 ([section 10](specs/tech/10-traceability.md)).
+**Traçabilité exigence → test** ([ADR-026](specs/adr/ADR-026.md)) : chaque test commence par l'identifiant de l'exigence qu'il vérifie (`it('[SYNC-04] latest score wins')`). Une PR doit ajouter ou modifier au moins un test pour chaque exigence contrôlée de sa tâche. `pnpm traceability` le vérifie dans `pnpm check`, et la CI le vérifiera à partir de T-109 ([section 10](specs/tech/10-traceability.md)). Il produit aussi la matrice exigences × tests.
 
 **Instructions de Claude Code**, chargées seulement quand elles servent : un [`CLAUDE.md`](CLAUDE.md) racine (déroulé d'une tâche, commandes, règles transverses), un `CLAUDE.md` par app ou package, des règles ciblées dans [`.claude/rules/`](.claude/rules/) (tests, migrations, synchronisation, sources, i18n, données personnelles) qui ne se chargent qu'au contact des fichiers concernés, et des skills dans [`.claude/skills/`](.claude/skills/) pour les procédures répétitives (démarrer une tâche, créer un composant, créer une migration).
 
@@ -140,9 +140,11 @@ Commandes disponibles :
 | `pnpm test`                           | tests unitaires (Vitest)                                                             |
 | `pnpm check`                          | lint (avec les règles de dépendances), types, tests et traçabilité : avant chaque PR |
 | `pnpm test:integration`               | tests d'intégration (Testcontainers, Docker requis)                                  |
+| `pnpm requirements`                   | régénère `specs/requirements.json` à partir du cahier des charges                    |
+| `pnpm traceability`                   | contrôle de la tâche et matrice exigences × tests (`test-results/traceability.md`)   |
 | `pnpm --filter @torii/<nom> <script>` | un seul package                                                                      |
 
-Pas encore disponibles : le contrôle de traçabilité (T-108), les tokens (T-201), Storybook (T-202) et la CI (T-109).
+Pas encore disponibles : les tokens (T-201), Storybook (T-202) et la CI (T-109).
 
 **Base et Redis locaux** (T-105) : `docker compose up -d` démarre Postgres 17 (`supabase/postgres`, comme Supabase), Redis et `serverless-redis-http` (émule l'API REST d'Upstash, D-23). Le conteneur de développement utilise le Docker de l'hôte (feature `docker-outside-of-docker`) : après la mise à jour de `.devcontainer/`, reconstruire le conteneur. Depuis le conteneur, les ports publiés se joignent par `host.docker.internal` :
 
