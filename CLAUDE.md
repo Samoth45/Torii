@@ -32,7 +32,7 @@ Use the `start-task` skill for the full checklist.
 - `docker compose up -d` — local Postgres 17, Redis and serverless-redis-http (reach them at `host.docker.internal`)
 - `pnpm test:integration` — integration tests (`*.integration.test.ts`, Testcontainers, needs Docker; not in `pnpm check`).
   Helpers: `startTestDatabase()` (`@torii/db/testing`), `startTestRedis()` (`apps/api/test/support/redis.ts`)
-- Added by later tasks (do not assume they exist before): `pnpm dev` (T-104, T-107; web 3000, api 4000) · `pnpm --filter @torii/db db:*` Drizzle
+- Added by later tasks (do not assume they exist before): `pnpm dev` (api 4000 since T-104, web 3000 with T-107) · `pnpm --filter @torii/db db:*` Drizzle
   migrations (T-106, see `packages/db/CLAUDE.md`) · `pnpm requirements` / `pnpm traceability` (T-108) · `pnpm tokens` (T-201) ·
   `pnpm storybook` / `pnpm test-storybook` (T-202).
 

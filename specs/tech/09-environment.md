@@ -38,6 +38,9 @@ Validées au démarrage par un schéma Zod (`common/config`) : l'app refuse de d
 | `SOURCE_JIKAN` | `enabled` | `enabled` | `enabled` | `enabled` |
 | `JIKAN_BASE_URL` (contrat Jikan v4 ; instance : Tenrai, ADR-029) | `https://api.tenrai.org/v1` | — (fixtures) | `https://api.tenrai.org/v1` | `https://api.tenrai.org/v1` |
 | `SENTRY_DSN` | vide | vide | DSN | DSN |
+| `PORT` (facultatif, `node dist/main.js`) | `4000` (défaut) | — (tests : port libre) | — | — |
+
+L'API valide ses variables au démarrage (`apps/api/src/common/config/env.ts`) et refuse de démarrer si l'une manque ou est invalide. Le message nomme les variables, jamais leurs valeurs. Le schéma n'exige que les variables déjà utilisées par le code (T-104 : `APP_ENV`, `APP_ORIGIN`, `DATABASE_URL`, `JOBS_DATABASE_URL`, `UPSTASH_REDIS_REST_URL` / `_TOKEN`, `REDIS_PREFIX`). Chaque tâche ajoute les siennes au schéma et à `.env.example`.
 
 ### 9.3 apps/jobs et GitHub Actions (secrets)
 | Secret | Usage |
