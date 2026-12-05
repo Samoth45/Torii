@@ -1,0 +1,88 @@
+# Push to staging (specs 8.1, ADR-025, D-28, T-109): the shared checks → staging migrations
+# (session pooler, port 5432, D-42) → API then front on the fixed staging domains → smoke tests
+# through the staging front (health, and NFR-SEC-03 with the diagnostics route of D-47).
+name: deploy-staging
+
+on:
+  push:
+    branches: [staging]
+
+permissions:
+  contents: read
+
+# One staging deployment at a time, never cancelled halfway (migrations).
+concurrency:
+  group: deploy-staging
+  cancel-in-progress: false
+
+jobs:
+  checks:
+    uses: ./.github/workflows/checks.yml
+
+  migrate:
+    needs: checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: staging
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+      - name: drizzle-kit migrate (staging)
+        run: pnpm --filter @torii/db db:migrate
+        env:
+          MIGRATION_DATABASE_URL: ${{ secrets.MIGRATION_DATABASE_URL_STAGING }}
+
+  deploy-api:
+    needs: migrate
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: staging
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+      - uses: ./.github/actions/vercel-deploy
+        with:
+          token: ${{ secrets.VERCEL_TOKEN }}
+          org-id: ${{ secrets.VERCEL_ORG_ID }}
+          project-id: ${{ secrets.VERCEL_PROJECT_ID_API }}
+          # The api project has no PR preview: its Preview variables are the staging ones (9.2).
+          alias: ${{ vars.STAGING_API_DOMAIN }}
+
+  deploy-web:
+    needs: deploy-api
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: staging
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+      - uses: ./.github/actions/vercel-deploy
+        with:
+          token: ${{ secrets.VERCEL_TOKEN }}
+          org-id: ${{ secrets.VERCEL_ORG_ID }}
+          project-id: ${{ secrets.VERCEL_PROJECT_ID_WEB }}
+          runtime-env: APP_ENV=staging AUTH_ENABLED=true
+          alias: ${{ vars.STAGING_WEB_DOMAIN }}
+
+  smoke:
+    needs: deploy-web
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: staging
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+      - name: Smoke tests through the staging domain
+        run: pnpm --filter @torii/api test:smoke
+        env:
+          STAGING_ORIGIN: https://${{ vars.STAGING_WEB_DOMAIN }}
+          DIAGNOSTICS_TOKEN: ${{ secrets.DIAGNOSTICS_TOKEN_STAGING }}
+          WEB_PROTECTION_BYPASS: ${{ secrets.VERCEL_PROTECTION_BYPASS_WEB_STAGING }}

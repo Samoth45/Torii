@@ -1,0 +1,41 @@
+# Checks shared by ci.yml, deploy-staging.yml and deploy.yml (specs 8.1, ADR-025, T-109):
+# lint (ESLint, Prettier, dependency rules) → types → unit tests → integration tests
+# (Testcontainers) → build → traceability. Stories and Playwright join later (T-202, e2e tasks).
+name: checks
+
+on:
+  workflow_call:
+
+permissions:
+  contents: read
+
+env:
+  # CI never calls the real sources (NFR-MAINT-02, specs 9.2).
+  SOURCES_MODE: fixtures
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # Traceability compares the branch with its merge base on origin/staging (specs 10).
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+      - name: Refuse to run without fixtures mode
+        run: pnpm ci:fixtures-mode
+      - run: pnpm lint
+      - run: pnpm typecheck
+      - run: pnpm test
+      - run: pnpm test:integration
+      - run: pnpm build
+      - name: Traceability (task check on task/* branches, D-31)
+        run: pnpm traceability --branch "${GITHUB_HEAD_REF:-$GITHUB_REF_NAME}"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: traceability
+          path: test-results/traceability.md
+          if-no-files-found: ignore

@@ -18,7 +18,8 @@
     "requirements": "node packages/config/src/traceability/requirements-cli.ts",
     "traceability": "node packages/config/src/traceability/traceability-cli.ts",
     "check": "pnpm lint && pnpm typecheck && pnpm test && pnpm traceability",
-    "test:integration": "turbo run test:integration"
+    "test:integration": "turbo run test:integration",
+    "ci:fixtures-mode": "node packages/config/src/ci/fixtures-mode-cli.ts"
   },
   "devDependencies": {
     "@torii/config": "workspace:*",
@@ -26,6 +27,7 @@
     "eslint": "10.16.0",
     "prettier": "3.10.2",
     "turbo": "2.11.13",
-    "typescript": "catalog:"
+    "typescript": "catalog:",
+    "vercel": "68.6.0"
   }
 }
