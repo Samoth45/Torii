@@ -1,0 +1,8 @@
+packages:
+  - apps/*
+  - packages/*
+
+# One TypeScript version for the whole repo (specs 0.1, V-10): 6.0.x.
+# TypeScript 7.0 is excluded until the tools support 7.1 (Dependabot ignores typescript >= 7, T-109).
+catalog:
+  typescript: 6.0.3

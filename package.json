@@ -1,0 +1,27 @@
+{
+  "name": "torii",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@12.26.0",
+  "engines": {
+    "node": "26.x"
+  },
+  "prettier": "@torii/config/prettier",
+  "scripts": {
+    "build": "turbo run build",
+    "lint": "turbo run lint && prettier --check .",
+    "typecheck": "turbo run typecheck",
+    "test": "turbo run test",
+    "format": "prettier --write .",
+    "deps:check": "echo 'dependency rules: not wired yet, added by T-102'",
+    "traceability": "echo 'task traceability: not wired yet, wired by T-108'",
+    "check": "pnpm lint && pnpm deps:check && pnpm typecheck && pnpm test && pnpm traceability"
+  },
+  "devDependencies": {
+    "@torii/config": "workspace:*",
+    "eslint": "10.16.0",
+    "prettier": "3.10.2",
+    "turbo": "2.11.13",
+    "typescript": "catalog:"
+  }
+}

@@ -1,0 +1,11 @@
+# Documents written by hand, outside the formatter (French prose, exported design system)
+README.md
+specs/
+docs/
+design/
+
+# Generated
+pnpm-lock.yaml
+dist/
+coverage/
+.turbo/
