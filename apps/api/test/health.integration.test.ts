@@ -9,6 +9,8 @@ import { parseEnv } from '../src/common/config/env.js';
 import { startTestRedis } from './support/redis.js';
 import type { TestRedis } from './support/redis.js';
 
+const PROXY_SECRET = 'proxy-secret-for-tests-0123456789abcdef';
+
 let database: TestDatabase;
 let redis: TestRedis;
 
@@ -29,6 +31,8 @@ const envFor = (overrides: Record<string, string>) =>
     UPSTASH_REDIS_REST_URL: redis.url,
     UPSTASH_REDIS_REST_TOKEN: redis.token,
     REDIS_PREFIX: 'ci',
+    PROXY_SECRET,
+    CRON_SECRET: 'cron-secret-for-tests-0123456789abcdef',
     ...overrides,
   });
 
@@ -36,7 +40,10 @@ const health = async (overrides: Record<string, string> = {}) => {
   const app: INestApplication = await createApp(envFor(overrides), { logger: false });
   try {
     await app.listen(0, '127.0.0.1');
-    const response = await fetch(`${await app.getUrl()}/api/health`);
+    // Called through the front proxy in production: the proxy secret is required (D-02).
+    const response = await fetch(`${await app.getUrl()}/api/health`, {
+      headers: { 'x-proxy-secret': PROXY_SECRET },
+    });
     return { status: response.status, body: await response.json() };
   } finally {
     await app.close();

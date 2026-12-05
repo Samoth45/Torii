@@ -1,3 +1,4 @@
+export * from './cover-signature.js';
 export * from './errors.js';
 export * from './result.js';
 export * from './schemas/activity.js';
