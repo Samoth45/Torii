@@ -8,8 +8,9 @@
 ├── apps/
 │   ├── web/              Next.js — front
 │   ├── api/              NestJS — API (Vercel Functions)
-│   └── jobs/             scripts Node lancés par GitHub Actions : dataset-import (application + infrastructure
-│                         propres, D-30), job-check. Les sauvegardes vivent dans le dépôt privé `backups`, pas ici
+│   └── jobs/             scripts Node lancés par GitHub Actions, un dossier par job sous `src/` :
+│                         `src/dataset-import/` (application + infrastructure propres, D-30), `src/job-check/`.
+│                         Les sauvegardes vivent dans le dépôt privé `backups`, pas ici
 ├── packages/
 │   ├── shared/           schémas Zod, types, codes d'erreur, Result, format d'export (+ JSON Schema)
 │   ├── domain/           logique pure : merge, deletion, validation, activity, recommendation scoring, export conversions
@@ -39,18 +40,29 @@
 ```
 
 ### 6.2 Règles de dépendances (dependency-cruiser, NFR-MAINT-04)
+Abréviations de la colonne « Interdit » :
+- **Redis** : `@upstash/*`, `ioredis`, `redis`
+- **clients HTTP** : `undici`, `axios`, `got`, `ky`, `node-fetch`, `node:http`, `node:https`. La liste s'allonge si un autre client entre dans le dépôt
+- **modules Node** : tout module intégré de Node (`node:fs`, `fs`…).
+
+Les imports de type seuls (`import type`) comptent comme des imports. Les fichiers `*.test.ts(x)` suivent les mêmes règles, avec `vitest` autorisé en plus.
+
 | Depuis | Peut importer | Interdit |
 |---|---|---|
-| `packages/shared` | `zod` | tout autre package |
-| `packages/domain` | `packages/shared` | NestJS, Drizzle, Redis, clients HTTP, Dexie, React |
-| `packages/db` | `packages/shared`, `drizzle-orm`, driver Postgres | NestJS, `apps/*` |
-| `apps/api/src/*/application/**` | `packages/domain`, `packages/shared`, ports du même module | `@nestjs/*`, `drizzle-orm`, `@upstash/*`, `infrastructure/**` |
+| `packages/shared` | ses propres fichiers, `zod` (liste blanche) | tout le reste, modules Node compris (le package tourne aussi dans le navigateur) |
+| `packages/domain` | ses propres fichiers, `packages/shared` (liste blanche) | tout le reste : NestJS, Drizzle, `packages/db`, Redis, clients HTTP, Dexie, React, `zod` en direct, modules Node |
+| `packages/db` | `packages/shared`, `drizzle-orm`, driver Postgres | `@nestjs/*`, `apps/*` |
+| `apps/api/src/*/application/**` | `packages/domain`, `packages/shared`, ports du même module | `@nestjs/*`, `drizzle-orm`, `packages/db`, Redis, clients HTTP, `infrastructure/**` |
 | `apps/api/src/*/infrastructure/**` | `application/ports` du même module, `packages/*`, bibliothèques d'infra | `application/commands|queries` d'un **autre** module |
 | un module `apps/api/src/<a>/` | `common/`, `index.ts` public d'un autre module | fichiers internes d'un autre module |
-| `apps/jobs` | `packages/db`, `packages/domain`, `packages/shared`, ses propres fichiers | `apps/*`, `@nestjs/*` |
-| `apps/jobs/*/application/**` | `packages/domain`, `packages/shared`, ports du même job | `drizzle-orm`, `packages/db`, clients HTTP, `infrastructure/**` |
+| `apps/jobs` | `packages/db`, `packages/domain`, `packages/shared`, ses propres fichiers | `apps/*` (dossiers ou `@torii/api`, `@torii/web`), `@nestjs/*` |
+| `apps/jobs/src/*/application/**` | `packages/domain`, `packages/shared`, ports du même job | `drizzle-orm`, `packages/db`, clients HTTP, `infrastructure/**` |
 | `packages/ui` | `packages/shared` | Dexie, `apps/*` |
-| `apps/web` | `packages/shared`, `packages/domain`, `packages/ui` | `apps/*`, `packages/db` |
+| `apps/web` | `packages/shared`, `packages/domain`, `packages/ui` | autres `apps/*`, `packages/db` |
+
+**Appels globaux interdits (ESLint)** : dependency-cruiser ne voit que les imports. Dans `packages/domain/src/**`, `apps/api/src/*/application/**` et `apps/jobs/src/*/application/**`, hors tests, ESLint interdit `fetch` (et `globalThis.fetch`), `process`, `Date.now()`, `new Date()` sans argument, `Date()` et `Math.random()`. Ce code reçoit l'heure, l'aléa, le réseau et la configuration par un port (`Clock`, source, config). `new Date(valeur)` reste permis.
+
+**Mise en œuvre (T-102)** : règles dans `packages/config/dependency-cruiser.js` (`pnpm deps:check`, lancé par `pnpm lint`) et `pureCodeRules` dans `packages/config/eslint.js`. Chaque règle dependency-cruiser a un fichier de violation dans `packages/config/dependency-cruiser/fixtures/` (même arborescence que le dépôt, hors build, lint et typecheck), vérifié par `src/dependency-cruiser.test.ts`. La règle ESLint est vérifiée par `src/eslint.test.ts`.
 
 ### 6.3 Modules de l'API
 ```

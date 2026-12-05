@@ -35,3 +35,4 @@
 | Upstash : base créée directement, éviction activée, quota relevé, leviers d'économie de commandes, transit par `global-latency.upstash.io` (D-44, V-06) | ADR-009 | amendé |
 | Identifiants de code en anglais (glossaire 0.2) | ADR-028 | nouveau |
 | Tokens `status-repeating` (D-19) et `brand-*` (D-27) | [[design-front]] | appliqués dans le design system |
+| Jobs rangés sous `apps/jobs/src/<job>/`, règles de 6.2 détaillées (Redis, clients HTTP, imports de type, modules Node), appels globaux interdits par ESLint dans le code pur (T-102) | ADR-027 | précisé |
