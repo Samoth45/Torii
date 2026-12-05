@@ -47,4 +47,14 @@ describe('environment', () => {
       /JOBS_DATABASE_URL/,
     );
   });
+
+  it('[D-47] diagnostics token is optional, and at least 32 characters when set', () => {
+    expect(parseEnv(validEnv).DIAGNOSTICS_TOKEN).toBeUndefined();
+    expect(parseEnv({ ...validEnv, DIAGNOSTICS_TOKEN: '' }).DIAGNOSTICS_TOKEN).toBeUndefined();
+    const token = 'diagnostics-token-0123456789abcdef0123';
+    expect(parseEnv({ ...validEnv, DIAGNOSTICS_TOKEN: token }).DIAGNOSTICS_TOKEN).toBe(token);
+    expect(() => parseEnv({ ...validEnv, DIAGNOSTICS_TOKEN: 'short' })).toThrow(
+      /DIAGNOSTICS_TOKEN/,
+    );
+  });
 });

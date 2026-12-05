@@ -7,5 +7,11 @@
     // depend on emitted parameter types (Vitest's transformer does not emit them).
     "experimentalDecorators": true
   },
-  "include": ["src", "test", "vitest.config.ts", "vitest.integration.config.ts"]
+  "include": [
+    "src",
+    "test",
+    "vitest.config.ts",
+    "vitest.integration.config.ts",
+    "vitest.smoke.config.ts"
+  ]
 }
