@@ -15,7 +15,8 @@
     "format": "prettier --write .",
     "deps:check": "depcruise apps packages --config packages/config/dependency-cruiser.js",
     "traceability": "echo 'task traceability: not wired yet, wired by T-108'",
-    "check": "pnpm lint && pnpm typecheck && pnpm test && pnpm traceability"
+    "check": "pnpm lint && pnpm typecheck && pnpm test && pnpm traceability",
+    "test:integration": "turbo run test:integration"
   },
   "devDependencies": {
     "@torii/config": "workspace:*",

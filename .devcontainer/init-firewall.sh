@@ -72,6 +72,14 @@ while read -r domain; do
   done <<< "$ips"
 done < "$ALLOWED_DOMAINS_FILE"
 
+# Docker host (T-105): published ports of docker compose and Testcontainers.
+docker_host_ip=$(getent ahostsv4 host.docker.internal | awk '{print $1; exit}')
+if [ -n "$docker_host_ip" ]; then
+  ipset add allowed-domains "$docker_host_ip" -exist
+else
+  echo "init-firewall: cannot resolve host.docker.internal" >&2
+fi
+
 # Host network (VS Code server forwarding, Docker host).
 host_ip=$(ip route | awk '/default/ {print $3; exit}')
 if [ -z "$host_ip" ]; then
