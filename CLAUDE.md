@@ -26,14 +26,17 @@ Use the `start-task` skill for the full checklist.
 - `pnpm install` / `pnpm build` / `pnpm lint` (ESLint + Prettier check + dependency rules) / `pnpm typecheck` / `pnpm test`
 - `pnpm format` — format with Prettier
 - `pnpm check` — lint (with dependency rules) + typecheck + unit tests + task traceability (run before every PR).
-  Traceability is wired by T-108; until then it prints a notice.
+- `pnpm requirements` — regenerate `specs/requirements.json` after any change to `specs/requirements.md`.
+- `pnpm traceability` — reads `test-results/*.json` of each package: tag check, global matrix
+  (`test-results/traceability.md`) and task check on `task/T-xxx-…`. If a controlled ID is only
+  tested by an integration test, run `pnpm test:integration` first.
 - `pnpm deps:check` — dependency rules only (dependency-cruiser, `packages/config/dependency-cruiser.js`).
 - Single package: `pnpm --filter @torii/<name> <script>` (e.g. `pnpm --filter @torii/domain test`)
 - `docker compose up -d` — local Postgres 17, Redis and serverless-redis-http (reach them at `host.docker.internal`)
 - `pnpm test:integration` — integration tests (`*.integration.test.ts`, Testcontainers, needs Docker; not in `pnpm check`).
   Helpers: `startTestDatabase()` (`@torii/db/testing`), `startTestRedis()` (`apps/api/test/support/redis.ts`)
 - Added by later tasks (do not assume they exist before): `pnpm dev` (api 4000 since T-104, web 3000 since T-107) · `pnpm --filter @torii/db db:*` Drizzle
-  migrations (T-106, see `packages/db/CLAUDE.md`) · `pnpm requirements` / `pnpm traceability` (T-108) · `pnpm tokens` (T-201) ·
+  migrations (T-106, see `packages/db/CLAUDE.md`) · `pnpm tokens` (T-201) ·
   `pnpm storybook` / `pnpm test-storybook` (T-202).
 
 ## Repo map

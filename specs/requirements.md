@@ -505,6 +505,8 @@ Les limites de débit documentées de chaque source sont respectées en toutes c
 
 ## 4. Exigences non fonctionnelles
 
+Toutes les exigences non fonctionnelles (NFR-*) s'appliquent au MVP.
+
 ### 4.1 NFR-SEC — Sécurité
 - **NFR-SEC-01** : identifiant de session en cookie HttpOnly, Secure, SameSite, jamais en stockage local ; sessions révocables côté serveur.
 - **NFR-SEC-02** : toutes les écritures sont revalidées côté serveur (SYNC-05) ; le client n'est jamais une source de confiance.
