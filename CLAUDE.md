@@ -10,7 +10,8 @@ Spec-Driven Development: every change starts from a backlog task and its require
 2. Read only the spec sections, decisions and ADRs named in the task's "Réf." line
    (`specs/tech/NN-*.md`, `D-xx` in `specs/tech/01-decisions.md`, `specs/adr/ADR-NNN.md`).
 3. If the task, the specs and the code disagree, stop and ask. Never guess a business rule.
-4. Work on a branch named `task/T-xxx-<slug>` (or `task/V-xx-<slug>`), opened as a PR to `staging`;
+4. Work on a branch named `task/T-xxx-<slug>` (or `task/V-xx-<slug>`), opened as a PR to `staging`.
+   A fix of a task already merged goes on `fix/T-xxx-<slug>` (no task check, specs 10);
    `staging` is merged to `main` by PR. CI reads the task from the branch name.
 5. Write tests first for each requirement ID, then the code. One task = one branch = one PR.
 6. Before finishing: `pnpm check` must pass, including the task traceability check (T-108).

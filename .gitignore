@@ -24,3 +24,6 @@ CLAUDE.local.md
 # OS and editor noise
 .DS_Store
 Thumbs.db
+
+# Vercel CLI (vercel pull / build, T-109)
+.vercel/

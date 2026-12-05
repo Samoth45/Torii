@@ -32,6 +32,8 @@ description: Start or resume a backlog task (T-xxx or V-xx) - read only what the
 - `git fetch origin && git switch -c task/T-xxx-<short-slug> origin/staging`
   (`task/V-xx-<slug>` for a verification). One task = one branch = one PR to `staging`.
 - To resume, switch to the existing branch and read `git log origin/staging..HEAD`.
+- To fix a task already merged into `staging`: `fix/T-xxx-<slug>` from `origin/staging` (no task
+  check, specs 10). A new need is a new backlog task, never a `fix/` branch.
 
 ## 4. Plan
 

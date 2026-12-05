@@ -33,13 +33,23 @@ describe('branch name', () => {
     expect(classifyBranch('task/T-1003-launch')).toEqual({ kind: 'task', taskId: 'T-1003' });
     for (const name of [
       'task/V-07-mangadex',
+      'fix/T-109-nestjs-entrypoint',
       'dependabot/npm_and_yarn/next-16.6.0',
       'staging',
       'main',
     ]) {
       expect(classifyBranch(name)).toEqual({ kind: 'uncontrolled' });
     }
-    for (const name of ['feature/login', 'task/T-108', 'task/t-108-x', 'fix-ci', '']) {
+    for (const name of [
+      'feature/login',
+      'task/T-108',
+      'task/t-108-x',
+      'fix-ci',
+      'fix/login',
+      'fix/T-109',
+      'fix/V-07-x',
+      '',
+    ]) {
       expect(classifyBranch(name)).toEqual({ kind: 'invalid' });
     }
   });

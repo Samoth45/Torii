@@ -63,7 +63,7 @@ const main = (): number => {
   const kind = classifyBranch(branch);
   if (kind.kind === 'invalid') {
     errors.push(
-      `branch "${branch}": expected task/T-xxx-<slug>, task/V-xx-<slug>, dependabot/*, staging or main (specs 10)`,
+      `branch "${branch}": expected task/T-xxx-<slug>, task/V-xx-<slug>, fix/T-xxx-<slug>, dependabot/*, staging or main (specs 10)`,
     );
   } else if (kind.kind === 'uncontrolled') {
     console.log(`task check: branch "${branch}" is not controlled (specs 10)`);
