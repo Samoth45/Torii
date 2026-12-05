@@ -38,7 +38,7 @@ Les secrets ne passent jamais par Claude ni par le dépôt. Ils vont directement
 
 Relever le Project ID de chacun (Settings > General) dans `VERCEL_PROJECT_ID_WEB` et `VERCEL_PROJECT_ID_API`.
 
-**Premier déploiement de l'API, point à surveiller** : le préréglage NestJS de Vercel détecte `src/main.ts` et le compile lui-même. La documentation ne dit rien des monorepos, de l'ESM ni du `await` de premier niveau de notre `main.ts`. Si le premier déploiement de recette échoue sur ce point, noter l'erreur dans la PR : l'adaptation (point d'entrée dédié, par exemple) fera l'objet d'une décision.
+**Préréglage NestJS de Vercel** (constaté au premier déploiement de recette, 05/12/2026) : il compile lui-même `src/main.ts`, et refuse un point d'entrée qui n'importe pas NestJS directement (« No entrypoint found which imports nestjs »). `main.ts` construit donc l'app avec `NestFactory`. Les dépendances de la fonction sont envoyées depuis le dépôt (`filePathMap` de `.vercel/output`), avec les liens symboliques de pnpm.
 
 ### 1.3 Protection des déploiements
 **Fait le 05/12/2026** : protection Standard active sur les deux projets, un jeton d'automatisation par projet, créé par `PATCH /v1/projects/{nom}/protection-bypass` et transmis sans affichage.
