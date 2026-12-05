@@ -1,5 +1,6 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "regions": ["cdg1"],
+  "buildCommand": "cd ../.. && pnpm --filter @torii/web... run build",
   "git": { "deploymentEnabled": false }
 }
