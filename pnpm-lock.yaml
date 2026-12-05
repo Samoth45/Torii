@@ -207,6 +207,57 @@ importers:
         specifier: 'catalog:'
         version: 6.0.3
 
+  apps/api:
+    devDependencies:
+      '@torii/config':
+        specifier: workspace:*
+        version: link:../../packages/config
+      '@types/node':
+        specifier: 26.6.11
+        version: 26.6.11
+      eslint:
+        specifier: 10.16.0
+        version: 10.16.0
+      typescript:
+        specifier: 'catalog:'
+        version: 6.0.3
+      vitest:
+        specifier: 5.1.2
+        version: 5.1.2(@types/node@26.6.11)(vite@8.4.1(@types/node@26.6.11))
+
+  apps/jobs:
+    devDependencies:
+      '@torii/config':
+        specifier: workspace:*
+        version: link:../../packages/config
+      '@types/node':
+        specifier: 26.6.11
+        version: 26.6.11
+      eslint:
+        specifier: 10.16.0
+        version: 10.16.0
+      typescript:
+        specifier: 'catalog:'
+        version: 6.0.3
+      vitest:
+        specifier: 5.1.2
+        version: 5.1.2(@types/node@26.6.11)(vite@8.4.1(@types/node@26.6.11))
+
+  apps/web:
+    devDependencies:
+      '@torii/config':
+        specifier: workspace:*
+        version: link:../../packages/config
+      eslint:
+        specifier: 10.16.0
+        version: 10.16.0
+      typescript:
+        specifier: 'catalog:'
+        version: 6.0.3
+      vitest:
+        specifier: 5.1.2
+        version: 5.1.2(@types/node@26.6.11)(vite@8.4.1(@types/node@26.6.11))
+
   packages/config:
     dependencies:
       '@eslint/js':
@@ -231,6 +282,69 @@ importers:
       prettier:
         specifier: 3.10.2
         version: 3.10.2
+      typescript:
+        specifier: 'catalog:'
+        version: 6.0.3
+      vitest:
+        specifier: 5.1.2
+        version: 5.1.2(@types/node@26.6.11)(vite@8.4.1(@types/node@26.6.11))
+
+  packages/db:
+    devDependencies:
+      '@torii/config':
+        specifier: workspace:*
+        version: link:../config
+      '@types/node':
+        specifier: 26.6.11
+        version: 26.6.11
+      eslint:
+        specifier: 10.16.0
+        version: 10.16.0
+      typescript:
+        specifier: 'catalog:'
+        version: 6.0.3
+      vitest:
+        specifier: 5.1.2
+        version: 5.1.2(@types/node@26.6.11)(vite@8.4.1(@types/node@26.6.11))
+
+  packages/domain:
+    devDependencies:
+      '@torii/config':
+        specifier: workspace:*
+        version: link:../config
+      eslint:
+        specifier: 10.16.0
+        version: 10.16.0
+      typescript:
+        specifier: 'catalog:'
+        version: 6.0.3
+      vitest:
+        specifier: 5.1.2
+        version: 5.1.2(@types/node@26.6.11)(vite@8.4.1(@types/node@26.6.11))
+
+  packages/shared:
+    devDependencies:
+      '@torii/config':
+        specifier: workspace:*
+        version: link:../config
+      eslint:
+        specifier: 10.16.0
+        version: 10.16.0
+      typescript:
+        specifier: 'catalog:'
+        version: 6.0.3
+      vitest:
+        specifier: 5.1.2
+        version: 5.1.2(@types/node@26.6.11)(vite@8.4.1(@types/node@26.6.11))
+
+  packages/ui:
+    devDependencies:
+      '@torii/config':
+        specifier: workspace:*
+        version: link:../config
+      eslint:
+        specifier: 10.16.0
+        version: 10.16.0
       typescript:
         specifier: 'catalog:'
         version: 6.0.3
