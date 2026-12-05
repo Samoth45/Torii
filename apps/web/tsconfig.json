@@ -1,8 +1,15 @@
 {
   "extends": "@torii/config/tsconfig.base.json",
   "compilerOptions": {
-    "types": [],
-    "noEmit": true
+    // Next.js bundles the app: bundler resolution, imports without extension, JSX left to SWC.
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "lib": ["es2024", "dom", "dom.iterable"],
+    "types": ["node"],
+    "jsx": "react-jsx",
+    "noEmit": true,
+    "incremental": true,
+    "plugins": [{ "name": "next" }]
   },
-  "include": ["src", "vitest.config.ts"]
+  "include": ["next-env.d.ts", "src", "next.config.ts", "vitest.config.ts", ".next/types/**/*.ts"]
 }

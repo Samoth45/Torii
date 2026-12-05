@@ -10,6 +10,8 @@ const validEnv = {
   UPSTASH_REDIS_REST_URL: 'http://localhost:8079',
   UPSTASH_REDIS_REST_TOKEN: 'secret-token',
   REDIS_PREFIX: 'dev',
+  PROXY_SECRET: 'secret-proxy-0123456789abcdef0123456789',
+  CRON_SECRET: 'secret-cron-0123456789abcdef0123456789',
 };
 
 describe('environment', () => {
@@ -32,6 +34,12 @@ describe('environment', () => {
     } catch (error) {
       expect(String(error)).not.toMatch(/secret|production/);
     }
+  });
+
+  it('[ADR-027] refuses secrets shorter than 32 characters', () => {
+    expect(() => parseEnv({ ...validEnv, PROXY_SECRET: 'short', CRON_SECRET: 'short' })).toThrow(
+      /CRON_SECRET, PROXY_SECRET/,
+    );
   });
 
   it('[ADR-027] accepts only postgres URLs for the databases', () => {

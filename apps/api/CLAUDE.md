@@ -10,6 +10,9 @@ Since T-104: `main.ts` → `parseEnv` (`common/config/env.ts`, refuses to start 
   `VALIDATION_FAILED` with `details.paths`). Routes whose body holds list contents use
   `@UseInterceptors(NoBodyLoggingInterceptor)`.
 - HTTP tests start the app with `listen(0)` and call it with `fetch` (no supertest).
+- Global guards (`common/security/`, T-107): `ProxySecretGuard` (every route but `/internal/*`) and
+  `CronGuard` (`/internal/*`). The visitor IP is `clientIpOf(request)`, undefined without a valid proxy
+  secret. Tests calling the app send `x-proxy-secret`.
 
 Serverless: no in-memory state, no background process, no WebSocket, 300 s max per request.
 Durable data in Postgres (via `packages/db`), cache and rate limits in Redis. Lazy-create clients (cold starts).

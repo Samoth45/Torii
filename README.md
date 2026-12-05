@@ -134,7 +134,7 @@ Commandes disponibles :
 | ------------------------------------- | ------------------------------------------------------------------------------------ |
 | `pnpm install`                        | installe les dépendances                                                             |
 | `pnpm build`                          | compile les apps et packages                                                         |
-| `pnpm dev`                            | lance l'API en local sur le port 4000 (`/api/health`), à partir du `.env` racine     |
+| `pnpm dev`                            | lance le front (port 3000) et l'API (port 4000), à partir du `.env` racine           |
 | `pnpm lint`                           | ESLint, vérification Prettier et règles de dépendances (dependency-cruiser)          |
 | `pnpm typecheck`                      | vérification des types                                                               |
 | `pnpm test`                           | tests unitaires (Vitest)                                                             |
@@ -142,7 +142,7 @@ Commandes disponibles :
 | `pnpm test:integration`               | tests d'intégration (Testcontainers, Docker requis)                                  |
 | `pnpm --filter @torii/<nom> <script>` | un seul package                                                                      |
 
-Pas encore disponibles : le front avec `pnpm dev` (T-107), les migrations (T-106), le contrôle de traçabilité (T-108), les tokens (T-201), Storybook (T-202) et la CI (T-109).
+Pas encore disponibles : le contrôle de traçabilité (T-108), les tokens (T-201), Storybook (T-202) et la CI (T-109).
 
 **Base et Redis locaux** (T-105) : `docker compose up -d` démarre Postgres 17 (`supabase/postgres`, comme Supabase), Redis et `serverless-redis-http` (émule l'API REST d'Upstash, D-23). Le conteneur de développement utilise le Docker de l'hôte (feature `docker-outside-of-docker`) : après la mise à jour de `.devcontainer/`, reconstruire le conteneur. Depuis le conteneur, les ports publiés se joignent par `host.docker.internal` :
 

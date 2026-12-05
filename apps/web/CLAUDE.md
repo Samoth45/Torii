@@ -1,6 +1,9 @@
 # apps/web — Next.js 16
 
-Skeleton only until T-107 (Next.js app, `proxy.ts`, cover relay route).
+Since T-107: `src/proxy.ts`, cover relay route (`src/app/img/md/…/route.ts`, logic in
+`src/features/covers/cover-relay.ts`), server env in `src/config/env.ts` (checked at start by
+`src/instrumentation.ts`; a new variable goes there and in `.env.example`). Imports without extension
+(bundler resolution). Test `proxy.ts` with `next/experimental/testing/server`; stub env with `vi.stubEnv`.
 
 ## Before any screen
 

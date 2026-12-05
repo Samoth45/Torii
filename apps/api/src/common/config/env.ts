@@ -4,6 +4,8 @@ import { z } from 'zod';
 
 const postgresUrl = z.url({ protocol: /^postgres(ql)?$/ });
 const nonEmpty = z.string().min(1);
+/** Shared secrets: at least 32 characters (`openssl rand -base64 32`). */
+const secret = z.string().min(32);
 
 export const envSchema = z.object({
   APP_ENV: z.enum(['dev', 'ci', 'staging', 'prod']),
@@ -16,6 +18,10 @@ export const envSchema = z.object({
   UPSTASH_REDIS_REST_TOKEN: nonEmpty,
   /** Key prefix of the environment (`dev`, `ci`, `staging`, `prod`): one Upstash database for all. */
   REDIS_PREFIX: nonEmpty,
+  /** Added by the front proxy to every `/api/*` request (D-02): required on every route but `/internal/*`. */
+  PROXY_SECRET: secret,
+  /** `Authorization: Bearer` of the Vercel cron on `/api/internal/*` (D-02, ADR-024). */
+  CRON_SECRET: secret,
   /** Port of `node dist/main.js` (`pnpm dev`: 4000). */
   PORT: z.coerce.number().int().min(1).max(65_535).default(4000),
 });

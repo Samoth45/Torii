@@ -6,7 +6,8 @@
 - Base : `https://<origine de l'app>/api` (D-02, D-37 : `torii.vercel.app` en prod). JSON UTF-8 en `camelCase`. Dates `YYYY-MM-DD`, horodatages en **millisecondes epoch**.
 - **Authentification** : cookie `__Host-sid` ; `401 AUTH_REQUIRED` si absent ou invalide. Le guard met à jour `last_active_at` au plus une fois par 24 h.
 - **CSRF** : `SameSite=Lax` + en-tête `x-requested-with: torii` exigé sur toute requête qui modifie l'état + vérification d'`Origin` = `APP_ORIGIN`.
-- **IP du visiteur** : lue dans `x-client-ip`, posé par le proxy, et seulement si `x-proxy-secret` est valide (D-26).
+- **IP du visiteur** : lue dans `x-client-ip`, posé par le proxy, et seulement si `x-proxy-secret` est valide (D-26). Une valeur qui n'est pas une adresse IPv4 ou IPv6 est ignorée. Le proxy retire toujours le `x-client-ip` envoyé par le visiteur.
+- **Guards globaux** (T-107, D-02) : `ProxySecretGuard` exige `x-proxy-secret` sur toutes les routes sauf `/internal/*`. `CronGuard` exige `Authorization: Bearer <CRON_SECRET>` sur `/internal/*`, et le secret de proxy n'y suffit pas (le proxy l'ajoute à toute requête de visiteur). Échec → `403 ORIGIN_REJECTED`. Secrets comparés en temps constant. Un en-tête répété compte comme absent. La route interne est reconnue sur la route déclarée, quelle que soit la casse de l'URL (Express ignore la casse).
 - **Format d'erreur** (aucun texte en langue naturelle, NFR-I18N-04) :
   ```json
   { "error": { "code": "SCORE_OUT_OF_RANGE", "details": { "field": "score" } } }
@@ -20,7 +21,7 @@
 | Code | HTTP | Usage |
 |---|---|---|
 | `AUTH_REQUIRED` | 401 | pas de session valide |
-| `ORIGIN_REJECTED` | 403 | secret de proxy absent, `Origin` ou en-tête CSRF invalide |
+| `ORIGIN_REJECTED` | 403 | secret de proxy absent, secret de cron invalide sur `/internal/*`, `Origin` ou en-tête CSRF invalide |
 | `FORBIDDEN` | 403 | ressource d'un autre utilisateur |
 | `VALIDATION_FAILED` | 400 | entrée non conforme au schéma |
 | `CONFIRMATION_REQUIRED` | 400 | suppression de compte sans confirmation |
