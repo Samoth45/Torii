@@ -1,4 +1,17 @@
 {
-  "reviews": [],
-  "externalTests": []
+  "reviews": [
+    {
+      "id": "NFR-RGPD-06",
+      "task": "T-109",
+      "link": "docs/operations/environments.md#regions"
+    }
+  ],
+  "externalTests": [
+    {
+      "id": "NFR-SEC-03",
+      "test": "[NFR-SEC-03] staging sees the real visitor ip and ignores a forged header",
+      "file": "apps/api/test/smoke/staging.smoke.test.ts",
+      "workflow": ".github/workflows/deploy-staging.yml"
+    }
+  ]
 }

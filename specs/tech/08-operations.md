@@ -12,6 +12,7 @@
 | `job-check.yml` | quotidien (07:43 UTC) | échec si `cleanup` > 26 h ou `dataset_import` > 8 j sans succès, ou dernier statut `failed` ; appel `/api/health` en prod **et** en recette (cet appel maintient la base de recette active, D-28) |
 | `backup.yml` *(dans le dépôt privé `backups`, pas dans ce repo ; lancement public)* | quotidien | `pg_dump` (`app_backup`) → `age` → commit ; rotation 30 j ; restauration mensuelle sur la recette |
 
+- **Mise en œuvre** (T-109) : les vérifications communes sont dans `checks.yml` (`workflow_call`), appelé par les trois workflows. Elles commencent par `pnpm ci:fixtures-mode`, qui échoue si `SOURCES_MODE` n'est pas `fixtures` (NFR-MAINT-02). Les étapes stories et Playwright s'ajouteront avec T-202 et les tests de bout en bout. Les déploiements passent par la CLI Vercel (`vercel pull` → `vercel build` → `vercel deploy --prebuilt`, action locale `.github/actions/vercel-deploy`). La recette reçoit ses domaines fixes par `vercel alias set`. Après le déploiement de recette, `pnpm --filter @torii/api test:smoke` appelle `/api/health` et la route de diagnostic de l'IP (D-47) par le domaine du front. `codeql.yml` analyse le code et les workflows. Dependabot ouvre ses PR vers `staging`. Tant que la variable de dépôt `PROD_ENABLED` ne vaut pas `true` (posée par T-1004), `deploy.yml` fait les vérifications puis saute migrations et déploiements, avec un message dans le résumé du workflow.
 - **Piège GitHub** : dans un dépôt public, les workflows planifiés (`dataset-import.yml` **et** `job-check.yml`) sont désactivés après 60 jours sans commit. GitHub prévient par e-mail ; un commit ou une réactivation manuelle les relance. La supervision elle-même peut donc s'arrêter : à surveiller pendant les périodes sans développement.
 - Les **cron Vercel ne s'exécutent qu'en production** : la purge quotidienne ne tourne pas en recette (d'où l'appel quotidien de `job-check.yml`).
 
@@ -27,7 +28,8 @@ Par lots de 1 000, trace dans `job_runs` ; < 60 s attendu.
 ### 8.3 `vercel.json`
 - api : `{ "regions": ["cdg1"], "crons": [{ "path": "/api/internal/cleanup", "schedule": "0 3 * * *" }] }`.
 - web : `{ "regions": ["cdg1"] }`.
-- Les deux : `engines.node: "26.x"` dans `package.json`.
+- Les deux : `engines.node: "26.x"` dans `package.json`, et `"git": { "deploymentEnabled": false }` : aucun déploiement automatique par l'intégration Git de Vercel, tout passe par GitHub Actions (8.1).
+- Projets : *Root Directory* `apps/web` et `apps/api`. L'API utilise le préréglage NestJS de Vercel (point d'entrée `src/main.ts`).
 - Recette : branche `staging` associée à des domaines fixes dans les deux projets Vercel ; protection des déploiements active, contournée par le proxy avec le jeton d'automatisation (D-28).
 
 ### 8.4 Réglages Supabase (recette et prod)
