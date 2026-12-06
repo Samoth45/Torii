@@ -5,3 +5,7 @@ export function createConfig(options: { tsconfigRootDir: string }): Linter.Confi
 export const pureCodeFiles: string[];
 
 export const pureCodeRules: Linter.RulesRecord;
+
+export const uiFiles: string[];
+
+export const uiTextRules: Linter.RulesRecord;

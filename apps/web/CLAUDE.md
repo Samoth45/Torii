@@ -9,6 +9,12 @@ Since T-110: Sentry in `src/instrumentation-client.ts` (browser) and `src/instru
 options and scrubbing in `src/sentry/` (specs 7.6, D-43). Never add tracing, Replay, Feedback, a tunnel
 or anything written to browser storage. End-to-end tests: `e2e/*.e2e.ts` (Playwright, `pnpm test:e2e`).
 
+Since T-111: next-intl without i18n routing (D-13). Catalogs `messages/{fr,en}.json` (types from
+`fr.json`, `src/global.d.ts`), request config `src/i18n/request.ts` (cookie `locale`, then
+Accept-Language, then English), named formats `src/i18n/formats.ts`, action `setLocale` in
+`src/i18n/set-locale.ts`. A new key goes in both catalogs: `[NFR-I18N-01]` tests fail otherwise.
+ESLint refuses text in JSX and in `alt`, `title`, `placeholder`, `aria-label` (`uiTextRules`).
+
 ## Before any screen
 
 Read the design system rules (`packages/ui/README.md` from T-201, `design/README.md` before)

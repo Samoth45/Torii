@@ -47,6 +47,34 @@ export const pureCodeRules = {
 };
 
 /**
+ * Interface code (NFR-I18N-01, LANG-01): user-facing text comes from the message catalogs
+ * (next-intl), never from JSX. Tests and stories are not covered.
+ */
+export const uiFiles = ['apps/web/src/**/*.tsx', 'packages/ui/src/**/*.tsx'];
+
+const UI_TEXT_HINT =
+  'User-facing text comes from messages/{fr,en}.json through next-intl (NFR-I18N-01).';
+
+/** Attributes read by users or screen readers. */
+const TEXT_ATTRIBUTES = ['alt', 'title', 'placeholder', 'aria-label', 'aria-description', 'label'];
+
+/** @type {import('eslint').Linter.RulesRecord} */
+export const uiTextRules = {
+  'no-restricted-syntax': [
+    'error',
+    { selector: 'JSXText[value=/\\p{L}/u]', message: `No text in JSX. ${UI_TEXT_HINT}` },
+    {
+      selector: `JSXAttribute[name.name=/^(${TEXT_ATTRIBUTES.join('|')})$/] > Literal[value=/\\p{L}/u]`,
+      message: `No text in a user-facing attribute. ${UI_TEXT_HINT}`,
+    },
+    {
+      selector: 'JSXExpressionContainer > Literal[value=/\\p{L}/u]',
+      message: `No text in JSX. ${UI_TEXT_HINT}`,
+    },
+  ],
+};
+
+/**
  * @param {{ tsconfigRootDir: string }} options
  */
 export function createConfig({ tsconfigRootDir }) {
@@ -85,6 +113,11 @@ export function createConfig({ tsconfigRootDir }) {
       files: pureCodeFiles,
       ignores: ['**/*.test.ts', '**/*.test.tsx'],
       rules: pureCodeRules,
+    },
+    {
+      files: uiFiles,
+      ignores: ['**/*.test.tsx', '**/*.stories.tsx'],
+      rules: uiTextRules,
     },
     {
       // Plain JavaScript config files are not part of any TypeScript project.
