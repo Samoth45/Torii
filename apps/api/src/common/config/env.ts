@@ -22,6 +22,8 @@ export const envSchema = z.object({
   PROXY_SECRET: secret,
   /** `Authorization: Bearer` of the Vercel cron on `/api/internal/*` (D-02, ADR-024). */
   CRON_SECRET: secret,
+  /** Key of the HMAC that hashes the visitor IP in rate-limit keys (specs 4.4, ADR-009). */
+  RATE_LIMIT_SALT: secret,
   /**
    * `x-diagnostics-token` of `GET /api/diagnostics/client-ip` (D-47): staging and CI secret, never
    * set in production, where the route is not even registered. Empty counts as absent.

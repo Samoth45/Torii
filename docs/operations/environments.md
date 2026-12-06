@@ -81,7 +81,7 @@ Projet `torii-app-api`, environnement **Preview** (= la recette, le projet n'a p
 | `JOBS_DATABASE_URL` | `app_jobs`, pooler en mode transaction (port 6543) |
 | `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN` | § 3 |
 | `REDIS_PREFIX` | `staging` |
-| `PROXY_SECRET`, `CRON_SECRET` | secrets de recette, 32 caractères au moins (`openssl rand -base64 32`) |
+| `PROXY_SECRET`, `CRON_SECRET`, `RATE_LIMIT_SALT` | secrets de recette, 32 caractères au moins (`openssl rand -base64 32`). `RATE_LIMIT_SALT` (T-113) hache l'IP des visiteurs dans les clés de limitation : le changer remet les compteurs à zéro, sans autre effet |
 | `DIAGNOSTICS_TOKEN` | secret de recette (D-47), même valeur que le secret GitHub `DIAGNOSTICS_TOKEN_STAGING` |
 | `DISCORD_CLIENT_ID`, `DISCORD_CLIENT_SECRET`, `DISCORD_REDIRECT_URI` | § 4 (lues par T-502) |
 
