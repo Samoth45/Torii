@@ -87,10 +87,11 @@ export const readThrough = async <T, E extends ErrorCode>(
     }
   }
   const fetched = await fetch();
-  if (fetched.ok) {
-    await cache.write(key, fetched.value);
+  // `in` narrows even without strictNullChecks, as in the Vercel build (apps/api/CLAUDE.md).
+  if ('error' in fetched) {
+    if (fetched.error === 'SOURCE_UNAVAILABLE' && cached?.state === 'stale') return ok(cached.data);
     return fetched;
   }
-  if (fetched.error === 'SOURCE_UNAVAILABLE' && cached?.state === 'stale') return ok(cached.data);
+  await cache.write(key, fetched.value);
   return fetched;
 };

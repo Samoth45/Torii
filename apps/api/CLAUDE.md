@@ -12,6 +12,8 @@ Since T-104: `main.ts` → `parseEnv` (`common/config/env.ts`, refuses to start 
 - Errors: `common/errors/` (global filter, `ApiError`, `resultToHttp`, validation pipe that gives
   `VALIDATION_FAILED` with `details.paths`). Routes whose body holds list contents use
   `@UseInterceptors(NoBodyLoggingInterceptor)`.
+- The Vercel build type-checks `src` again, without `strictNullChecks`: narrow unions with `in`
+  (`'error' in result`), not with a boolean field (`result.ok`). `pnpm typecheck` runs both modes.
 - HTTP tests start the app with `listen(0)` and call it with `fetch` (no supertest).
 - Global guards (`common/security/`, T-107): `ProxySecretGuard` (every route but `/internal/*`) and
   `CronGuard` (`/internal/*`). The visitor IP is `clientIpOf(request)`, undefined without a valid proxy

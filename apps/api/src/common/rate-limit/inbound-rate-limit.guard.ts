@@ -52,7 +52,7 @@ export class InboundRateLimitGuard implements CanActivate {
       return true;
     }
     const decision = await this.limiter.check(name, identifier);
-    if (decision.allowed) return true;
+    if (!('retryAfterSeconds' in decision)) return true;
     http
       .getResponse<LimitedResponse>()
       .setHeader('Retry-After', String(decision.retryAfterSeconds));
