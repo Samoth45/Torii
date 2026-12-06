@@ -33,6 +33,7 @@ const envFor = (overrides: Record<string, string>) =>
     REDIS_PREFIX: 'ci',
     PROXY_SECRET,
     CRON_SECRET: 'cron-secret-for-tests-0123456789abcdef',
+    RATE_LIMIT_SALT: 'rate-limit-salt-for-tests-0123456789ab',
     ...overrides,
   });
 

@@ -6,6 +6,7 @@ import { ConfigModule } from './common/config/config.module.js';
 import type { AppConfig } from './common/config/env.js';
 import { DbModule } from './common/db/db.module.js';
 import { ErrorsModule } from './common/errors/errors.module.js';
+import { RateLimitModule } from './common/rate-limit/rate-limit.module.js';
 import { ObservabilityModule } from './common/observability/observability.module.js';
 import { SecurityModule } from './common/security/security.module.js';
 import { DiagnosticsModule } from './diagnostics/diagnostics.module.js';
@@ -23,6 +24,7 @@ export class AppModule {
         ObservabilityModule,
         ErrorsModule,
         SecurityModule,
+        RateLimitModule,
         HealthModule,
         // Never registered in production: the route does not exist there (D-47).
         ...(config.APP_ENV === 'prod' ? [] : [DiagnosticsModule]),

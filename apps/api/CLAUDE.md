@@ -18,6 +18,11 @@ Since T-104: `main.ts` → `parseEnv` (`common/config/env.ts`, refuses to start 
   secret. Tests calling the app send `x-proxy-secret`. Since T-112, `CsrfGuard`: writes (not GET, HEAD,
   OPTIONS) outside `/internal/*` need `x-requested-with: torii` and `Origin` = `APP_ORIGIN`, so tests
   sending writes add both. Security headers on every response (`security-headers.ts`, `app.setup.ts`).
+- Redis (T-113, specs 4.4, 4.5, D-50): `common/rate-limit/` (`@RateLimit(policy)` on sensitive routes only,
+  never `GET /sync/pull`; `OUTBOUND_TOKENS` before every source call) and `common/cache/` (`SOURCE_CACHE` and
+  `readThrough`). Redis down: requests pass unlimited, cache reads are empty, no outbound token (SRC-06).
+  The user of the request: `setCurrentUserId` / `currentUserIdOf` (`common/security/current-user.ts`).
+  Tests: `startRateLimitTestApp` (`rate-limit.testing.ts`).
 - `GET /api/diagnostics/client-ip` (D-47): staging smoke test only, never registered when `APP_ENV=prod`,
   404 without `x-diagnostics-token`. Smoke tests: `test/smoke/*.smoke.test.ts` (`pnpm test:smoke`).
 

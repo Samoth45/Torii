@@ -12,6 +12,7 @@ const validEnv = {
   REDIS_PREFIX: 'dev',
   PROXY_SECRET: 'secret-proxy-0123456789abcdef0123456789',
   CRON_SECRET: 'secret-cron-0123456789abcdef0123456789',
+  RATE_LIMIT_SALT: 'rate-limit-salt-for-tests-0123456789ab',
 };
 
 describe('environment', () => {

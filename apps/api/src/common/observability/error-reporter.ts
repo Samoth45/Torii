@@ -19,6 +19,23 @@ export interface SourceErrorReport {
   readonly error: unknown;
 }
 
+/** What failed when Redis did not answer (ADR-009 degraded mode). */
+export type CacheOperation =
+  | 'inbound-rate-limit'
+  | 'outbound-token'
+  | 'source-cache-read'
+  | 'source-cache-write'
+  | 'source-cache-lock';
+
+/** Redis unreachable or Upstash quota exhausted: the API goes on in degraded mode (NFR-RES-01). */
+export class CacheUnavailableError extends Error {
+  override readonly name = 'CacheUnavailableError';
+
+  constructor(readonly operation: CacheOperation) {
+    super(`Redis unavailable during ${operation}`);
+  }
+}
+
 /** Error name and message only, never the stack nor the request: the row is scrubbed after. */
 const technicalMessage = (error: unknown): string =>
   error instanceof Error ? `${error.name}: ${error.message}` : typeof error;
@@ -48,6 +65,20 @@ export class ErrorReporter {
         message: technicalMessage(exception),
       }),
     );
+  }
+
+  /**
+   * Redis failed (specs 4.4): Sentry and logs, with the error name only. The Upstash message may
+   * hold a key, and keys hold a user id or a hashed IP.
+   */
+  cacheUnavailable(operation: CacheOperation, error: unknown): void {
+    const cause = error instanceof Error ? error.name : typeof error;
+    this.logger.warn(`Redis unavailable during ${operation} (${cause}): degraded mode`);
+    Sentry.withScope((scope) => {
+      scope.setTag('code', 'CACHE_UNAVAILABLE');
+      scope.setTag('cause', cause);
+      Sentry.captureException(new CacheUnavailableError(operation));
+    });
   }
 
   /** A failed call to an external source (NFR-RES-04): journal and logs, not Sentry. */
