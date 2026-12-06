@@ -25,6 +25,12 @@
       "cache": false,
       "passThroughEnv": ["DOCKER_HOST", "TESTCONTAINERS_*"],
       "outputs": ["test-results/vitest-integration.json"]
+    },
+    "test:e2e": {
+      "dependsOn": ["^build"],
+      "cache": false,
+      "passThroughEnv": ["CI", "HOME", "PLAYWRIGHT_BROWSERS_PATH"],
+      "outputs": ["test-results/playwright.json"]
     }
   }
 }

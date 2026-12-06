@@ -28,6 +28,7 @@
     "@nestjs/common": "12.6.3",
     "@nestjs/core": "12.6.3",
     "@nestjs/platform-express": "12.6.3",
+    "@sentry/nestjs": "11.23.0",
     "@torii/db": "workspace:*",
     "@torii/shared": "workspace:*",
     "@upstash/redis": "1.41.1",

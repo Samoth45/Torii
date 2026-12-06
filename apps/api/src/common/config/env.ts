@@ -27,6 +27,11 @@ export const envSchema = z.object({
    * set in production, where the route is not even registered. Empty counts as absent.
    */
   DIAGNOSTICS_TOKEN: z.preprocess((value) => (value === '' ? undefined : value), secret.optional()),
+  /** DSN of the Sentry project `api`, EU region (ADR-024, specs 9.2). Empty in dev and CI: Sentry off. */
+  SENTRY_DSN: z.preprocess(
+    (value) => (value === '' ? undefined : value),
+    z.url({ protocol: /^https$/, hostname: /\.ingest\.de\.sentry\.io$/ }).optional(),
+  ),
   /** Port of `node dist/main.js` (`pnpm dev`: 4000). */
   PORT: z.coerce.number().int().min(1).max(65_535).default(4000),
 });

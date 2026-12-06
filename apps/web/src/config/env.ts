@@ -15,6 +15,10 @@ const serverEnvSchema = z
     IMAGE_PROXY_SECRET: secret,
     /** Only outgoing header of the cover relay (D-45). Absent in CI, where no cover is fetched. */
     MANGADEX_USER_AGENT: z.string().min(1).optional(),
+    /** DSN of the Sentry project `web`, EU region only (D-43). Absent: Sentry off. */
+    NEXT_PUBLIC_SENTRY_DSN: z
+      .url({ protocol: /^https$/, hostname: /\.ingest\.de\.sentry\.io$/ })
+      .optional(),
     /** Automation token of the staging API project (D-28): staging and previews only. */
     VERCEL_PROTECTION_BYPASS: z.string().min(1).optional(),
   })

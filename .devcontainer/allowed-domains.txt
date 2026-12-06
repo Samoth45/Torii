@@ -14,6 +14,10 @@ platform.claude.com
 downloads.claude.ai
 code.claude.com
 
+# Playwright browsers (post-create.sh, T-110)
+cdn.playwright.dev
+playwright.download.prss.microsoft.com
+
 # GitHub content not covered by the api.github.com/meta ranges
 raw.githubusercontent.com
 objects.githubusercontent.com

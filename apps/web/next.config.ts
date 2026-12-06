@@ -1,3 +1,4 @@
+import { withSentryConfig } from '@sentry/nextjs/config';
 import type { NextConfig } from 'next';
 
 const nextConfig: NextConfig = {
@@ -5,6 +6,19 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   // No Next.js image optimization (ADR-018): native <img>, MangaDex covers through the relay route (D-45).
   images: { unoptimized: true },
+  // Sentry `environment` of the browser bundle (D-43); not a secret.
+  env: { NEXT_PUBLIC_APP_ENV: process.env['APP_ENV'] ?? 'dev' },
 };
 
-export default nextConfig;
+// Sentry build (specs 7.6, D-43, V-05 § 8). Source maps are uploaded when SENTRY_AUTH_TOKEN,
+// SENTRY_ORG and SENTRY_PROJECT are set (staging and production builds), then deleted from the
+// build output: they are never served. No tunnel (off by default; it forwards the visitor IP).
+export default withSentryConfig(nextConfig, {
+  sentryUrl: 'https://de.sentry.io/',
+  silent: process.env['CI'] === undefined,
+  telemetry: false,
+  widenClientFileUpload: true,
+  sourcemaps: { deleteSourcemapsAfterUpload: true },
+  // No `onRouterTransitionStart` export: it only feeds browser tracing.
+  suppressOnRouterTransitionStartWarning: true,
+});

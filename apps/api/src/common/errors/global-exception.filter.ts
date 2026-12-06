@@ -1,10 +1,11 @@
 // Global filter (ADR-027 §4, specs 4.1): every error response is `{ error: { code, details? } }`
 // with a stable code, never a message (NFR-I18N-04). An unexpected exception gives
-// `500 INTERNAL_ERROR` without detail. Sentry is wired here by T-110.
-import { Catch, HttpException, Logger } from '@nestjs/common';
+// `500 INTERNAL_ERROR` without detail, reported to Sentry and `server_errors` (T-110, D-48).
+import { Catch, HttpException, Inject, Logger } from '@nestjs/common';
 import type { ArgumentsHost, ExceptionFilter } from '@nestjs/common';
 import type { ErrorCode, ErrorDetails } from '@torii/shared';
 
+import { ErrorReporter } from '../observability/error-reporter.js';
 import { ApiError, errorBody } from './api-error.js';
 
 interface HttpResponse {
@@ -68,7 +69,10 @@ const describe = (exception: unknown): string => {
 export class GlobalExceptionFilter implements ExceptionFilter {
   private readonly logger = new Logger('GlobalExceptionFilter');
 
-  catch(exception: unknown, host: ArgumentsHost): void {
+  constructor(@Inject(ErrorReporter) private readonly reporter: ErrorReporter) {}
+
+  /** Async: the report is written before the response, a serverless function may stop after it. */
+  async catch(exception: unknown, host: ArgumentsHost): Promise<void> {
     const http = host.switchToHttp();
     const response = http.getResponse<HttpResponse>();
     const resolved = resolve(exception);
@@ -77,6 +81,11 @@ export class GlobalExceptionFilter implements ExceptionFilter {
       // Route template, not the URL: no identifier, no query string.
       const route = `${request.method ?? '?'} ${request.route?.path ?? '(no route)'}`;
       this.logger.error(`Unexpected exception on ${route}\n${describe(exception)}`);
+      try {
+        await this.reporter.unexpected(exception, route);
+      } catch {
+        // Reporting must never prevent the 500 response.
+      }
     }
     if (response.headersSent) return;
     const { status, code, details }: ResolvedError = resolved ?? INTERNAL_ERROR;

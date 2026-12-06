@@ -7,6 +7,7 @@ import { configureApp } from '../../app.setup.js';
 import { ConfigModule } from '../config/config.module.js';
 import { parseEnv } from '../config/env.js';
 import { ErrorsModule } from '../errors/errors.module.js';
+import { TestObservabilityModule } from '../observability/observability.testing.js';
 import { clientIpOf } from './client-ip.js';
 import { SecurityModule } from './security.module.js';
 
@@ -42,7 +43,7 @@ beforeAll(async () => {
     CRON_SECRET,
   });
   const moduleRef = await Test.createTestingModule({
-    imports: [ConfigModule.forRoot(config), ErrorsModule, SecurityModule],
+    imports: [ConfigModule.forRoot(config), TestObservabilityModule, ErrorsModule, SecurityModule],
     controllers: [SecurityTestController],
   }).compile();
   app = configureApp(moduleRef.createNestApplication({ logger: false }));

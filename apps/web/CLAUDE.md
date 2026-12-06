@@ -5,6 +5,10 @@ Since T-107: `src/proxy.ts`, cover relay route (`src/app/img/md/…/route.ts`, l
 `src/instrumentation.ts`; a new variable goes there and in `.env.example`). Imports without extension
 (bundler resolution). Test `proxy.ts` with `next/experimental/testing/server`; stub env with `vi.stubEnv`.
 
+Since T-110: Sentry in `src/instrumentation-client.ts` (browser) and `src/instrumentation.ts` (server),
+options and scrubbing in `src/sentry/` (specs 7.6, D-43). Never add tracing, Replay, Feedback, a tunnel
+or anything written to browser storage. End-to-end tests: `e2e/*.e2e.ts` (Playwright, `pnpm test:e2e`).
+
 ## Before any screen
 
 Read the design system rules (`packages/ui/README.md` from T-201, `design/README.md` before)
