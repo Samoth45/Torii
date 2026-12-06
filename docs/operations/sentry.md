@@ -29,13 +29,14 @@ Projet Vercel `torii-app` (Preview et Production) :
 | Variable | Type | Valeur |
 |---|---|---|
 | `NEXT_PUBLIC_SENTRY_DSN` | Config | DSN du projet `torii-web` |
-| `SENTRY_AUTH_TOKEN` | Sensitive | jeton d'organisation |
 | `SENTRY_ORG` | Config | `samoth45` |
 | `SENTRY_PROJECT` | Config | `torii-web` |
 
 Projet Vercel `torii-app-api` (Preview et Production) : `SENTRY_DSN` (Config), DSN du projet `torii-api`.
 
 **Posées le 06/12/2026** avec la CLI Vercel 68.6.0, les valeurs lues dans `.env` et passées par un tube, sans affichage. Relues par `vercel env ls` (noms, types et environnements).
+
+**`SENTRY_AUTH_TOKEN` est un secret GitHub**, pas une variable Vercel. Le front est construit dans GitHub Actions après `vercel pull`, qui ne peut pas lire les variables Secret de Vercel : il écrit `[SENSITIVE]` à la place, et Sentry répond 401 (constaté au premier déploiement de recette, 06/12/2026). L'action `vercel-deploy` retire cette valeur de remplacement et passe le secret GitHub au build, pour la recette et la prod seulement. La copie posée dans Vercel ne sert à rien et peut être supprimée.
 
 Les aperçus de PR partagent l'environnement Preview : ils envoient donc leurs erreurs avec `environment: preview`.
 

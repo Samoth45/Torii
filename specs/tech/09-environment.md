@@ -14,7 +14,7 @@ Validées au démarrage par un schéma Zod (`common/config`) : l'app refuse de d
 | `IMAGE_PROXY_SECRET` (= api ; signature des URL de couverture, D-45) | valeur locale | valeur de test | secret recette | secret recette | secret prod |
 | `MANGADEX_USER_AGENT` (= api ; route relais des couvertures) | `Torii-dev/0.1 (contact)` | — | `…-staging` | `…-staging` | `…/1.0 (contact)` |
 | `NEXT_PUBLIC_SENTRY_DSN` (région UE seulement, D-43 ; les tests Playwright construisent l'app avec un DSN factice) | vide | vide | vide | DSN (`staging`) | DSN (`prod`) |
-| `SENTRY_AUTH_TOKEN` (build) | — | — | — | secret | secret |
+| `SENTRY_AUTH_TOKEN` (build, secret GitHub : `vercel pull` ne lit pas les secrets de Vercel) | — | — | — | secret | secret |
 | `SENTRY_ORG` / `SENTRY_PROJECT` (build, T-110) | — | — | — | `samoth45` / `torii-web` | `samoth45` / `torii-web` |
 
 Le front valide ses variables serveur au démarrage (`apps/web/src/config/env.ts`, appelé par `instrumentation.ts`, T-107), avec les mêmes règles que l'API (noms sans valeurs, variables ajoutées par chaque tâche). `VERCEL_PROTECTION_BYPASS` est exigé en recette et dans les aperçus seulement. Dans Vercel, les aperçus de PR et la recette partagent les variables *Preview* du projet `web`. Seuls `APP_ENV` et `AUTH_ENABLED` diffèrent : ils ne sont pas définis dans Vercel, les workflows les passent au déploiement (`vercel deploy --env`, T-109). Le projet `api` n'a pas d'aperçu : ses variables *Preview* sont celles de la recette. `MANGADEX_USER_AGENT` est exigé partout sauf en CI. Les secrets (`PROXY_SECRET`, `IMAGE_PROXY_SECRET`, `CRON_SECRET`) font au moins 32 caractères.

@@ -69,6 +69,8 @@ jobs:
           project-id: ${{ secrets.VERCEL_PROJECT_ID_WEB }}
           runtime-env: APP_ENV=staging AUTH_ENABLED=true
           alias: ${{ vars.STAGING_WEB_DOMAIN }}
+          # Source maps to Sentry, then removed from the output (specs 7.6, T-110).
+          sentry-auth-token: ${{ secrets.SENTRY_AUTH_TOKEN }}
 
   smoke:
     needs: deploy-web

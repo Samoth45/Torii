@@ -144,6 +144,7 @@ La connexion de bout en bout est vérifiée par T-502.
 | `MIGRATION_DATABASE_URL_STAGING`, `MIGRATION_DATABASE_URL_PROD` | secrets | § 2 |
 | `DIAGNOSTICS_TOKEN_STAGING` | secret | = `DIAGNOSTICS_TOKEN` de l'API de recette |
 | `VERCEL_PROTECTION_BYPASS_WEB_STAGING` | secret | § 1.3 |
+| `SENTRY_AUTH_TOKEN` | secret | jeton d'organisation Sentry, envoi des source maps au build du front (T-110, `sentry.md` § 3) |
 | `STAGING_WEB_DOMAIN`, `STAGING_API_DOMAIN` | variables | § 1.4 |
 | `PROD_ENABLED` | variable | absente jusqu'à T-1004, puis `true`. Sans elle, `deploy.yml` saute migrations et déploiements |
 
