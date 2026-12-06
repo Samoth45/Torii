@@ -18,7 +18,9 @@ inputs:
     description: '"true" for a production deployment (deploy.yml), otherwise a preview one'
     default: 'false'
   runtime-env:
-    description: Space-separated NAME=value pairs added at runtime (no secrets, e.g. APP_ENV=preview)
+    description: >-
+      Space-separated NAME=value pairs (no secrets, e.g. APP_ENV=preview), added at runtime and also
+      set for the build: the browser bundle reads APP_ENV at build time (Sentry environment, T-110)
     default: ''
   alias:
     description: Fixed domain to assign to the deployment (staging), without protocol
@@ -53,7 +55,7 @@ runs:
           environment=preview; prod=()
         fi
         runtime=()
-        for pair in $RUNTIME_ENV; do runtime+=(--env "$pair"); done
+        for pair in $RUNTIME_ENV; do runtime+=(--env "$pair"); export "$pair"; done
 
         pnpm exec vercel pull --yes --environment="$environment" --token="$VERCEL_TOKEN"
         # `vercel pull` writes "[SENSITIVE]" for Secret variables: drop the Sentry token placeholder,

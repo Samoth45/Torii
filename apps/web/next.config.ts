@@ -6,7 +6,8 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   // No Next.js image optimization (ADR-018): native <img>, MangaDex covers through the relay route (D-45).
   images: { unoptimized: true },
-  // Sentry `environment` of the browser bundle (D-43); not a secret.
+  // Sentry `environment` of the browser bundle (D-43), read at build time: the deploy action sets
+  // APP_ENV for the build as well as at runtime. Not a secret.
   env: { NEXT_PUBLIC_APP_ENV: process.env['APP_ENV'] ?? 'dev' },
 };
 

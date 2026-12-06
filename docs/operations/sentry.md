@@ -52,7 +52,12 @@ Après un déploiement de recette :
 
 | Date | Projet | Résultat du script | Source maps |
 |---|---|---|---|
-| | `torii-web` | | |
-| | `torii-api` | | |
+| 06/12/2026 | `torii-web` | tous les contrôles `ok` (événement `4f4a9086`, release `e054b18`) | 2 lots envoyés pour la release `e054b18`, aucun `.map` parmi les 569 fichiers du déploiement (API Vercel) |
+| 06/12/2026 | `torii-api` | réglages de l'organisation `ok` (communs aux deux projets), pas d'événement (voir ci-dessous) | sans objet |
+
+**Constats du 06/12/2026** :
+- Dans le navigateur du porteur du projet, l'envoi vers Sentry a échoué sans atteindre Sentry (statistiques d'ingestion vides). Cause probable : un bloqueur. Le corps exact de la requête, copié depuis l'onglet Réseau, a été renvoyé tel quel depuis le conteneur : Sentry l'a accepté (200), puis le script a relu l'événement stocké. Ce corps était déjà nettoyé (message `T-110-check [email] /works/[id]`, `request` = `{"url":"/"}`, pas de `user`, `infer_ip: never`). Les visiteurs qui bloquent Sentry n'envoient pas d'erreurs : c'est accepté, le tunnel qui contournerait les bloqueurs est exclu (D-43).
+- `user.geo` est stocké comme un objet vide : la règle de l'organisation retire ville, pays, région et subdivision (`_meta` les marque retirés par `organization:0`). Le script accepte donc un objet vide.
+- L'`environment` du navigateur valait `dev` sur la recette, car `APP_ENV` n'était passé qu'à l'exécution. L'action `vercel-deploy` le pose désormais aussi pour le build.
 
 Pour l'API, provoquer une erreur 500 en recette n'est pas possible sans route dédiée. Le contrôle de l'API se limite aux réglages de l'organisation (communs aux deux projets) et au test `[NFR-RGPD-08] error reports contain no personal data` de `apps/api`, qui capture un vrai événement du SDK.
