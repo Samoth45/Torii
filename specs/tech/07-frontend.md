@@ -20,7 +20,7 @@
 | `/auth/done`, `/auth/error` | Client | fusion après connexion ; erreurs OAuth | ACC-04/05 |
 | `/legal/notice`, `/legal/privacy`, `/legal/terms`, `/sources` | Server (MDX FR/EN) | pages légales | LEG-* |
 
-- `proxy.ts` : réécriture `/api/*` + `x-proxy-secret` (D-02) + `x-client-ip` via `ipAddress()` (D-26) + en recette et dans les aperçus `x-vercel-protection-bypass` (D-28) ; cookies `locale` et `theme`. Avec `AUTH_ENABLED=false` (aperçus), les boutons de connexion sont masqués.
+- `proxy.ts` : réécriture `/api/*` + `x-proxy-secret` (D-02) + `x-client-ip` via `ipAddress()` (D-26) + en recette et dans les aperçus `x-vercel-protection-bypass` (D-28) ; cookie `theme`. Le cookie `locale` n'y passe pas : la langue est lue par `src/i18n/request.ts` (D-13). Avec `AUTH_ENABLED=false` (aperçus), les boutons de connexion sont masqués.
 - `app/layout.tsx` : Inter via `next/font` (auto-hébergée), `data-theme`, `NextIntlClientProvider`, `TopBar` / `BottomTabBar`, `Footer`, `SyncProvider` (démarre le moteur si `meta.mode = 'account'`).
 
 ### 7.2 Composants
@@ -125,7 +125,7 @@ Chaque état a sa **story Storybook** (NFR-MAINT-06).
   - réglages côté Sentry (IP, géolocalisation, IA) : 8.5.
   - **Mise en œuvre (T-110)** : `src/instrumentation-client.ts` (navigateur) et `src/instrumentation.ts` (serveur Node, `onRequestError`), options et nettoyage dans `src/sentry/`, fonctions de masquage communes avec l'API dans `packages/shared/src/scrub.ts`. Sans DSN de la région UE (dev, CI, aperçus sans DSN), Sentry reste éteint. `environment` du navigateur = `APP_ENV` au build (`NEXT_PUBLIC_APP_ENV`, posé par `next.config.ts`).
   - **Build** (`withSentryConfig` de `@sentry/nextjs/config`, URL `https://de.sentry.io/`) : les source maps du client sont envoyées quand `SENTRY_AUTH_TOKEN`, `SENTRY_ORG` et `SENTRY_PROJECT` sont posées, puis supprimées de la sortie (`deleteSourcemapsAfterUpload`). Elles ne sont jamais servies. Télémétrie du plugin coupée. Les options d'instrumentation webpack sont sans effet sous Turbopack et ne sont pas posées. **`tunnelRoute: false` est obligatoire** malgré son avertissement d'obsolescence : sans lui, `vercel build` génère une route `/sentry-tunnel` qui relaie des envois vers Sentry (constaté au premier déploiement de recette, 06/12/2026). Le jeton d'envoi vient d'un secret GitHub (9.1).
-  - La CSP `connect-src` vers le domaine d'ingestion est posée avec les autres en-têtes de sécurité (T-111).
+  - La CSP `connect-src` vers le domaine d'ingestion est posée avec les autres en-têtes de sécurité (T-112).
   - **Test** : `apps/web/e2e/sentry.e2e.ts` (Playwright) construit l'app avec un DSN UE factice et intercepte les envois. Il vérifie qu'une erreur ne laisse rien dans le stockage du navigateur et que seul un événement part, sans donnée personnelle. Procédure de contrôle sur la recette : `docs/operations/sentry.md`.
 
 ### 7.7 Formulaires

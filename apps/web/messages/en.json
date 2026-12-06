@@ -1,0 +1,32 @@
+{
+  "metadata": {
+    "title": "Torii",
+    "description": "Local-first anime and manga tracker."
+  },
+  "languages": {
+    "fr": "Français",
+    "en": "English"
+  },
+  "errors": {
+    "AUTH_REQUIRED": "Sign in to continue.",
+    "ORIGIN_REJECTED": "Request rejected.",
+    "FORBIDDEN": "Access denied.",
+    "VALIDATION_FAILED": "Invalid data.",
+    "CONFIRMATION_REQUIRED": "Confirmation required.",
+    "NOT_FOUND": "Page not found.",
+    "WORK_NOT_FOUND": "Title not found.",
+    "SCORE_OUT_OF_RANGE": "The score must be a whole number from 1 to 10.",
+    "PROGRESS_INVALID": "Invalid progress.",
+    "STATUS_INVALID": "Unknown status.",
+    "DATES_INCONSISTENT": "The end date is before the start date.",
+    "COMMENT_TOO_LONG": "Comment too long (2,000 characters at most).",
+    "PREFERENCE_INVALID": "Invalid preference.",
+    "BATCH_TOO_LARGE": "Too many changes sent at once.",
+    "RATE_LIMITED": "Too many requests. Try again in a moment.",
+    "SYNC_RESYNC_REQUIRED": "A full sync is needed.",
+    "SOURCE_UNAVAILABLE": "Source temporarily unavailable.",
+    "OAUTH_STATE_INVALID": "Sign-in expired. Try again.",
+    "OAUTH_FAILED": "Signing in with Discord failed.",
+    "INTERNAL_ERROR": "Something went wrong."
+  }
+}

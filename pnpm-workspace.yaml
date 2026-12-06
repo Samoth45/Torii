@@ -10,7 +10,11 @@ catalog:
 # Install scripts (pnpm 12). Denied: not needed by Testcontainers (T-105). ssh2 falls back to
 # JavaScript, cpu-features is optional, protobufjs only checks versions. esbuild (drizzle-kit, T-106)
 # takes its binary from its optional platform package, its install script only checks it.
+# @parcel/watcher and @swc/core come with next-intl's message extractor (T-111, not used): both take
+# their binary from an optional platform package, their scripts only build or check it as a fallback.
 allowBuilds:
+  '@parcel/watcher': false
+  '@swc/core': false
   cpu-features: false
   esbuild: false
   protobufjs: false

@@ -1,5 +1,9 @@
 import { withSentryConfig } from '@sentry/nextjs/config';
 import type { NextConfig } from 'next';
+import createNextIntlPlugin from 'next-intl/plugin';
+
+// next-intl without i18n routing (D-13): the language of a request is read by src/i18n/request.ts.
+const withNextIntl = createNextIntlPlugin('./src/i18n/request.ts');
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
@@ -14,7 +18,7 @@ const nextConfig: NextConfig = {
 // Sentry build (specs 7.6, D-43, V-05 § 8). Source maps are uploaded when SENTRY_AUTH_TOKEN,
 // SENTRY_ORG and SENTRY_PROJECT are set (staging and production builds), then deleted from the
 // build output: they are never served. No tunnel: it forwards the visitor IP.
-export default withSentryConfig(nextConfig, {
+export default withSentryConfig(withNextIntl(nextConfig), {
   sentryUrl: 'https://de.sentry.io/',
   silent: process.env['CI'] === undefined,
   telemetry: false,
