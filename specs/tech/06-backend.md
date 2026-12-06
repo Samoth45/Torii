@@ -75,7 +75,7 @@ apps/api/src/
 │   ├── rate-limit/      guard entrant (IP via x-client-ip, D-26), OutboundTokens (port + adapter Redis)
 │   ├── security/        ProxySecretGuard, CronGuard, CsrfGuard, SessionGuard (+ @CurrentUser())
 │   ├── errors/          filtre global, resultToHttp(), intercepteur NoBodyLogging
-│   └── observability/   Sentry (nettoyage des données personnelles), journal server_errors
+│   └── observability/   Sentry (nettoyage des données personnelles), journal server_errors (ErrorReporter, D-48)
 ├── sync/                ── hexagonal ──
 │   ├── application/
 │   │   ├── ports/       ListEntryRepository, PreferencesRepository, ActivityRepository, DeviceRepository,
