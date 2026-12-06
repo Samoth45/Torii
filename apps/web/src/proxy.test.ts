@@ -5,6 +5,7 @@ import { NextRequest } from 'next/server';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { config, proxy } from './proxy';
+import { securityHeaderRules } from './security/security-headers';
 
 const PROXY_SECRET = 'secret-proxy-0123456789abcdef0123456789';
 
@@ -139,10 +140,8 @@ describe('page security headers', () => {
     expect(csp.get('connect-src')).toEqual(["'self'"]);
   });
 
-  it('[NFR-SEC-06] pages and static files get the common security headers', async () => {
-    const { default: nextConfig } = await import('../next.config');
-    const rules = (await nextConfig.headers?.()) ?? [];
-    expect(rules).toEqual([
+  it('[NFR-SEC-06] pages and static files get the common security headers', () => {
+    expect(securityHeaderRules()).toEqual([
       {
         source: '/((?!api/).*)',
         headers: [

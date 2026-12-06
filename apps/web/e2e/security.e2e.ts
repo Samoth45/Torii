@@ -15,6 +15,10 @@ test.describe('content security policy', () => {
 
     const response = await page.goto('/');
     expect(response?.headers()['content-security-policy']).toContain("'strict-dynamic'");
+    // Headers of next.config.ts, served by the built app.
+    expect(response?.headers()['x-content-type-options']).toBe('nosniff');
+    expect(response?.headers()['referrer-policy']).toBe('strict-origin-when-cross-origin');
+    expect(response?.headers()['permissions-policy']).toContain('geolocation=()');
     await page.waitForLoadState('networkidle');
 
     // The app hydrated: Next.js scripts ran with the nonce.
