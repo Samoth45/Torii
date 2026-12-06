@@ -1,5 +1,6 @@
 import { unstable_doesMiddlewareMatch } from 'next/experimental/testing/server';
 import { getRewrittenUrl } from 'next/experimental/testing/server';
+import { PERMISSIONS_POLICY } from '@torii/shared';
 import { NextRequest } from 'next/server';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
@@ -60,13 +61,96 @@ describe('proxy.ts', () => {
     expect(run('/api/health').forwarded('x-vercel-protection-bypass')).toBe('bypass-token');
   });
 
-  it('[D-45] runs on /api/* only, never on the cover relay route', () => {
-    const matches = (url: string) => unstable_doesMiddlewareMatch({ config, url });
+  it('[D-45] runs on /api/* and pages, never on the cover relay route or static files', () => {
+    const matches = (url: string, headers?: Record<string, string>) =>
+      unstable_doesMiddlewareMatch({ config, url, ...(headers ? { headers } : {}) });
 
     expect(matches('/api/health')).toBe(true);
     expect(matches('/api/internal/cleanup')).toBe(true);
+    expect(matches('/')).toBe(true);
+    expect(matches('/anime/12345')).toBe(true);
     expect(matches('/img/md/sig/manga/file.jpg.256.jpg')).toBe(false);
-    expect(matches('/')).toBe(false);
-    expect(matches('/apix')).toBe(false);
+    expect(matches('/_next/static/chunks/main.js')).toBe(false);
+    expect(matches('/favicon.ico')).toBe(false);
+    // Prefetches of next/link carry no inline script: no nonce needed.
+    expect(matches('/anime/12345', { 'next-router-prefetch': '1' })).toBe(false);
+  });
+});
+
+/** Directives of a CSP, by name. */
+const directives = (csp: string | null) =>
+  new Map(
+    (csp ?? '')
+      .split(';')
+      .map((part) => part.trim().split(/\s+/))
+      .filter(([name]) => name)
+      .map(([name = '', ...values]) => [name, values]),
+  );
+
+describe('page security headers', () => {
+  it('[NFR-SEC-06] security headers are present', () => {
+    vi.stubEnv('NEXT_PUBLIC_SENTRY_DSN', 'https://public@o1.ingest.de.sentry.io/1');
+    const { response, forwarded } = run('/anime/12345');
+
+    // Not a rewrite: the page renders, with the CSP in the request so that Next.js adds the nonce.
+    expect(getRewrittenUrl(response)).toBeNull();
+    const csp = response.headers.get('content-security-policy');
+    expect(forwarded('content-security-policy')).toBe(csp);
+    const policy = directives(csp);
+    const nonce = /'nonce-([A-Za-z0-9+/=]+)'/.exec(csp ?? '')?.[1];
+    expect(nonce).toHaveLength(24);
+
+    expect(policy.get('default-src')).toEqual(["'self'"]);
+    expect(policy.get('script-src')).toEqual(["'self'", `'nonce-${nonce}'`, "'strict-dynamic'"]);
+    expect(policy.get('style-src')).toEqual(["'self'", `'nonce-${nonce}'`]);
+    // MangaDex covers come from the relay route ('self'), never from uploads.mangadex.org (D-45).
+    expect(policy.get('img-src')).toEqual([
+      "'self'",
+      'data:',
+      'https://image.tmdb.org',
+      'https://cdn.myanimelist.net',
+      'https://cdn.anime-planet.com',
+      'https://cdn.anisearch.com',
+      'https://media.kitsu.app',
+      'https://s4.anilist.co',
+      'https://cdn.animenewsnetwork.com',
+      'https://cdn.anidb.net',
+      'https://simkl.in',
+      'https://u.livechart.me',
+    ]);
+    // Sentry without tunnel: the EU ingestion host of the DSN only (D-43).
+    expect(policy.get('connect-src')).toEqual(["'self'", 'https://o1.ingest.de.sentry.io']);
+    expect(policy.get('object-src')).toEqual(["'none'"]);
+    expect(policy.get('base-uri')).toEqual(["'self'"]);
+    expect(policy.get('form-action')).toEqual(["'self'"]);
+    expect(policy.get('frame-ancestors')).toEqual(["'none'"]);
+    expect(csp).not.toContain('unsafe-eval');
+    expect(csp).not.toContain('mangadex');
+  });
+
+  it('[NFR-SEC-06] each page view gets a new nonce', () => {
+    const nonceOf = () =>
+      /'nonce-([^']+)'/.exec(run('/').response.headers.get('content-security-policy') ?? '')?.[1];
+    expect(nonceOf()).not.toBe(nonceOf());
+  });
+
+  it('[NFR-SEC-06] without Sentry, scripts can only reach the app', () => {
+    const csp = directives(run('/').response.headers.get('content-security-policy'));
+    expect(csp.get('connect-src')).toEqual(["'self'"]);
+  });
+
+  it('[NFR-SEC-06] pages and static files get the common security headers', async () => {
+    const { default: nextConfig } = await import('../next.config');
+    const rules = (await nextConfig.headers?.()) ?? [];
+    expect(rules).toEqual([
+      {
+        source: '/((?!api/).*)',
+        headers: [
+          { key: 'X-Content-Type-Options', value: 'nosniff' },
+          { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
+          { key: 'Permissions-Policy', value: PERMISSIONS_POLICY },
+        ],
+      },
+    ]);
   });
 });

@@ -3,6 +3,7 @@ import { createHash, timingSafeEqual } from 'node:crypto';
 
 export interface GuardedRequest {
   headers: Record<string, string | string[] | undefined>;
+  method?: string;
   path?: string;
   /** Declared route, set by the router before the guards run. */
   route?: { path?: string };
