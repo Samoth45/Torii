@@ -28,6 +28,8 @@ Par lots de 1 000, trace dans `job_runs` ; < 60 s attendu.
 ### 8.3 `vercel.json`
 - api : `{ "regions": ["cdg1"], "crons": [{ "path": "/api/internal/cleanup", "schedule": "0 3 * * *" }] }`.
 - web : `{ "regions": ["cdg1"] }`.
+- **Région aussi réglée sur les projets** (constaté le 05/12/2026, T-109) : avec `vercel deploy --prebuilt`, le premier déploiement de recette a tourné en `iad1` malgré `vercel.json`. La région par défaut des fonctions de chaque projet est donc fixée à `cdg1` (`serverlessFunctionRegion`, `PATCH /v9/projects/{nom}`). `vercel.json` la garde aussi, pour le cas où le projet serait recréé.
+- **Premier déploiement = production** : Vercel promeut en production le premier déploiement d'un projet qui n'en a pas, même lancé sans `--prod`. Pour `torii-app`, c'est un aperçu de PR, pour `torii-app-api` le premier déploiement de recette. Ces deux productions de fortune sont gardées jusqu'à T-1004 pour réserver les domaines `torii-app.vercel.app` et `torii-app-api.vercel.app`. Elles n'ont aucune variable et répondent 500.
 - Les deux : `engines.node: "26.x"` dans `package.json`, et `"git": { "deploymentEnabled": false }` : aucun déploiement automatique par l'intégration Git de Vercel, tout passe par GitHub Actions (8.1).
 - Projets : *Root Directory* `apps/web` et `apps/api`. L'API utilise le préréglage NestJS de Vercel (point d'entrée `src/main.ts`).
 - Recette : branche `staging` associée à des domaines fixes dans les deux projets Vercel ; protection des déploiements active, contournée par le proxy avec le jeton d'automatisation (D-28).
