@@ -11,8 +11,11 @@ import { NestFactory } from '@nestjs/core';
 import { AppModule } from './app.module.js';
 import { configureApp } from './app.setup.js';
 import { parseEnv } from './common/config/env.js';
+import { initSentry } from './common/observability/sentry.js';
 
 const config = parseEnv(process.env);
+// Errors only (D-48): no tracing, so Sentry does not need to load before the other modules.
+initSentry(config);
 
 const bootstrap = async (): Promise<void> => {
   const app = configureApp(await NestFactory.create(AppModule.forRoot(config)));

@@ -6,6 +6,9 @@ Since T-104: `main.ts` → `parseEnv` (`common/config/env.ts`, refuses to start 
 - New environment variable: add it to `envSchema` and to `.env.example` in the same PR.
 - Inject with `@Inject(TOKEN)` or `@Inject(Class)` on every constructor parameter: Vitest does not
   emit decorator metadata. Tokens: `APP_CONFIG`, `DB`, `JOBS_DB` (`DbClient`), `REDIS`.
+- Unexpected errors and source errors: `ErrorReporter` (`common/observability/`, D-48) writes `server_errors`
+  (scrubbed) and sends unexpected ones to Sentry. Source adapters call `reporter.sourceError(...)`.
+  Unit tests of modules that use the global filter import `TestObservabilityModule`.
 - Errors: `common/errors/` (global filter, `ApiError`, `resultToHttp`, validation pipe that gives
   `VALIDATION_FAILED` with `details.paths`). Routes whose body holds list contents use
   `@UseInterceptors(NoBodyLoggingInterceptor)`.

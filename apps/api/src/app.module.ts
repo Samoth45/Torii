@@ -6,6 +6,7 @@ import { ConfigModule } from './common/config/config.module.js';
 import type { AppConfig } from './common/config/env.js';
 import { DbModule } from './common/db/db.module.js';
 import { ErrorsModule } from './common/errors/errors.module.js';
+import { ObservabilityModule } from './common/observability/observability.module.js';
 import { SecurityModule } from './common/security/security.module.js';
 import { DiagnosticsModule } from './diagnostics/diagnostics.module.js';
 import { HealthModule } from './health/health.module.js';
@@ -19,6 +20,7 @@ export class AppModule {
         ConfigModule.forRoot(config),
         DbModule,
         CacheModule,
+        ObservabilityModule,
         ErrorsModule,
         SecurityModule,
         HealthModule,

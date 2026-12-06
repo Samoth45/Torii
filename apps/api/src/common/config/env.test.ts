@@ -36,6 +36,15 @@ describe('environment', () => {
     }
   });
 
+  it('[ADR-024] accepts only a Sentry DSN of the EU region, and none in dev', () => {
+    expect(parseEnv({ ...validEnv, SENTRY_DSN: '' }).SENTRY_DSN).toBeUndefined();
+    const dsn = 'https://public@o1.ingest.de.sentry.io/2';
+    expect(parseEnv({ ...validEnv, SENTRY_DSN: dsn }).SENTRY_DSN).toBe(dsn);
+    expect(() =>
+      parseEnv({ ...validEnv, SENTRY_DSN: 'https://public@o1.ingest.us.sentry.io/2' }),
+    ).toThrow(/SENTRY_DSN/);
+  });
+
   it('[ADR-027] refuses secrets shorter than 32 characters', () => {
     expect(() => parseEnv({ ...validEnv, PROXY_SECRET: 'short', CRON_SECRET: 'short' })).toThrow(
       /CRON_SECRET, PROXY_SECRET/,

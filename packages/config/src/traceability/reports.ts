@@ -1,6 +1,6 @@
 // Test reports read by `pnpm traceability`: the JSON reporter of Vitest (unit and integration
-// tests, and Storybook tests, which run on Vitest). Each package writes `test-results/*.json`
-// (@torii/config/vitest). Playwright reports are added with the end-to-end tests.
+// tests, and Storybook tests, which run on Vitest) and of Playwright (end-to-end tests, T-110).
+// Each package writes `test-results/*.json` (@torii/config/vitest, apps/web/playwright.config.ts).
 import { readdirSync, readFileSync } from 'node:fs';
 import { join, relative } from 'node:path';
 
@@ -54,6 +54,57 @@ export const readVitestReport = (report: unknown, repoRoot: string): TestCase[] 
   });
 };
 
+interface PlaywrightSuite {
+  readonly specs?: unknown;
+  readonly suites?: unknown;
+}
+
+/** Playwright JSON reporter: nested suites, each spec with its file (relative to `rootDir`). */
+export const readPlaywrightReport = (report: unknown, repoRoot: string): TestCase[] => {
+  if (!isRecord(report) || !isRecord(report.config) || !Array.isArray(report.suites)) {
+    throw new TraceabilityError('not a Playwright JSON report (no config or suites)');
+  }
+  const rootDir = report.config.rootDir;
+  if (typeof rootDir !== 'string') {
+    throw new TraceabilityError('not a Playwright JSON report (no config.rootDir)');
+  }
+  const walk = (suite: PlaywrightSuite): TestCase[] => [
+    ...(Array.isArray(suite.specs) ? suite.specs : []).map((spec: unknown): TestCase => {
+      if (
+        !isRecord(spec) ||
+        typeof spec.title !== 'string' ||
+        typeof spec.file !== 'string' ||
+        typeof spec.ok !== 'boolean' ||
+        !Array.isArray(spec.tests)
+      ) {
+        throw new TraceabilityError('invalid Playwright spec entry in the report');
+      }
+      const statuses = spec.tests.map((test: unknown) =>
+        isRecord(test) && typeof test.status === 'string' ? test.status : 'unknown',
+      );
+      // Playwright statuses: expected, unexpected, flaky, skipped.
+      const status = statuses.includes('skipped')
+        ? 'skipped'
+        : spec.ok && statuses.every((s) => s === 'expected')
+          ? 'passed'
+          : 'failed';
+      const file = relative(repoRoot, join(rootDir, spec.file)).split('\\').join('/');
+      const test = { file, title: spec.title, status, passed: status === 'passed' };
+      return typeof spec.line === 'number' ? { ...test, line: spec.line } : test;
+    }),
+    ...(Array.isArray(suite.suites) ? suite.suites : []).flatMap((child: unknown) =>
+      isRecord(child) ? walk(child) : [],
+    ),
+  ];
+  return report.suites.flatMap((suite: unknown) => (isRecord(suite) ? walk(suite) : []));
+};
+
+/** Playwright reports carry `config` and `suites`, Vitest reports `testResults`. */
+export const readReport = (report: unknown, repoRoot: string): TestCase[] =>
+  isRecord(report) && 'suites' in report && 'config' in report
+    ? readPlaywrightReport(report, repoRoot)
+    : readVitestReport(report, repoRoot);
+
 const WORKSPACES = ['apps', 'packages'];
 
 /** `apps/*\/test-results/*.json` and `packages/*\/test-results/*.json`. */
@@ -69,9 +120,12 @@ export const findReportFiles = (repoRoot: string): string[] =>
     return packages.flatMap((name) => {
       const folder = join(base, name, 'test-results');
       try {
-        return readdirSync(folder)
-          .filter((file) => file.endsWith('.json'))
-          .map((file) => join(folder, file));
+        return (
+          readdirSync(folder)
+            // Dot files are not reports (Playwright's .last-run.json).
+            .filter((file) => file.endsWith('.json') && !file.startsWith('.'))
+            .map((file) => join(folder, file))
+        );
       } catch {
         return [];
       }
@@ -81,7 +135,7 @@ export const findReportFiles = (repoRoot: string): string[] =>
 export const readReports = (repoRoot: string): TestCase[] =>
   findReportFiles(repoRoot).flatMap((path) => {
     try {
-      return readVitestReport(JSON.parse(readFileSync(path, 'utf8')) as unknown, repoRoot);
+      return readReport(JSON.parse(readFileSync(path, 'utf8')) as unknown, repoRoot);
     } catch (error) {
       const reason = error instanceof Error ? error.message : String(error);
       throw new TraceabilityError(`${relative(repoRoot, path)}: ${reason}`);

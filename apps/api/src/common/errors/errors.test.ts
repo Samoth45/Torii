@@ -6,6 +6,7 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { z } from 'zod';
 
 import { configureApp } from '../../app.setup.js';
+import { TestObservabilityModule } from '../observability/observability.testing.js';
 import { ErrorsModule } from './errors.module.js';
 import { resultToHttp } from './result-to-http.js';
 
@@ -34,7 +35,7 @@ let baseUrl: string;
 
 beforeAll(async () => {
   const moduleRef = await Test.createTestingModule({
-    imports: [ErrorsModule],
+    imports: [TestObservabilityModule, ErrorsModule],
     controllers: [ErrorsTestController],
   }).compile();
   app = configureApp(moduleRef.createNestApplication({ logger: false }));
@@ -96,6 +97,20 @@ describe('error responses', () => {
       expect(errorEnvelope.safeParse(body).success).toBe(true);
       for (const text of strings(body)) expect(text).not.toMatch(/\s/);
     }
+  });
+
+  it('[ADR-024] an unexpected error is journaled in server_errors, an expected one is not', async () => {
+    TestObservabilityModule.log.rows.length = 0;
+    await call('/test/unexpected');
+    await call('/test/not-found');
+    expect(TestObservabilityModule.log.rows).toEqual([
+      {
+        code: 'INTERNAL_ERROR',
+        route: 'GET /api/test/unexpected',
+        httpStatus: 500,
+        message: 'Error: Connection to db.example.com failed for [email]',
+      },
+    ]);
   });
 
   it('[ADR-027] a valid input reaches the handler, parsed by its schema', async () => {

@@ -1,6 +1,7 @@
 export * from './cover-signature.js';
 export * from './errors.js';
 export * from './result.js';
+export * from './scrub.js';
 export * from './schemas/activity.js';
 export * from './schemas/common.js';
 export * from './schemas/entry.js';

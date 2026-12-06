@@ -1,9 +1,16 @@
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+
 import postgres from 'postgres';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 
-import { migrateDatabase } from './migrate.js';
+import { MIGRATIONS_FOLDER, migrateDatabase } from './migrate.js';
 import { startTestDatabase } from './testing/postgres.js';
 import type { TestDatabase } from './testing/postgres.js';
+
+const journal = JSON.parse(
+  readFileSync(join(MIGRATIONS_FOLDER, 'meta', '_journal.json'), 'utf8'),
+) as { entries: unknown[] };
 
 let database: TestDatabase;
 let admin: postgres.Sql;
@@ -33,7 +40,7 @@ describe('migrations', () => {
     await migrateDatabase(database.url);
     const [applied] = await admin<{ count: number }[]>`
       select count(*)::int as count from drizzle.__drizzle_migrations`;
-    expect(applied?.count).toBe(2);
+    expect(applied?.count).toBe(journal.entries.length);
   });
 
   it('[NFR-SEC-02] anon and authenticated have no privilege on public, app and drizzle', async () => {

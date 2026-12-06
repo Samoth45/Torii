@@ -30,6 +30,12 @@ RUN apt-get update \
 
 RUN npm install -g pnpm@${PNPM_VERSION} && pnpm --version
 
+# System libraries of Chromium for the Playwright end-to-end tests (T-110). Same version as
+# @playwright/test in the lockfile (specs 0.1). The browser itself is downloaded by post-create.sh.
+ARG PLAYWRIGHT_VERSION=1.65.2
+RUN npx -y playwright@${PLAYWRIGHT_VERSION} install-deps chromium \
+ && rm -rf /var/lib/apt/lists/* /root/.npm
+
 # Root helpers. The non-root user may run exactly these two scripts with sudo, nothing else.
 COPY init-firewall.sh fix-volume-owners.sh /usr/local/bin/
 COPY allowed-domains.txt /usr/local/etc/torii/allowed-domains.txt

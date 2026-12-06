@@ -34,6 +34,8 @@ Use the `start-task` skill for the full checklist.
 - `pnpm deps:check` — dependency rules only (dependency-cruiser, `packages/config/dependency-cruiser.js`).
 - Single package: `pnpm --filter @torii/<name> <script>` (e.g. `pnpm --filter @torii/domain test`)
 - `docker compose up -d` — local Postgres 17, Redis and serverless-redis-http (reach them at `host.docker.internal`)
+- `pnpm test:e2e` — Playwright end-to-end tests of `apps/web` (`e2e/*.e2e.ts`, since T-110): builds the app
+  with a fake EU Sentry DSN, needs Chromium (`pnpm --filter @torii/web exec playwright install chromium`).
 - `pnpm test:integration` — integration tests (`*.integration.test.ts`, Testcontainers, needs Docker; not in `pnpm check`).
   Helpers: `startTestDatabase()` (`@torii/db/testing`), `startTestRedis()` (`apps/api/test/support/redis.ts`)
 - Added by later tasks (do not assume they exist before): `pnpm dev` (api 4000 since T-104, web 3000 since T-107) · `pnpm --filter @torii/db db:*` Drizzle
