@@ -15,7 +15,9 @@ Since T-104: `main.ts` → `parseEnv` (`common/config/env.ts`, refuses to start 
 - HTTP tests start the app with `listen(0)` and call it with `fetch` (no supertest).
 - Global guards (`common/security/`, T-107): `ProxySecretGuard` (every route but `/internal/*`) and
   `CronGuard` (`/internal/*`). The visitor IP is `clientIpOf(request)`, undefined without a valid proxy
-  secret. Tests calling the app send `x-proxy-secret`.
+  secret. Tests calling the app send `x-proxy-secret`. Since T-112, `CsrfGuard`: writes (not GET, HEAD,
+  OPTIONS) outside `/internal/*` need `x-requested-with: torii` and `Origin` = `APP_ORIGIN`, so tests
+  sending writes add both. Security headers on every response (`security-headers.ts`, `app.setup.ts`).
 - `GET /api/diagnostics/client-ip` (D-47): staging smoke test only, never registered when `APP_ENV=prod`,
   404 without `x-diagnostics-token`. Smoke tests: `test/smoke/*.smoke.test.ts` (`pnpm test:smoke`).
 

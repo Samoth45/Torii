@@ -1,10 +1,12 @@
 import { readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
+import { getRewrittenUrl } from 'next/experimental/testing/server';
+import { NextRequest } from 'next/server';
 import { createTranslator } from 'next-intl';
-import { describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { config as proxyConfig } from '../proxy';
+import { proxy } from '../proxy';
 import { intlConfig } from './config';
 import { defaultLocale, negotiateLocale, resolveLocale } from './locales';
 
@@ -50,6 +52,18 @@ describe('interface language', () => {
 });
 
 describe('locale-free URLs', () => {
+  beforeEach(() => {
+    vi.stubEnv('APP_ENV', 'dev');
+    vi.stubEnv('API_ORIGIN', 'http://localhost:4000');
+    vi.stubEnv('PROXY_SECRET', 'secret-proxy-0123456789abcdef0123456789');
+    vi.stubEnv('IMAGE_PROXY_SECRET', 'secret-image-0123456789abcdef0123456789');
+    vi.stubEnv('MANGADEX_USER_AGENT', 'Torii-dev/0.1 (contact)');
+  });
+
+  afterEach(() => {
+    vi.unstubAllEnvs();
+  });
+
   it('[NFR-I18N-03] URLs do not depend on the locale', () => {
     // No route segment carries the language: the same URL serves both languages.
     const segments = routeFolders(appDir).flatMap((path) => path.split('/').filter(Boolean));
@@ -58,7 +72,9 @@ describe('locale-free URLs', () => {
     );
     // The language comes from the cookie or the browser, never from the path.
     expect(resolveLocale({ cookie: 'en', acceptLanguage: 'fr' })).toBe('en');
-    // No redirection to a prefixed URL: proxy.ts only runs on /api.
-    expect(proxyConfig.matcher).toBe('/api/:path*');
+    // No redirection to a prefixed URL: proxy.ts lets pages render at their own path.
+    const response = proxy(new NextRequest('https://torii.example/anime/12345'));
+    expect(response.headers.get('location')).toBeNull();
+    expect(getRewrittenUrl(response)).toBeNull();
   });
 });

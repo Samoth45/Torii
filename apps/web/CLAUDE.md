@@ -15,6 +15,10 @@ Accept-Language, then English), named formats `src/i18n/formats.ts`, action `set
 `src/i18n/set-locale.ts`. A new key goes in both catalogs: `[NFR-I18N-01]` tests fail otherwise.
 ESLint refuses text in JSX and in `alt`, `title`, `placeholder`, `aria-label` (`uiTextRules`).
 
+Since T-112: on pages, `proxy.ts` sets a CSP with a nonce per view (`src/security/content-security-policy.ts`,
+D-49). No inline script or `<style>` of your own without that nonce; a new image host goes in
+`IMAGE_HOSTS` and specs 7.6. Other security headers: `headers()` of `next.config.ts`.
+
 ## Before any screen
 
 Read the design system rules (`packages/ui/README.md` from T-201, `design/README.md` before)

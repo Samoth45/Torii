@@ -20,7 +20,7 @@
 | `/auth/done`, `/auth/error` | Client | fusion après connexion ; erreurs OAuth | ACC-04/05 |
 | `/legal/notice`, `/legal/privacy`, `/legal/terms`, `/sources` | Server (MDX FR/EN) | pages légales | LEG-* |
 
-- `proxy.ts` : réécriture `/api/*` + `x-proxy-secret` (D-02) + `x-client-ip` via `ipAddress()` (D-26) + en recette et dans les aperçus `x-vercel-protection-bypass` (D-28) ; cookie `theme`. Le cookie `locale` n'y passe pas : la langue est lue par `src/i18n/request.ts` (D-13). Avec `AUTH_ENABLED=false` (aperçus), les boutons de connexion sont masqués.
+- `proxy.ts` : réécriture `/api/*` + `x-proxy-secret` (D-02) + `x-client-ip` via `ipAddress()` (D-26) + en recette et dans les aperçus `x-vercel-protection-bypass` (D-28) ; cookie `theme`. Le cookie `locale` n'y passe pas : la langue est lue par `src/i18n/request.ts` (D-13). Sur les pages : CSP avec nonce par vue (D-49). Avec `AUTH_ENABLED=false` (aperçus), les boutons de connexion sont masqués.
 - `app/layout.tsx` : Inter via `next/font` (auto-hébergée), `data-theme`, `NextIntlClientProvider`, `TopBar` / `BottomTabBar`, `Footer`, `SyncProvider` (démarre le moteur si `meta.mode = 'account'`).
 
 ### 7.2 Composants

@@ -1,6 +1,7 @@
-import { Controller, Get, Req } from '@nestjs/common';
+import { Controller, Get, HttpCode, Post, Req } from '@nestjs/common';
 import type { INestApplication } from '@nestjs/common';
 import { Test } from '@nestjs/testing';
+import { PERMISSIONS_POLICY } from '@torii/shared';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 
 import { configureApp } from '../../app.setup.js';
@@ -24,6 +25,18 @@ class SecurityTestController {
   @Get('internal/test')
   internal(@Req() request: object): unknown {
     return { ip: clientIpOf(request) ?? null };
+  }
+
+  @Post('test/write')
+  @HttpCode(200)
+  write(): unknown {
+    return { written: true };
+  }
+
+  @Post('internal/write')
+  @HttpCode(200)
+  internalWrite(): unknown {
+    return { written: true };
   }
 }
 
@@ -119,5 +132,66 @@ describe('proxy secret and cron secret', () => {
         'x-client-ip': '203.0.113.7',
       }),
     ).toEqual({ status: 200, body: { ip: null } });
+  });
+});
+
+const post = async (path: string, headers: Record<string, string> = {}) => {
+  const response = await fetch(`${baseUrl}${path}`, { method: 'POST', headers });
+  return { status: response.status, body: await response.json() };
+};
+
+/** Headers of a write sent by the app itself, through the proxy. */
+const sameOrigin = {
+  'x-proxy-secret': PROXY_SECRET,
+  'x-requested-with': 'torii',
+  origin: 'http://localhost:3000',
+};
+
+describe('CSRF and security headers', () => {
+  it('[NFR-SEC-06] cross-origin write is rejected', async () => {
+    expect(await post('/test/write', sameOrigin)).toEqual({ status: 200, body: { written: true } });
+    // From another site: wrong Origin, or none.
+    expect(await post('/test/write', { ...sameOrigin, origin: 'https://evil.example' })).toEqual(
+      rejected,
+    );
+    expect(
+      await post('/test/write', { ...sameOrigin, origin: 'http://localhost:3000.evil.example' }),
+    ).toEqual(rejected);
+    expect(await post('/test/write', { ...sameOrigin, origin: 'null' })).toEqual(rejected);
+    const { origin: _origin, ...withoutOrigin } = sameOrigin;
+    expect(await post('/test/write', withoutOrigin)).toEqual(rejected);
+    // Without the custom header (a plain HTML form cannot set it), or with another value.
+    const { 'x-requested-with': _header, ...withoutHeader } = sameOrigin;
+    expect(await post('/test/write', withoutHeader)).toEqual(rejected);
+    expect(
+      await post('/test/write', { ...sameOrigin, 'x-requested-with': 'XMLHttpRequest' }),
+    ).toEqual(rejected);
+  });
+
+  it('[NFR-SEC-06] reads and cron writes do not need the CSRF header', async () => {
+    expect(await get('/test/ip', { 'x-proxy-secret': PROXY_SECRET })).toMatchObject({
+      status: 200,
+    });
+    // The Vercel cron sends neither Origin nor the custom header: CronGuard protects /internal/*.
+    expect(await post('/internal/write', { authorization: `Bearer ${CRON_SECRET}` })).toEqual({
+      status: 200,
+      body: { written: true },
+    });
+  });
+
+  it('[NFR-SEC-06] security headers are present', async () => {
+    for (const response of [
+      await fetch(`${baseUrl}/test/ip`, { headers: { 'x-proxy-secret': PROXY_SECRET } }),
+      await fetch(`${baseUrl}/test/ip`),
+      await fetch(`${baseUrl}/missing`, { headers: { 'x-proxy-secret': PROXY_SECRET } }),
+    ]) {
+      expect(response.headers.get('content-security-policy')).toBe(
+        "default-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'",
+      );
+      expect(response.headers.get('x-content-type-options')).toBe('nosniff');
+      expect(response.headers.get('referrer-policy')).toBe('strict-origin-when-cross-origin');
+      expect(response.headers.get('permissions-policy')).toBe(PERMISSIONS_POLICY);
+      expect(response.headers.get('x-powered-by')).toBeNull();
+    }
   });
 });

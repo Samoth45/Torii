@@ -2,6 +2,8 @@ import { withSentryConfig } from '@sentry/nextjs/config';
 import type { NextConfig } from 'next';
 import createNextIntlPlugin from 'next-intl/plugin';
 
+import { securityHeaderRules } from './src/security/security-headers';
+
 // next-intl without i18n routing (D-13): the language of a request is read by src/i18n/request.ts.
 const withNextIntl = createNextIntlPlugin('./src/i18n/request.ts');
 
@@ -13,6 +15,8 @@ const nextConfig: NextConfig = {
   // Sentry `environment` of the browser bundle (D-43), read at build time: the deploy action sets
   // APP_ENV for the build as well as at runtime. Not a secret.
   env: { NEXT_PUBLIC_APP_ENV: process.env['APP_ENV'] ?? 'dev' },
+  // Security headers of pages and static files (NFR-SEC-06). The CSP comes from proxy.ts (D-49).
+  headers: () => Promise.resolve(securityHeaderRules()),
 };
 
 // Sentry build (specs 7.6, D-43, V-05 § 8). Source maps are uploaded when SENTRY_AUTH_TOKEN,
