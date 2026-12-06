@@ -177,7 +177,15 @@ Fonction jetable : `docs/operations/scripts/redis-latency/`.
 
 | Date | `VERCEL_REGION` | Chaîne CNAME | Reverse DNS des points d'entrée | PING médiane / p90 |
 |---|---|---|---|---|
-| à mesurer | | | | |
+| 06/12/2026, appel 1 | `cdg1` | `global-latency.upstash.io` → `global-euw2.upstash.io` | 3 adresses, `*.eu-west-2.compute.amazonaws.com` (Londres) | 20,8 ms / 22,2 ms |
+| 06/12/2026, appel 2 | `cdg1` | idem | idem | 20,2 ms / 21,3 ms |
+| 06/12/2026, appel 3 | `cdg1` | idem | idem | 20,4 ms / 21,3 ms |
+
+Mesure faite avec le projet jetable `torii-t109-redis` (créé en `cdg1`, supprimé ensuite), sur la base Upstash de recette, 30 PING par appel, tous en 200.
+
+**Lecture** :
+- depuis `cdg1`, le trafic Redis **entre par Londres** (`global-euw2`), puis est relayé vers la base de Francfort, comme depuis le poste local en V-06 § 3.1. Les données restent stockées à Francfort, le transit est en TLS. ADR-009 et legal.md le mentionnaient déjà, avec une mesure locale : la mesure depuis Vercel le confirme.
+- environ **20 ms par aller-retour**, stable (p90 à 22 ms au plus). Avec 1 à 3 allers-retours Redis par requête (ADR-022), cela ajoute de 20 à 65 ms environ.
 
 <a id="regions"></a>
 ## 8. Régions (revue de NFR-RGPD-06)
@@ -186,9 +194,9 @@ Fonction jetable : `docs/operations/scripts/redis-latency/`.
 
 | Service | Région attendue | Constatée | Date |
 |---|---|---|---|
-| Vercel `web` (fonctions) | `cdg1` Paris | | |
-| Vercel `api` (fonctions) | `cdg1` Paris | | |
-| Supabase recette | `eu-west-3` Paris | | |
+| Vercel `web` (fonctions) | `cdg1` Paris | `cdg1` (réglage du projet) | 06/12/2026 |
+| Vercel `api` (fonctions) | `cdg1` Paris | `cdg1` (journaux d'exécution de la recette) | 06/12/2026 |
+| Supabase recette | `eu-west-3` Paris | `eu-west-3` (console, porteur du projet) | 06/12/2026 |
 | Supabase prod | `eu-west-3` Paris | | |
-| Upstash | `eu-central-1` Francfort | | |
+| Upstash | `eu-central-1` Francfort | Francfort (console, porteur du projet) | 06/12/2026 |
 | Sentry | Francfort (T-110) | | |
