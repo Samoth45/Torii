@@ -53,6 +53,10 @@ export const browserSentryOptions = ({ dsn, environment }: SentryEnvironment): B
   dataCollection,
   integrations: (defaults) => defaults.filter((i) => !REMOVED_BROWSER_INTEGRATIONS.has(i.name)),
   // No replayIntegration, no feedbackIntegration, no tracesSampleRate.
+  // No `sentry-trace` or `baggage` on outgoing requests: by default the server SDK adds them to every
+  // call, the cover relay's to MangaDex included (D-45: User-Agent only), and baggage holds the
+  // organisation id, the public key and the release. Same in the browser, for its calls to /api.
+  tracePropagationTargets: [],
   sendClientReports: false,
   maxBreadcrumbs: 20,
   beforeBreadcrumb: scrubBreadcrumb,
@@ -64,6 +68,10 @@ export const serverSentryOptions = ({ dsn, environment }: SentryEnvironment): No
   ...(environment === undefined ? {} : { environment }),
   dataCollection,
   integrations: (defaults) => defaults.filter((i) => !REMOVED_SERVER_INTEGRATIONS.has(i.name)),
+  // No `sentry-trace` or `baggage` on outgoing requests: by default the server SDK adds them to every
+  // call, the cover relay's to MangaDex included (D-45: User-Agent only), and baggage holds the
+  // organisation id, the public key and the release. Same in the browser, for its calls to /api.
+  tracePropagationTargets: [],
   sendClientReports: false,
   maxBreadcrumbs: 20,
   beforeBreadcrumb: scrubBreadcrumb,

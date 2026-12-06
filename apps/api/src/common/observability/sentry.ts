@@ -78,6 +78,9 @@ export const sentryOptions = (config: SentryConfig): NodeOptions => ({
     ...defaults.filter((i) => !REMOVED_INTEGRATIONS.has(i.name)),
     Sentry.httpIntegration({ sessions: false, ignoreRequestBody: () => true }),
   ],
+  // No `sentry-trace` or `baggage` on outgoing requests (sources, Upstash): by default the server SDK
+  // adds them to every call, and baggage holds the organisation id, the public key and the release.
+  tracePropagationTargets: [],
   sendClientReports: false,
   maxBreadcrumbs: 20,
   beforeBreadcrumb: scrubServerBreadcrumb,
