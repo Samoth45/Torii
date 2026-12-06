@@ -23,6 +23,11 @@ inputs:
   alias:
     description: Fixed domain to assign to the deployment (staging), without protocol
     default: ''
+  sentry-auth-token:
+    description: >-
+      SENTRY_AUTH_TOKEN for the source map upload of the web build (T-110). Comes from GitHub:
+      `vercel pull` cannot read Secret variables of Vercel. Empty: no upload.
+    default: ''
 outputs:
   url:
     description: URL of the deployment
@@ -39,6 +44,7 @@ runs:
         PRODUCTION: ${{ inputs.production }}
         RUNTIME_ENV: ${{ inputs.runtime-env }}
         ALIAS: ${{ inputs.alias }}
+        SENTRY_AUTH_TOKEN: ${{ inputs.sentry-auth-token }}
       run: |
         set -euo pipefail
         if [ "$PRODUCTION" = "true" ]; then
@@ -50,6 +56,11 @@ runs:
         for pair in $RUNTIME_ENV; do runtime+=(--env "$pair"); done
 
         pnpm exec vercel pull --yes --environment="$environment" --token="$VERCEL_TOKEN"
+        # `vercel pull` writes "[SENSITIVE]" for Secret variables: drop the Sentry token placeholder,
+        # the build reads the real token from the environment (input sentry-auth-token), or none.
+        pulled_env=".vercel/.env.$environment.local"
+        if [ -f "$pulled_env" ]; then sed -i '/^SENTRY_AUTH_TOKEN=/d' "$pulled_env"; fi
+        [ -n "$SENTRY_AUTH_TOKEN" ] || unset SENTRY_AUTH_TOKEN
         pnpm exec vercel build "${prod[@]}" --token="$VERCEL_TOKEN"
         url=$(pnpm exec vercel deploy --prebuilt "${prod[@]}" "${runtime[@]}" --token="$VERCEL_TOKEN")
         echo "url=$url" >> "$GITHUB_OUTPUT"

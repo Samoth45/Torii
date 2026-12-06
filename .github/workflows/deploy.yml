@@ -81,3 +81,5 @@ jobs:
           org-id: ${{ secrets.VERCEL_ORG_ID }}
           project-id: ${{ secrets.VERCEL_PROJECT_ID_WEB }}
           production: 'true'
+          # Source maps to Sentry, then removed from the output (specs 7.6, T-110).
+          sentry-auth-token: ${{ secrets.SENTRY_AUTH_TOKEN }}

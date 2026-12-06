@@ -12,13 +12,16 @@ const nextConfig: NextConfig = {
 
 // Sentry build (specs 7.6, D-43, V-05 § 8). Source maps are uploaded when SENTRY_AUTH_TOKEN,
 // SENTRY_ORG and SENTRY_PROJECT are set (staging and production builds), then deleted from the
-// build output: they are never served. No tunnel (off by default; it forwards the visitor IP).
+// build output: they are never served. No tunnel: it forwards the visitor IP.
 export default withSentryConfig(nextConfig, {
   sentryUrl: 'https://de.sentry.io/',
   silent: process.env['CI'] === undefined,
   telemetry: false,
   widenClientFileUpload: true,
   sourcemaps: { deleteSourcemapsAfterUpload: true },
+  // No tunnel (D-43). Left unset, `vercel build` still generates a `/sentry-tunnel` route that
+  // forwards envelopes to Sentry. `false` is the only switch, despite its deprecation warning.
+  tunnelRoute: false,
   // No `onRouterTransitionStart` export: it only feeds browser tracing.
   suppressOnRouterTransitionStartWarning: true,
 });
