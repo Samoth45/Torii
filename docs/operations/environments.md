@@ -196,7 +196,7 @@ Mesure faite avec le projet jetable `torii-t109-redis` (créé en `cdg1`, suppri
 |---|---|---|---|
 | Vercel `web` (fonctions) | `cdg1` Paris | `cdg1` (réglage du projet) | 06/12/2026 |
 | Vercel `api` (fonctions) | `cdg1` Paris | `cdg1` (journaux d'exécution de la recette) | 06/12/2026 |
-| Supabase recette | `eu-west-3` Paris | | |
+| Supabase recette | `eu-west-3` Paris | `eu-west-3` (console, porteur du projet) | 06/12/2026 |
 | Supabase prod | `eu-west-3` Paris | | |
-| Upstash | `eu-central-1` Francfort | | |
+| Upstash | `eu-central-1` Francfort | Francfort (console, porteur du projet) | 06/12/2026 |
 | Sentry | Francfort (T-110) | | |
