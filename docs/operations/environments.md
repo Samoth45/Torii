@@ -34,11 +34,15 @@ Les secrets ne passent jamais par Claude ni par le dépôt. Ils vont directement
 | Root Directory | `apps/web` | `apps/api` |
 | Include files outside the root directory | oui (monorepo pnpm) | oui |
 | Node.js Version | 26.x | 26.x |
-| Région des fonctions | `cdg1` (lue dans `vercel.json`) | `cdg1` |
+| Région des fonctions | `cdg1` (réglage du projet et `vercel.json`) | `cdg1` (idem) |
+
+**Deux constats du premier déploiement de recette** (05/12/2026, specs 8.3) :
+- la région `cdg1` de `vercel.json` n'a pas été appliquée au déploiement `--prebuilt`, qui a tourné en `iad1`. La région par défaut des deux projets a été fixée à `cdg1` par l'API (`serverlessFunctionRegion`).
+- le premier déploiement de chaque projet est devenu la production (un aperçu de PR pour `torii-app`, la recette pour `torii-app-api`), sans variables. Gardés jusqu'à T-1004 pour réserver les domaines.
 
 Relever le Project ID de chacun (Settings > General) dans `VERCEL_PROJECT_ID_WEB` et `VERCEL_PROJECT_ID_API`.
 
-**Préréglage NestJS de Vercel** (constaté au premier déploiement de recette, 05/12/2026) : il compile lui-même `src/main.ts`, et refuse un point d'entrée qui n'importe pas NestJS directement (« No entrypoint found which imports nestjs »). `main.ts` construit donc l'app avec `NestFactory`. Les dépendances de la fonction sont envoyées depuis le dépôt (`filePathMap` de `.vercel/output`), avec les liens symboliques de pnpm.
+**Préréglage NestJS de Vercel** (constaté au premier déploiement de recette, 05/12/2026) : il compile lui-même `src/main.ts`, et refuse un point d'entrée qui n'importe pas NestJS directement (« No entrypoint found which imports nestjs »). `main.ts` construit donc l'app avec `NestFactory`. Le lanceur de Vercel intercepte aussi `listen()` : un `await app.listen()` au niveau supérieur du module empêche son chargement de finir, et chaque requête échoue sur « Application initialization timed out » puis un SIGKILL (constaté le 06/12/2026). `main.ts` lance donc `bootstrap()` sans l'attendre. Le port n'y est pour rien : un essai avec `PORT=3000` n'a rien changé. La variable `PORT=3000` est restée dans l'environnement Preview de `torii-app-api`, sans effet connu. Elle est gardée par prudence, et doit être reprise en prod si elle s'avère utile (T-1004). Les dépendances de la fonction sont envoyées depuis le dépôt (`filePathMap` de `.vercel/output`), avec les liens symboliques de pnpm.
 
 ### 1.3 Protection des déploiements
 **Fait le 05/12/2026** : protection Standard active sur les deux projets, un jeton d'automatisation par projet, créé par `PATCH /v1/projects/{nom}/protection-bypass` et transmis sans affichage.

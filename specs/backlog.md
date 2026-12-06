@@ -989,7 +989,7 @@ Avant toute tâche de ce jalon : lire le README du design system ([[design-front
 - **Objectif** : domaine, application Discord de production, variables d'environnement de prod, premier import du socle en prod, vérification de bout en bout.
 - **Exigences** : NFR-RGPD-06 (revue), NFR-SEC-05
 - **Réf.** : ADR-022, ADR-025, specs 9.
-- **CA** : parcours invité et compte vérifiés en prod ; régions confirmées ; aucun secret de recette en prod ; appli Discord de prod : URL de redirection de prod seule, nom et description exacts, URL de la politique de confidentialité de prod saisie dans le portail (V-09 § 4.2). Variable de dépôt GitHub `PROD_ENABLED=true` posée une fois la prod prête : sans elle, `deploy.yml` fait les vérifications et saute migrations et déploiements (T-109).
+- **CA** : parcours invité et compte vérifiés en prod ; régions confirmées ; aucun secret de recette en prod ; appli Discord de prod : URL de redirection de prod seule, nom et description exacts, URL de la politique de confidentialité de prod saisie dans le portail (V-09 § 4.2). Variable de dépôt GitHub `PROD_ENABLED=true` posée une fois la prod prête : sans elle, `deploy.yml` fait les vérifications et saute migrations et déploiements (T-109). Remplacer les productions de fortune créées par T-109 (premier déploiement de chaque projet, sans variables) par un vrai déploiement de prod, et vérifier que les fonctions tournent en `cdg1`.
 - **Tests** : `[NFR-SEC-05] production bundle contains no secret` ; suite Playwright de fumée contre la prod (sans écriture de données réelles hors compte de test ; déclarée dans `review-requirements.json`).
 - **Dépend de** : T-1003
 - **Taille** : S
