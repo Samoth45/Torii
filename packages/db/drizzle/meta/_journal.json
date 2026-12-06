@@ -15,6 +15,20 @@
       "when": 1796488911880,
       "tag": "0001_roles_and_functions",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796555061633,
+      "tag": "0002_server_errors",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1796555065408,
+      "tag": "0003_server_errors_grants",
+      "breakpoints": true
     }
   ]
 }
