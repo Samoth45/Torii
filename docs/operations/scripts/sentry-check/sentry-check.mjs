@@ -39,7 +39,9 @@ if (summary === undefined) {
   const raw = JSON.stringify(event);
   const request = event.entries?.find((entry) => entry.type === 'request')?.data;
   check(event.user?.ip_address == null && !/"ip:/.test(raw), 'event: no IP');
-  check(event.user?.geo == null, 'event: no user.geo');
+  // The organization rule leaves an empty object (its fields are listed as removed in `_meta`).
+  const geo = event.user?.geo;
+  check(geo == null || Object.keys(geo).length === 0, 'event: no user.geo');
   check(request?.cookies == null || request.cookies.length === 0, 'event: no cookie');
   check(request?.data == null, 'event: no body');
   check(request?.query == null || request.query.length === 0, 'event: no query string');
