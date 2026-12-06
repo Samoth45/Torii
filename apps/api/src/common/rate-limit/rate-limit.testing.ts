@@ -82,7 +82,7 @@ class RateLimitTestController {
         return fakeSource.failing ? err('SOURCE_UNAVAILABLE') : ok('Berserk');
       },
     );
-    return result.ok ? { title: result.value } : { error: result.error };
+    return 'error' in result ? { error: result.error } : { title: result.value };
   }
 }
 

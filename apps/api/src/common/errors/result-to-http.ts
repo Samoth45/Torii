@@ -6,6 +6,6 @@ import type { Result } from '@torii/shared';
 import { ApiError } from './api-error.js';
 
 export const resultToHttp = <T>(result: Result<T>): T => {
-  if (result.ok) return result.value;
+  if ('value' in result) return result.value;
   throw new ApiError(result.error, result.details);
 };
