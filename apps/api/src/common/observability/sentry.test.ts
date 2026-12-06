@@ -1,3 +1,6 @@
+import { createServer } from 'node:http';
+import type { IncomingHttpHeaders } from 'node:http';
+
 import { Body, Controller, Post, UseInterceptors } from '@nestjs/common';
 import type { INestApplication } from '@nestjs/common';
 import { Test } from '@nestjs/testing';
@@ -108,5 +111,30 @@ describe('Sentry of the API', () => {
       data: { method: 'GET', status_code: 503, url: 'https://api.mangadex.org/manga/[id]' },
     });
     expect(scrubServerBreadcrumb({ category: 'console', message: 'jane@example.com' })).toBeNull();
+  });
+
+  it('[D-48] outgoing requests carry no Sentry trace headers', async () => {
+    // A source (MangaDex, Jikan, TMDB) or Upstash must not get sentry-trace or baggage: baggage holds
+    // the organisation id, the public key, the release and the environment.
+    const received: IncomingHttpHeaders[] = [];
+    const source = createServer((request, response) => {
+      received.push(request.headers);
+      response.end('{}');
+    });
+    await new Promise<void>((resolve) => source.listen(0, '127.0.0.1', resolve));
+    const address = source.address();
+    const port = typeof address === 'object' && address !== null ? address.port : 0;
+    try {
+      await Sentry.startNewTrace(async () => {
+        await fetch(`http://127.0.0.1:${port}/manga`);
+      });
+    } finally {
+      source.close();
+    }
+
+    expect(received).toHaveLength(1);
+    expect(received[0]).not.toHaveProperty('sentry-trace');
+    expect(received[0]).not.toHaveProperty('baggage');
+    expect(received[0]).not.toHaveProperty('traceparent');
   });
 });
