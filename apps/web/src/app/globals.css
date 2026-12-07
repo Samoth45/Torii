@@ -1,0 +1,7 @@
+/*
+ * Styles of the app: the design system of packages/ui (tokens, both themes, Tailwind, specs 7.4).
+ * Tailwind scans this app by itself, and the components of packages/ui through @source.
+ */
+@import '@torii/ui/styles/globals.css';
+
+@source '../../../../packages/ui/src';

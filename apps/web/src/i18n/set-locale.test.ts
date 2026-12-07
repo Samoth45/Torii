@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { resolveLocale } from './locales';
+import { LOCALE_COOKIE_MAX_AGE, resolveLocale } from './locales';
 
 /** Cookie jar of the browser between two visits. */
 const jar = new Map<string, { value: string; options: Record<string, unknown> }>();
@@ -14,7 +14,8 @@ vi.mock('next/headers', () => ({
     }),
 }));
 
-const { LOCALE_COOKIE_MAX_AGE, setLocale } = await import('./set-locale');
+const actions = await import('./set-locale');
+const { setLocale } = actions;
 
 beforeEach(() => {
   jar.clear();
@@ -39,5 +40,13 @@ describe('language preference', () => {
   it('[PREF-03] an unsupported language is rejected and nothing is stored', async () => {
     expect(await setLocale('de')).toMatchObject({ ok: false, error: 'PREFERENCE_INVALID' });
     expect(jar.size).toBe(0);
+  });
+
+  it('[PREF-03] the language action module exports only async functions', () => {
+    // Next.js refuses any other export of a "use server" file: the action would fail with a 500.
+    for (const value of Object.values(actions)) {
+      expect(value).toBeTypeOf('function');
+      expect((value as () => unknown).constructor.name).toBe('AsyncFunction');
+    }
   });
 });

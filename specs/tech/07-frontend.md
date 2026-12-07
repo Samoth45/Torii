@@ -20,8 +20,8 @@
 | `/auth/done`, `/auth/error` | Client | fusion après connexion ; erreurs OAuth | ACC-04/05 |
 | `/legal/notice`, `/legal/privacy`, `/legal/terms`, `/sources` | Server (MDX FR/EN) | pages légales | LEG-* |
 
-- `proxy.ts` : réécriture `/api/*` + `x-proxy-secret` (D-02) + `x-client-ip` via `ipAddress()` (D-26) + en recette et dans les aperçus `x-vercel-protection-bypass` (D-28) ; cookie `theme`. Le cookie `locale` n'y passe pas : la langue est lue par `src/i18n/request.ts` (D-13). Sur les pages : CSP avec nonce par vue (D-49). Avec `AUTH_ENABLED=false` (aperçus), les boutons de connexion sont masqués.
-- `app/layout.tsx` : Inter via `next/font` (auto-hébergée), `data-theme`, `NextIntlClientProvider`, `TopBar` / `BottomTabBar`, `Footer`, `SyncProvider` (démarre le moteur si `meta.mode = 'account'`).
+- `proxy.ts` : réécriture `/api/*` + `x-proxy-secret` (D-02) + `x-client-ip` via `ipAddress()` (D-26) + en recette et dans les aperçus `x-vercel-protection-bypass` (D-28). Les cookies `theme` et `locale` n'y passent pas : le thème est lu par `app/layout.tsx` (D-14), la langue par `src/i18n/request.ts` (D-13). Sur les pages : CSP avec nonce par vue (D-49). Avec `AUTH_ENABLED=false` (aperçus), les boutons de connexion sont masqués.
+- `app/layout.tsx` : Inter via `next/font` (auto-hébergée), `data-theme` lu du cookie `theme` au rendu serveur, sombre par défaut sans suivre le système (D-14, T-203 : `src/features/theme/`, action `setTheme`, cookie d'un an), styles du design system (`app/globals.css` importe `@torii/ui/styles/globals.css`, Tailwind par `@tailwindcss/postcss`), `NextIntlClientProvider`, `TopBar` / `BottomTabBar`, `Footer`, `SyncProvider` (démarre le moteur si `meta.mode = 'account'`).
 
 ### 7.2 Composants
 **Primitives** (`packages/ui/src/primitives`, shadcn/ui restylés) : Button, Input, Textarea, Select, Combobox, Dialog, Sheet, DropdownMenu, Popover, Tabs, Tooltip, Toast (Sonner), Skeleton, Switch, Badge, Progress, Chart.

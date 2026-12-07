@@ -6,11 +6,9 @@ import { cookies } from 'next/headers';
 import { err, ok } from '@torii/shared';
 import type { Result } from '@torii/shared';
 
-import { isLocale, LOCALE_COOKIE } from './locales';
+// A "use server" file exports async functions only: the constants live in locales.ts.
+import { isLocale, LOCALE_COOKIE, LOCALE_COOKIE_MAX_AGE } from './locales';
 import type { Locale } from './locales';
-
-/** One year, in seconds. */
-export const LOCALE_COOKIE_MAX_AGE = 365 * 24 * 60 * 60;
 
 export const setLocale = async (locale: string): Promise<Result<Locale, 'PREFERENCE_INVALID'>> => {
   if (!isLocale(locale)) return err('PREFERENCE_INVALID');

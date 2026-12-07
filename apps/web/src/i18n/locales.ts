@@ -9,6 +9,9 @@ export const defaultLocale: Locale = 'en';
 
 export const LOCALE_COOKIE = 'locale';
 
+/** One year, in seconds. */
+export const LOCALE_COOKIE_MAX_AGE = 365 * 24 * 60 * 60;
+
 export const isLocale = (value: unknown): value is Locale =>
   typeof value === 'string' && (locales as readonly string[]).includes(value);
 
