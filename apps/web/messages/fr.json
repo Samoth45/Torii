@@ -11,6 +11,27 @@
     "toLight": "Passer au thème clair",
     "toDark": "Passer au thème sombre"
   },
+  "nav": {
+    "label": "Navigation principale",
+    "homeLink": "Torii, accueil",
+    "home": "Accueil",
+    "discover": "Découvrir",
+    "list": "Ma liste",
+    "stats": "Stats"
+  },
+  "search": {
+    "label": "Rechercher",
+    "placeholder": "Rechercher un anime, un manga…",
+    "open": "Ouvrir la recherche",
+    "close": "Fermer la recherche"
+  },
+  "footer": {
+    "label": "Informations légales",
+    "notice": "Mentions légales",
+    "privacy": "Confidentialité",
+    "terms": "Conditions d'utilisation",
+    "sources": "Sources et attributions"
+  },
   "status": {
     "anime": {
       "current": "En cours",

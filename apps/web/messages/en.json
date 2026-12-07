@@ -11,6 +11,27 @@
     "toLight": "Switch to light theme",
     "toDark": "Switch to dark theme"
   },
+  "nav": {
+    "label": "Main navigation",
+    "homeLink": "Torii, home",
+    "home": "Home",
+    "discover": "Discover",
+    "list": "My list",
+    "stats": "Stats"
+  },
+  "search": {
+    "label": "Search",
+    "placeholder": "Search for an anime, a manga…",
+    "open": "Open search",
+    "close": "Close search"
+  },
+  "footer": {
+    "label": "Legal information",
+    "notice": "Legal notice",
+    "privacy": "Privacy",
+    "terms": "Terms of use",
+    "sources": "Sources and attributions"
+  },
   "status": {
     "anime": {
       "current": "Watching",

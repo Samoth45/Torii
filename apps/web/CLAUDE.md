@@ -24,6 +24,11 @@ Since T-203: design system styles in `src/app/globals.css` (imports `@torii/ui/s
 at server render (dark by default, D-14), action `setTheme`. A `'use server'` file exports async
 functions only: constants go in a plain module, otherwise the action fails with a 500 at runtime.
 
+Since T-207: app shell in `src/app/layout.tsx`: `AppTopBar` / `AppBottomTabBar` (client) and `SiteFooter`
+(server) from `src/features/navigation/`, routes of the navigation, legal pages and search in
+`routes.ts`. The theme toggle sits in the top bar `actions`. In Playwright, never wait for `networkidle`:
+link prefetches of pages not built yet answer 404 and stay open in Chromium.
+
 ## Before any screen
 
 Read the design system rules (`packages/ui/README.md` from T-201, `design/README.md` before)

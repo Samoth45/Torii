@@ -1,12 +1,25 @@
 // Entry point of the design system: shadcn/ui primitives restyled with the tokens (T-204) and
 // business components (T-203: ThemeToggle, T-205: StatusBadge, SyncIndicator, T-206: work
-// components).
+// components, T-207: navigation and search).
 export const packageName = '@torii/ui';
 
 export { cn } from './lib/utils.js';
 export { CoverImage } from './components/CoverImage/CoverImage.js';
 export type { CoverImageProps } from './components/CoverImage/CoverImage.js';
 export { coverSource, PLACEHOLDER_COVER_URLS } from './components/CoverImage/cover-image.js';
+export { BottomTabBar } from './components/BottomTabBar/BottomTabBar.js';
+export type { BottomTabBarProps } from './components/BottomTabBar/BottomTabBar.js';
+export { Footer } from './components/Footer/Footer.js';
+export type { FooterLink, FooterProps } from './components/Footer/Footer.js';
+export { BRAND_NAME, Logo, LogoMark } from './components/Logo/Logo.js';
+export type { LogoProps, LogoVariant } from './components/Logo/Logo.js';
+export { SearchField } from './components/SearchField/SearchField.js';
+export type { SearchFieldLabels, SearchFieldProps } from './components/SearchField/SearchField.js';
+export { isTypingTarget, shouldFocusSearch } from './components/SearchField/search-shortcut.js';
+export { TopBar } from './components/TopBar/TopBar.js';
+export type { TopBarProps } from './components/TopBar/TopBar.js';
+export { mainNavKeys } from './lib/nav.js';
+export type { LinkComponent, MainNavKey, NavItem } from './lib/nav.js';
 export { StatusBadge } from './components/StatusBadge/StatusBadge.js';
 export type {
   MediaType,

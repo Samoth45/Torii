@@ -37,6 +37,20 @@
   grid-template-columns: repeat(auto-fill, minmax(var(--cover-min), 1fr));
 }
 
+/* Bottom safe area of the device (home indicator), under the BottomTabBar. */
+@utility pb-safe-bottom {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+/* Room left at the bottom of the page for the BottomTabBar, below md only (UI-03). */
+@utility pb-tabbar {
+  padding-bottom: calc(var(--tabbar-height) + env(safe-area-inset-bottom));
+
+  @variant md {
+    padding-bottom: 0;
+  }
+}
+
 /* Sizes Radix computes at run time, for its floating content (no arbitrary values, specs 7.4). */
 @utility max-h-radix-select {
   max-height: var(--radix-select-content-available-height);

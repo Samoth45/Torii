@@ -49,8 +49,9 @@ Read `packages/ui/README.md` (exact copy of `design/README.md`, the design syste
   before `pnpm traceability`.
 - Primitives live in `src/primitives/<Name>/`, business components in `src/components/<Name>/`
   (T-203: `ThemeToggle`, T-205: `StatusBadge`, `SyncIndicator`, T-206: `WorkTitle`, `CoverImage`,
-  `WorkCard`, `WorkRow`, `WorkGrid`). Both are exported from `src/index.ts`. Story data shared by
-  several components goes in `*.fixtures.ts` (excluded from the build), e.g. `works.fixtures.ts`.
+  `WorkCard`, `WorkRow`, `WorkGrid`, T-207: `Logo`, `TopBar`, `BottomTabBar`, `SearchField`, `Footer`,
+  navigation types in `src/lib/nav.ts`, story data in `navigation.fixtures.ts`). Both are exported
+  from `src/index.ts`. Story data shared by several components goes in `*.fixtures.ts` (excluded from the build), e.g. `works.fixtures.ts`.
   Business types (`Status`, `SyncState`) come from `@torii/shared` (type imports, and the enum
   values in stories), never redefined here. Build business components from the
   primitives rather than from Radix directly.
@@ -60,6 +61,8 @@ Read `packages/ui/README.md` (exact copy of `design/README.md`, the design syste
 - A library that inserts a `<style>` at run time breaks the app's CSP (D-49, nonce only). Sonner's
   stylesheet is allowed by hash: `src/csp.ts`, exported as `@torii/ui/csp` (light entry for
   proxy.ts). After a Sonner upgrade, copy the hash `csp.test.ts` reports.
+- A component that uses a state hook (`useState`, `useEffect`, `useRef`…) starts with `'use client'`:
+  the app imports the `@torii/ui` barrel from Server Components too, and the build fails without it.
 - No English default text from a library: pass translated names (`closeLabel`, `labels`, cmdk `label`).
 - Radix run-time sizes (`--radix-…`) go through named utilities in `globals.css`
   (`max-h-radix-select`), not arbitrary values. Same for the cover grid (`grid-cols-covers`).
