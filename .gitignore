@@ -7,6 +7,8 @@ build/
 .next/
 .turbo/
 coverage/
+# Static Storybook (pnpm build-storybook, T-202)
+storybook-static/
 # Test reports and traceability matrix (T-108), produced by pnpm test and pnpm traceability
 test-results/
 *.tsbuildinfo

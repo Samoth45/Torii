@@ -16,3 +16,4 @@ coverage/
 .turbo/
 packages/db/drizzle/meta/
 packages/ui/src/styles/tokens.css
+storybook-static/

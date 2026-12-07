@@ -1,6 +1,6 @@
 # packages/ui — components, tokens, Storybook
 
-Tailwind CSS 4, shadcn/ui setup and design tokens since T-201. Storybook 11 comes with T-202.
+Tailwind CSS 4, shadcn/ui setup and design tokens since T-201. Storybook 11 since T-202.
 
 ## Layout
 
@@ -10,6 +10,9 @@ Tailwind CSS 4, shadcn/ui setup and design tokens since T-201. Storybook 11 come
 - `src/styles/globals.css`: Tailwind entry point (hand-written), imports the generated `tokens.css`.
   Also the entry point of the ESLint class rules (`packages/config/eslint.js`).
 - `src/lib/utils.ts`: `cn()`. `components.json`: shadcn CLI settings.
+- `.storybook/`: Storybook 11 (themes via `data-theme` on `<html>`, 360 px viewport, axe as error).
+  `vitest.config.ts`: projects `unit` (`pnpm test`) and `storybook` (`pnpm test-storybook`, Chromium).
+- `scripts/stories/`: the check that every component has a stories file (NFR-MAINT-06).
 
 ## Before creating or changing a component
 
@@ -33,4 +36,7 @@ Read `packages/ui/README.md` (exact copy of `design/README.md`, the design syste
   touch targets ≥ 40 px.
 - Every component has `Component.stories.tsx` next to it with one story per state
   (default, loading, empty, error, offline, variants), checked in both themes and at 360 px.
-  Use the `new-ui-component` skill.
+  Use the `new-ui-component` skill. A light-theme story sets `globals: { theme: 'light' }`.
+- Story tests are traced as `[NFR-MAINT-06][NFR-A11Y-04]` automatically (specs 10): story names
+  stay plain (`Default`, `Loading`). Run `pnpm test-storybook` before `pnpm traceability`.
+- Tailwind only sees full class names: never build one (`text-${size}`), map to literal classes.

@@ -144,6 +144,24 @@ describe('task check', () => {
     ]);
   });
 
+  it('[NFR-MAINT-01] points to pnpm test-storybook when a touched stories file is not in the reports', () => {
+    const file = 'packages/ui/src/tokens/TokenPalette.stories.tsx';
+    const changes = parseUnifiedDiff(diffTouching(file, 23));
+    const result = checkTask({
+      requirements: [{ id: 'NFR-A11Y-04', kind: 'controlled' }],
+      known: new Set([...known, 'NFR-A11Y-04']),
+      tests: [],
+      touched: new Set(),
+      changedFiles: new Set(changes.keys()),
+      readFile: () => 'export const Default: Story = {};',
+      review: noReview,
+    });
+
+    expect(result.errors).toEqual([
+      `NFR-A11Y-04: no test named with this ID was added or modified by the branch; ${file} carries [NFR-A11Y-04] but is not in the test reports (story tests: run pnpm test-storybook first)`,
+    ]);
+  });
+
   it('[NFR-MAINT-01] an ID absent from requirements.json fails', () => {
     expect(run('', [{ id: 'CAT-99', kind: 'controlled' }]).errors).toEqual([
       'CAT-99: not an MVP requirement of specs/requirements.json',

@@ -2,6 +2,7 @@
 // it, added or modified by the branch, and passing. `(prép.)` is not controlled, `(revue)` must be
 // declared in review-requirements.json. Decision tags never cover a requirement.
 import type { TaskRequirement } from './backlog.ts';
+import { STORY_TAGS, isStoryFile } from './reports.ts';
 import type { TestCase } from './reports.ts';
 import type { ReviewFile } from './review.ts';
 import { parseTags } from './tags.ts';
@@ -45,8 +46,11 @@ const checkControlled = (id: string, input: TaskCheckInput) => {
   const error = `${id}: no test named with this ID was added or modified by the branch`;
   const unreported = unreportedTestFiles(id, input);
   if (unreported.length === 0) return { error };
+  const hint = unreported.every(isStoryFile)
+    ? 'story tests: run pnpm test-storybook first'
+    : 'integration tests: run pnpm test:integration first';
   return {
-    error: `${error}; ${unreported.join(', ')} carries [${id}] but is not in the test reports (integration tests: run pnpm test:integration first)`,
+    error: `${error}; ${unreported.join(', ')} carries [${id}] but is not in the test reports (${hint})`,
   };
 };
 
@@ -56,7 +60,10 @@ const TEST_FILE = /\.(?:test|spec)\.tsx?$/;
 const unreportedTestFiles = (id: string, input: TaskCheckInput): string[] => {
   const reported = new Set(input.tests.map((test) => test.file));
   return [...input.changedFiles].filter((file) => {
-    if (!TEST_FILE.test(file) || reported.has(file)) return false;
+    if (reported.has(file)) return false;
+    // A story test carries the story tags implicitly (reports.ts).
+    if (isStoryFile(file)) return STORY_TAGS.includes(`[${id}]`);
+    if (!TEST_FILE.test(file)) return false;
     try {
       return input.readFile(file).includes(`[${id}]`);
     } catch {

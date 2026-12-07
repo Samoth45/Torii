@@ -19,6 +19,15 @@ export interface TestCase {
 const isRecord = (value: unknown): value is Record<string, unknown> =>
   typeof value === 'object' && value !== null;
 
+/**
+ * Story tests (`@storybook/addon-vitest`, T-202) are named after the story (`Default`, `Loading`).
+ * Each one renders the story, runs its `play` function and fails on an axe violation: it verifies
+ * the documented states (NFR-MAINT-06) and automated accessibility (NFR-A11Y-04) (specs 10).
+ */
+export const STORY_TAGS = '[NFR-MAINT-06][NFR-A11Y-04]';
+
+export const isStoryFile = (file: string): boolean => file.endsWith('.stories.tsx');
+
 export const readVitestReport = (report: unknown, repoRoot: string): TestCase[] => {
   if (!isRecord(report) || !Array.isArray(report.testResults)) {
     throw new TraceabilityError('not a Vitest JSON report (no testResults)');
@@ -45,7 +54,7 @@ export const readVitestReport = (report: unknown, repoRoot: string): TestCase[] 
         isRecord(location) && typeof location.line === 'number' ? location.line : undefined;
       const test = {
         file,
-        title: result.title,
+        title: isStoryFile(file) ? `${STORY_TAGS} ${result.title}` : result.title,
         status: result.status,
         passed: result.status === 'passed',
       };

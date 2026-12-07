@@ -145,6 +145,7 @@ export function createConfig({ tsconfigRootDir }) {
       '**/coverage/',
       '**/.turbo/',
       '**/.next/',
+      '**/storybook-static/',
       'specs/',
       'docs/',
       'design/',

@@ -1,8 +1,11 @@
 {
   "extends": "@torii/config/tsconfig.base.json",
   "compilerOptions": {
-    "types": [],
+    "lib": ["es2024", "dom", "dom.iterable"],
+    "jsx": "react-jsx",
+    // vite/client: CSS and JSON imports of Storybook (T-202).
+    "types": ["vite/client"],
     "noEmit": true
   },
-  "include": ["src", "vitest.config.ts"]
+  "include": ["src", ".storybook/*.ts", ".storybook/*.tsx", "vitest.config.ts"]
 }
