@@ -1,3 +1,4 @@
+import { TOASTER_STYLE_HASHES } from '@torii/ui/csp';
 import { unstable_doesMiddlewareMatch } from 'next/experimental/testing/server';
 import { getRewrittenUrl } from 'next/experimental/testing/server';
 import { PERMISSIONS_POLICY } from '@torii/shared';
@@ -103,7 +104,12 @@ describe('page security headers', () => {
 
     expect(policy.get('default-src')).toEqual(["'self'"]);
     expect(policy.get('script-src')).toEqual(["'self'", `'nonce-${nonce}'`, "'strict-dynamic'"]);
-    expect(policy.get('style-src')).toEqual(["'self'", `'nonce-${nonce}'`]);
+    // Plus the fixed stylesheet Sonner inserts without a nonce, allowed by its hashes only (D-49).
+    expect(policy.get('style-src')).toEqual([
+      "'self'",
+      `'nonce-${nonce}'`,
+      ...TOASTER_STYLE_HASHES,
+    ]);
     // MangaDex covers come from the relay route ('self'), never from uploads.mangadex.org (D-45).
     expect(policy.get('img-src')).toEqual([
       "'self'",

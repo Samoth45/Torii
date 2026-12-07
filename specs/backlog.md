@@ -360,7 +360,7 @@ Avant toute tâche de ce jalon : lire le README du design system ([[design-front
 - **Taille** : S
 
 ### T-204 — Primitives shadcn restylées
-- **Objectif** : copier et restyler les primitives listées en 7.2 (Button, Input, Select, Dialog, Sheet, Toast…) avec les tokens.
+- **Objectif** : copier et restyler les primitives listées en 7.2 (Button, Input, Select, Dialog, Sheet, Toast…) avec les tokens. Chart est reporté à T-802 (décision du 07/12/2026).
 - **Exigences** : NFR-A11Y-01, NFR-A11Y-03
 - **Réf.** : specs 7.2, design system (Button).
 - **CA** : focus visible (`focus-ring`) sur toutes les primitives interactives ; cibles tactiles ≥ 40 px sur mobile ; stories de tous les états.
@@ -888,7 +888,7 @@ Avant toute tâche de ce jalon : lire le README du design system ([[design-front
 - **Taille** : M
 
 ### T-802 — Page Stats et mini-stats
-- **Objectif** : `/stats` (`StatTile`, `ActivityChart`, `GenreChart`) et mini-stats de l'accueil.
+- **Objectif** : `/stats` (`StatTile`, `ActivityChart`, `GenreChart`) et mini-stats de l'accueil. Ajoute d'abord la primitive Chart de shadcn/ui (Recharts, D-21), reportée de T-204.
 - **Exigences** : STAT-01, STAT-04, UI-06, NFR-A11Y-03
 - **Réf.** : D-21, specs 7.2, 7.3.
 - **CA** : fonctionne hors ligne et en invité ; graphiques avec alternative textuelle ; état vide.

@@ -25,6 +25,15 @@
 
 ### 7.2 Composants
 **Primitives** (`packages/ui/src/primitives`, shadcn/ui restylés) : Button, Input, Textarea, Select, Combobox, Dialog, Sheet, DropdownMenu, Popover, Tabs, Tooltip, Toast (Sonner), Skeleton, Switch, Badge, Progress, Chart.
+- Mise en œuvre (T-204) : un dossier par primitive (`src/primitives/<Nom>/`, stories à côté), sur `radix-ui`, `sonner` et `cmdk`. Chart est reporté à T-802, son premier usage (Recharts, D-21).
+  - Combobox suit le modèle de shadcn/ui : un Popover qui contient une liste Command (cmdk, aussi exportée). Sans option, la fenêtre n'affiche que le message vide (une liste vide n'est pas un ARIA valide).
+  - Sonner insère sa feuille de style sans nonce : la CSP l'autorise par empreinte (D-49, `@torii/ui/csp`). Après une montée de version de Sonner, recopier la nouvelle empreinte que donne l'échec du test `csp.test.ts`.
+  - Aucun texte en dur : les noms accessibles que les bibliothèques fourniraient en anglais sont des props traduites (`closeLabel` de Dialog et Sheet, `labels` de Toaster et Combobox, `label` de CommandList). Le bouton ✕ n'apparaît qu'avec `closeLabel`.
+  - Focus (NFR-A11Y-01) : contour 2 px `focus-ring` décalé de 2 px (`focusRing`, `src/lib/focus.ts`). Dans un menu ou une liste, l'élément en surbrillance prend le fond de survol et le même contour, dessiné à l'intérieur (`itemFocus`).
+  - Cibles tactiles : la taille visuelle du design system reste (36 px, 28 px en `sm`). Sous `breakpoint-md`, l'utilitaire `touch-target` (`globals.css`) ajoute une zone de clic invisible de 40 × 40 px au moins. Les champs montent à 40 px sur mobile, les éléments de menu aussi.
+  - Les variables que Radix calcule à l'exécution (`--radix-select-content-available-height`…) passent par des utilitaires nommés de `globals.css` (`max-h-radix-select`…), pas par des valeurs arbitraires.
+  - Tests : `Primitives/Accessibility` tabule sur toutes les primitives interactives (`[NFR-A11Y-01]`), vérifie rôles et noms (`[NFR-A11Y-03]`) et les zones tactiles à 360 px. Chaque primitive interactive a une story `Keyboard` avec `play`.
+  - Les stories `Open` de Select et DropdownMenu coupent la seule règle axe `aria-hidden-focus` : Radix masque la page derrière la liste ouverte et y piège le focus, axe signale quand même le déclencheur. Les stories `Keyboard` ouvrent et ferment la liste avec toutes les règles.
 
 **Composants métier** (`packages/ui/src/domain`) — ★ = déjà dans le design system :
 | Composant | Rôle | Exigences |

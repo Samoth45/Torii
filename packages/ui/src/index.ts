@@ -1,6 +1,101 @@
-// Entry point of the design system components (T-203: ThemeToggle).
+// Entry point of the design system: shadcn/ui primitives restyled with the tokens (T-204) and
+// business components (T-203: ThemeToggle).
 export const packageName = '@torii/ui';
 
 export { cn } from './lib/utils.js';
 export { ThemeToggle, themes } from './components/ThemeToggle/ThemeToggle.js';
 export type { Theme, ThemeToggleProps } from './components/ThemeToggle/ThemeToggle.js';
+
+export { Badge, badgeVariants } from './primitives/Badge/Badge.js';
+export type { BadgeProps } from './primitives/Badge/Badge.js';
+export { Button, buttonVariants } from './primitives/Button/Button.js';
+export type { ButtonProps } from './primitives/Button/Button.js';
+export { Combobox } from './primitives/Combobox/Combobox.js';
+export type { ComboboxOption, ComboboxProps } from './primitives/Combobox/Combobox.js';
+export {
+  Command,
+  CommandEmpty,
+  CommandGroup,
+  CommandInput,
+  CommandItem,
+  CommandList,
+  CommandSeparator,
+  CommandShortcut,
+} from './primitives/Command/Command.js';
+export type { CommandListProps } from './primitives/Command/Command.js';
+export {
+  CloseButton,
+  Dialog,
+  DialogClose,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogOverlay,
+  DialogPortal,
+  DialogTitle,
+  DialogTrigger,
+} from './primitives/Dialog/Dialog.js';
+export type { DialogContentProps } from './primitives/Dialog/Dialog.js';
+export {
+  DropdownMenu,
+  DropdownMenuCheckboxItem,
+  DropdownMenuContent,
+  DropdownMenuGroup,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuPortal,
+  DropdownMenuRadioGroup,
+  DropdownMenuRadioItem,
+  DropdownMenuSeparator,
+  DropdownMenuShortcut,
+  DropdownMenuSub,
+  DropdownMenuSubContent,
+  DropdownMenuSubTrigger,
+  DropdownMenuTrigger,
+} from './primitives/DropdownMenu/DropdownMenu.js';
+export { Input } from './primitives/Input/Input.js';
+export type { InputProps } from './primitives/Input/Input.js';
+export {
+  Popover,
+  PopoverAnchor,
+  PopoverContent,
+  PopoverTrigger,
+} from './primitives/Popover/Popover.js';
+export { Progress } from './primitives/Progress/Progress.js';
+export {
+  Select,
+  SelectContent,
+  SelectGroup,
+  SelectItem,
+  SelectLabel,
+  SelectScrollDownButton,
+  SelectScrollUpButton,
+  SelectSeparator,
+  SelectTrigger,
+  SelectValue,
+} from './primitives/Select/Select.js';
+export {
+  Sheet,
+  SheetClose,
+  SheetContent,
+  SheetDescription,
+  SheetFooter,
+  SheetHeader,
+  SheetTitle,
+  SheetTrigger,
+} from './primitives/Sheet/Sheet.js';
+export type { SheetContentProps } from './primitives/Sheet/Sheet.js';
+export { Skeleton } from './primitives/Skeleton/Skeleton.js';
+export { Switch } from './primitives/Switch/Switch.js';
+export { Tabs, TabsContent, TabsList, TabsTrigger } from './primitives/Tabs/Tabs.js';
+export { Textarea } from './primitives/Textarea/Textarea.js';
+export type { TextareaProps } from './primitives/Textarea/Textarea.js';
+export { Toaster, toast } from './primitives/Toast/Toast.js';
+export type { ToasterProps } from './primitives/Toast/Toast.js';
+export {
+  Tooltip,
+  TooltipContent,
+  TooltipProvider,
+  TooltipTrigger,
+} from './primitives/Tooltip/Tooltip.js';
