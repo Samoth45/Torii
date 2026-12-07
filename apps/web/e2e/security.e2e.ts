@@ -19,10 +19,11 @@ test.describe('content security policy', () => {
     expect(response?.headers()['x-content-type-options']).toBe('nosniff');
     expect(response?.headers()['referrer-policy']).toBe('strict-origin-when-cross-origin');
     expect(response?.headers()['permissions-policy']).toContain('geolocation=()');
-    await page.waitForLoadState('networkidle');
-
-    // The app hydrated: Next.js scripts ran with the nonce.
-    expect(await page.evaluate(() => typeof (window as { next?: unknown }).next)).toBe('object');
+    // The app hydrated: Next.js scripts ran with the nonce. Not `networkidle`: link prefetches of
+    // pages that answer 404 stay open in Chromium (the router does not read their body).
+    await expect
+      .poll(() => page.evaluate(() => typeof (window as { next?: unknown }).next))
+      .toBe('object');
     expect(
       await page.evaluate(() => (window as unknown as { cspViolations: string[] }).cspViolations),
     ).toEqual([]);
@@ -40,10 +41,11 @@ test.describe('content security policy', () => {
     });
 
     await page.goto('/');
-    await page.waitForLoadState('networkidle');
 
-    expect(await page.evaluate(() => (window as { injected?: boolean }).injected)).toBeUndefined();
     // The app's own scripts, which carry the nonce, still ran.
-    expect(await page.evaluate(() => typeof (window as { next?: unknown }).next)).toBe('object');
+    await expect
+      .poll(() => page.evaluate(() => typeof (window as { next?: unknown }).next))
+      .toBe('object');
+    expect(await page.evaluate(() => (window as { injected?: boolean }).injected)).toBeUndefined();
   });
 });

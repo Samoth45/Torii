@@ -42,6 +42,16 @@
 - `WorkCard` et `WorkRow` s'ouvrent par le titre principal, étendu à toute la carte ou la ligne : lien vers la fiche (`href`, avec le `Link` de l'app en `linkComponent`) ou bouton qui ouvre le panneau d'édition (`onOpen`). Le nom accessible du bouton **+1** est « +1 » suivi du libellé traduit (« Épisode suivant »), pour contenir le texte visible (règle axe `label-content-name-mismatch`).
 - Les textes formatés (métadonnées, note, progression « ch. 214 / ? ») viennent de l'appelant. `WorkRowList` porte l'en-tête des colonnes. Le tri arrive avec la page « Ma liste ».
 
+**Navigation** (T-207, `src/components/<Nom>/`) :
+- `Logo` : variantes `lockup` et `mark`, symbole en SVG inline avec un masque par instance (`useId`), mot « Torii » en texte (`BRAND_NAME`, jamais traduit).
+- `TopBar` reçoit les entrées (`NavItem`), la page active, le champ de recherche et un emplacement `actions` à droite. Au MVP, `actions` porte la bascule de thème. L'indicateur de sync et le menu du compte (« Se connecter » en invité) y arrivent avec T-503. Sous `breakpoint-md` : symbole seul, navigation masquée, recherche en icône.
+- `BottomTabBar` : sous `breakpoint-md` seulement, fixée en bas, au-dessus de la zone de sécurité (`pb-safe-bottom`). Sa bordure est comprise dans `tabbar-height`. La page lui laisse la place avec `pb-tabbar` (`globals.css`).
+- `SearchField` : formulaire `role="search"`. Sous `breakpoint-md`, une icône ouvre un champ plein écran (Dialog). La touche `/` donne le focus au champ, ou ouvre le champ plein écran sur mobile, sauf pendant une saisie (`shouldFocusSearch`, fonction pure testée en Node : champs texte, `contenteditable`, rôles `textbox` / `combobox` / `searchbox`, composition IME, touches de modification). Une requête vide n'est pas envoyée. L'app envoie vers `/discover?q=…` (DISC-01).
+- `Footer` : liens légaux (`/legal/notice`, `/legal/privacy`, `/legal/terms`, `/sources`) à **toutes** les largeurs. LEG-05 permet le menu du compte sur mobile, le pied de page suffit et reste accessible sans compte.
+- Dans l'app (`src/features/navigation/`) : `AppTopBar` et `AppBottomTabBar` (client, page active d'après `usePathname`), `SiteFooter` (serveur). Les trois sont dans `app/layout.tsx`, donc sur toutes les pages, page 404 comprise.
+- Un composant de `packages/ui` qui utilise un hook d'état (`useState`, `useEffect`, `useRef`…) porte `'use client'`. Sans la directive, importer `@torii/ui` depuis un Server Component casse le build (cas de `CoverImage`, corrigé par T-207).
+- Tant que les pages liées n'existent pas, le préchargement de `next/link` reçoit des 404 dont le routeur ne lit pas le corps : Chromium garde ces requêtes ouvertes et `networkidle` n'arrive jamais. Les tests Playwright attendent un signal de l'app (`window.next`), pas `networkidle`.
+
 **Composants métier** (`packages/ui/src/domain`) — ★ = déjà dans le design system :
 | Composant | Rôle | Exigences |
 |---|---|---|

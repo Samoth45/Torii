@@ -1,3 +1,4 @@
+'use client';
 // Cover of a work (CAT-03 CA2, specs 7.6, design/components/WorkCard): 2:3 ratio, `radius-md`,
 // `border`. Native <img> (ADR-018), lazy, no referrer. Missing image, default picture of the
 // dataset, or load failure (blocked by the CSP, 404…): neutral `surface-2` fallback with the Lucide
