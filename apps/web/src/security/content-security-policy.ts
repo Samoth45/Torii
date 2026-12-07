@@ -2,6 +2,8 @@
 // new nonce per page view. Next.js reads it from the request and puts the nonce on its own inline
 // scripts; 'strict-dynamic' lets them load the app's chunks.
 
+import { TOASTER_STYLE_HASHES } from '@torii/ui/csp';
+
 /**
  * Image hosts besides 'self' (specs 7.6): TMDB and the 9 CDNs of the anime dataset (V-01). MangaDex
  * covers come through the relay route (D-45), hence 'self': never uploads.mangadex.org.
@@ -51,7 +53,12 @@ export const contentSecurityPolicy = ({
       "'strict-dynamic'",
       ...(development ? ["'unsafe-eval'"] : []),
     ],
-    'style-src': ["'self'", development ? "'unsafe-inline'" : `'nonce-${nonce}'`],
+    // In production, the stylesheet Sonner (toasts) inserts without a nonce is allowed by its hashes
+    // only (@torii/ui/csp). Hashes would turn 'unsafe-inline' off in development.
+    'style-src': [
+      "'self'",
+      ...(development ? ["'unsafe-inline'"] : [`'nonce-${nonce}'`, ...TOASTER_STYLE_HASHES]),
+    ],
     // `style="…"` attributes rendered on the server (positioned popovers, progress bars): they cannot
     // carry a nonce and run no script.
     'style-src-attr': ["'unsafe-inline'"],

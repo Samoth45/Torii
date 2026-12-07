@@ -53,6 +53,9 @@ Read `packages/ui/README.md` (exact copy of `design/README.md`, the design syste
 - Focus: `focusRing` from `src/lib/focus.ts`, never `outline-none` before it (Tailwind 4 would keep
   the outline style at `none`). Touch targets: controls under 40 px are `relative touch-target`
   (an invisible 40 px hit area below md, `globals.css`), fields are `h-10 md:h-9`.
+- A library that inserts a `<style>` at run time breaks the app's CSP (D-49, nonce only). Sonner's
+  stylesheet is allowed by hash: `src/csp.ts`, exported as `@torii/ui/csp` (light entry for
+  proxy.ts). After a Sonner upgrade, copy the hash `csp.test.ts` reports.
 - No English default text from a library: pass translated names (`closeLabel`, `labels`, cmdk `label`).
 - Radix run-time sizes (`--radix-…`) go through named utilities in `globals.css`
   (`max-h-radix-select`), not arbitrary values.
