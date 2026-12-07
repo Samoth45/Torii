@@ -38,5 +38,8 @@ Read `packages/ui/README.md` (exact copy of `design/README.md`, the design syste
   (default, loading, empty, error, offline, variants), checked in both themes and at 360 px.
   Use the `new-ui-component` skill. A light-theme story sets `globals: { theme: 'light' }`.
 - Story tests are traced as `[NFR-MAINT-06][NFR-A11Y-04]` automatically (specs 10): story names
-  stay plain (`Default`, `Loading`). Run `pnpm test-storybook` before `pnpm traceability`.
+  stay plain (`Default`, `Loading`), except a story whose `play` verifies a requirement:
+  `name: '[PREF-04] theme toggle switches themes'` (the tags are joined). Run `pnpm test-storybook`
+  before `pnpm traceability`.
+- Components live in `src/components/<Name>/` and are exported from `src/index.ts` (T-203: `ThemeToggle`).
 - Tailwind only sees full class names: never build one (`text-${size}`), map to literal classes.

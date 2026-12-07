@@ -10,6 +10,15 @@
 @custom-variant dark (&:where(:not([data-theme="light"], [data-theme="light"] *)));
 
 @layer base {
+  /* Native controls and scrollbars follow the theme of the page, not the system's. */
+  :root {
+    color-scheme: dark;
+  }
+
+  [data-theme='light'] {
+    color-scheme: light;
+  }
+
   * {
     @apply border-border outline-focus-ring;
   }

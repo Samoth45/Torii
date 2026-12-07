@@ -15,6 +15,7 @@
   },
   "devDependencies": {
     "@playwright/test": "1.65.2",
+    "@tailwindcss/postcss": "4.3.5",
     "@torii/config": "workspace:*",
     "@types/node": "26.6.11",
     "@types/react": "19.3.3",
@@ -26,6 +27,7 @@
   "dependencies": {
     "@sentry/nextjs": "11.23.0",
     "@torii/shared": "workspace:*",
+    "@torii/ui": "workspace:*",
     "@vercel/functions": "3.12.1",
     "next": "16.5.0",
     "next-intl": "4.16.3",

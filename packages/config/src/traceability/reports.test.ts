@@ -71,4 +71,23 @@ describe('test reports', () => {
       },
     ]);
   });
+
+  it('[NFR-MAINT-01] a story named after a requirement adds it to the story tags', () => {
+    const report = {
+      testResults: [
+        {
+          name: '/repo/packages/ui/src/components/ThemeToggle/ThemeToggle.stories.tsx',
+          assertionResults: [
+            { title: '[PREF-04] theme toggle switches themes', status: 'passed' },
+            { title: 'Light', status: 'passed' },
+          ],
+        },
+      ],
+    };
+
+    expect(readReport(report, '/repo').map(({ title }) => title)).toEqual([
+      '[NFR-MAINT-06][NFR-A11Y-04][PREF-04] theme toggle switches themes',
+      '[NFR-MAINT-06][NFR-A11Y-04] Light',
+    ]);
+  });
 });

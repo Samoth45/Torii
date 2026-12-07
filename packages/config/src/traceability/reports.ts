@@ -23,10 +23,15 @@ const isRecord = (value: unknown): value is Record<string, unknown> =>
  * Story tests (`@storybook/addon-vitest`, T-202) are named after the story (`Default`, `Loading`).
  * Each one renders the story, runs its `play` function and fails on an axe violation: it verifies
  * the documented states (NFR-MAINT-06) and automated accessibility (NFR-A11Y-04) (specs 10).
+ * A story whose `play` verifies a requirement is named after it (`[PREF-04] theme toggle switches
+ * themes`): its tags are joined to these, so that they stay at the start of the title (T-203).
  */
 export const STORY_TAGS = '[NFR-MAINT-06][NFR-A11Y-04]';
 
 export const isStoryFile = (file: string): boolean => file.endsWith('.stories.tsx');
+
+const storyTitle = (title: string): string =>
+  title.startsWith('[') ? `${STORY_TAGS}${title}` : `${STORY_TAGS} ${title}`;
 
 export const readVitestReport = (report: unknown, repoRoot: string): TestCase[] => {
   if (!isRecord(report) || !Array.isArray(report.testResults)) {
@@ -54,7 +59,7 @@ export const readVitestReport = (report: unknown, repoRoot: string): TestCase[] 
         isRecord(location) && typeof location.line === 'number' ? location.line : undefined;
       const test = {
         file,
-        title: isStoryFile(file) ? `${STORY_TAGS} ${result.title}` : result.title,
+        title: isStoryFile(file) ? storyTitle(result.title) : result.title,
         status: result.status,
         passed: result.status === 'passed',
       };

@@ -19,6 +19,11 @@ Since T-112: on pages, `proxy.ts` sets a CSP with a nonce per view (`src/securit
 D-49). No inline script or `<style>` of your own without that nonce; a new image host goes in
 `IMAGE_HOSTS` and specs 7.6. Other security headers: `headers()` of `next.config.ts`.
 
+Since T-203: design system styles in `src/app/globals.css` (imports `@torii/ui/styles/globals.css`,
+`@tailwindcss/postcss`). Theme in `src/features/theme/`: `data-theme` on <html> from the `theme` cookie
+at server render (dark by default, D-14), action `setTheme`. A `'use server'` file exports async
+functions only: constants go in a plain module, otherwise the action fails with a 500 at runtime.
+
 ## Before any screen
 
 Read the design system rules (`packages/ui/README.md` from T-201, `design/README.md` before)

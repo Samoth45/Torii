@@ -7,6 +7,10 @@
     "fr": "Français",
     "en": "English"
   },
+  "theme": {
+    "toLight": "Passer au thème clair",
+    "toDark": "Passer au thème sombre"
+  },
   "errors": {
     "AUTH_REQUIRED": "Connexion requise pour continuer.",
     "ORIGIN_REJECTED": "Requête refusée.",
