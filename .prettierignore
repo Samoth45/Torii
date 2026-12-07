@@ -2,6 +2,9 @@
 specs/
 docs/
 design/
+# Exact copies of the design system export (T-201)
+packages/ui/README.md
+packages/ui/tokens/tokens.json
 
 # Fixtures that mirror specs/ files, kept in their raw form (T-108)
 packages/config/src/traceability/fixtures/
@@ -12,3 +15,4 @@ dist/
 coverage/
 .turbo/
 packages/db/drizzle/meta/
+packages/ui/src/styles/tokens.css

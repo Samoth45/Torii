@@ -1,0 +1,20 @@
+/*
+ * Tailwind CSS 4 entry point of the design system (specs 7.4). Colors, radii, spacing, shadow and
+ * typography come from the generated tokens.css: the default Tailwind colors and radii are removed.
+ */
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import './tokens.css';
+
+/* Dark is the default theme (no attribute); light only under data-theme="light". */
+@custom-variant dark (&:where(:not([data-theme="light"], [data-theme="light"] *)));
+
+@layer base {
+  * {
+    @apply border-border outline-focus-ring;
+  }
+
+  body {
+    @apply bg-bg font-sans text-body text-text;
+  }
+}

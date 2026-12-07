@@ -1,7 +1,10 @@
 // Shared ESLint flat config (ADR-001). Type-aware rules through the TypeScript project service:
 // every linted .ts file must belong to the tsconfig.json of its package (tests included).
+import { fileURLToPath } from 'node:url';
+
 import js from '@eslint/js';
 import prettier from 'eslint-config-prettier';
+import betterTailwind from 'eslint-plugin-better-tailwindcss';
 import { defineConfig, globalIgnores } from 'eslint/config';
 import globals from 'globals';
 import tseslint from 'typescript-eslint';
@@ -75,6 +78,63 @@ export const uiTextRules = {
 };
 
 /**
+ * Styling (specs 7.4, UI-02): only design system classes. The Tailwind entry point removes the
+ * default colors and radii, so `bg-zinc-900` or `rounded-xl` are unknown classes. Arbitrary values
+ * (`bg-[#fff]`, `w-[13px]`, `bg-(--brand)`) are restricted; arbitrary variants
+ * (`data-[state=open]:`, `[&_svg]:`) stay allowed. Tests and stories are covered too.
+ */
+export const tailwindFiles = ['apps/web/src/**/*.{ts,tsx}', 'packages/ui/src/**/*.{ts,tsx}'];
+
+/**
+ * Allow list of arbitrary values: references to the layout tokens of tokens.json, which have no
+ * Tailwind utility (`w-(--panel-width)`, `h-(--topbar-height)`, `aspect-(--cover-ratio)`…).
+ */
+export const ALLOWED_ARBITRARY_VALUES = [
+  '--topbar-height',
+  '--tabbar-height',
+  '--content-max',
+  '--measure-text',
+  '--cover-min',
+  '--cover-ratio',
+  '--panel-width',
+];
+
+/** `[…]` or `(…)` at the end of the utility, after any variant (`hover:`, `data-[…]:`). */
+const ARBITRARY_VALUE = `^(?!.*-\\((?:${ALLOWED_ARBITRARY_VALUES.join('|')})\\)$).*[\\])](?:\\/[^:]+)?!?$`;
+
+const uiPackage = fileURLToPath(new URL('../ui/', import.meta.url));
+
+/**
+ * Every package lints against the design system of packages/ui. `cwd` makes the plugin resolve
+ * tailwindcss from packages/ui: without it, the rules turn themselves off with a mere warning in a
+ * package that does not install Tailwind.
+ * @type {Record<string, unknown>}
+ */
+export const tailwindSettings = {
+  'better-tailwindcss': {
+    cwd: uiPackage,
+    entryPoint: `${uiPackage}src/styles/globals.css`,
+  },
+};
+
+/** @type {import('eslint').Linter.RulesRecord} */
+export const tailwindClassRules = {
+  'better-tailwindcss/no-unknown-classes': 'error',
+  'better-tailwindcss/no-restricted-classes': [
+    'error',
+    {
+      restrict: [
+        {
+          pattern: ARBITRARY_VALUE,
+          message:
+            'No arbitrary value: use a design token class, or add a layout token to ALLOWED_ARBITRARY_VALUES (specs 7.4).',
+        },
+      ],
+    },
+  ],
+};
+
+/**
  * @param {{ tsconfigRootDir: string }} options
  */
 export function createConfig({ tsconfigRootDir }) {
@@ -118,6 +178,12 @@ export function createConfig({ tsconfigRootDir }) {
       files: uiFiles,
       ignores: ['**/*.test.tsx', '**/*.stories.tsx'],
       rules: uiTextRules,
+    },
+    {
+      files: tailwindFiles,
+      plugins: { 'better-tailwindcss': betterTailwind },
+      settings: tailwindSettings,
+      rules: tailwindClassRules,
     },
     {
       // Plain JavaScript config files are not part of any TypeScript project.
