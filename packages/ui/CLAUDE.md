@@ -48,7 +48,9 @@ Read `packages/ui/README.md` (exact copy of `design/README.md`, the design syste
   `name: '[PREF-04] theme toggle switches themes'` (the tags are joined). Run `pnpm test-storybook`
   before `pnpm traceability`.
 - Primitives live in `src/primitives/<Name>/`, business components in `src/components/<Name>/`
-  (T-203: `ThemeToggle`). Both are exported from `src/index.ts`. Build business components from the
+  (T-203: `ThemeToggle`, T-205: `StatusBadge`, `SyncIndicator`). Both are exported from `src/index.ts`.
+  Business types (`Status`, `SyncState`) come from `@torii/shared` (type imports, and the enum
+  values in stories), never redefined here. Build business components from the
   primitives rather than from Radix directly.
 - Focus: `focusRing` from `src/lib/focus.ts`, never `outline-none` before it (Tailwind 4 would keep
   the outline style at `none`). Touch targets: controls under 40 px are `relative touch-target`

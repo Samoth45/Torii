@@ -11,6 +11,30 @@
     "toLight": "Switch to light theme",
     "toDark": "Switch to dark theme"
   },
+  "status": {
+    "anime": {
+      "current": "Watching",
+      "completed": "Completed",
+      "paused": "Paused",
+      "dropped": "Dropped",
+      "planning": "Planning",
+      "repeating": "Rewatching"
+    },
+    "manga": {
+      "current": "Reading",
+      "completed": "Completed",
+      "paused": "Paused",
+      "dropped": "Dropped",
+      "planning": "Planning",
+      "repeating": "Rereading"
+    }
+  },
+  "sync": {
+    "synced": "Up to date",
+    "pending": "Syncing… {count}",
+    "offline": "Offline · {count} pending",
+    "error": "Sync error"
+  },
   "errors": {
     "AUTH_REQUIRED": "Sign in to continue.",
     "ORIGIN_REJECTED": "Request rejected.",
