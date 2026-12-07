@@ -122,6 +122,51 @@ describe('outbound tokens', () => {
     expect(results.filter((granted) => !granted).length).toBeGreaterThan(0);
     expect(Date.now() - start).toBeLessThan(3_500);
   });
+
+  it('[SRC-06] a token answered after its window ends is not used', async () => {
+    // The fixed window key of @upstash/ratelimit expires 1 s after its first use. A request that
+    // reaches Redis late counts again in an expired window: its token would be a second call in
+    // the next window. Here one call per second, and the first request of `slow` arrives 1.3 s late.
+    const limits = { mangadex: 1, jikan: 1, tmdb: 1 };
+    let delayed = false;
+    const slowClient = new Proxy(client, {
+      get(target, property) {
+        const value: unknown = Reflect.get(target, property, target);
+        if (typeof value !== 'function') return value;
+        const method = value as (...args: unknown[]) => unknown;
+        if (property !== 'evalsha' && property !== 'eval') return method.bind(target);
+        return async (...args: unknown[]) => {
+          if (!delayed) {
+            delayed = true;
+            await new Promise((resolve) => setTimeout(resolve, 1_300));
+          }
+          return method.apply(target, args);
+        };
+      },
+    });
+    const fast = new RedisOutboundTokens(client, 'ci', reporter(), limits, 3_000);
+    const slow = new RedisOutboundTokens(slowClient, 'ci', reporter(), limits, 3_000);
+    while (Date.now() % 1_000 > 50) await new Promise((resolve) => setTimeout(resolve, 5));
+    const start = Date.now();
+    const grants: number[] = [];
+    const grant = async (tokens: RedisOutboundTokens) => {
+      if (await tokens.acquire('mangadex')) grants.push(Date.now());
+    };
+
+    await Promise.all([
+      grant(fast),
+      grant(slow),
+      (async () => {
+        // Second call of `fast`, early in the next window, before the late request arrives.
+        await new Promise((resolve) => setTimeout(resolve, 1_100 - (Date.now() - start)));
+        await grant(fast);
+      })(),
+    ]);
+
+    const windows = grants.map((time) => Math.floor(time / 1_000));
+    expect(grants).toHaveLength(3);
+    expect(new Set(windows).size).toBe(3);
+  });
 });
 
 describe('source cache', () => {

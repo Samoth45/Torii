@@ -1,6 +1,7 @@
 // Outbound tokens on Upstash (specs 4.4, D-44): fixed window of one second per source, without
 // ephemeral cache (3 commands per call, 2 per retry). The library would let a call through when
-// Redis is slow (`timeout`): it is turned off, and the whole wait is bounded here instead.
+// Redis is slow (`timeout`): it is turned off, and the whole wait is bounded here instead. A token
+// answered after the end of its window is dropped, so a slow Redis never lets an extra call out.
 import { Ratelimit } from '@upstash/ratelimit';
 import type { Redis } from '@upstash/redis';
 
@@ -61,7 +62,11 @@ export class RedisOutboundTokens implements OutboundTokens {
         if (remaining <= 0) return false;
         const response = await withDeadline(limiter.limit(source), remaining);
         if (response === TIMED_OUT) return false;
-        if (response.success) return true;
+        // A token is good only in its own window. Answered after that window, the call would go
+        // out in the next one, outside its quota, and the request may even have been counted in
+        // an expired key (the window key expires 1 s after its first use): try again.
+        if (response.success && Date.now() < response.reset) return true;
+        if (response.success) continue;
         if (response.reset >= deadline) return false;
         await sleep(response.reset - Date.now());
       }
