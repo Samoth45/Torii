@@ -50,7 +50,8 @@ Read `packages/ui/README.md` (exact copy of `design/README.md`, the design syste
 - Primitives live in `src/primitives/<Name>/`, business components in `src/components/<Name>/`
   (T-203: `ThemeToggle`, T-205: `StatusBadge`, `SyncIndicator`, T-206: `WorkTitle`, `CoverImage`,
   `WorkCard`, `WorkRow`, `WorkGrid`, T-207: `Logo`, `TopBar`, `BottomTabBar`, `SearchField`, `Footer`,
-  navigation types in `src/lib/nav.ts`, story data in `navigation.fixtures.ts`). Both are exported
+  navigation types in `src/lib/nav.ts`, story data in `navigation.fixtures.ts`, T-208: `StateMessage`,
+  `EmptyState`, `ErrorState`, `OfflineState`, `ScreenSkeleton`). Both are exported
   from `src/index.ts`. Story data shared by several components goes in `*.fixtures.ts` (excluded from the build), e.g. `works.fixtures.ts`.
   Business types (`Status`, `SyncState`) come from `@torii/shared` (type imports, and the enum
   values in stories), never redefined here. Build business components from the

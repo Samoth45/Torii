@@ -32,6 +32,21 @@
     "terms": "Conditions d'utilisation",
     "sources": "Sources et attributions"
   },
+  "states": {
+    "loading": "Chargement…",
+    "retry": "Réessayer",
+    "error": {
+      "title": "Impossible de charger cette page",
+      "description": "Une erreur est survenue. Réessayer dans un instant."
+    },
+    "offline": {
+      "title": "Hors ligne",
+      "description": "Cette page n'est pas disponible sans connexion. Réessayer au retour du réseau."
+    },
+    "empty": {
+      "title": "Rien à afficher pour le moment"
+    }
+  },
   "status": {
     "anime": {
       "current": "En cours",
