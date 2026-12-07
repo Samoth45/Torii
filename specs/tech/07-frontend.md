@@ -35,6 +35,13 @@
   - Tests : `Primitives/Accessibility` tabule sur toutes les primitives interactives (`[NFR-A11Y-01]`), vérifie rôles et noms (`[NFR-A11Y-03]`) et les zones tactiles à 360 px. Chaque primitive interactive a une story `Keyboard` avec `play`.
   - Les stories `Open` de Select et DropdownMenu coupent la seule règle axe `aria-hidden-focus` : Radix masque la page derrière la liste ouverte et y piège le focus, axe signale quand même le déclencheur. Les stories `Keyboard` ouvrent et ferment la liste avec toutes les règles.
 
+**Composants d'œuvre** (T-206, `src/components/<Nom>/`) :
+- `WorkTitle` applique LANG-02 avec `resolveWorkTitle` (fonction pure, testée en Node). Les titres vides ou faits d'espaces comptent comme inconnus. « Identique » veut dire égal après suppression des espaces de début et de fin (sans ignorer la casse).
+- `CoverImage` affiche le repli neutre si l'URL manque, si c'est une image par défaut du socle (7.6, `PLACEHOLDER_COVER_URLS`) ou si l'image échoue (`onerror`). L'image est décorative (`alt=""`) : le titre voisin nomme l'œuvre.
+- `WorkGrid` utilise l'utilitaire `grid-cols-covers` (`globals.css`), plafonné à `content-max`.
+- `WorkCard` et `WorkRow` s'ouvrent par le titre principal, étendu à toute la carte ou la ligne : lien vers la fiche (`href`, avec le `Link` de l'app en `linkComponent`) ou bouton qui ouvre le panneau d'édition (`onOpen`). Le nom accessible du bouton **+1** est « +1 » suivi du libellé traduit (« Épisode suivant »), pour contenir le texte visible (règle axe `label-content-name-mismatch`).
+- Les textes formatés (métadonnées, note, progression « ch. 214 / ? ») viennent de l'appelant. `WorkRowList` porte l'en-tête des colonnes. Le tri arrive avec la page « Ma liste ».
+
 **Composants métier** (`packages/ui/src/domain`) — ★ = déjà dans le design system :
 | Composant | Rôle | Exigences |
 |---|---|---|

@@ -1,8 +1,12 @@
 // Entry point of the design system: shadcn/ui primitives restyled with the tokens (T-204) and
-// business components (T-203: ThemeToggle, T-205: StatusBadge, SyncIndicator).
+// business components (T-203: ThemeToggle, T-205: StatusBadge, SyncIndicator, T-206: work
+// components).
 export const packageName = '@torii/ui';
 
 export { cn } from './lib/utils.js';
+export { CoverImage } from './components/CoverImage/CoverImage.js';
+export type { CoverImageProps } from './components/CoverImage/CoverImage.js';
+export { coverSource, PLACEHOLDER_COVER_URLS } from './components/CoverImage/cover-image.js';
 export { StatusBadge } from './components/StatusBadge/StatusBadge.js';
 export type {
   MediaType,
@@ -14,6 +18,21 @@ export type {
   SyncIndicatorLabels,
   SyncIndicatorProps,
 } from './components/SyncIndicator/SyncIndicator.js';
+export { WorkCard, WorkCardSkeleton } from './components/WorkCard/WorkCard.js';
+export type { WorkCardEntry, WorkCardProps } from './components/WorkCard/WorkCard.js';
+export { WorkGrid } from './components/WorkGrid/WorkGrid.js';
+export type { WorkGridProps } from './components/WorkGrid/WorkGrid.js';
+export { WorkRow, WorkRowList, WorkRowSkeleton } from './components/WorkRow/WorkRow.js';
+export type {
+  WorkRowListColumns,
+  WorkRowListProps,
+  WorkRowProps,
+} from './components/WorkRow/WorkRow.js';
+export { WorkTitle } from './components/WorkTitle/WorkTitle.js';
+export type { WorkTitleProps } from './components/WorkTitle/WorkTitle.js';
+export { resolveWorkTitle } from './components/WorkTitle/work-title.js';
+export type { Locale, ResolvedWorkTitle, WorkTitles } from './components/WorkTitle/work-title.js';
+export type { OpenTarget } from './lib/open-target.js';
 export { ThemeToggle, themes } from './components/ThemeToggle/ThemeToggle.js';
 export type { Theme, ThemeToggleProps } from './components/ThemeToggle/ThemeToggle.js';
 

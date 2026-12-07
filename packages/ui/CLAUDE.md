@@ -48,7 +48,9 @@ Read `packages/ui/README.md` (exact copy of `design/README.md`, the design syste
   `name: '[PREF-04] theme toggle switches themes'` (the tags are joined). Run `pnpm test-storybook`
   before `pnpm traceability`.
 - Primitives live in `src/primitives/<Name>/`, business components in `src/components/<Name>/`
-  (T-203: `ThemeToggle`, T-205: `StatusBadge`, `SyncIndicator`). Both are exported from `src/index.ts`.
+  (T-203: `ThemeToggle`, T-205: `StatusBadge`, `SyncIndicator`, T-206: `WorkTitle`, `CoverImage`,
+  `WorkCard`, `WorkRow`, `WorkGrid`). Both are exported from `src/index.ts`. Story data shared by
+  several components goes in `*.fixtures.ts` (excluded from the build), e.g. `works.fixtures.ts`.
   Business types (`Status`, `SyncState`) come from `@torii/shared` (type imports, and the enum
   values in stories), never redefined here. Build business components from the
   primitives rather than from Radix directly.
@@ -60,7 +62,7 @@ Read `packages/ui/README.md` (exact copy of `design/README.md`, the design syste
   proxy.ts). After a Sonner upgrade, copy the hash `csp.test.ts` reports.
 - No English default text from a library: pass translated names (`closeLabel`, `labels`, cmdk `label`).
 - Radix run-time sizes (`--radix-…`) go through named utilities in `globals.css`
-  (`max-h-radix-select`), not arbitrary values.
+  (`max-h-radix-select`), not arbitrary values. Same for the cover grid (`grid-cols-covers`).
 - Run Prettier from the repo root (`pnpm format`): from `packages/ui` it ignores `.prettierignore`
   and rewrites the generated `tokens.css`.
 - Tailwind only sees full class names: never build one (`text-${size}`), map to literal classes.
