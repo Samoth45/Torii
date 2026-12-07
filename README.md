@@ -159,19 +159,19 @@ Pas encore disponibles : les tokens (T-201), Storybook (T-202) et la CI (T-109).
 
 ## Avancement
 
-| Jalon | Contenu                        | Tâches             | Statut   |
-| ----- | ------------------------------ | ------------------ | -------- |
-| M0    | Dépôt et vérifications         | T-100, V-01 → V-10 | terminé  |
-| M1    | Socle technique                | T-101 → T-113      | terminé  |
-| M2    | Design system en code          | T-201 → T-209      | en cours |
-| M3    | Catalogue                      | T-301 → T-315      | à venir  |
-| M4    | Listes et local-first (invité) | T-401 → T-410      | à venir  |
-| M5    | Comptes et synchronisation     | T-501 → T-512      | à venir  |
-| M6    | Import / export                | T-601 → T-606      | à venir  |
-| M7    | Recommandations                | T-701 → T-704      | à venir  |
-| M8    | Statistiques                   | T-801 → T-802      | à venir  |
-| M9    | Légal et exploitation          | T-901 → T-906      | à venir  |
-| M10   | Check-list de lancement public | T-1001 → T-1004    | à venir  |
+| Jalon | Contenu                        | Tâches             | Statut  |
+| ----- | ------------------------------ | ------------------ | ------- |
+| M0    | Dépôt et vérifications         | T-100, V-01 → V-10 | terminé |
+| M1    | Socle technique                | T-101 → T-113      | terminé |
+| M2    | Design system en code          | T-201 → T-209      | terminé |
+| M3    | Catalogue                      | T-301 → T-315      | à venir |
+| M4    | Listes et local-first (invité) | T-401 → T-410      | à venir |
+| M5    | Comptes et synchronisation     | T-501 → T-512      | à venir |
+| M6    | Import / export                | T-601 → T-606      | à venir |
+| M7    | Recommandations                | T-701 → T-704      | à venir |
+| M8    | Statistiques                   | T-801 → T-802      | à venir |
+| M9    | Légal et exploitation          | T-901 → T-906      | à venir |
+| M10   | Check-list de lancement public | T-1001 → T-1004    | à venir |
 
 ## Sources de données et attributions prévues
 

@@ -100,6 +100,7 @@
   --cover-ratio: 2 / 3;
   --panel-width: clamp(380px, 33vw, 520px);
   --breakpoint-md: 768px;
+  --breakpoint-2xl: 1536px;
 }
 
 @theme {
@@ -162,6 +163,7 @@
   --radius-full: 9999px;
   --shadow-popover: var(--shadow-popover);
   --breakpoint-md: 768px;
+  --breakpoint-2xl: 1536px;
   --text-display: 36px;
   --text-display--line-height: 40px;
   --text-display--font-weight: 700;

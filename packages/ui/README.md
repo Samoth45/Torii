@@ -44,7 +44,7 @@ Le design system de **Torii** (projet de travail « Remake AniList ») : une app
 
 ## Espacements, arrondis, mise en page
 
-- Échelle de 4 px : `space-1` à `space-12`. Marges de page : `space-4` (mobile), `space-8` (desktop), `space-12` (très grand écran).
+- Échelle de 4 px : `space-1` à `space-12`. Marges de page (utilitaire `px-page`, D-52) : `space-4` (mobile), `space-8` (à partir de `breakpoint-md`), `space-12` (très grand écran, à partir de `breakpoint-2xl` = 1536 px).
 - Arrondis : `radius-sm` (badges), `radius-md` (boutons, champs, couvertures), `radius-lg` (cartes, panneau), `radius-full` (pastilles, avatar).
 - **Barre du haut** (`topbar-height`) : logo Torii (lockup ; symbole seul sur mobile), navigation (Accueil, Découvrir, Ma liste, Stats), recherche toujours visible (touche `/` pour y aller), indicateur de sync, avatar / réglages.
 - **Panneau latéral droit** (`panel-width`) : édition d'une entrée de liste (statut, note, progression, dates) sans quitter la liste. Cliquer une autre entrée met le panneau à jour sans le fermer.

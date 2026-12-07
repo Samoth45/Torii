@@ -42,7 +42,7 @@ export function TopBar({
     <header
       data-slot="top-bar"
       className={cn(
-        'sticky top-0 z-40 flex h-(--topbar-height) items-center gap-3 border-b border-border bg-surface-1 px-4 md:gap-6 md:px-8',
+        'sticky top-0 z-40 flex h-(--topbar-height) items-center gap-3 border-b border-border bg-surface-1 px-page md:gap-6',
         className,
       )}
       {...props}

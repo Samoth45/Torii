@@ -6,7 +6,7 @@
   "type": "module",
   "scripts": {
     "build": "next build",
-    "dev": "node --env-file-if-exists=../../.env node_modules/next/dist/bin/next dev --port 3000",
+    "dev": "next dev --port 3000",
     "start": "next start --port 3000",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
@@ -26,6 +26,7 @@
   },
   "dependencies": {
     "@sentry/nextjs": "11.23.0",
+    "@tanstack/react-query": "5.108.6",
     "@torii/shared": "workspace:*",
     "@torii/ui": "workspace:*",
     "@vercel/functions": "3.12.1",

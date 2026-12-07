@@ -5,3 +5,11 @@
 @import '@torii/ui/styles/globals.css';
 
 @source '../../../../packages/ui/src';
+
+/*
+ * Inter self-hosted by next/font (NFR-RGPD-09, specs 7.6): `--font-inter` is set on <html> by the
+ * root layout and holds the generated family name, so the token's plain `Inter` would not match it.
+ */
+@theme inline {
+  --font-sans: var(--font-inter), system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}

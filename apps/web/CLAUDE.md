@@ -29,6 +29,12 @@ Since T-207: app shell in `src/app/layout.tsx`: `AppTopBar` / `AppBottomTabBar` 
 `routes.ts`. The theme toggle sits in the top bar `actions`. In Playwright, never wait for `networkidle`:
 link prefetches of pages not built yet answer 404 and stay open in Chromium.
 
+Since T-209: the root layout renders the single `<main>` (full width up to `content-max`, margins
+`px-page`, D-52): pages never render another one. Inter from `next/font/google` (self-hosted,
+`--font-inter` feeds `--font-sans` in `globals.css`). `QueryProvider` (`src/features/query/`) wraps the app. `pnpm dev` loads the root `.env` through
+`next.config.ts` (`src/config/load-root-env.ts`, dev phase only): never `node --env-file*` in the
+web scripts, `next dev` forwards it to NODE_OPTIONS where Node refuses it (specs 9).
+
 ## Before any screen
 
 Read the design system rules (`packages/ui/README.md` from T-201, `design/README.md` before)
