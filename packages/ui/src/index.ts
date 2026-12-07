@@ -1,8 +1,19 @@
 // Entry point of the design system: shadcn/ui primitives restyled with the tokens (T-204) and
-// business components (T-203: ThemeToggle).
+// business components (T-203: ThemeToggle, T-205: StatusBadge, SyncIndicator).
 export const packageName = '@torii/ui';
 
 export { cn } from './lib/utils.js';
+export { StatusBadge } from './components/StatusBadge/StatusBadge.js';
+export type {
+  MediaType,
+  StatusBadgeProps,
+  StatusLabels,
+} from './components/StatusBadge/StatusBadge.js';
+export { SyncIndicator } from './components/SyncIndicator/SyncIndicator.js';
+export type {
+  SyncIndicatorLabels,
+  SyncIndicatorProps,
+} from './components/SyncIndicator/SyncIndicator.js';
 export { ThemeToggle, themes } from './components/ThemeToggle/ThemeToggle.js';
 export type { Theme, ThemeToggleProps } from './components/ThemeToggle/ThemeToggle.js';
 
