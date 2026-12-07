@@ -29,3 +29,6 @@ Thumbs.db
 
 # Vercel CLI (vercel pull / build, T-109)
 .vercel/
+
+# Written by `next dev` (Next.js 16.4+): the app's rules live in apps/web/CLAUDE.md
+apps/web/AGENTS.md

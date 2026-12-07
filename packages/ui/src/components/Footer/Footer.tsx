@@ -30,7 +30,7 @@ export function Footer({
   return (
     <footer
       data-slot="footer"
-      className={cn('border-t border-border px-4 py-6 md:px-8', className)}
+      className={cn('border-t border-border px-page py-6', className)}
       {...props}
     >
       <nav aria-label={label}>

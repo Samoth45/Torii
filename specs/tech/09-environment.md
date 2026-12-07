@@ -62,3 +62,5 @@ L'API valide ses variables au démarrage (`apps/api/src/common/config/env.ts`) e
 | *(lancement public)* `BACKUP_DATABASE_URL`, `AGE_RECIPIENT`, `BACKUPS_REPO_TOKEN` | sauvegardes |
 
 `.env.example` par app, sans secret ; détection de secrets activée (ADR-025).
+
+En local, les variables sont dans le `.env` de la racine (format dotenv, une valeur avec des espaces entre guillemets). L'API et `db:local-roles` le lisent avec `node --env-file-if-exists`. `apps/web` ne le peut pas : `next dev` transmet les options de son processus à son serveur enfant par `NODE_OPTIONS`, où Node refuse cette option. Son `next.config.ts` charge donc ce fichier avec `process.loadEnvFile`, en phase de développement seulement (`src/config/load-root-env.ts`, corrigé avec T-209). Une variable déjà posée garde sa valeur. Le build ne lit que l'environnement (CI, Vercel, Playwright).

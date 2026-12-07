@@ -32,6 +32,22 @@
   }
 }
 
+/*
+ * Side margins of the page (design system): space-4 on mobile, space-8 from md, space-12 from 2xl
+ * (D-52). The top bar, the content and the footer share them, so their edges line up.
+ */
+@utility px-page {
+  padding-inline: var(--space-4);
+
+  @variant md {
+    padding-inline: var(--space-8);
+  }
+
+  @variant 2xl {
+    padding-inline: var(--space-12);
+  }
+}
+
 /* Grid of covers (UI-05, WorkGrid): a column is added each time `cover-min` fits. */
 @utility grid-cols-covers {
   grid-template-columns: repeat(auto-fill, minmax(var(--cover-min), 1fr));

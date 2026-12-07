@@ -1,7 +1,11 @@
+import { join } from 'node:path';
+
 import { withSentryConfig } from '@sentry/nextjs/config';
 import type { NextConfig } from 'next';
+import { PHASE_DEVELOPMENT_SERVER } from 'next/constants';
 import createNextIntlPlugin from 'next-intl/plugin';
 
+import { loadRootEnv } from './src/config/load-root-env';
 import { securityHeaderRules } from './src/security/security-headers';
 
 // next-intl without i18n routing (D-13): the language of a request is read by src/i18n/request.ts.
@@ -22,7 +26,7 @@ const nextConfig: NextConfig = {
 // Sentry build (specs 7.6, D-43, V-05 § 8). Source maps are uploaded when SENTRY_AUTH_TOKEN,
 // SENTRY_ORG and SENTRY_PROJECT are set (staging and production builds), then deleted from the
 // build output: they are never served. No tunnel: it forwards the visitor IP.
-export default withSentryConfig(withNextIntl(nextConfig), {
+const config = withSentryConfig(withNextIntl(nextConfig), {
   sentryUrl: 'https://de.sentry.io/',
   silent: process.env['CI'] === undefined,
   telemetry: false,
@@ -34,3 +38,10 @@ export default withSentryConfig(withNextIntl(nextConfig), {
   // No `onRouterTransitionStart` export: it only feeds browser tracing.
   suppressOnRouterTransitionStartWarning: true,
 });
+
+// `next dev` only: the variables of the repo root `.env` (D-46). Builds read the environment alone
+// (CI, Vercel, Playwright's web server).
+export default (phase: string): NextConfig => {
+  if (phase === PHASE_DEVELOPMENT_SERVER) loadRootEnv(join(process.cwd(), '..', '..', '.env'));
+  return config;
+};
