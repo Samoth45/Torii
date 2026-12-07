@@ -9,7 +9,13 @@ Tailwind CSS 4, shadcn/ui setup and design tokens since T-201. Storybook 11 sinc
   (`shadcn.ts`), declared contrast pairs (`contrast.ts`). Tested by `pnpm --filter @torii/ui test`.
 - `src/styles/globals.css`: Tailwind entry point (hand-written), imports the generated `tokens.css`.
   Also the entry point of the ESLint class rules (`packages/config/eslint.js`).
-- `src/lib/utils.ts`: `cn()`. `components.json`: shadcn CLI settings.
+- `src/lib/utils.ts`: `cn()`, tailwind-merge taught the typography styles and shadow of the design
+  system (D-51): a new typography style or shadow in `tokens.json` goes there too (a test checks).
+  `src/lib/focus.ts`: `focusRing` (controls) and `itemFocus` (menu and list items).
+  `src/lib/field.ts`: shared look of text fields. `components.json`: shadcn CLI settings.
+- `src/primitives/<Name>/`: shadcn/ui primitives restyled with the tokens (T-204, specs 7.2), on
+  `radix-ui`, `sonner` and `cmdk`. `src/primitives/Accessibility.stories.tsx`: focus ring, names and
+  roles, touch targets of all of them.
 - `.storybook/`: Storybook 11 (themes via `data-theme` on `<html>`, 360 px viewport, axe as error).
   `vitest.config.ts`: projects `unit` (`pnpm test`) and `storybook` (`pnpm test-storybook`, Chromium).
 - `scripts/stories/`: the check that every component has a stories file (NFR-MAINT-06).
@@ -41,5 +47,15 @@ Read `packages/ui/README.md` (exact copy of `design/README.md`, the design syste
   stay plain (`Default`, `Loading`), except a story whose `play` verifies a requirement:
   `name: '[PREF-04] theme toggle switches themes'` (the tags are joined). Run `pnpm test-storybook`
   before `pnpm traceability`.
-- Components live in `src/components/<Name>/` and are exported from `src/index.ts` (T-203: `ThemeToggle`).
+- Primitives live in `src/primitives/<Name>/`, business components in `src/components/<Name>/`
+  (T-203: `ThemeToggle`). Both are exported from `src/index.ts`. Build business components from the
+  primitives rather than from Radix directly.
+- Focus: `focusRing` from `src/lib/focus.ts`, never `outline-none` before it (Tailwind 4 would keep
+  the outline style at `none`). Touch targets: controls under 40 px are `relative touch-target`
+  (an invisible 40 px hit area below md, `globals.css`), fields are `h-10 md:h-9`.
+- No English default text from a library: pass translated names (`closeLabel`, `labels`, cmdk `label`).
+- Radix run-time sizes (`--radix-…`) go through named utilities in `globals.css`
+  (`max-h-radix-select`), not arbitrary values.
+- Run Prettier from the repo root (`pnpm format`): from `packages/ui` it ignores `.prettierignore`
+  and rewrites the generated `tokens.css`.
 - Tailwind only sees full class names: never build one (`text-${size}`), map to literal classes.

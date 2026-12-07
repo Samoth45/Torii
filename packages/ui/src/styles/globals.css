@@ -9,6 +9,66 @@
 /* Dark is the default theme (no attribute); light only under data-theme="light". */
 @custom-variant dark (&:where(:not([data-theme="light"], [data-theme="light"] *)));
 
+/*
+ * Touch targets of at least 40 px on mobile (design system, accessibility), without changing the
+ * visual size: an invisible hit area centered on the control. The control must be positioned
+ * (`relative` or `absolute`). From the md breakpoint, the pointer is precise enough.
+ */
+@utility touch-target {
+  &::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: max(100%, 40px);
+    height: max(100%, 40px);
+    transform: translate(-50%, -50%);
+  }
+
+  @variant md {
+    &::after {
+      display: none;
+    }
+  }
+}
+
+/* Sizes Radix computes at run time, for its floating content (no arbitrary values, specs 7.4). */
+@utility max-h-radix-select {
+  max-height: var(--radix-select-content-available-height);
+}
+
+@utility origin-radix-select {
+  transform-origin: var(--radix-select-content-transform-origin);
+}
+
+@utility min-w-radix-select-trigger {
+  min-width: var(--radix-select-trigger-width);
+}
+
+@utility h-radix-select-trigger {
+  height: var(--radix-select-trigger-height);
+}
+
+@utility max-h-radix-dropdown {
+  max-height: var(--radix-dropdown-menu-content-available-height);
+}
+
+@utility origin-radix-dropdown {
+  transform-origin: var(--radix-dropdown-menu-content-transform-origin);
+}
+
+@utility origin-radix-popover {
+  transform-origin: var(--radix-popover-content-transform-origin);
+}
+
+@utility w-radix-popover-trigger {
+  width: var(--radix-popover-trigger-width);
+}
+
+@utility origin-radix-tooltip {
+  transform-origin: var(--radix-tooltip-content-transform-origin);
+}
+
 @layer base {
   /* Native controls and scrollbars follow the theme of the page, not the system's. */
   :root {

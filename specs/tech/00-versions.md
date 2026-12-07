@@ -31,6 +31,7 @@ Relevé du 04/12/2026 par V-10 (`docs/verifications/V-10.md` : versions, dates, 
 | `@sentry/nextjs` | **11.23.x** | relevé du 01/12/2026 (V-05) : `latest` = 11.21.0, puis 11.23.0 au 04/12 (V-10) ; la v11 remplace `sendDefaultPii` par `dataCollection`, dont les défauts collectent tout (configuration : 7.6) |
 | typescript-eslint / ESLint | **8.74.x** / **10.16.x** | typescript-eslint : `typescript >=4.8.4 <6.1.0` |
 | shadcn (CLI) | **4.24.x** | — |
+| `radix-ui` / `sonner` / `cmdk` | **1.8.x** / **2.0.x** / **1.1.x** | primitives de shadcn/ui (T-204). `radix-ui` 1.8.3 est sortie le 06/12/2026 : pnpm la bloque encore (`minimumReleaseAge`), d'où 1.8.2. `cmdk` 1.1.1 date de 2025, c'est la base du Combobox de shadcn/ui |
 | next-intl | **4.16.x** | — |
 | TanStack Query (`@tanstack/react-query`) | **5.108.x** | — |
 | react-hook-form | **7.92.x** | la v8 est en bêta |
