@@ -32,6 +32,21 @@
     "terms": "Terms of use",
     "sources": "Sources and attributions"
   },
+  "states": {
+    "loading": "Loading…",
+    "retry": "Try again",
+    "error": {
+      "title": "This page couldn't be loaded",
+      "description": "Something went wrong. Try again in a moment."
+    },
+    "offline": {
+      "title": "Offline",
+      "description": "This page isn't available without a connection. Try again once you're back online."
+    },
+    "empty": {
+      "title": "Nothing to show yet"
+    }
+  },
   "status": {
     "anime": {
       "current": "Watching",

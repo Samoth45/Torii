@@ -98,6 +98,12 @@
 
 Chaque état a sa **story Storybook** (NFR-MAINT-06).
 
+Composants (T-208, `packages/ui/src/components/<Nom>/`) :
+- `EmptyState`, `ErrorState`, `OfflineState` reposent sur `StateMessage` : icône, titre (niveau `h2` par défaut, `headingLevel` sinon), texte et `action` (un ou plusieurs boutons ou liens). Taille `page` (centré dans l'écran) ou `inline` (dans une section, une rangée de l'accueil).
+- Rôles : la section est nommée par son titre. `ErrorState` est une alerte (`role="alert"`, icône `danger`), `OfflineState` une région `status` (annoncée sans interrompre), `EmptyState` une simple région. Icônes Lucide : `inbox` par défaut pour le vide (l'appelant peut la changer), `triangle-alert`, `wifi-off`.
+- `ScreenSkeleton` : variantes `grid` (Découvrir, saisons, classements), `row` (rangée de l'accueil), `rows` (Ma liste), `tiles` (Stats), `detail` (fiche). Les blocs sont masqués aux lecteurs d'écran, la région `status` ne contient que le libellé traduit (« Chargement… », masqué visuellement).
+- Textes génériques dans `messages/*.json` (`states.*` : chargement, réessayer, erreur, hors ligne, vide). Chaque écran donne ses textes propres (« Aucun résultat », « Liste vide »…). Formulations neutres, sans tutoiement (design system).
+
 ### 7.4 Tailwind CSS, shadcn/ui et tokens
 - **Tailwind CSS 4.3** (`@theme`), **shadcn/ui** dans `packages/ui` (icônes Lucide, `cssVariables: true`).
 - **Tokens** : `packages/ui/tokens/tokens.json`, **copie exacte** de `project/tokens.json` du design system ; `pnpm tokens` génère `packages/ui/src/styles/tokens.css` (jamais édité à la main) :
