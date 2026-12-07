@@ -32,6 +32,11 @@
   }
 }
 
+/* Grid of covers (UI-05, WorkGrid): a column is added each time `cover-min` fits. */
+@utility grid-cols-covers {
+  grid-template-columns: repeat(auto-fill, minmax(var(--cover-min), 1fr));
+}
+
 /* Sizes Radix computes at run time, for its floating content (no arbitrary values, specs 7.4). */
 @utility max-h-radix-select {
   max-height: var(--radix-select-content-available-height);
