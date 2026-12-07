@@ -38,4 +38,37 @@ describe('test reports', () => {
   it('[NFR-MAINT-01] Vitest reports are still read', () => {
     expect(readReport(fixture('vitest-report.json'), '/repo').length).toBeGreaterThan(0);
   });
+
+  it('[NFR-MAINT-01] story tests carry the requirements every story verifies', () => {
+    const report = {
+      testResults: [
+        {
+          name: '/repo/packages/ui/src/tokens/TokenPalette.stories.tsx',
+          assertionResults: [
+            { title: 'Default', status: 'passed', location: { line: 14, column: 1 } },
+          ],
+        },
+        {
+          name: '/repo/packages/ui/scripts/tokens/generate.test.ts',
+          assertionResults: [{ title: '[UI-02] tokens match', status: 'passed' }],
+        },
+      ],
+    };
+
+    expect(readReport(report, '/repo')).toEqual([
+      {
+        file: 'packages/ui/src/tokens/TokenPalette.stories.tsx',
+        title: '[NFR-MAINT-06][NFR-A11Y-04] Default',
+        status: 'passed',
+        passed: true,
+        line: 14,
+      },
+      {
+        file: 'packages/ui/scripts/tokens/generate.test.ts',
+        title: '[UI-02] tokens match',
+        status: 'passed',
+        passed: true,
+      },
+    ]);
+  });
 });

@@ -21,6 +21,9 @@
     "check": "pnpm lint && pnpm typecheck && pnpm test && pnpm traceability",
     "test:integration": "turbo run test:integration",
     "test:e2e": "turbo run test:e2e",
+    "storybook": "pnpm --filter @torii/ui storybook",
+    "test-storybook": "pnpm --filter @torii/ui test-storybook",
+    "build-storybook": "pnpm --filter @torii/ui build-storybook",
     "ci:fixtures-mode": "node packages/config/src/ci/fixtures-mode-cli.ts"
   },
   "devDependencies": {

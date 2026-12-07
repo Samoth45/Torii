@@ -109,6 +109,13 @@ Chaque état a sa **story Storybook** (NFR-MAINT-06).
 - Dans `packages/ui` : **Storybook 11.0** (React + Vite), addons **a11y** et **themes** (`data-theme` dark/light), viewport mobile 360 px par défaut.
 - Une story par état (`Default`, `Loading`, `Empty`, `Error`, `Offline`, variantes) ; `*.stories.tsx` à côté de chaque composant.
 - CI : tests des stories via **`@storybook/addon-vitest`** (rendu + `play`) et **axe** sur chaque story ; échec sur violation (NFR-A11Y-04, NFR-MAINT-06). Compatibilité Storybook 11.0 ↔ Vitest 5 vérifiée par V-10 (rendu, `play`, échec sur violation axe avec `parameters.a11y.test: 'error'`). Docgen : `react-docgen` par défaut (indépendant de la version de TypeScript).
+- Mise en œuvre (T-202) :
+  - `packages/ui/.storybook/` : styles du design system (`globals.css`, Tailwind via `@tailwindcss/vite`), thème par `withThemeByDataAttribute` sur `<html>` (sombre par défaut, une story passe en clair avec `globals: { theme: 'light' }`), viewport `mobile360` par défaut, `parameters.a11y.test: 'error'`.
+  - `vitest.config.ts` à deux projets : `unit` (Node, `pnpm test`) et `storybook` (Chromium, `pnpm test-storybook`, rapport `test-results/vitest-storybook.json`). La configuration partagée est reprise sans `include` ni `reporters`, que `mergeConfig` concatènerait.
+  - Playwright à la même version que `apps/web`, pour réutiliser le même Chromium en CI.
+  - CI (`checks.yml`) : `pnpm build-storybook`, puis `pnpm test-storybook` avant la traçabilité. Le Storybook statique est publié en artefact `storybook`.
+  - `[NFR-MAINT-06] every component has stories` (`packages/ui/scripts/stories/`) : chaque `.tsx` de `packages/ui/src`, hors stories et tests, a un `<Nom>.stories.tsx` à côté.
+  - Première story : `Design system/Tokens` (`TokenPalette`), couleurs et échelle typographique dans les deux thèmes.
 
 ### 7.6 Images, polices, observabilité
 - `<img>` natifs (pas d'optimisation Next.js, ADR-018), `loading="lazy"`, `decoding="async"`, `referrerpolicy="no-referrer"`.

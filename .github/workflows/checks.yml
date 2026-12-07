@@ -1,7 +1,7 @@
 # Checks shared by ci.yml, deploy-staging.yml and deploy.yml (specs 8.1, ADR-025, T-109):
 # lint (ESLint, Prettier, dependency rules) → types → unit tests → integration tests
-# (Testcontainers) → build → end-to-end tests (Playwright, T-110) → traceability. Stories join
-# later (T-202).
+# (Testcontainers) → build → static Storybook → end-to-end tests (Playwright, T-110) → story tests
+# (Storybook + axe in Chromium, T-202) → traceability.
 name: checks
 
 on:
@@ -32,9 +32,12 @@ jobs:
       - run: pnpm test
       - run: pnpm test:integration
       - run: pnpm build
+      - run: pnpm build-storybook
       # Chromium of the lockfile's Playwright, with its system libraries (specs 0.1).
       - run: pnpm --filter @torii/web exec playwright install --with-deps chromium
       - run: pnpm test:e2e
+      # Same Playwright version as apps/web, so the same Chromium. An axe violation fails (NFR-A11Y-04).
+      - run: pnpm test-storybook
       - name: Traceability (task check on task/* branches, D-31)
         run: pnpm traceability --branch "${GITHUB_HEAD_REF:-$GITHUB_REF_NAME}"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -43,3 +46,8 @@ jobs:
           name: traceability
           path: test-results/traceability.md
           if-no-files-found: ignore
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: storybook
+          path: packages/ui/storybook-static
+          if-no-files-found: error
