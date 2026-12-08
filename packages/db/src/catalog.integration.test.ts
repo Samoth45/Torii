@@ -153,6 +153,18 @@ describe('dataset import tables', () => {
     }
   });
 
+  it('[D-29] app_import may analyze the work tables, and only them', async () => {
+    const rows = await admin<{ table: string; maintain: boolean }[]>`
+      select t as table, has_table_privilege('app_import', 'app.' || t, 'MAINTAIN') as maintain
+      from unnest(array['anime_dataset_load_entries', 'anime_dataset_load_dead',
+        'anime_dataset_entries']) t`;
+    expect(rows).toEqual([
+      { table: 'anime_dataset_load_entries', maintain: true },
+      { table: 'anime_dataset_load_dead', maintain: true },
+      { table: 'anime_dataset_entries', maintain: false },
+    ]);
+  });
+
   it('[D-29] the dataset entry has no last_seen_at column', async () => {
     const columns = await admin`select table_name from information_schema.columns
       where table_schema = 'app' and column_name = 'last_seen_at'`;

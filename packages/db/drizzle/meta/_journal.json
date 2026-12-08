@@ -43,6 +43,13 @@
       "when": 1796746580689,
       "tag": "0005_catalog_security",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1796751185231,
+      "tag": "0006_import_maintain",
+      "breakpoints": true
     }
   ]
 }

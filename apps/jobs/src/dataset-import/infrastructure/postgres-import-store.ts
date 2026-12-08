@@ -1,0 +1,90 @@
+// Adapter of the ImportStore port on `packages/db` (D-30), role `app_import` through the session
+// pooler (D-42). The work tables are `unlogged` and written by this role only (2.2, 2.4).
+import { schema } from '@torii/db';
+import type { Db } from '@torii/db';
+import { and, desc, eq, sql } from 'drizzle-orm';
+
+import type { LoadEntry } from '../application/dataset-line.js';
+import type { DifferenceCounts, ImportStore, RunOutcome } from '../application/ports.js';
+import { countDifferences, planDifferences } from './differences.js';
+
+const { animeDatasetLoadDead, animeDatasetLoadEntries, jobRuns } = schema;
+
+/** Dead entries per insert: about 270 000 identifiers in a release (V-01 § 4). */
+const DEAD_BATCH_SIZE = 5_000;
+
+export const DATASET_IMPORT_JOB = 'dataset_import';
+
+export class PostgresImportStore implements ImportStore {
+  constructor(private readonly db: Db) {}
+
+  async startRun(): Promise<number> {
+    const [run] = await this.db
+      .insert(jobRuns)
+      .values({ job: DATASET_IMPORT_JOB })
+      .returning({ id: jobRuns.id });
+    if (run === undefined) throw new Error('No job run');
+    return run.id;
+  }
+
+  async finishRun(runId: number, outcome: RunOutcome): Promise<void> {
+    await this.db
+      .update(jobRuns)
+      .set({
+        status: outcome.status,
+        counters: outcome.counters,
+        error: outcome.error ?? null,
+        finishedAt: sql`now()`,
+      })
+      .where(eq(jobRuns.id, runId));
+  }
+
+  async lastImportedRelease(): Promise<string | null> {
+    const [run] = await this.db
+      .select({ release: sql<string | null>`${jobRuns.counters} ->> 'release'` })
+      .from(jobRuns)
+      .where(and(eq(jobRuns.job, DATASET_IMPORT_JOB), eq(jobRuns.status, 'succeeded')))
+      .orderBy(desc(jobRuns.startedAt), desc(jobRuns.id))
+      .limit(1);
+    return run?.release ?? null;
+  }
+
+  async clearWorkTables(): Promise<void> {
+    await this.db.execute(sql`truncate ${animeDatasetLoadEntries}, ${animeDatasetLoadDead}`);
+  }
+
+  async loadEntries(entries: readonly LoadEntry[]): Promise<void> {
+    if (entries.length === 0) return;
+    await this.db.insert(animeDatasetLoadEntries).values(
+      entries.map((entry) => ({
+        lineNo: entry.lineNo,
+        sources: [...entry.sources],
+        sourceIds: [...entry.sourceIds],
+        malIds: [...entry.malIds],
+        fingerprint: entry.fingerprint,
+        payload: entry.payload,
+      })),
+    );
+  }
+
+  async loadDeadEntries(source: string, raws: readonly string[]): Promise<void> {
+    for (let start = 0; start < raws.length; start += DEAD_BATCH_SIZE) {
+      await this.db
+        .insert(animeDatasetLoadDead)
+        .values(
+          raws
+            .slice(start, start + DEAD_BATCH_SIZE)
+            .map((raw) => ({ source, raw, sourceId: `${source}:${raw}` })),
+        )
+        .onConflictDoNothing();
+    }
+  }
+
+  async computeDifferences(): Promise<DifferenceCounts> {
+    await this.db.execute(sql`analyze ${animeDatasetLoadEntries}, ${animeDatasetLoadDead}`);
+    return this.db.transaction(async (tx) => {
+      await planDifferences(tx);
+      return countDifferences(tx);
+    });
+  }
+}

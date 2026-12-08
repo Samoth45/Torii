@@ -1,6 +1,10 @@
 # apps/jobs — scripts run by GitHub Actions
 
-Skeleton only until T-302 (dataset import).
+Dataset import being built by T-302 in 3 PRs: load and differences are done (`src/dataset-import/`),
+apply, TMDB mapping, entry point and workflow come next.
+
+- `pnpm --filter @torii/jobs test:integration`: Testcontainers (`@torii/db/testing`). Fixtures of the
+  dataset are synthetic (`test/fixtures/dataset/`, identifiers `9000xx`): never copy real lines.
 
 - Owns the anime dataset import (`dataset-import/`, with its own `application/` and
   `infrastructure/`) and `job-check`. No NestJS here. Backups are not here: they live in the
