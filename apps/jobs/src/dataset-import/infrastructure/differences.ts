@@ -7,8 +7,9 @@ import type { DifferenceCounts } from '../application/ports.js';
 
 /**
  * Creates, for the current transaction:
- * - `import_lines (line_no, work_id, kind)`: every loaded line with its work; `kind` is `new`
- *   (a work id is drawn now), `changed` (fingerprint differs) or `unchanged`;
+ * - `import_lines (line_no, work_id, kind, reactivated)`: every loaded line with its work; `kind`
+ *   is `new` (a work id is drawn now), `changed` (fingerprint differs, or a `retired` work found
+ *   again, then `reactivated`) or `unchanged`;
  * - `import_gone (work_id, merged_into)`: dataset works without a line, `merged` when
  *   `merged_into` is set, otherwise `retired`.
  */
@@ -47,10 +48,12 @@ export const planDifferences = async (tx: DbTransaction): Promise<void> => {
     select l.line_no,
       coalesce(a.work_id, gen_random_uuid()) as work_id,
       case when a.work_id is null then 'new'
-           when d.fingerprint is distinct from l.fingerprint then 'changed'
-           else 'unchanged' end as kind
+           when w.state = 'retired' or d.fingerprint is distinct from l.fingerprint then 'changed'
+           else 'unchanged' end as kind,
+      coalesce(w.state = 'retired', false) as reactivated
     from app.anime_dataset_load_entries l
     left join import_assign a on a.line_no = l.line_no
+    left join app.works w on w.id = a.work_id
     left join app.anime_dataset_entries d on d.work_id = a.work_id`);
   await tx.execute(sql`alter table import_lines add primary key (line_no)`);
   // Works of the dataset without a line: merged into the work of a live line that carries one of
@@ -79,7 +82,8 @@ export const countDifferences = async (tx: DbTransaction): Promise<DifferenceCou
         where g.merged_into is null and exists (
           select 1 from app.external_ids e
           join app.anime_dataset_load_dead d on d.source = e.source and d.raw = e.value
-          where e.work_id = g.work_id and e.origin = 'dataset')) as "retiredConfirmedDead"`);
+          where e.work_id = g.work_id and e.origin = 'dataset')) as "retiredConfirmedDead",
+      (select count(*)::int from import_lines where reactivated) as "reactivated"`);
   const [counts] = rows;
   if (counts === undefined) throw new Error('No difference counts');
   return counts;

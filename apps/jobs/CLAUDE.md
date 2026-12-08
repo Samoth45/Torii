@@ -1,7 +1,7 @@
 # apps/jobs — scripts run by GitHub Actions
 
-Dataset import being built by T-302 in 3 PRs: load and differences are done (`src/dataset-import/`),
-apply, TMDB mapping, entry point and workflow come next.
+Dataset import being built by T-302 in 3 PRs: load, differences and apply are done
+(`src/dataset-import/`). TMDB mapping, `modifications.jsonl`, entry point and workflow come next.
 
 - `pnpm --filter @torii/jobs test:integration`: Testcontainers (`@torii/db/testing`). Fixtures of the
   dataset are synthetic (`test/fixtures/dataset/`, identifiers `9000xx`): never copy real lines.

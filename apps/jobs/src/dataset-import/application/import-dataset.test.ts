@@ -6,7 +6,7 @@ import type {
   DatasetFile,
   DatasetSource,
   DeadEntriesProvider,
-  DifferenceCounts,
+  ApplyCounts,
   ImportStore,
   RunOutcome,
   SourceResult,
@@ -27,13 +27,15 @@ const line = (id: number, urls: readonly string[] = []): string =>
     relatedAnime: [],
   });
 
-const DIFF: DifferenceCounts = {
+const APPLIED: ApplyCounts = {
   added: 1,
   changed: 2,
   unchanged: 3,
   merged: 4,
   retired: 5,
   retiredConfirmedDead: 2,
+  reactivated: 1,
+  scoresUpdated: 6,
 };
 
 class FakeStore implements ImportStore {
@@ -43,6 +45,7 @@ class FakeStore implements ImportStore {
   dead = new Map<string, readonly string[]>();
   clears = 0;
   diffs = 0;
+  applied: string[] = [];
   constructor(private readonly lastRelease: string | null = null) {}
   startRun = () => Promise.resolve(1);
   finishRun = (_runId: number, outcome: RunOutcome) => {
@@ -63,10 +66,12 @@ class FakeStore implements ImportStore {
     this.dead.set(source, raws);
     return Promise.resolve();
   };
-  computeDifferences = () => {
+  applyRelease = (release: string) => {
     this.diffs += 1;
-    return Promise.resolve(DIFF);
+    this.applied.push(release);
+    return Promise.resolve(APPLIED);
   };
+  databaseSize = () => Promise.resolve(123_456);
 }
 
 const source = (
@@ -105,7 +110,7 @@ const source = (
   return fake;
 };
 
-describe('dataset import: load and differences', () => {
+describe('dataset import run', () => {
   it('[NFR-OPS-01] import run is recorded in job_runs with its counters', async () => {
     const store = new FakeStore('2026-46');
     const report = await importDataset({
@@ -132,9 +137,13 @@ describe('dataset import: load and differences', () => {
           merged: 4,
           retired: 5,
           retired_confirmed_dead: 2,
+          reactivated: 1,
+          scores_updated: 6,
+          database_size_bytes: 123_456,
         },
       },
     ]);
+    expect(store.applied).toEqual(['2026-47']);
     expect(store.dead.get('mal')).toEqual(['11']);
     expect(store.dead.get('ann')).toEqual(['16']);
     expect(store.clears).toBe(2);
