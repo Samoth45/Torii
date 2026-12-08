@@ -1,0 +1,38 @@
+{
+  "name": "torii",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@12.26.0",
+  "engines": {
+    "node": "26.x"
+  },
+  "prettier": "@torii/config/prettier",
+  "scripts": {
+    "build": "turbo run build",
+    "dev": "turbo run dev",
+    "lint": "turbo run lint && prettier --check . && pnpm deps:check",
+    "typecheck": "turbo run typecheck",
+    "test": "turbo run test",
+    "format": "prettier --write .",
+    "deps:check": "depcruise apps packages --config packages/config/dependency-cruiser.js",
+    "requirements": "node packages/config/src/traceability/requirements-cli.ts",
+    "tokens": "pnpm --filter @torii/ui tokens",
+    "traceability": "node packages/config/src/traceability/traceability-cli.ts",
+    "check": "pnpm lint && pnpm typecheck && pnpm test && pnpm traceability",
+    "test:integration": "turbo run test:integration",
+    "test:e2e": "turbo run test:e2e",
+    "storybook": "pnpm --filter @torii/ui storybook",
+    "test-storybook": "pnpm --filter @torii/ui test-storybook",
+    "build-storybook": "pnpm --filter @torii/ui build-storybook",
+    "ci:fixtures-mode": "node packages/config/src/ci/fixtures-mode-cli.ts"
+  },
+  "devDependencies": {
+    "@torii/config": "workspace:*",
+    "dependency-cruiser": "18.9.0",
+    "eslint": "10.16.0",
+    "prettier": "3.10.2",
+    "turbo": "2.11.13",
+    "typescript": "catalog:",
+    "vercel": "68.6.0"
+  }
+}

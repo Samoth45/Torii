@@ -1,0 +1,42 @@
+# Pull requests (specs 8.1, ADR-025, D-28, T-109): the shared checks, then, for a PR to staging, a
+# preview of the front only, wired to the staging API, with sign-in disabled (AUTH_ENABLED=false:
+# Discord refuses the changing preview addresses, V-09 § 4.4).
+name: ci
+
+on:
+  pull_request:
+    branches: [staging, main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    uses: ./.github/workflows/checks.yml
+
+  preview:
+    needs: checks
+    # Only PRs of this repository (forks and Dependabot get no deployment secrets).
+    if: >-
+      github.base_ref == 'staging' &&
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      github.actor != 'dependabot[bot]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+      - uses: ./.github/actions/vercel-deploy
+        with:
+          token: ${{ secrets.VERCEL_TOKEN }}
+          org-id: ${{ secrets.VERCEL_ORG_ID }}
+          project-id: ${{ secrets.VERCEL_PROJECT_ID_WEB }}
+          # The other variables (API_ORIGIN of the staging API, staging secrets, bypass token) are
+          # the Preview variables of the web project, shared with staging (specs 9.1).
+          runtime-env: APP_ENV=preview AUTH_ENABLED=false

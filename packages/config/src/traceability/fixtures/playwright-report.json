@@ -1,0 +1,39 @@
+{
+  "config": { "rootDir": "/repo/apps/web/e2e" },
+  "suites": [
+    {
+      "title": "sentry.e2e.ts",
+      "file": "sentry.e2e.ts",
+      "specs": [],
+      "suites": [
+        {
+          "title": "browser error tracking",
+          "file": "sentry.e2e.ts",
+          "specs": [
+            {
+              "title": "[NFR-RGPD-07] browser storage stays empty after an error",
+              "ok": true,
+              "file": "sentry.e2e.ts",
+              "line": 12,
+              "tests": [{ "status": "expected", "results": [{ "status": "passed" }] }]
+            },
+            {
+              "title": "[CAT-01] a failing test",
+              "ok": false,
+              "file": "sentry.e2e.ts",
+              "line": 30,
+              "tests": [{ "status": "unexpected", "results": [{ "status": "failed" }] }]
+            },
+            {
+              "title": "[NFR-SEC-01] a skipped test",
+              "ok": true,
+              "file": "sentry.e2e.ts",
+              "line": 40,
+              "tests": [{ "status": "skipped", "results": [] }]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

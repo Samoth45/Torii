@@ -1,0 +1,363 @@
+{
+ "_fixture": {
+  "request": "GET https://api.tenrai.org/v1/anime/1535/full",
+  "status": 200,
+  "fetched_at": "2026-12-03T21:38:13Z",
+  "headers": {
+   "content-type": "application/json; charset=utf-8",
+   "cache-control": "public, max-age=600, s-maxage=21600",
+   "etag": "W/\"full-dkj-ap-ml9w_Xtx1VvcmatE7_daHwB0l23FJP6NEAT8\""
+  },
+  "reduced": "idem ; titre par défaut identique au titre anglais (LANG-02 CA2), pas de titre français"
+ },
+ "data": {
+  "mal_id": 1535,
+  "url": "https://myanimelist.net/anime/1535/Death_Note",
+  "images": {
+   "jpg": {
+    "image_url": "https://cdn.myanimelist.net/images/anime/1079/138100.jpg",
+    "small_image_url": "https://cdn.myanimelist.net/images/anime/1079/138100t.jpg",
+    "large_image_url": "https://cdn.myanimelist.net/images/anime/1079/138100l.jpg"
+   },
+   "webp": {
+    "image_url": "https://cdn.myanimelist.net/images/anime/1079/138100.webp",
+    "small_image_url": "https://cdn.myanimelist.net/images/anime/1079/138100t.webp",
+    "large_image_url": "https://cdn.myanimelist.net/images/anime/1079/138100l.webp"
+   }
+  },
+  "trailer": {
+   "youtube_id": "Vt_3c8BgxV4",
+   "url": "https://www.youtube.com/watch?v=Vt_3c8BgxV4",
+   "embed_url": "https://www.youtube-nocookie.com/embed/Vt_3c8BgxV4?enablejsapi=1&wmode=opaque&autoplay=1",
+   "images": {
+    "image_url": "https://img.youtube.com/vi/Vt_3c8BgxV4/default.jpg",
+    "small_image_url": "https://img.youtube.com/vi/Vt_3c8BgxV4/sddefault.jpg",
+    "medium_image_url": "https://img.youtube.com/vi/Vt_3c8BgxV4/mqdefault.jpg",
+    "large_image_url": "https://img.youtube.com/vi/Vt_3c8BgxV4/hqdefault.jpg",
+    "maximum_image_url": "https://img.youtube.com/vi/Vt_3c8BgxV4/maxresdefault.jpg"
+   },
+   "title": "アニメ「デスノート」Blu-ray BOXアップコンバート比較動画",
+   "views": 204265,
+   "likes": 2461,
+   "dislikes": 53,
+   "comment_count": 144,
+   "published_at": "2016-10-05T03:00:01+00:00",
+   "duration": "PT1M31S",
+   "privacy_status": "public",
+   "region_restriction": null,
+   "embeddable": true
+  },
+  "approved": true,
+  "titles": [
+   {
+    "type": "Default",
+    "title": "Death Note"
+   },
+   {
+    "type": "Japanese",
+    "title": "デスノート"
+   },
+   {
+    "type": "English",
+    "title": "Death Note"
+   },
+   {
+    "type": "Synonym",
+    "title": "DN"
+   }
+  ],
+  "title": "Death Note",
+  "title_english": "Death Note",
+  "title_japanese": "デスノート",
+  "title_synonyms": [
+   "DN"
+  ],
+  "type": "TV",
+  "source": "Manga",
+  "episodes": 37,
+  "status": "Finished Airing",
+  "airing": false,
+  "aired": {
+   "from": "2006-10-04T00:00:00+00:00",
+   "to": "2007-06-27T00:00:00+00:00",
+   "prop": {
+    "from": {
+     "day": 4,
+     "month": 10,
+     "year": 2006
+    },
+    "to": {
+     "day": 27,
+     "month": 6,
+     "year": 2007
+    }
+   },
+   "string": "Oct 4, 2006 to Jun 27, 2007"
+  },
+  "duration": "23 min per ep",
+  "rating": "R - 17+ (violence & profanity)",
+  "score": 8.62,
+  "scored_by": 3071585,
+  "rank": 103,
+  "popularity": 2,
+  "members": 4397936,
+  "favorites": 188997,
+  "synopsis": "Brutal murders, petty thefts, and senseless violence pollute the human world. In contrast, the realm of death gods is a …",
+  "background": null,
+  "season": "fall",
+  "year": 2006,
+  "broadcast": {
+   "day": "Wednesdays",
+   "time": "00:56",
+   "timezone": "Asia/Tokyo",
+   "string": "Wednesdays at 00:56 (JST)"
+  },
+  "producers": [
+   {
+    "mal_id": 29,
+    "type": "anime",
+    "name": "VAP",
+    "url": "https://myanimelist.net/anime/producer/29/VAP"
+   },
+   {
+    "mal_id": 1003,
+    "type": "anime",
+    "name": "Nippon Television Network",
+    "url": "https://myanimelist.net/anime/producer/1003/Nippon_Television_Network"
+   },
+   {
+    "mal_id": 1365,
+    "type": "anime",
+    "name": "Shueisha",
+    "url": "https://myanimelist.net/anime/producer/1365/Shueisha"
+   },
+   {
+    "mal_id": 1791,
+    "type": "anime",
+    "name": "D.N. Dream Partners",
+    "url": "https://myanimelist.net/anime/producer/1791/DN_Dream_Partners"
+   }
+  ],
+  "licensors": [
+   {
+    "mal_id": 119,
+    "type": "anime",
+    "name": "VIZ Media",
+    "url": "https://myanimelist.net/anime/producer/119/VIZ_Media"
+   }
+  ],
+  "studios": [
+   {
+    "mal_id": 11,
+    "type": "anime",
+    "name": "Madhouse",
+    "url": "https://myanimelist.net/anime/producer/11/Madhouse"
+   }
+  ],
+  "genres": [
+   {
+    "mal_id": 37,
+    "type": "anime",
+    "name": "Supernatural",
+    "url": "https://myanimelist.net/anime/genre/37/Supernatural"
+   },
+   {
+    "mal_id": 41,
+    "type": "anime",
+    "name": "Suspense",
+    "url": "https://myanimelist.net/anime/genre/41/Suspense"
+   }
+  ],
+  "explicit_genres": [],
+  "themes": [
+   {
+    "mal_id": 40,
+    "type": "anime",
+    "name": "Psychological",
+    "url": "https://myanimelist.net/anime/genre/40/Psychological"
+   }
+  ],
+  "demographics": [
+   {
+    "mal_id": 27,
+    "type": "anime",
+    "name": "Shounen",
+    "url": "https://myanimelist.net/anime/genre/27/Shounen"
+   }
+  ],
+  "relations": [
+   {
+    "relation": "Adaptation",
+    "entry": [
+     {
+      "mal_id": 21,
+      "type": "manga",
+      "name": "Death Note",
+      "url": "https://myanimelist.net/manga/21/Death_Note",
+      "media_type": "Manga",
+      "images": {
+       "jpg": {
+        "image_url": "https://cdn.myanimelist.net/images/manga/1/258245.jpg",
+        "small_image_url": "https://cdn.myanimelist.net/images/manga/1/258245t.jpg",
+        "large_image_url": "https://cdn.myanimelist.net/images/manga/1/258245l.jpg"
+       },
+       "webp": {
+        "image_url": "https://cdn.myanimelist.net/images/manga/1/258245.webp",
+        "small_image_url": "https://cdn.myanimelist.net/images/manga/1/258245t.webp",
+        "large_image_url": "https://cdn.myanimelist.net/images/manga/1/258245l.webp"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "relation": "Summary",
+    "entry": [
+     {
+      "mal_id": 2994,
+      "type": "anime",
+      "name": "Death Note: Rewrite",
+      "url": "https://myanimelist.net/anime/2994/Death_Note__Rewrite",
+      "media_type": "TV Special",
+      "images": {
+       "jpg": {
+        "image_url": "https://cdn.myanimelist.net/images/anime/13/8518.jpg",
+        "small_image_url": "https://cdn.myanimelist.net/images/anime/13/8518t.jpg",
+        "large_image_url": "https://cdn.myanimelist.net/images/anime/13/8518l.jpg"
+       },
+       "webp": {
+        "image_url": "https://cdn.myanimelist.net/images/anime/13/8518.webp",
+        "small_image_url": "https://cdn.myanimelist.net/images/anime/13/8518t.webp",
+        "large_image_url": "https://cdn.myanimelist.net/images/anime/13/8518l.webp"
+       }
+      }
+     }
+    ]
+   }
+  ],
+  "theme": {
+   "openings": [
+    "\"What's up, people?!\" by Maximum the Hormone (eps 20-37)",
+    "1: \"the WORLD\" by Nightmare (eps 1-19)"
+   ],
+   "endings": [
+    "1: \"Alumina\" by Nightmare (eps 1-19)",
+    "2: \"Zetsubō Billy\" by Maximum the Hormone (eps 20-36)",
+    "3: \"Coda ~ Death Note\" by Yoshihisa Hirano (eps 37)"
+   ]
+  },
+  "external": [
+   {
+    "name": "Official Site",
+    "url": "http://www.ntv.co.jp/deathnote/"
+   },
+   {
+    "name": "AniDB",
+    "url": "https://anidb.net/perl-bin/animedb.pl?show=anime&aid=4563"
+   },
+   {
+    "name": "ANN",
+    "url": "https://www.animenewsnetwork.com/encyclopedia/anime.php?id=6592"
+   },
+   {
+    "name": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Death_Note"
+   },
+   {
+    "name": "Wikipedia",
+    "url": "https://ja.wikipedia.org/wiki/DEATH_NOTE_%28%E3%82%A2%E3%83%8B%E3%83%A1%29"
+   },
+   {
+    "name": "Syoboi",
+    "url": "https://cal.syoboi.jp/tid/945"
+   },
+   {
+    "name": "Bangumi",
+    "url": "https://bgm.tv/subject/1773"
+   }
+  ],
+  "streaming": [
+   {
+    "name": "Netflix",
+    "url": "https://click.justwatch.com/a?cx=eyJzY2hlbWEiOiJpZ2x1OmNvbS5zbm93cGxvd2FuYWx5dGljcy5zbm93cGxvdy9jb250ZXh0cy9qc29uc2NoZW1hLzEtMC0wIiwiZGF0YSI6W3sic2NoZW1hIjoiaWdsdTpjb20uanVzdHdhdGNoL2NsaWNrb3V0X2NvbnRleHQvanNvbnNjaGVtYS8xLTMtMiIsImRhdGEiOnsicHJvdmlkZXIiOiJOZXRmbGl4IiwibW9uZXRpemF0aW9uVHlwZSI6ImZsYXRyYXRlIiwicHJlc2VudGF0aW9uVHlwZSI6ImhkIiwiY3VycmVuY3kiOiJVU0QiLCJwYXJ0bmVySWQiOjI0OTAsInByb3ZpZGVySWQiOjgsImNsaWNrb3V0VHlwZSI6Imp3LWNvbnRlbnQtcGFydG5lci1leHBvcnQtYXBpIn19LHsic2NoZW1hIjoiaWdsdTpjb20uanVzdHdhdGNoL3RpdGxlX2NvbnRleHQvanNvbnNjaGVtYS8xLTMtMCIsImRhdGEiOnsidGl0bGVJZCI6MTEzMTMsIm9iamVjdFR5cGUiOiJzaG93IiwiandFbnRpdHlJZCI6InRzMTEzMTMiLCJzZWFzb25OdW1iZXIiOjEsImp3UmF3RW50aXR5SWQiOiJ0c3MxMTEzMCJ9fV19&r=https%3A%2F%2Fwww.netflix.com%2Ftitle%2F70204970&uct_country=us"
+   },
+   {
+    "name": "Amazon Prime Video",
+    "url": "https://click.justwatch.com/a?cx=eyJzY2hlbWEiOiJpZ2x1OmNvbS5zbm93cGxvd2FuYWx5dGljcy5zbm93cGxvdy9jb250ZXh0cy9qc29uc2NoZW1hLzEtMC0wIiwiZGF0YSI6W3sic2NoZW1hIjoiaWdsdTpjb20uanVzdHdhdGNoL2NsaWNrb3V0X2NvbnRleHQvanNvbnNjaGVtYS8xLTMtMiIsImRhdGEiOnsicHJvdmlkZXIiOiJBbWF6b24gUHJpbWUgVmlkZW8iLCJtb25ldGl6YXRpb25UeXBlIjoiZmxhdHJhdGUiLCJwcmVzZW50YXRpb25UeXBlIjoiaGQiLCJjdXJyZW5jeSI6IlVTRCIsInBhcnRuZXJJZCI6MjQ5MCwicHJvdmlkZXJJZCI6OSwiY2xpY2tvdXRUeXBlIjoianctY29udGVudC1wYXJ0bmVyLWV4cG9ydC1hcGkifX0seyJzY2hlbWEiOiJpZ2x1OmNvbS5qdXN0d2F0Y2gvdGl0bGVfY29udGV4dC9qc29uc2NoZW1hLzEtMy0wIiwiZGF0YSI6eyJ0aXRsZUlkIjoxMTMxMywib2JqZWN0VHlwZSI6InNob3ciLCJqd0VudGl0eUlkIjoidHMxMTMxMyIsInNlYXNvbk51bWJlciI6MSwiandSYXdFbnRpdHlJZCI6InRzczExMTMwIn19XX0&r=https%3A%2F%2Fwatch.amazon.com%2Fdetail%3Fgti%3Damzn1.dv.gti.cd1b7007-3c53-436e-bafe-caf45beac504&uct_country=us"
+   },
+   {
+    "name": "Apple TV Store",
+    "url": "https://click.justwatch.com/a?cx=eyJzY2hlbWEiOiJpZ2x1OmNvbS5zbm93cGxvd2FuYWx5dGljcy5zbm93cGxvdy9jb250ZXh0cy9qc29uc2NoZW1hLzEtMC0wIiwiZGF0YSI6W3sic2NoZW1hIjoiaWdsdTpjb20uanVzdHdhdGNoL2NsaWNrb3V0X2NvbnRleHQvanNvbnNjaGVtYS8xLTMtMiIsImRhdGEiOnsicHJvdmlkZXIiOiJBcHBsZSBUViBTdG9yZSIsIm1vbmV0aXphdGlvblR5cGUiOiJidXkiLCJwcmVzZW50YXRpb25UeXBlIjoiaGQiLCJjdXJyZW5jeSI6IlVTRCIsInByaWNlIjoxMDcuNjQsInBhcnRuZXJJZCI6MjQ5MCwicHJvdmlkZXJJZCI6MiwiY2xpY2tvdXRUeXBlIjoianctY29udGVudC1wYXJ0bmVyLWV4cG9ydC1hcGkifX0seyJzY2hlbWEiOiJpZ2x1OmNvbS5qdXN0d2F0Y2gvdGl0bGVfY29udGV4dC9qc29uc2NoZW1hLzEtMy0wIiwiZGF0YSI6eyJ0aXRsZUlkIjoxMTMxMywib2JqZWN0VHlwZSI6InNob3ciLCJqd0VudGl0eUlkIjoidHMxMTMxMyIsInNlYXNvbk51bWJlciI6MSwiandSYXdFbnRpdHlJZCI6InRzczExMTMwIn19XX0&r=https%3A%2F%2Ftv.apple.com%2Fus%2Fepisode%2Frebirth%2Fumc.cmc.5597q0j4xydwovvomq1ut22jr%3Fat%3D1000l3V2%26ct%3Dapp_tv%26itscg%3D30200%26itsct%3Djustwatch_tv%26playableId%3Dtvs.sbd.9001%253A1482151766%26showId%3Dumc.cmc.5gedggwjieh0svzbxfsfvhiu1&uct_country=us"
+   },
+   {
+    "name": "Hulu",
+    "url": "https://click.justwatch.com/a?cx=eyJzY2hlbWEiOiJpZ2x1OmNvbS5zbm93cGxvd2FuYWx5dGljcy5zbm93cGxvdy9jb250ZXh0cy9qc29uc2NoZW1hLzEtMC0wIiwiZGF0YSI6W3sic2NoZW1hIjoiaWdsdTpjb20uanVzdHdhdGNoL2NsaWNrb3V0X2NvbnRleHQvanNvbnNjaGVtYS8xLTMtMiIsImRhdGEiOnsicHJvdmlkZXIiOiJIdWx1IiwibW9uZXRpemF0aW9uVHlwZSI6ImZsYXRyYXRlIiwicHJlc2VudGF0aW9uVHlwZSI6ImhkIiwiY3VycmVuY3kiOiJVU0QiLCJwYXJ0bmVySWQiOjI0OTAsInByb3ZpZGVySWQiOjE1LCJjbGlja291dFR5cGUiOiJqdy1jb250ZW50LXBhcnRuZXItZXhwb3J0LWFwaSJ9fSx7InNjaGVtYSI6ImlnbHU6Y29tLmp1c3R3YXRjaC90aXRsZV9jb250ZXh0L2pzb25zY2hlbWEvMS0zLTAiLCJkYXRhIjp7InRpdGxlSWQiOjExMzEzLCJvYmplY3RUeXBlIjoic2hvdyIsImp3RW50aXR5SWQiOiJ0czExMzEzIiwic2Vhc29uTnVtYmVyIjoxLCJqd1Jhd0VudGl0eUlkIjoidHNzMTExMzAifX1dfQ&r=https%3A%2F%2Fwww.hulu.com%2Fwatch%2Fedc7d0bd-ee23-4456-a295-0eb729d8e00b&uct_country=us"
+   },
+   {
+    "name": "Fandango At Home",
+    "url": "https://click.justwatch.com/a?cx=eyJzY2hlbWEiOiJpZ2x1OmNvbS5zbm93cGxvd2FuYWx5dGljcy5zbm93cGxvdy9jb250ZXh0cy9qc29uc2NoZW1hLzEtMC0wIiwiZGF0YSI6W3sic2NoZW1hIjoiaWdsdTpjb20uanVzdHdhdGNoL2NsaWNrb3V0X2NvbnRleHQvanNvbnNjaGVtYS8xLTMtMiIsImRhdGEiOnsicHJvdmlkZXIiOiJGYW5kYW5nbyBBdCBIb21lIiwibW9uZXRpemF0aW9uVHlwZSI6ImJ1eSIsInByZXNlbnRhdGlvblR5cGUiOiJoZCIsImN1cnJlbmN5IjoiVVNEIiwicHJpY2UiOjQ5Ljk5LCJwYXJ0bmVySWQiOjI0OTAsInByb3ZpZGVySWQiOjcsImNsaWNrb3V0VHlwZSI6Imp3LWNvbnRlbnQtcGFydG5lci1leHBvcnQtYXBpIn19LHsic2NoZW1hIjoiaWdsdTpjb20uanVzdHdhdGNoL3RpdGxlX2NvbnRleHQvanNvbnNjaGVtYS8xLTMtMCIsImRhdGEiOnsidGl0bGVJZCI6MTEzMTMsIm9iamVjdFR5cGUiOiJzaG93IiwiandFbnRpdHlJZCI6InRzMTEzMTMiLCJzZWFzb25OdW1iZXIiOjEsImp3UmF3RW50aXR5SWQiOiJ0c3MxMTEzMCJ9fV19&r=https%3A%2F%2Fathome.fandango.com%2Fcontent%2Fbrowse%2Fdetails%2FDeath-Note-English-Dubbed-The-Complete-Series%2F1200912&uct_country=us"
+   },
+   {
+    "name": "Tubi TV",
+    "url": "https://click.justwatch.com/a?cx=eyJzY2hlbWEiOiJpZ2x1OmNvbS5zbm93cGxvd2FuYWx5dGljcy5zbm93cGxvdy9jb250ZXh0cy9qc29uc2NoZW1hLzEtMC0wIiwiZGF0YSI6W3sic2NoZW1hIjoiaWdsdTpjb20uanVzdHdhdGNoL2NsaWNrb3V0X2NvbnRleHQvanNvbnNjaGVtYS8xLTMtMiIsImRhdGEiOnsicHJvdmlkZXIiOiJUdWJpIFRWIiwibW9uZXRpemF0aW9uVHlwZSI6ImFkcyIsInByZXNlbnRhdGlvblR5cGUiOiJzZCIsImN1cnJlbmN5IjoiVVNEIiwicGFydG5lcklkIjoyNDkwLCJwcm92aWRlcklkIjo3MywiY2xpY2tvdXRUeXBlIjoianctY29udGVudC1wYXJ0bmVyLWV4cG9ydC1hcGkifX0seyJzY2hlbWEiOiJpZ2x1OmNvbS5qdXN0d2F0Y2gvdGl0bGVfY29udGV4dC9qc29uc2NoZW1hLzEtMy0wIiwiZGF0YSI6eyJ0aXRsZUlkIjoxMTMxMywib2JqZWN0VHlwZSI6InNob3ciLCJqd0VudGl0eUlkIjoidHMxMTMxMyIsInNlYXNvbk51bWJlciI6MSwiandSYXdFbnRpdHlJZCI6InRzczExMTMwIn19XX0&r=https%3A%2F%2Ftubitv.com%2Fseries%2F1630%2Fdeath-note-subtitled%2Fseason-1&uct_country=us"
+   },
+   {
+    "name": "Pluto TV",
+    "url": "https://click.justwatch.com/a?cx=eyJzY2hlbWEiOiJpZ2x1OmNvbS5zbm93cGxvd2FuYWx5dGljcy5zbm93cGxvdy9jb250ZXh0cy9qc29uc2NoZW1hLzEtMC0wIiwiZGF0YSI6W3sic2NoZW1hIjoiaWdsdTpjb20uanVzdHdhdGNoL2NsaWNrb3V0X2NvbnRleHQvanNvbnNjaGVtYS8xLTMtMiIsImRhdGEiOnsicHJvdmlkZXIiOiJQbHV0byBUViIsIm1vbmV0aXphdGlvblR5cGUiOiJhZHMiLCJwcmVzZW50YXRpb25UeXBlIjoic2QiLCJjdXJyZW5jeSI6IlVTRCIsInBhcnRuZXJJZCI6MjQ5MCwicHJvdmlkZXJJZCI6MzAwLCJjbGlja291dFR5cGUiOiJqdy1jb250ZW50LXBhcnRuZXItZXhwb3J0LWFwaSJ9fSx7InNjaGVtYSI6ImlnbHU6Y29tLmp1c3R3YXRjaC90aXRsZV9jb250ZXh0L2pzb25zY2hlbWEvMS0zLTAiLCJkYXRhIjp7InRpdGxlSWQiOjExMzEzLCJvYmplY3RUeXBlIjoic2hvdyIsImp3RW50aXR5SWQiOiJ0czExMzEzIiwic2Vhc29uTnVtYmVyIjoxLCJqd1Jhd0VudGl0eUlkIjoidHNzMTExMzAifX1dfQ&r=https%3A%2F%2Fpluto.tv%2Fon-demand%2Fseries%2Fdeath-note-las%2Fseason%2F1%2Fepisode%2Frenacimiento-2007-1-1%3Futm_medium%3Ddeeplink%26utm_source%3Djustwatch&uct_country=us"
+   },
+   {
+    "name": "Amazon MX Player",
+    "url": "https://click.justwatch.com/a?cx=eyJzY2hlbWEiOiJpZ2x1OmNvbS5zbm93cGxvd2FuYWx5dGljcy5zbm93cGxvdy9jb250ZXh0cy9qc29uc2NoZW1hLzEtMC0wIiwiZGF0YSI6W3sic2NoZW1hIjoiaWdsdTpjb20uanVzdHdhdGNoL2NsaWNrb3V0X2NvbnRleHQvanNvbnNjaGVtYS8xLTMtMiIsImRhdGEiOnsicHJvdmlkZXIiOiJBbWF6b24gTVggUGxheWVyIiwibW9uZXRpemF0aW9uVHlwZSI6ImFkcyIsInByZXNlbnRhdGlvblR5cGUiOiJoZCIsImN1cnJlbmN5IjoiVVNEIiwicGFydG5lcklkIjoyNDkwLCJwcm92aWRlcklkIjoxODk4LCJjbGlja291dFR5cGUiOiJqdy1jb250ZW50LXBhcnRuZXItZXhwb3J0LWFwaSJ9fSx7InNjaGVtYSI6ImlnbHU6Y29tLmp1c3R3YXRjaC90aXRsZV9jb250ZXh0L2pzb25zY2hlbWEvMS0zLTAiLCJkYXRhIjp7InRpdGxlSWQiOjExMzEzLCJvYmplY3RUeXBlIjoic2hvdyIsImp3RW50aXR5SWQiOiJ0czExMzEzIiwic2Vhc29uTnVtYmVyIjoxLCJqd1Jhd0VudGl0eUlkIjoidHNzMTExMzAifX1dfQ&r=https%3A%2F%2Fwatch.amazon.com%2Fdetail%3Fgti%3Damzn1.dv.gti.cd1b7007-3c53-436e-bafe-caf45beac504&uct_country=us"
+   },
+   {
+    "name": "Hoopla",
+    "url": "https://click.justwatch.com/a?cx=eyJzY2hlbWEiOiJpZ2x1OmNvbS5zbm93cGxvd2FuYWx5dGljcy5zbm93cGxvdy9jb250ZXh0cy9qc29uc2NoZW1hLzEtMC0wIiwiZGF0YSI6W3sic2NoZW1hIjoiaWdsdTpjb20uanVzdHdhdGNoL2NsaWNrb3V0X2NvbnRleHQvanNvbnNjaGVtYS8xLTMtMiIsImRhdGEiOnsicHJvdmlkZXIiOiJIb29wbGEiLCJtb25ldGl6YXRpb25UeXBlIjoiZnJlZSIsInByZXNlbnRhdGlvblR5cGUiOiJzZCIsImN1cnJlbmN5IjoiVVNEIiwicGFydG5lcklkIjoyNDkwLCJwcm92aWRlcklkIjoyMTIsImNsaWNrb3V0VHlwZSI6Imp3LWNvbnRlbnQtcGFydG5lci1leHBvcnQtYXBpIn19LHsic2NoZW1hIjoiaWdsdTpjb20uanVzdHdhdGNoL3RpdGxlX2NvbnRleHQvanNvbnNjaGVtYS8xLTMtMCIsImRhdGEiOnsidGl0bGVJZCI6MTEzMTMsIm9iamVjdFR5cGUiOiJzaG93IiwiandFbnRpdHlJZCI6InRzMTEzMTMiLCJzZWFzb25OdW1iZXIiOjEsImp3UmF3RW50aXR5SWQiOiJ0c3MxMTEzMCJ9fV19&r=https%3A%2F%2Fwww.hoopladigital.com%2Ftitle%2F14733965%3Futm_source%3Djustwatch&uct_country=us"
+   },
+   {
+    "name": "The Roku Channel",
+    "url": "https://click.justwatch.com/a?cx=eyJzY2hlbWEiOiJpZ2x1OmNvbS5zbm93cGxvd2FuYWx5dGljcy5zbm93cGxvdy9jb250ZXh0cy9qc29uc2NoZW1hLzEtMC0wIiwiZGF0YSI6W3sic2NoZW1hIjoiaWdsdTpjb20uanVzdHdhdGNoL2NsaWNrb3V0X2NvbnRleHQvanNvbnNjaGVtYS8xLTMtMiIsImRhdGEiOnsicHJvdmlkZXIiOiJUaGUgUm9rdSBDaGFubmVsIiwibW9uZXRpemF0aW9uVHlwZSI6ImFkcyIsInByZXNlbnRhdGlvblR5cGUiOiJoZCIsImN1cnJlbmN5IjoiVVNEIiwicGFydG5lcklkIjoyNDkwLCJwcm92aWRlcklkIjoyMDcsImNsaWNrb3V0VHlwZSI6Imp3LWNvbnRlbnQtcGFydG5lci1leHBvcnQtYXBpIn19LHsic2NoZW1hIjoiaWdsdTpjb20uanVzdHdhdGNoL3RpdGxlX2NvbnRleHQvanNvbnNjaGVtYS8xLTMtMCIsImRhdGEiOnsidGl0bGVJZCI6MTEzMTMsIm9iamVjdFR5cGUiOiJzaG93IiwiandFbnRpdHlJZCI6InRzMTEzMTMiLCJzZWFzb25OdW1iZXIiOjEsImp3UmF3RW50aXR5SWQiOiJ0c3MxMTEzMCJ9fV19&r=https%3A%2F%2Ftherokuchannel.roku.com%2Fdetails%2F311ba09340e75d9a885b8ff90b98323d%2Frebirth%3Fsource%3Dbing&uct_country=us"
+   },
+   {
+    "name": "Fandango at Home Free",
+    "url": "https://click.justwatch.com/a?cx=eyJzY2hlbWEiOiJpZ2x1OmNvbS5zbm93cGxvd2FuYWx5dGljcy5zbm93cGxvdy9jb250ZXh0cy9qc29uc2NoZW1hLzEtMC0wIiwiZGF0YSI6W3sic2NoZW1hIjoiaWdsdTpjb20uanVzdHdhdGNoL2NsaWNrb3V0X2NvbnRleHQvanNvbnNjaGVtYS8xLTMtMiIsImRhdGEiOnsicHJvdmlkZXIiOiJGYW5kYW5nbyBhdCBIb21lIEZyZWUiLCJtb25ldGl6YXRpb25UeXBlIjoiYWRzIiwicHJlc2VudGF0aW9uVHlwZSI6ImhkIiwiY3VycmVuY3kiOiJVU0QiLCJwYXJ0bmVySWQiOjI0OTAsInByb3ZpZGVySWQiOjMzMiwiY2xpY2tvdXRUeXBlIjoianctY29udGVudC1wYXJ0bmVyLWV4cG9ydC1hcGkifX0seyJzY2hlbWEiOiJpZ2x1OmNvbS5qdXN0d2F0Y2gvdGl0bGVfY29udGV4dC9qc29uc2NoZW1hLzEtMy0wIiwiZGF0YSI6eyJ0aXRsZUlkIjoxMTMxMywib2JqZWN0VHlwZSI6InNob3ciLCJqd0VudGl0eUlkIjoidHMxMTMxMyIsInNlYXNvbk51bWJlciI6MSwiandSYXdFbnRpdHlJZCI6InRzczExMTMwIn19XX0&r=https%3A%2F%2Fathome.fandango.com%2Fcontent%2Fbrowse%2Fdetails%2FDeath-Note-Subtitled-Rebirth%2F863273&uct_country=us"
+   },
+   {
+    "name": "Crunchyroll",
+    "url": "http://www.crunchyroll.com/series-278866"
+   },
+   {
+    "name": "U-NEXT",
+    "url": "https://click.justwatch.com/a?cx=eyJzY2hlbWEiOiJpZ2x1OmNvbS5zbm93cGxvd2FuYWx5dGljcy5zbm93cGxvdy9jb250ZXh0cy9qc29uc2NoZW1hLzEtMC0wIiwiZGF0YSI6W3sic2NoZW1hIjoiaWdsdTpjb20uanVzdHdhdGNoL2NsaWNrb3V0X2NvbnRleHQvanNvbnNjaGVtYS8xLTMtMiIsImRhdGEiOnsicHJvdmlkZXIiOiJVLU5FWFQiLCJtb25ldGl6YXRpb25UeXBlIjoiZmxhdHJhdGUiLCJwcmVzZW50YXRpb25UeXBlIjoiaGQiLCJjdXJyZW5jeSI6IkpQWSIsInBhcnRuZXJJZCI6MjQ5MCwicHJvdmlkZXJJZCI6ODQsImNsaWNrb3V0VHlwZSI6Imp3LWNvbnRlbnQtcGFydG5lci1leHBvcnQtYXBpIn19LHsic2NoZW1hIjoiaWdsdTpjb20uanVzdHdhdGNoL3RpdGxlX2NvbnRleHQvanNvbnNjaGVtYS8xLTMtMCIsImRhdGEiOnsidGl0bGVJZCI6MTEzMTMsIm9iamVjdFR5cGUiOiJzaG93IiwiandFbnRpdHlJZCI6InRzMTEzMTMiLCJzZWFzb25OdW1iZXIiOjEsImp3UmF3RW50aXR5SWQiOiJ0c3MxMTEzMCJ9fV19&r=https%3A%2F%2Fvideo.unext.jp%2Fepisode%2FSID0012115%2FED00072944&uct_country=jp"
+   },
+   {
+    "name": "Catchplay",
+    "url": "https://click.justwatch.com/a?cx=eyJzY2hlbWEiOiJpZ2x1OmNvbS5zbm93cGxvd2FuYWx5dGljcy5zbm93cGxvdy9jb250ZXh0cy9qc29uc2NoZW1hLzEtMC0wIiwiZGF0YSI6W3sic2NoZW1hIjoiaWdsdTpjb20uanVzdHdhdGNoL2NsaWNrb3V0X2NvbnRleHQvanNvbnNjaGVtYS8xLTMtMiIsImRhdGEiOnsicHJvdmlkZXIiOiJDYXRjaHBsYXkiLCJtb25ldGl6YXRpb25UeXBlIjoiZmxhdHJhdGUiLCJwcmVzZW50YXRpb25UeXBlIjoiaGQiLCJjdXJyZW5jeSI6IlRXRCIsInBhcnRuZXJJZCI6MjQ5MCwicHJvdmlkZXJJZCI6MTU5LCJjbGlja291dFR5cGUiOiJqdy1jb250ZW50LXBhcnRuZXItZXhwb3J0LWFwaSJ9fSx7InNjaGVtYSI6ImlnbHU6Y29tLmp1c3R3YXRjaC90aXRsZV9jb250ZXh0L2pzb25zY2hlbWEvMS0zLTAiLCJkYXRhIjp7InRpdGxlSWQiOjExMzEzLCJvYmplY3RUeXBlIjoic2hvdyIsImp3RW50aXR5SWQiOiJ0czExMzEzIiwic2Vhc29uTnVtYmVyIjoxLCJqd1Jhd0VudGl0eUlkIjoidHNzMTExMzAifX1dfQ&r=https%3A%2F%2Fcatchplay.com%2Ftw%2Fvideo%2Fecb40fa4-7817-4489-9325-7b970b06dd2c&uct_country=tw"
+   },
+   {
+    "name": "Sky Store",
+    "url": "https://click.justwatch.com/a?cx=eyJzY2hlbWEiOiJpZ2x1OmNvbS5zbm93cGxvd2FuYWx5dGljcy5zbm93cGxvdy9jb250ZXh0cy9qc29uc2NoZW1hLzEtMC0wIiwiZGF0YSI6W3sic2NoZW1hIjoiaWdsdTpjb20uanVzdHdhdGNoL2NsaWNrb3V0X2NvbnRleHQvanNvbnNjaGVtYS8xLTMtMiIsImRhdGEiOnsicHJvdmlkZXIiOiJTa3kgU3RvcmUiLCJtb25ldGl6YXRpb25UeXBlIjoiYnV5IiwicHJlc2VudGF0aW9uVHlwZSI6ImhkIiwiY3VycmVuY3kiOiJHQlAiLCJwcmljZSI6NTUuOTksInBhcnRuZXJJZCI6MjQ5MCwicHJvdmlkZXJJZCI6MTMwLCJjbGlja291dFR5cGUiOiJqdy1jb250ZW50LXBhcnRuZXItZXhwb3J0LWFwaSJ9fSx7InNjaGVtYSI6ImlnbHU6Y29tLmp1c3R3YXRjaC90aXRsZV9jb250ZXh0L2pzb25zY2hlbWEvMS0zLTAiLCJkYXRhIjp7InRpdGxlSWQiOjExMzEzLCJvYmplY3RUeXBlIjoic2hvdyIsImp3RW50aXR5SWQiOiJ0czExMzEzIiwic2Vhc29uTnVtYmVyIjoxLCJqd1Jhd0VudGl0eUlkIjoidHNzMTExMzAifX1dfQ&r=https%3A%2F%2Fwww.skystore.com%2Fproduct%2Fdeath-note-the-complete-series%2Fc39b5cd5-1d1f-42f2-ab38-116e02de83f7&uct_country=gb"
+   },
+   {
+    "name": "Canal VOD",
+    "url": "https://click.justwatch.com/a?cx=eyJzY2hlbWEiOiJpZ2x1OmNvbS5zbm93cGxvd2FuYWx5dGljcy5zbm93cGxvdy9jb250ZXh0cy9qc29uc2NoZW1hLzEtMC0wIiwiZGF0YSI6W3sic2NoZW1hIjoiaWdsdTpjb20uanVzdHdhdGNoL2NsaWNrb3V0X2NvbnRleHQvanNvbnNjaGVtYS8xLTMtMiIsImRhdGEiOnsicHJvdmlkZXIiOiJDYW5hbCBWT0QiLCJtb25ldGl6YXRpb25UeXBlIjoicmVudCIsInByZXNlbnRhdGlvblR5cGUiOiJzZCIsImN1cnJlbmN5IjoiRVVSIiwicHJpY2UiOjM2LjYzLCJwYXJ0bmVySWQiOjI0OTAsInByb3ZpZGVySWQiOjU4LCJjbGlja291dFR5cGUiOiJqdy1jb250ZW50LXBhcnRuZXItZXhwb3J0LWFwaSJ9fSx7InNjaGVtYSI6ImlnbHU6Y29tLmp1c3R3YXRjaC90aXRsZV9jb250ZXh0L2pzb25zY2hlbWEvMS0zLTAiLCJkYXRhIjp7InRpdGxlSWQiOjExMzEzLCJvYmplY3RUeXBlIjoic2hvdyIsImp3RW50aXR5SWQiOiJ0czExMzEzIiwic2Vhc29uTnVtYmVyIjoxLCJqd1Jhd0VudGl0eUlkIjoidHNzMTExMzAifX1dfQ&r=https%3A%2F%2Fwww.canalplus.com%2Fjeunesse%2Fdeath-note%2Fh%2F1472645_40099&uct_country=fr"
+   },
+   {
+    "name": "Shahid VIP",
+    "url": "https://click.justwatch.com/a?cx=eyJzY2hlbWEiOiJpZ2x1OmNvbS5zbm93cGxvd2FuYWx5dGljcy5zbm93cGxvdy9jb250ZXh0cy9qc29uc2NoZW1hLzEtMC0wIiwiZGF0YSI6W3sic2NoZW1hIjoiaWdsdTpjb20uanVzdHdhdGNoL2NsaWNrb3V0X2NvbnRleHQvanNvbnNjaGVtYS8xLTMtMiIsImRhdGEiOnsicHJvdmlkZXIiOiJTaGFoaWQgVklQIiwibW9uZXRpemF0aW9uVHlwZSI6ImZsYXRyYXRlIiwicHJlc2VudGF0aW9uVHlwZSI6InNkIiwiY3VycmVuY3kiOiJBRUQiLCJwYXJ0bmVySWQiOjI0OTAsInByb3ZpZGVySWQiOjE3MTUsImNsaWNrb3V0VHlwZSI6Imp3LWNvbnRlbnQtcGFydG5lci1leHBvcnQtYXBpIn19LHsic2NoZW1hIjoiaWdsdTpjb20uanVzdHdhdGNoL3RpdGxlX2NvbnRleHQvanNvbnNjaGVtYS8xLTMtMCIsImRhdGEiOnsidGl0bGVJZCI6MTEzMTMsIm9iamVjdFR5cGUiOiJzaG93IiwiandFbnRpdHlJZCI6InRzMTEzMTMiLCJzZWFzb25OdW1iZXIiOjEsImp3UmF3RW50aXR5SWQiOiJ0c3MxMTEzMCJ9fV19&r=https%3A%2F%2Fshahid.mbc.net%2Fen%2Fplayer%2Fepisodes%2FDeath-Note-season-1-episode-6%2Fid-914429&uct_country=ae"
+   },
+   {
+    "name": "HBO Max",
+    "url": "https://click.justwatch.com/a?cx=eyJzY2hlbWEiOiJpZ2x1OmNvbS5zbm93cGxvd2FuYWx5dGljcy5zbm93cGxvdy9jb250ZXh0cy9qc29uc2NoZW1hLzEtMC0wIiwiZGF0YSI6W3sic2NoZW1hIjoiaWdsdTpjb20uanVzdHdhdGNoL2NsaWNrb3V0X2NvbnRleHQvanNvbnNjaGVtYS8xLTMtMiIsImRhdGEiOnsicHJvdmlkZXIiOiJIQk8gTWF4IiwibW9uZXRpemF0aW9uVHlwZSI6ImZsYXRyYXRlIiwicHJlc2VudGF0aW9uVHlwZSI6ImhkIiwiY3VycmVuY3kiOiJBUlMiLCJwYXJ0bmVySWQiOjI0OTAsInByb3ZpZGVySWQiOjE4OTksImNsaWNrb3V0VHlwZSI6Imp3LWNvbnRlbnQtcGFydG5lci1leHBvcnQtYXBpIn19LHsic2NoZW1hIjoiaWdsdTpjb20uanVzdHdhdGNoL3RpdGxlX2NvbnRleHQvanNvbnNjaGVtYS8xLTMtMCIsImRhdGEiOnsidGl0bGVJZCI6MTEzMTMsIm9iamVjdFR5cGUiOiJzaG93IiwiandFbnRpdHlJZCI6InRzMTEzMTMiLCJzZWFzb25OdW1iZXIiOjEsImp3UmF3RW50aXR5SWQiOiJ0c3MxMTEzMCJ9fV19&r=https%3A%2F%2Fplay.hbomax.com%2Fvideo%2Fwatch%2Feb865a3f-8bb5-42c8-9560-b1b97516edf4%3Futm_source%3Duniversal_search&uct_country=ar"
+   },
+   {
+    "name": "Mercado Play",
+    "url": "https://click.justwatch.com/a?cx=eyJzY2hlbWEiOiJpZ2x1OmNvbS5zbm93cGxvd2FuYWx5dGljcy5zbm93cGxvdy9jb250ZXh0cy9qc29uc2NoZW1hLzEtMC0wIiwiZGF0YSI6W3sic2NoZW1hIjoiaWdsdTpjb20uanVzdHdhdGNoL2NsaWNrb3V0X2NvbnRleHQvanNvbnNjaGVtYS8xLTMtMiIsImRhdGEiOnsicHJvdmlkZXIiOiJNZXJjYWRvIFBsYXkiLCJtb25ldGl6YXRpb25UeXBlIjoiYWRzIiwicHJlc2VudGF0aW9uVHlwZSI6ImhkIiwiY3VycmVuY3kiOiJBUlMiLCJwYXJ0bmVySWQiOjI0OTAsInByb3ZpZGVySWQiOjIzMDIsImNsaWNrb3V0VHlwZSI6Imp3LWNvbnRlbnQtcGFydG5lci1leHBvcnQtYXBpIn19LHsic2NoZW1hIjoiaWdsdTpjb20uanVzdHdhdGNoL3RpdGxlX2NvbnRleHQvanNvbnNjaGVtYS8xLTMtMCIsImRhdGEiOnsidGl0bGVJZCI6MTEzMTMsIm9iamVjdFR5cGUiOiJzaG93IiwiandFbnRpdHlJZCI6InRzMTEzMTMiLCJzZWFzb25OdW1iZXIiOjEsImp3UmF3RW50aXR5SWQiOiJ0c3MxMTEzMCJ9fV19&r=https%3A%2F%2Fplay.mercadolibre.com.ar%2Fver%2Fdeath-note%2F0dd36e42b1ea4b2e859335034fdf3955&uct_country=ar"
+   },
+   {
+    "name": "Shahid",
+    "url": "https://shahid.mbc.net/en/series/Death-Note/series-913256"
+   }
+  ],
+  "moreinfo": null
+ }
+}

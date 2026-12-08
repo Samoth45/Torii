@@ -1,0 +1,35 @@
+{
+  "name": "@v10/ui-sb11",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Variante Storybook 11 (hors périmètre initial de V-10). Sources copiées depuis packages/ui par run-checks.sh.",
+  "scripts": {
+    "storybook:build": "storybook build --quiet",
+    "test:stories": "vitest run --project storybook"
+  },
+  "dependencies": {
+    "@v10/shared": "workspace:*"
+  },
+  "devDependencies": {
+    "@joshwooding/vite-plugin-react-docgen-typescript": "0.7.0",
+    "@storybook/addon-a11y": "11.0.2",
+    "@storybook/addon-docs": "11.0.2",
+    "@storybook/addon-vitest": "11.0.2",
+    "@storybook/react-vite": "11.0.2",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.3.1",
+    "@vitest/browser": "5.1.2",
+    "@vitest/browser-playwright": "5.1.2",
+    "playwright": "1.65.2",
+    "react": "19.3.1",
+    "react-docgen": "8.0.4",
+    "react-docgen-typescript": "2.4.0",
+    "react-dom": "19.3.1",
+    "storybook": "11.0.2",
+    "typescript": "catalog:",
+    "vite": "8.4.1",
+    "vitest": "5.1.2"
+  }
+}

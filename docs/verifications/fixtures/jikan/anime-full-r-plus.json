@@ -1,0 +1,393 @@
+{
+ "_fixture": {
+  "request": "GET https://api.tenrai.org/v1/anime/11617/full",
+  "status": 200,
+  "fetched_at": "2026-12-03T21:38:42Z",
+  "headers": {
+   "content-type": "application/json; charset=utf-8",
+   "cache-control": "public, max-age=600, s-maxage=21600",
+   "etag": "W/\"full-EJCpsMUTVhmk0WwLDCf0XhT2RzCDinbPcA07X8mSB94\""
+  },
+  "reduced": "idem ; classification R+ (ADR-018)"
+ },
+ "data": {
+  "mal_id": 11617,
+  "url": "https://myanimelist.net/anime/11617/High_School_DxD",
+  "images": {
+   "jpg": {
+    "image_url": "https://cdn.myanimelist.net/images/anime/1331/111940.jpg",
+    "small_image_url": "https://cdn.myanimelist.net/images/anime/1331/111940t.jpg",
+    "large_image_url": "https://cdn.myanimelist.net/images/anime/1331/111940l.jpg"
+   },
+   "webp": {
+    "image_url": "https://cdn.myanimelist.net/images/anime/1331/111940.webp",
+    "small_image_url": "https://cdn.myanimelist.net/images/anime/1331/111940t.webp",
+    "large_image_url": "https://cdn.myanimelist.net/images/anime/1331/111940l.webp"
+   }
+  },
+  "trailer": {
+   "youtube_id": "f4E8al_wo8w",
+   "url": "https://www.youtube.com/watch?v=f4E8al_wo8w",
+   "embed_url": "https://www.youtube-nocookie.com/embed/f4E8al_wo8w?enablejsapi=1&wmode=opaque&autoplay=1",
+   "images": {
+    "image_url": "https://img.youtube.com/vi/f4E8al_wo8w/default.jpg",
+    "small_image_url": "https://img.youtube.com/vi/f4E8al_wo8w/sddefault.jpg",
+    "medium_image_url": "https://img.youtube.com/vi/f4E8al_wo8w/mqdefault.jpg",
+    "large_image_url": "https://img.youtube.com/vi/f4E8al_wo8w/hqdefault.jpg",
+    "maximum_image_url": "https://img.youtube.com/vi/f4E8al_wo8w/maxresdefault.jpg"
+   },
+   "title": "【PV】ハイスクールD×D　PV（効果付Ver.）",
+   "views": 190032,
+   "likes": 609,
+   "dislikes": 48,
+   "comment_count": 43,
+   "published_at": "2011-12-21T06:22:35+00:00",
+   "duration": "PT2M14S",
+   "privacy_status": "public",
+   "region_restriction": null,
+   "embeddable": true
+  },
+  "approved": true,
+  "titles": [
+   {
+    "type": "Default",
+    "title": "High School DxD"
+   },
+   {
+    "type": "Japanese",
+    "title": "ハイスクールD×D"
+   },
+   {
+    "type": "English",
+    "title": "High School DxD"
+   },
+   {
+    "type": "German",
+    "title": "Highschool DxD"
+   },
+   {
+    "type": "Synonym",
+    "title": "Highschool DxD"
+   }
+  ],
+  "title": "High School DxD",
+  "title_english": "High School DxD",
+  "title_japanese": "ハイスクールD×D",
+  "title_synonyms": [
+   "Highschool DxD"
+  ],
+  "type": "TV",
+  "source": "Light novel",
+  "episodes": 12,
+  "status": "Finished Airing",
+  "airing": false,
+  "aired": {
+   "from": "2012-01-06T00:00:00+00:00",
+   "to": "2012-03-23T00:00:00+00:00",
+   "prop": {
+    "from": {
+     "day": 6,
+     "month": 1,
+     "year": 2012
+    },
+    "to": {
+     "day": 23,
+     "month": 3,
+     "year": 2012
+    }
+   },
+   "string": "Jan 6, 2012 to Mar 23, 2012"
+  },
+  "duration": "24 min per ep",
+  "rating": "R+ - Mild Nudity",
+  "score": 7.31,
+  "scored_by": 973057,
+  "rank": 3135,
+  "popularity": 94,
+  "members": 1563518,
+  "favorites": 23745,
+  "synopsis": "High school student Issei Hyoudou is your run-of-the-mill pervert who does nothing productive with his life, peeping on …",
+  "background": null,
+  "season": "winter",
+  "year": 2012,
+  "broadcast": {
+   "day": "Fridays",
+   "time": "11:00",
+   "timezone": "Asia/Tokyo",
+   "string": "Fridays at 11:00 (JST)"
+  },
+  "producers": [
+   {
+    "mal_id": 79,
+    "type": "anime",
+    "name": "Genco",
+    "url": "https://myanimelist.net/anime/producer/79/Genco"
+   },
+   {
+    "mal_id": 104,
+    "type": "anime",
+    "name": "Lantis",
+    "url": "https://myanimelist.net/anime/producer/104/Lantis"
+   },
+   {
+    "mal_id": 108,
+    "type": "anime",
+    "name": "Media Factory",
+    "url": "https://myanimelist.net/anime/producer/108/Media_Factory"
+   },
+   {
+    "mal_id": 238,
+    "type": "anime",
+    "name": "AT-X",
+    "url": "https://myanimelist.net/anime/producer/238/AT-X"
+   },
+   {
+    "mal_id": 777,
+    "type": "anime",
+    "name": "Showgate",
+    "url": "https://myanimelist.net/anime/producer/777/Showgate"
+   },
+   {
+    "mal_id": 1175,
+    "type": "anime",
+    "name": "Atelier Musa",
+    "url": "https://myanimelist.net/anime/producer/1175/Atelier_Musa"
+   },
+   {
+    "mal_id": 1664,
+    "type": "anime",
+    "name": "Fujimi Shobo",
+    "url": "https://myanimelist.net/anime/producer/1664/Fujimi_Shobo"
+   }
+  ],
+  "licensors": [
+   {
+    "mal_id": 102,
+    "type": "anime",
+    "name": "Funimation",
+    "url": "https://myanimelist.net/anime/producer/102/Funimation"
+   }
+  ],
+  "studios": [
+   {
+    "mal_id": 120,
+    "type": "anime",
+    "name": "TNK",
+    "url": "https://myanimelist.net/anime/producer/120/TNK"
+   }
+  ],
+  "genres": [
+   {
+    "mal_id": 1,
+    "type": "anime",
+    "name": "Action",
+    "url": "https://myanimelist.net/anime/genre/1/Action"
+   },
+   {
+    "mal_id": 4,
+    "type": "anime",
+    "name": "Comedy",
+    "url": "https://myanimelist.net/anime/genre/4/Comedy"
+   },
+   {
+    "mal_id": 22,
+    "type": "anime",
+    "name": "Romance",
+    "url": "https://myanimelist.net/anime/genre/22/Romance"
+   },
+   {
+    "mal_id": 37,
+    "type": "anime",
+    "name": "Supernatural",
+    "url": "https://myanimelist.net/anime/genre/37/Supernatural"
+   },
+   {
+    "mal_id": 9,
+    "type": "anime",
+    "name": "Ecchi",
+    "url": "https://myanimelist.net/anime/genre/9/Ecchi"
+   }
+  ],
+  "explicit_genres": [],
+  "themes": [
+   {
+    "mal_id": 35,
+    "type": "anime",
+    "name": "Harem",
+    "url": "https://myanimelist.net/anime/genre/35/Harem"
+   },
+   {
+    "mal_id": 6,
+    "type": "anime",
+    "name": "Mythology",
+    "url": "https://myanimelist.net/anime/genre/6/Mythology"
+   },
+   {
+    "mal_id": 23,
+    "type": "anime",
+    "name": "School",
+    "url": "https://myanimelist.net/anime/genre/23/School"
+   }
+  ],
+  "demographics": [],
+  "relations": [
+   {
+    "relation": "Sequel",
+    "entry": [
+     {
+      "mal_id": 12729,
+      "type": "anime",
+      "name": "High School DxD OVA",
+      "url": "https://myanimelist.net/anime/12729/High_School_DxD_OVA",
+      "media_type": "OVA",
+      "images": {
+       "jpg": {
+        "image_url": "https://cdn.myanimelist.net/images/anime/13/63561.jpg",
+        "small_image_url": "https://cdn.myanimelist.net/images/anime/13/63561t.jpg",
+        "large_image_url": "https://cdn.myanimelist.net/images/anime/13/63561l.jpg"
+       },
+       "webp": {
+        "image_url": "https://cdn.myanimelist.net/images/anime/13/63561.webp",
+        "small_image_url": "https://cdn.myanimelist.net/images/anime/13/63561t.webp",
+        "large_image_url": "https://cdn.myanimelist.net/images/anime/13/63561l.webp"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "relation": "Adaptation",
+    "entry": [
+     {
+      "mal_id": 30859,
+      "type": "manga",
+      "name": "High School DxD",
+      "url": "https://myanimelist.net/manga/30859/High_School_DxD",
+      "media_type": "Manga",
+      "images": {
+       "jpg": {
+        "image_url": "https://cdn.myanimelist.net/images/manga/1/206676.jpg",
+        "small_image_url": "https://cdn.myanimelist.net/images/manga/1/206676t.jpg",
+        "large_image_url": "https://cdn.myanimelist.net/images/manga/1/206676l.jpg"
+       },
+       "webp": {
+        "image_url": "https://cdn.myanimelist.net/images/manga/1/206676.webp",
+        "small_image_url": "https://cdn.myanimelist.net/images/manga/1/206676t.webp",
+        "large_image_url": "https://cdn.myanimelist.net/images/manga/1/206676l.webp"
+       }
+      }
+     },
+     {
+      "mal_id": 94864,
+      "type": "manga",
+      "name": "High School DxD: Akuma no Oshigoto",
+      "url": "https://myanimelist.net/manga/94864/High_School_DxD__Akuma_no_Oshigoto",
+      "media_type": "Manga",
+      "images": {
+       "jpg": {
+        "image_url": "https://cdn.myanimelist.net/images/manga/2/168982.jpg",
+        "small_image_url": "https://cdn.myanimelist.net/images/manga/2/168982t.jpg",
+        "large_image_url": "https://cdn.myanimelist.net/images/manga/2/168982l.jpg"
+       },
+       "webp": {
+        "image_url": "https://cdn.myanimelist.net/images/manga/2/168982.webp",
+        "small_image_url": "https://cdn.myanimelist.net/images/manga/2/168982t.webp",
+        "large_image_url": "https://cdn.myanimelist.net/images/manga/2/168982l.webp"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "relation": "Side Story",
+    "entry": [
+     {
+      "mal_id": 13357,
+      "type": "anime",
+      "name": "High School DxD Specials",
+      "url": "https://myanimelist.net/anime/13357/High_School_DxD_Specials",
+      "media_type": "Special",
+      "images": {
+       "jpg": {
+        "image_url": "https://cdn.myanimelist.net/images/anime/10/38449.jpg",
+        "small_image_url": "https://cdn.myanimelist.net/images/anime/10/38449t.jpg",
+        "large_image_url": "https://cdn.myanimelist.net/images/anime/10/38449l.jpg"
+       },
+       "webp": {
+        "image_url": "https://cdn.myanimelist.net/images/anime/10/38449.webp",
+        "small_image_url": "https://cdn.myanimelist.net/images/anime/10/38449t.webp",
+        "large_image_url": "https://cdn.myanimelist.net/images/anime/10/38449l.webp"
+       }
+      }
+     }
+    ]
+   }
+  ],
+  "theme": {
+   "openings": [
+    "\"Trip -innocent of D-\" by Larval Stage Planning"
+   ],
+   "endings": [
+    "1: \"Trip -innocent of D-\" by Larval Stage Planning (eps 1)",
+    "2: \"STUDY x STUDY\" by StylipS (eps 2-12)"
+   ]
+  },
+  "external": [
+   {
+    "name": "Official Site",
+    "url": "http://haremking.tv/season1/"
+   },
+   {
+    "name": "@hdd_anime",
+    "url": "https://twitter.com/hdd_anime"
+   },
+   {
+    "name": "AniDB",
+    "url": "https://anidb.net/perl-bin/animedb.pl?show=anime&aid=8660"
+   },
+   {
+    "name": "ANN",
+    "url": "https://www.animenewsnetwork.com/encyclopedia/anime.php?id=13558"
+   },
+   {
+    "name": "Wikipedia",
+    "url": "http://en.wikipedia.org/wiki/High_School_DxD"
+   }
+  ],
+  "streaming": [
+   {
+    "name": "Crunchyroll",
+    "url": "https://click.justwatch.com/a?cx=eyJzY2hlbWEiOiJpZ2x1OmNvbS5zbm93cGxvd2FuYWx5dGljcy5zbm93cGxvdy9jb250ZXh0cy9qc29uc2NoZW1hLzEtMC0wIiwiZGF0YSI6W3sic2NoZW1hIjoiaWdsdTpjb20uanVzdHdhdGNoL2NsaWNrb3V0X2NvbnRleHQvanNvbnNjaGVtYS8xLTMtMiIsImRhdGEiOnsicHJvdmlkZXIiOiJDcnVuY2h5cm9sbCIsIm1vbmV0aXphdGlvblR5cGUiOiJmbGF0cmF0ZSIsInByZXNlbnRhdGlvblR5cGUiOiJoZCIsImN1cnJlbmN5IjoiRVVSIiwicGFydG5lcklkIjoyNDkwLCJwcm92aWRlcklkIjoyODMsImNsaWNrb3V0VHlwZSI6Imp3LWNvbnRlbnQtcGFydG5lci1leHBvcnQtYXBpIn19LHsic2NoZW1hIjoiaWdsdTpjb20uanVzdHdhdGNoL3RpdGxlX2NvbnRleHQvanNvbnNjaGVtYS8xLTMtMCIsImRhdGEiOnsidGl0bGVJZCI6MjgwMTAsIm9iamVjdFR5cGUiOiJzaG93IiwiandFbnRpdHlJZCI6InRzMjgwMTAiLCJzZWFzb25OdW1iZXIiOjEsImp3UmF3RW50aXR5SWQiOiJ0c3MzODk0MiJ9fV19&r=https%3A%2F%2Fwww.crunchyroll.com%2Fwatch%2FG6ME9J87R&uct_country=de"
+   },
+   {
+    "name": "Netflix",
+    "url": "https://www.netflix.com/"
+   },
+   {
+    "name": "Amazon Prime Video",
+    "url": "https://click.justwatch.com/a?cx=eyJzY2hlbWEiOiJpZ2x1OmNvbS5zbm93cGxvd2FuYWx5dGljcy5zbm93cGxvdy9jb250ZXh0cy9qc29uc2NoZW1hLzEtMC0wIiwiZGF0YSI6W3sic2NoZW1hIjoiaWdsdTpjb20uanVzdHdhdGNoL2NsaWNrb3V0X2NvbnRleHQvanNvbnNjaGVtYS8xLTMtMiIsImRhdGEiOnsicHJvdmlkZXIiOiJBbWF6b24gUHJpbWUgVmlkZW8iLCJtb25ldGl6YXRpb25UeXBlIjoiZnJlZSIsInByZXNlbnRhdGlvblR5cGUiOiJzZCIsImN1cnJlbmN5IjoiSlBZIiwicGFydG5lcklkIjoyNDkwLCJwcm92aWRlcklkIjo5LCJjbGlja291dFR5cGUiOiJqdy1jb250ZW50LXBhcnRuZXItZXhwb3J0LWFwaSJ9fSx7InNjaGVtYSI6ImlnbHU6Y29tLmp1c3R3YXRjaC90aXRsZV9jb250ZXh0L2pzb25zY2hlbWEvMS0zLTAiLCJkYXRhIjp7InRpdGxlSWQiOjI4MDEwLCJvYmplY3RUeXBlIjoic2hvdyIsImp3RW50aXR5SWQiOiJ0czI4MDEwIiwic2Vhc29uTnVtYmVyIjoxLCJqd1Jhd0VudGl0eUlkIjoidHNzMzg5NDIifX1dfQ&r=https%3A%2F%2Fwatch.amazon.co.jp%2Fdetail%3Fgti%3Damzn1.dv.gti.606dad83-5427-47eb-9334-950e36dbe566&uct_country=jp"
+   },
+   {
+    "name": "FOD",
+    "url": "https://click.justwatch.com/a?cx=eyJzY2hlbWEiOiJpZ2x1OmNvbS5zbm93cGxvd2FuYWx5dGljcy5zbm93cGxvdy9jb250ZXh0cy9qc29uc2NoZW1hLzEtMC0wIiwiZGF0YSI6W3sic2NoZW1hIjoiaWdsdTpjb20uanVzdHdhdGNoL2NsaWNrb3V0X2NvbnRleHQvanNvbnNjaGVtYS8xLTMtMiIsImRhdGEiOnsicHJvdmlkZXIiOiJGT0QiLCJtb25ldGl6YXRpb25UeXBlIjoiZnJlZSIsInByZXNlbnRhdGlvblR5cGUiOiJoZCIsImN1cnJlbmN5IjoiSlBZIiwicGFydG5lcklkIjoyNDkwLCJwcm92aWRlcklkIjoyNjgzLCJjbGlja291dFR5cGUiOiJqdy1jb250ZW50LXBhcnRuZXItZXhwb3J0LWFwaSJ9fSx7InNjaGVtYSI6ImlnbHU6Y29tLmp1c3R3YXRjaC90aXRsZV9jb250ZXh0L2pzb25zY2hlbWEvMS0zLTAiLCJkYXRhIjp7InRpdGxlSWQiOjI4MDEwLCJvYmplY3RUeXBlIjoic2hvdyIsImp3RW50aXR5SWQiOiJ0czI4MDEwIiwic2Vhc29uTnVtYmVyIjoxLCJqd1Jhd0VudGl0eUlkIjoidHNzMzg5NDIifX1dfQ&r=https%3A%2F%2Ffod.fujitv.co.jp%2Ftitle%2Fg1zx%2Fg1zx110001%2F&uct_country=jp"
+   },
+   {
+    "name": "U-NEXT",
+    "url": "https://click.justwatch.com/a?cx=eyJzY2hlbWEiOiJpZ2x1OmNvbS5zbm93cGxvd2FuYWx5dGljcy5zbm93cGxvdy9jb250ZXh0cy9qc29uc2NoZW1hLzEtMC0wIiwiZGF0YSI6W3sic2NoZW1hIjoiaWdsdTpjb20uanVzdHdhdGNoL2NsaWNrb3V0X2NvbnRleHQvanNvbnNjaGVtYS8xLTMtMiIsImRhdGEiOnsicHJvdmlkZXIiOiJVLU5FWFQiLCJtb25ldGl6YXRpb25UeXBlIjoiZmxhdHJhdGUiLCJwcmVzZW50YXRpb25UeXBlIjoiaGQiLCJjdXJyZW5jeSI6IkpQWSIsInBhcnRuZXJJZCI6MjQ5MCwicHJvdmlkZXJJZCI6ODQsImNsaWNrb3V0VHlwZSI6Imp3LWNvbnRlbnQtcGFydG5lci1leHBvcnQtYXBpIn19LHsic2NoZW1hIjoiaWdsdTpjb20uanVzdHdhdGNoL3RpdGxlX2NvbnRleHQvanNvbnNjaGVtYS8xLTMtMCIsImRhdGEiOnsidGl0bGVJZCI6MjgwMTAsIm9iamVjdFR5cGUiOiJzaG93IiwiandFbnRpdHlJZCI6InRzMjgwMTAiLCJzZWFzb25OdW1iZXIiOjEsImp3UmF3RW50aXR5SWQiOiJ0c3MzODk0MiJ9fV19&r=https%3A%2F%2Fvideo.unext.jp%2Fepisode%2FSID0034427%2FED00193879&uct_country=jp"
+   },
+   {
+    "name": "Apple TV Store",
+    "url": "https://click.justwatch.com/a?cx=eyJzY2hlbWEiOiJpZ2x1OmNvbS5zbm93cGxvd2FuYWx5dGljcy5zbm93cGxvdy9jb250ZXh0cy9qc29uc2NoZW1hLzEtMC0wIiwiZGF0YSI6W3sic2NoZW1hIjoiaWdsdTpjb20uanVzdHdhdGNoL2NsaWNrb3V0X2NvbnRleHQvanNvbnNjaGVtYS8xLTMtMiIsImRhdGEiOnsicHJvdmlkZXIiOiJBcHBsZSBUViBTdG9yZSIsIm1vbmV0aXphdGlvblR5cGUiOiJidXkiLCJwcmVzZW50YXRpb25UeXBlIjoiaGQiLCJjdXJyZW5jeSI6IkNBRCIsInByaWNlIjoyNC45OSwicGFydG5lcklkIjoyNDkwLCJwcm92aWRlcklkIjoyLCJjbGlja291dFR5cGUiOiJqdy1jb250ZW50LXBhcnRuZXItZXhwb3J0LWFwaSJ9fSx7InNjaGVtYSI6ImlnbHU6Y29tLmp1c3R3YXRjaC90aXRsZV9jb250ZXh0L2pzb25zY2hlbWEvMS0zLTAiLCJkYXRhIjp7InRpdGxlSWQiOjI4MDEwLCJvYmplY3RUeXBlIjoic2hvdyIsImp3RW50aXR5SWQiOiJ0czI4MDEwIiwic2Vhc29uTnVtYmVyIjoxLCJqd1Jhd0VudGl0eUlkIjoidHNzMzg5NDIifX1dfQ&r=https%3A%2F%2Ftv.apple.com%2Fca%2Fshow%2Fhigh-school-dxd%2Fumc.cmc.1fpumf7jmtrq2o0zrgi7xv4f1%3Fat%3D1000l3V2%26ct%3Dapp_tv%26itscg%3D30200%26itsct%3Djustwatch_tv&uct_country=ca"
+   },
+   {
+    "name": "Animation Digital Network",
+    "url": "https://click.justwatch.com/a?cx=eyJzY2hlbWEiOiJpZ2x1OmNvbS5zbm93cGxvd2FuYWx5dGljcy5zbm93cGxvdy9jb250ZXh0cy9qc29uc2NoZW1hLzEtMC0wIiwiZGF0YSI6W3sic2NoZW1hIjoiaWdsdTpjb20uanVzdHdhdGNoL2NsaWNrb3V0X2NvbnRleHQvanNvbnNjaGVtYS8xLTMtMiIsImRhdGEiOnsicHJvdmlkZXIiOiJBbmltYXRpb24gRGlnaXRhbCBOZXR3b3JrIiwibW9uZXRpemF0aW9uVHlwZSI6ImZsYXRyYXRlIiwicHJlc2VudGF0aW9uVHlwZSI6ImhkIiwiY3VycmVuY3kiOiJFVVIiLCJwYXJ0bmVySWQiOjI0OTAsInByb3ZpZGVySWQiOjQxNSwiY2xpY2tvdXRUeXBlIjoianctY29udGVudC1wYXJ0bmVyLWV4cG9ydC1hcGkifX0seyJzY2hlbWEiOiJpZ2x1OmNvbS5qdXN0d2F0Y2gvdGl0bGVfY29udGV4dC9qc29uc2NoZW1hLzEtMy0wIiwiZGF0YSI6eyJ0aXRsZUlkIjoyODAxMCwib2JqZWN0VHlwZSI6InNob3ciLCJqd0VudGl0eUlkIjoidHMyODAxMCIsInNlYXNvbk51bWJlciI6MSwiandSYXdFbnRpdHlJZCI6InRzczM4OTQyIn19XX0&r=https%3A%2F%2Fanimationdigitalnetwork.com%2Fvideo%2F699-high-school-dxd%2F14347-episode-2&uct_country=fr"
+   },
+   {
+    "name": "Google Play Movies",
+    "url": "https://click.justwatch.com/a?cx=eyJzY2hlbWEiOiJpZ2x1OmNvbS5zbm93cGxvd2FuYWx5dGljcy5zbm93cGxvdy9jb250ZXh0cy9qc29uc2NoZW1hLzEtMC0wIiwiZGF0YSI6W3sic2NoZW1hIjoiaWdsdTpjb20uanVzdHdhdGNoL2NsaWNrb3V0X2NvbnRleHQvanNvbnNjaGVtYS8xLTMtMiIsImRhdGEiOnsicHJvdmlkZXIiOiJHb29nbGUgUGxheSBNb3ZpZXMiLCJtb25ldGl6YXRpb25UeXBlIjoiYnV5IiwicHJlc2VudGF0aW9uVHlwZSI6InNkIiwiY3VycmVuY3kiOiJVU0QiLCJwcmljZSI6MjQuOTksInBhcnRuZXJJZCI6MjQ5MCwicHJvdmlkZXJJZCI6MywiY2xpY2tvdXRUeXBlIjoianctY29udGVudC1wYXJ0bmVyLWV4cG9ydC1hcGkifX0seyJzY2hlbWEiOiJpZ2x1OmNvbS5qdXN0d2F0Y2gvdGl0bGVfY29udGV4dC9qc29uc2NoZW1hLzEtMy0wIiwiZGF0YSI6eyJ0aXRsZUlkIjoyODAxMCwib2JqZWN0VHlwZSI6InNob3ciLCJqd0VudGl0eUlkIjoidHMyODAxMCIsInNlYXNvbk51bWJlciI6MSwiandSYXdFbnRpdHlJZCI6InRzczM4OTQyIn19XX0&r=https%3A%2F%2Fplay.google.com%2Fstore%2Ftv%2Fshow%3Fcdid%3Dtvseason-DGbPpDI1EDg%26gl%3DUS%26hl%3Den%26id%3DuMkcDNQ0knQ&uct_country=us"
+   }
+  ],
+  "moreinfo": null
+ }
+}

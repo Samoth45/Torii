@@ -1,0 +1,527 @@
+{
+ "cases": [
+  {
+   "sample": "popular",
+   "title": "Koe no Katachi",
+   "type": "MOVIE",
+   "year": 2016,
+   "fribb": "movie:378064",
+   "search_top1": {
+    "movie": 378064,
+    "tv": null
+   },
+   "auto_accept": [
+    "movie:378064"
+   ]
+  },
+  {
+   "sample": "popular",
+   "title": "Usagi Drop",
+   "type": "TV",
+   "year": 2011,
+   "fribb": "tv:45213",
+   "search_top1": {
+    "tv": 45213,
+    "movie": 95853
+   },
+   "auto_accept": [
+    "tv:45213",
+    "movie:95853"
+   ]
+  },
+  {
+   "sample": "popular",
+   "title": "Uma Musume: Cinderella Gray",
+   "type": "TV",
+   "year": 2025,
+   "fribb": "tv:262700",
+   "search_top1": {
+    "tv": 262700,
+    "movie": null
+   },
+   "auto_accept": [
+    "tv:262700"
+   ]
+  },
+  {
+   "sample": "popular",
+   "title": "[Oshi no Ko] 2nd Season",
+   "type": "TV",
+   "year": 2024,
+   "fribb": "tv:203737",
+   "search_top1": {
+    "tv": null,
+    "movie": null
+   },
+   "auto_accept": []
+  },
+  {
+   "sample": "popular",
+   "title": "Mushoku Tensei III: Isekai Ittara Honki Dasu",
+   "type": "TV",
+   "year": 2026,
+   "fribb": "tv:94664",
+   "search_top1": {
+    "tv": null,
+    "movie": null
+   },
+   "auto_accept": []
+  },
+  {
+   "sample": "popular",
+   "title": "Kimi no Na wa.",
+   "type": "MOVIE",
+   "year": 2016,
+   "fribb": "movie:372058",
+   "search_top1": {
+    "movie": 372058,
+    "tv": null
+   },
+   "auto_accept": []
+  },
+  {
+   "sample": "popular",
+   "title": "Fruits Basket 2nd Season",
+   "type": "TV",
+   "year": 2020,
+   "fribb": "tv:85991",
+   "search_top1": {
+    "tv": null,
+    "movie": null
+   },
+   "auto_accept": []
+  },
+  {
+   "sample": "popular",
+   "title": "Made in Abyss Movie 3: Fukaki Tamashii no Reimei",
+   "type": "MOVIE",
+   "year": 2020,
+   "fribb": "movie:573730",
+   "search_top1": {
+    "movie": 573730,
+    "tv": null
+   },
+   "auto_accept": [
+    "movie:573730"
+   ]
+  },
+  {
+   "sample": "popular",
+   "title": "Kimetsu no Yaiba: Katanakaji no Sato-hen",
+   "type": "TV",
+   "year": 2023,
+   "fribb": "tv:85937",
+   "search_top1": {
+    "tv": null,
+    "movie": null
+   },
+   "auto_accept": []
+  },
+  {
+   "sample": "popular",
+   "title": "K-On! Movie",
+   "type": "MOVIE",
+   "year": 2011,
+   "fribb": "tv:42253",
+   "search_top1": {
+    "movie": 120811,
+    "tv": null
+   },
+   "auto_accept": [
+    "movie:120811"
+   ]
+  },
+  {
+   "sample": "popular",
+   "title": "Mushishi Zoku Shou",
+   "type": "TV",
+   "year": 2014,
+   "fribb": "tv:26867",
+   "search_top1": {
+    "tv": null,
+    "movie": null
+   },
+   "auto_accept": []
+  },
+  {
+   "sample": "popular",
+   "title": "Uma Musume: Pretty Derby - Shin Jidai no Tobira",
+   "type": "MOVIE",
+   "year": 2024,
+   "fribb": "movie:1223178",
+   "search_top1": {
+    "movie": 1223178,
+    "tv": null
+   },
+   "auto_accept": [
+    "movie:1223178"
+   ]
+  },
+  {
+   "sample": "popular",
+   "title": "Code Geass: Hangyaku no Lelouch R2",
+   "type": "TV",
+   "year": 2008,
+   "fribb": "tv:31724",
+   "search_top1": {
+    "tv": null,
+    "movie": null
+   },
+   "auto_accept": []
+  },
+  {
+   "sample": "popular",
+   "title": "Gintama Movie 3: Yoshiwara Daienjou",
+   "type": "MOVIE",
+   "year": 2026,
+   "fribb": "movie:1530941",
+   "search_top1": {
+    "movie": null,
+    "tv": null
+   },
+   "auto_accept": []
+  },
+  {
+   "sample": "popular",
+   "title": "Ousama Ranking",
+   "type": "TV",
+   "year": 2021,
+   "fribb": "tv:112613",
+   "search_top1": {
+    "tv": 112613,
+    "movie": null
+   },
+   "auto_accept": [
+    "tv:112613"
+   ]
+  },
+  {
+   "sample": "popular",
+   "title": "Monster",
+   "type": "TV",
+   "year": 2004,
+   "fribb": "tv:30981",
+   "search_top1": {
+    "tv": 30981,
+    "movie": 88905
+   },
+   "auto_accept": [
+    "tv:30981"
+   ]
+  },
+  {
+   "sample": "popular",
+   "title": "Chainsaw Man Movie: Reze-hen",
+   "type": "MOVIE",
+   "year": 2025,
+   "fribb": "movie:1218925",
+   "search_top1": {
+    "movie": 1218925,
+    "tv": null
+   },
+   "auto_accept": [
+    "movie:1218925"
+   ]
+  },
+  {
+   "sample": "popular",
+   "title": "Bocchi the Rock!",
+   "type": "TV",
+   "year": 2022,
+   "fribb": "tv:119100",
+   "search_top1": {
+    "tv": 119100,
+    "movie": null
+   },
+   "auto_accept": [
+    "tv:119100"
+   ]
+  },
+  {
+   "sample": "popular",
+   "title": "Mushishi: Hihamukage",
+   "type": "SPECIAL",
+   "year": 2014,
+   "fribb": "tv:26867",
+   "search_top1": {
+    "tv": null,
+    "movie": null
+   },
+   "auto_accept": []
+  },
+  {
+   "sample": "popular",
+   "title": "Kaoru Hana wa Rin to Saku",
+   "type": "TV",
+   "year": 2025,
+   "fribb": "tv:271607",
+   "search_top1": {
+    "tv": 271607,
+    "movie": null
+   },
+   "auto_accept": []
+  },
+  {
+   "sample": "random",
+   "title": "Aria the Crepuscolo",
+   "type": "MOVIE",
+   "year": 2021,
+   "fribb": "movie:726550",
+   "search_top1": {
+    "movie": 726550,
+    "tv": null
+   },
+   "auto_accept": [
+    "movie:726550"
+   ]
+  },
+  {
+   "sample": "random",
+   "title": "Gasaraki",
+   "type": "TV",
+   "year": 1998,
+   "fribb": "tv:34782",
+   "search_top1": {
+    "tv": 34782,
+    "movie": null
+   },
+   "auto_accept": [
+    "tv:34782"
+   ]
+  },
+  {
+   "sample": "random",
+   "title": "Tetsujin 28-gou",
+   "type": "TV",
+   "year": 1963,
+   "fribb": "tv:6153",
+   "search_top1": {
+    "tv": null,
+    "movie": null
+   },
+   "auto_accept": []
+  },
+  {
+   "sample": "random",
+   "title": "Koukaku Kidoutai: Stand Alone Complex - Solid State Society",
+   "type": "SPECIAL",
+   "year": 2006,
+   "fribb": "tv:1095",
+   "search_top1": {
+    "tv": null,
+    "movie": 111224
+   },
+   "auto_accept": []
+  },
+  {
+   "sample": "random",
+   "title": "Gundam: Mission to the Rise",
+   "type": "SPECIAL",
+   "year": 1998,
+   "fribb": "tv:21731",
+   "search_top1": {
+    "tv": null,
+    "movie": 265819
+   },
+   "auto_accept": []
+  },
+  {
+   "sample": "random",
+   "title": "Sand Land",
+   "type": "MOVIE",
+   "year": 2023,
+   "fribb": "movie:1062372",
+   "search_top1": {
+    "movie": 1062372,
+    "tv": null
+   },
+   "auto_accept": [
+    "movie:1062372"
+   ]
+  },
+  {
+   "sample": "random",
+   "title": "Soredemo Machi wa Mawatteiru",
+   "type": "TV",
+   "year": 2010,
+   "fribb": "tv:37102",
+   "search_top1": {
+    "tv": 37102,
+    "movie": null
+   },
+   "auto_accept": [
+    "tv:37102"
+   ]
+  },
+  {
+   "sample": "random",
+   "title": "Shinchou Yuusha: Kono Yuusha ga Ore Tueee Kuse ni Shinchou Sugiru",
+   "type": "TV",
+   "year": 2019,
+   "fribb": "tv:93256",
+   "search_top1": {
+    "tv": 93256,
+    "movie": null
+   },
+   "auto_accept": [
+    "tv:93256"
+   ]
+  },
+  {
+   "sample": "random",
+   "title": "Senpai wa Otokonoko",
+   "type": "TV",
+   "year": 2024,
+   "fribb": "tv:239761",
+   "search_top1": {
+    "tv": 239761,
+    "movie": null
+   },
+   "auto_accept": [
+    "tv:239761"
+   ]
+  },
+  {
+   "sample": "random",
+   "title": "Appleseed Saga Ex Machina",
+   "type": "MOVIE",
+   "year": 2007,
+   "fribb": "tv:45348",
+   "search_top1": {
+    "movie": 13981,
+    "tv": null
+   },
+   "auto_accept": [
+    "movie:13981"
+   ]
+  },
+  {
+   "sample": "random",
+   "title": "Muv-Luv Alternative 2nd Season",
+   "type": "TV",
+   "year": 2022,
+   "fribb": "tv:112010",
+   "search_top1": {
+    "tv": null,
+    "movie": null
+   },
+   "auto_accept": []
+  },
+  {
+   "sample": "random",
+   "title": "Pokemon Movie 23: Koko",
+   "type": "MOVIE",
+   "year": 2020,
+   "fribb": "movie:662708",
+   "search_top1": {
+    "movie": 662708,
+    "tv": null
+   },
+   "auto_accept": []
+  },
+  {
+   "sample": "random",
+   "title": "Ochou Fujin no Gensou",
+   "type": "MOVIE",
+   "year": 1940,
+   "fribb": "movie:388876",
+   "search_top1": {
+    "movie": 388876,
+    "tv": null
+   },
+   "auto_accept": [
+    "movie:388876"
+   ]
+  },
+  {
+   "sample": "random",
+   "title": "9: Ruler's Crown",
+   "type": "TV",
+   "year": 2025,
+   "fribb": "tv:270931",
+   "search_top1": {
+    "tv": 270931,
+    "movie": null
+   },
+   "auto_accept": [
+    "tv:270931"
+   ]
+  },
+  {
+   "sample": "random",
+   "title": "Full Metal Panic! The Second Raid",
+   "type": "TV",
+   "year": 2005,
+   "fribb": "tv:39379",
+   "search_top1": {
+    "tv": null,
+    "movie": null
+   },
+   "auto_accept": []
+  },
+  {
+   "sample": "random",
+   "title": "Namu Amida Butsu! Rendai Utena",
+   "type": "TV",
+   "year": 2019,
+   "fribb": "tv:87474",
+   "search_top1": {
+    "tv": 87474,
+    "movie": null
+   },
+   "auto_accept": [
+    "tv:87474"
+   ]
+  },
+  {
+   "sample": "random",
+   "title": "3-gatsu no Lion meets Bump of Chicken",
+   "type": "SPECIAL",
+   "year": 2014,
+   "fribb": "tv:65336",
+   "search_top1": {
+    "tv": null,
+    "movie": null
+   },
+   "auto_accept": []
+  },
+  {
+   "sample": "random",
+   "title": "Beastars Final Season Part 2",
+   "type": "ONA",
+   "year": 2026,
+   "fribb": "tv:90937",
+   "search_top1": {
+    "tv": null,
+    "movie": null
+   },
+   "auto_accept": []
+  },
+  {
+   "sample": "random",
+   "title": "Hetalia: The World Twinkle",
+   "type": "ONA",
+   "year": 2015,
+   "fribb": "tv:35138",
+   "search_top1": {
+    "tv": null,
+    "movie": null
+   },
+   "auto_accept": []
+  },
+  {
+   "sample": "random",
+   "title": "Strawberry Panic",
+   "type": "TV",
+   "year": 2006,
+   "fribb": "tv:36157",
+   "search_top1": {
+    "tv": 36157,
+    "movie": null
+   },
+   "auto_accept": [
+    "tv:36157"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,11 @@
+scenario,written,ms,wal_bytes,excluded,erotica
+1 premier classement (toutes les œuvres à safe/active),1841,207.4,707872,1690,140
+2 semaine sans changement #1,0,193.6,88,1690,140
+2 semaine sans changement #2,0,191.2,0,1690,140
+2 semaine sans changement #3,0,191.4,0,1690,140
+2 semaine sans changement #4,0,188.5,0,1690,140
+2 semaine sans changement #5,0,188.7,0,1690,140
+3 liste v2 : borderline porn classé erotica,134,205.0,15272,1690,274
+4 retour à la liste v1,134,193.7,20584,1690,140
+5 correction manuelle (Devilman: Crybaby non marqué),1,186.3,8184,1690,139
+6 variante sans filtre : toutes les lignes réécrites,38519,361.7,14178992,1690,139

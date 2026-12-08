@@ -26,6 +26,8 @@
 | préférences | `preferences` | `country`, `show_erotica`, `locale`, `theme` (`dark`/`light`), `density` (`cards`/`compact`) |
 | journal d'activité | `activity` / `activity_days` | une ligne par utilisateur, œuvre et jour |
 | utilisateur | `user` / `users` | |
+| invité / compte (mode de l'app) | `guest` / `account` | `meta.mode` dans le navigateur (specs 3.2, 5.6) — T-103 |
+| état de synchronisation | `syncState` | `synced`, `pending`, `offline`, `error` (specs 5.3, SYNC-02 CA2) |
 | identité fournisseur | `auth identity` / `auth_identities` | |
 | appareil | `device` / `devices` | |
 | opération (de synchro) | `operation` | |

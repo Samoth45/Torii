@@ -1,0 +1,324 @@
+{
+ "seed": 20261129,
+ "popular_rule": "status FINISHED ou ONGOING, présente chez les 10 fournisseurs, score présent ; tri par score.arithmeticGeometricMean décroissant, puis titre",
+ "popular_pool_size": 8398,
+ "socle_lastUpdate": "2026-11-22",
+ "socle_schema": "https://raw.githubusercontent.com/cedya77/anime-offline-database/refs/tags/2026-47/schemas/anime-offline-database.jsonl.schema.json",
+ "popular": {
+  "fribb": {
+   "total": {
+    "matched": 199,
+    "n": 200,
+    "rate": 0.995
+   },
+   "by_type": {
+    "TV": {
+     "matched": 148,
+     "n": 148,
+     "rate": 1.0
+    },
+    "MOVIE": {
+     "matched": 38,
+     "n": 39,
+     "rate": 0.974
+    },
+    "OVA": {
+     "matched": 4,
+     "n": 4,
+     "rate": 1.0
+    },
+    "ONA": {
+     "matched": 5,
+     "n": 5,
+     "rate": 1.0
+    },
+    "SPECIAL": {
+     "matched": 4,
+     "n": 4,
+     "rate": 1.0
+    }
+   },
+   "several_tmdb_values": 0,
+   "no_mapping_entry_at_all": 0
+  },
+  "athanasso": {
+   "total": {
+    "matched": 199,
+    "n": 200,
+    "rate": 0.995
+   },
+   "by_type": {
+    "TV": {
+     "matched": 148,
+     "n": 148,
+     "rate": 1.0
+    },
+    "MOVIE": {
+     "matched": 38,
+     "n": 39,
+     "rate": 0.974
+    },
+    "OVA": {
+     "matched": 4,
+     "n": 4,
+     "rate": 1.0
+    },
+    "ONA": {
+     "matched": 5,
+     "n": 5,
+     "rate": 1.0
+    },
+    "SPECIAL": {
+     "matched": 4,
+     "n": 4,
+     "rate": 1.0
+    }
+   },
+   "several_tmdb_values": 0,
+   "no_mapping_entry_at_all": 0
+  },
+  "either": {
+   "total": {
+    "matched": 199,
+    "n": 200,
+    "rate": 0.995
+   },
+   "by_type": {
+    "TV": {
+     "matched": 148,
+     "n": 148,
+     "rate": 1.0
+    },
+    "MOVIE": {
+     "matched": 38,
+     "n": 39,
+     "rate": 0.974
+    },
+    "OVA": {
+     "matched": 4,
+     "n": 4,
+     "rate": 1.0
+    },
+    "ONA": {
+     "matched": 5,
+     "n": 5,
+     "rate": 1.0
+    },
+    "SPECIAL": {
+     "matched": 4,
+     "n": 4,
+     "rate": 1.0
+    }
+   }
+  },
+  "fribb_vs_athanasso_disagree": 0
+ },
+ "random": {
+  "fribb": {
+   "total": {
+    "matched": 49,
+    "n": 200,
+    "rate": 0.245
+   },
+   "by_type": {
+    "TV": {
+     "matched": 30,
+     "n": 52,
+     "rate": 0.577
+    },
+    "MOVIE": {
+     "matched": 9,
+     "n": 32,
+     "rate": 0.281
+    },
+    "OVA": {
+     "matched": 5,
+     "n": 18,
+     "rate": 0.278
+    },
+    "ONA": {
+     "matched": 2,
+     "n": 38,
+     "rate": 0.053
+    },
+    "SPECIAL": {
+     "matched": 3,
+     "n": 59,
+     "rate": 0.051
+    },
+    "UNKNOWN": {
+     "matched": 0,
+     "n": 1,
+     "rate": 0.0
+    }
+   },
+   "several_tmdb_values": 1,
+   "no_mapping_entry_at_all": 0
+  },
+  "athanasso": {
+   "total": {
+    "matched": 49,
+    "n": 200,
+    "rate": 0.245
+   },
+   "by_type": {
+    "TV": {
+     "matched": 30,
+     "n": 52,
+     "rate": 0.577
+    },
+    "MOVIE": {
+     "matched": 9,
+     "n": 32,
+     "rate": 0.281
+    },
+    "OVA": {
+     "matched": 5,
+     "n": 18,
+     "rate": 0.278
+    },
+    "ONA": {
+     "matched": 2,
+     "n": 38,
+     "rate": 0.053
+    },
+    "SPECIAL": {
+     "matched": 3,
+     "n": 59,
+     "rate": 0.051
+    },
+    "UNKNOWN": {
+     "matched": 0,
+     "n": 1,
+     "rate": 0.0
+    }
+   },
+   "several_tmdb_values": 1,
+   "no_mapping_entry_at_all": 5
+  },
+  "either": {
+   "total": {
+    "matched": 49,
+    "n": 200,
+    "rate": 0.245
+   },
+   "by_type": {
+    "TV": {
+     "matched": 30,
+     "n": 52,
+     "rate": 0.577
+    },
+    "MOVIE": {
+     "matched": 9,
+     "n": 32,
+     "rate": 0.281
+    },
+    "OVA": {
+     "matched": 5,
+     "n": 18,
+     "rate": 0.278
+    },
+    "ONA": {
+     "matched": 2,
+     "n": 38,
+     "rate": 0.053
+    },
+    "SPECIAL": {
+     "matched": 3,
+     "n": 59,
+     "rate": 0.051
+    },
+    "UNKNOWN": {
+     "matched": 0,
+     "n": 1,
+     "rate": 0.0
+    }
+   }
+  },
+  "fribb_vs_athanasso_disagree": 0
+ },
+ "whole_socle": {
+  "fribb": {
+   "total": {
+    "matched": 8491,
+    "n": 38519,
+    "rate": 0.22
+   },
+   "by_type": {
+    "TV": {
+     "matched": 4684,
+     "n": 9766,
+     "rate": 0.48
+    },
+    "MOVIE": {
+     "matched": 1685,
+     "n": 6516,
+     "rate": 0.259
+    },
+    "OVA": {
+     "matched": 1340,
+     "n": 4678,
+     "rate": 0.286
+    },
+    "ONA": {
+     "matched": 460,
+     "n": 6391,
+     "rate": 0.072
+    },
+    "SPECIAL": {
+     "matched": 322,
+     "n": 11050,
+     "rate": 0.029
+    },
+    "UNKNOWN": {
+     "matched": 0,
+     "n": 118,
+     "rate": 0.0
+    }
+   },
+   "several_tmdb_values": 30,
+   "no_mapping_entry_at_all": 0
+  },
+  "athanasso": {
+   "total": {
+    "matched": 8499,
+    "n": 38519,
+    "rate": 0.221
+   },
+   "by_type": {
+    "TV": {
+     "matched": 4689,
+     "n": 9766,
+     "rate": 0.48
+    },
+    "MOVIE": {
+     "matched": 1687,
+     "n": 6516,
+     "rate": 0.259
+    },
+    "OVA": {
+     "matched": 1340,
+     "n": 4678,
+     "rate": 0.286
+    },
+    "ONA": {
+     "matched": 460,
+     "n": 6391,
+     "rate": 0.072
+    },
+    "SPECIAL": {
+     "matched": 323,
+     "n": 11050,
+     "rate": 0.029
+    },
+    "UNKNOWN": {
+     "matched": 0,
+     "n": 118,
+     "rate": 0.0
+    }
+   },
+   "several_tmdb_values": 36,
+   "no_mapping_entry_at_all": 757
+  }
+ }
+}

@@ -1,0 +1,96 @@
+{
+  "metadata": {
+    "title": "Torii",
+    "description": "Suivi d'anime et de manga, local d'abord."
+  },
+  "languages": {
+    "fr": "Français",
+    "en": "English"
+  },
+  "theme": {
+    "toLight": "Passer au thème clair",
+    "toDark": "Passer au thème sombre"
+  },
+  "nav": {
+    "label": "Navigation principale",
+    "homeLink": "Torii, accueil",
+    "home": "Accueil",
+    "discover": "Découvrir",
+    "list": "Ma liste",
+    "stats": "Stats"
+  },
+  "search": {
+    "label": "Rechercher",
+    "placeholder": "Rechercher un anime, un manga…",
+    "open": "Ouvrir la recherche",
+    "close": "Fermer la recherche"
+  },
+  "footer": {
+    "label": "Informations légales",
+    "notice": "Mentions légales",
+    "privacy": "Confidentialité",
+    "terms": "Conditions d'utilisation",
+    "sources": "Sources et attributions"
+  },
+  "states": {
+    "loading": "Chargement…",
+    "retry": "Réessayer",
+    "error": {
+      "title": "Impossible de charger cette page",
+      "description": "Une erreur est survenue. Réessayer dans un instant."
+    },
+    "offline": {
+      "title": "Hors ligne",
+      "description": "Cette page n'est pas disponible sans connexion. Réessayer au retour du réseau."
+    },
+    "empty": {
+      "title": "Rien à afficher pour le moment"
+    }
+  },
+  "status": {
+    "anime": {
+      "current": "En cours",
+      "completed": "Terminé",
+      "paused": "En pause",
+      "dropped": "Abandonné",
+      "planning": "Prévu",
+      "repeating": "En revisionnage"
+    },
+    "manga": {
+      "current": "En cours",
+      "completed": "Terminé",
+      "paused": "En pause",
+      "dropped": "Abandonné",
+      "planning": "Prévu",
+      "repeating": "En relecture"
+    }
+  },
+  "sync": {
+    "synced": "À jour",
+    "pending": "Synchronisation… {count}",
+    "offline": "Hors ligne · {count} en attente",
+    "error": "Erreur de sync"
+  },
+  "errors": {
+    "AUTH_REQUIRED": "Connexion requise pour continuer.",
+    "ORIGIN_REJECTED": "Requête refusée.",
+    "FORBIDDEN": "Accès refusé.",
+    "VALIDATION_FAILED": "Données invalides.",
+    "CONFIRMATION_REQUIRED": "Confirmation requise.",
+    "NOT_FOUND": "Page introuvable.",
+    "WORK_NOT_FOUND": "Œuvre introuvable.",
+    "SCORE_OUT_OF_RANGE": "La note doit être un entier de 1 à 10.",
+    "PROGRESS_INVALID": "Progression invalide.",
+    "STATUS_INVALID": "Statut inconnu.",
+    "DATES_INCONSISTENT": "La date de fin précède la date de début.",
+    "COMMENT_TOO_LONG": "Commentaire trop long (2 000 caractères au plus).",
+    "PREFERENCE_INVALID": "Préférence invalide.",
+    "BATCH_TOO_LARGE": "Trop de modifications envoyées en une fois.",
+    "RATE_LIMITED": "Trop de requêtes. Réessayer dans un instant.",
+    "SYNC_RESYNC_REQUIRED": "Synchronisation complète nécessaire.",
+    "SOURCE_UNAVAILABLE": "Source momentanément indisponible.",
+    "OAUTH_STATE_INVALID": "La connexion a expiré. Réessayer.",
+    "OAUTH_FAILED": "La connexion avec Discord a échoué.",
+    "INTERNAL_ERROR": "Une erreur inattendue s'est produite."
+  }
+}

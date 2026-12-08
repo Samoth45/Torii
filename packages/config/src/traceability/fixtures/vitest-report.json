@@ -1,0 +1,48 @@
+{
+  "numTotalTests": 6,
+  "success": false,
+  "testResults": [
+    {
+      "name": "/repo/packages/domain/src/catalog.test.ts",
+      "status": "failed",
+      "assertionResults": [
+        {
+          "title": "[CAT-01] shows the anime details",
+          "status": "passed",
+          "location": { "line": 5, "column": 3 }
+        },
+        {
+          "title": "[D-42] pooler options",
+          "status": "passed",
+          "location": { "line": 12, "column": 3 }
+        },
+        {
+          "title": "[NFR-SEC-01][CAT-01] session cookie on the details page",
+          "status": "failed",
+          "location": { "line": 20, "column": 3 }
+        }
+      ]
+    },
+    {
+      "name": "/repo/apps/api/src/maint.test.ts",
+      "status": "passed",
+      "assertionResults": [
+        {
+          "title": "[ADR-026] decision only, for NFR-MAINT-01",
+          "status": "passed",
+          "location": { "line": 3, "column": 3 }
+        },
+        {
+          "title": "[NFR-MAINT-01] matrix is produced",
+          "status": "skipped",
+          "location": { "line": 9, "column": 3 }
+        },
+        {
+          "title": "[CAT-1] typo in a tag",
+          "status": "passed",
+          "location": { "line": 15, "column": 3 }
+        }
+      ]
+    }
+  ]
+}

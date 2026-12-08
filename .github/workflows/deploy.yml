@@ -1,0 +1,85 @@
+# Push to main (specs 8.1, ADR-025, T-109): the shared checks → production migrations (session
+# pooler, port 5432, D-42) → `vercel deploy --prod`, API then front.
+# Until production exists (T-1004), the repository variable PROD_ENABLED is absent: the checks run,
+# the migrations and deployments are skipped, and the run summary says so.
+name: deploy
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-prod
+  cancel-in-progress: false
+
+jobs:
+  checks:
+    uses: ./.github/workflows/checks.yml
+
+  prod-disabled:
+    needs: checks
+    if: vars.PROD_ENABLED != 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Production deployment skipped
+        run: |
+          {
+            echo '### Production deployment skipped'
+            echo 'The repository variable `PROD_ENABLED` is not `true`: production does not exist yet.'
+            echo 'Checks ran, migrations and deployments were skipped. T-1004 sets `PROD_ENABLED=true`.'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+  migrate:
+    needs: checks
+    if: vars.PROD_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: production
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+      - name: drizzle-kit migrate (production)
+        run: pnpm --filter @torii/db db:migrate
+        env:
+          MIGRATION_DATABASE_URL: ${{ secrets.MIGRATION_DATABASE_URL_PROD }}
+
+  deploy-api:
+    needs: migrate
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: production
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+      - uses: ./.github/actions/vercel-deploy
+        with:
+          token: ${{ secrets.VERCEL_TOKEN }}
+          org-id: ${{ secrets.VERCEL_ORG_ID }}
+          project-id: ${{ secrets.VERCEL_PROJECT_ID_API }}
+          production: 'true'
+
+  deploy-web:
+    needs: deploy-api
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: production
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+      - uses: ./.github/actions/vercel-deploy
+        with:
+          token: ${{ secrets.VERCEL_TOKEN }}
+          org-id: ${{ secrets.VERCEL_ORG_ID }}
+          project-id: ${{ secrets.VERCEL_PROJECT_ID_WEB }}
+          production: 'true'
+          # Source maps to Sentry, then removed from the output (specs 7.6, T-110).
+          sentry-auth-token: ${{ secrets.SENTRY_AUTH_TOKEN }}

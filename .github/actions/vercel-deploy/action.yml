@@ -1,0 +1,74 @@
+# Builds one Vercel project in GitHub Actions and deploys the prebuilt output (vercel pull → build →
+# deploy --prebuilt), then optionally points a fixed domain to it (staging, D-28). Automatic Git
+# deployments are off (`git.deploymentEnabled: false` in vercel.json): every deployment comes from
+# here (ADR-025, specs 8.1, T-109). Expects the workspace already installed (../setup).
+name: vercel-deploy
+description: Build and deploy one Vercel project with the Vercel CLI
+inputs:
+  token:
+    description: VERCEL_TOKEN
+    required: true
+  org-id:
+    description: VERCEL_ORG_ID (team of the projects)
+    required: true
+  project-id:
+    description: VERCEL_PROJECT_ID_WEB or VERCEL_PROJECT_ID_API
+    required: true
+  production:
+    description: '"true" for a production deployment (deploy.yml), otherwise a preview one'
+    default: 'false'
+  runtime-env:
+    description: >-
+      Space-separated NAME=value pairs (no secrets, e.g. APP_ENV=preview), added at runtime and also
+      set for the build: the browser bundle reads APP_ENV at build time (Sentry environment, T-110)
+    default: ''
+  alias:
+    description: Fixed domain to assign to the deployment (staging), without protocol
+    default: ''
+  sentry-auth-token:
+    description: >-
+      SENTRY_AUTH_TOKEN for the source map upload of the web build (T-110). Comes from GitHub:
+      `vercel pull` cannot read Secret variables of Vercel. Empty: no upload.
+    default: ''
+outputs:
+  url:
+    description: URL of the deployment
+    value: ${{ steps.deploy.outputs.url }}
+runs:
+  using: composite
+  steps:
+    - id: deploy
+      shell: bash
+      env:
+        VERCEL_TOKEN: ${{ inputs.token }}
+        VERCEL_ORG_ID: ${{ inputs.org-id }}
+        VERCEL_PROJECT_ID: ${{ inputs.project-id }}
+        PRODUCTION: ${{ inputs.production }}
+        RUNTIME_ENV: ${{ inputs.runtime-env }}
+        ALIAS: ${{ inputs.alias }}
+        SENTRY_AUTH_TOKEN: ${{ inputs.sentry-auth-token }}
+      run: |
+        set -euo pipefail
+        if [ "$PRODUCTION" = "true" ]; then
+          environment=production; prod=(--prod)
+        else
+          environment=preview; prod=()
+        fi
+        runtime=()
+        for pair in $RUNTIME_ENV; do runtime+=(--env "$pair"); export "$pair"; done
+
+        pnpm exec vercel pull --yes --environment="$environment" --token="$VERCEL_TOKEN"
+        # `vercel pull` writes "[SENSITIVE]" for Secret variables: drop the Sentry token placeholder,
+        # the build reads the real token from the environment (input sentry-auth-token), or none.
+        pulled_env=".vercel/.env.$environment.local"
+        if [ -f "$pulled_env" ]; then sed -i '/^SENTRY_AUTH_TOKEN=/d' "$pulled_env"; fi
+        [ -n "$SENTRY_AUTH_TOKEN" ] || unset SENTRY_AUTH_TOKEN
+        pnpm exec vercel build "${prod[@]}" --token="$VERCEL_TOKEN"
+        url=$(pnpm exec vercel deploy --prebuilt "${prod[@]}" "${runtime[@]}" --token="$VERCEL_TOKEN")
+        echo "url=$url" >> "$GITHUB_OUTPUT"
+        echo "Deployment: $url" >> "$GITHUB_STEP_SUMMARY"
+
+        if [ -n "$ALIAS" ]; then
+          pnpm exec vercel alias set "$url" "$ALIAS" --scope="$VERCEL_ORG_ID" --token="$VERCEL_TOKEN"
+          echo "Alias: https://$ALIAS" >> "$GITHUB_STEP_SUMMARY"
+        fi

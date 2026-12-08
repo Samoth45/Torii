@@ -1,0 +1,59 @@
+# Weekly import of the anime dataset and anime → TMDB mapping (specs 6.5, 8.1, T-302): production
+# then staging, each in its own job. The production job waits for the repository variable
+# PROD_ENABLED (T-1004). Role app_import through the session pooler (port 5432, D-42).
+# The Anime-Lists file is read in memory only: never written to the workspace nor uploaded.
+name: dataset-import
+
+on:
+  schedule:
+    - cron: '17 4 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# One import at a time, never cancelled halfway (it would only roll back, but would waste the run).
+concurrency:
+  group: dataset-import
+  cancel-in-progress: false
+
+jobs:
+  production:
+    if: vars.PROD_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    environment: production
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+      - run: pnpm exec turbo run build --filter=@torii/jobs
+      - name: Import the dataset and the TMDB mapping (production)
+        run: pnpm --filter @torii/jobs start
+        env:
+          IMPORT_DATABASE_URL: ${{ secrets.IMPORT_DATABASE_URL_PROD }}
+          JOBS_USER_AGENT: ${{ vars.JOBS_USER_AGENT }}
+          TMDB_MAPPING_ANIME_LISTS: ${{ vars.TMDB_MAPPING_ANIME_LISTS }}
+          GITHUB_TOKEN: ${{ github.token }}
+
+  staging:
+    needs: production
+    # Runs whether production ran, was skipped or failed.
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    environment: staging
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+      - run: pnpm exec turbo run build --filter=@torii/jobs
+      - name: Import the dataset and the TMDB mapping (staging)
+        run: pnpm --filter @torii/jobs start
+        env:
+          IMPORT_DATABASE_URL: ${{ secrets.IMPORT_DATABASE_URL_STAGING }}
+          JOBS_USER_AGENT: ${{ vars.JOBS_USER_AGENT }}
+          TMDB_MAPPING_ANIME_LISTS: ${{ vars.TMDB_MAPPING_ANIME_LISTS }}
+          GITHUB_TOKEN: ${{ github.token }}

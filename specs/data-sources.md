@@ -14,6 +14,7 @@
 - **Validé** : **MangaDex = source principale du manga**, en proxy + cache. Ses conditions d'usage sont compatibles avec le projet (voir plus bas).
 - **Validé** : « Où lire » au MVP = **liens officiels non localisés**. La version par pays passe en « plus tard ».
 - **Validé (28/11)** : **Wikidata reporté en « plus tard »** : aucun besoin du MVP ne l'utilise (specs D-33).
+- **Validé (29/11, V-03)** : **exception pour la correspondance anime → TMDB**. L'ordre est Wikidata (CC0), puis Anime-Lists/anime-lists (la source de Fribb), lu directement et utilisé **sans licence** (risque jugé faible, conditions de V-03 § 14.4), puis la recherche TMDB vérifiée (specs D-41).
 - **Principe d'architecture** : toutes les sources (datasets comme API) passent par des **adaptateurs interchangeables**.
 - **Engagements** : aucune pub, aucun service payant. Seuls des **dons éventuels** pour couvrir serveur et domaine.
 
@@ -35,16 +36,22 @@ Le back appelle l'API externe à la demande et ne garde les réponses qu'en cach
   - Licence **ODbL 1.0 + DbCL 1.0**. L'attribution doit citer **ce projet et manami-project**.
   - Releases **hebdomadaires** `<année>-<semaine>` + `latest`. Dernière release vue : 2026-47, le 22/11/2026.
   - Sources agrégées : MAL, Anime-Planet, Kitsu, aniSearch, AniList, AniDB, Simkl, AnimeCountdown, ANN, LiveChart. **Pas d'identifiants TMDB.**
-  - Champs (**schéma à vérifier, V-01**) : sources, titres et synonymes, type, épisodes, **durée**, statut (FINISHED / ONGOING / **UPCOMING**), saison, image, **studios, producteurs**, tags, relations, score agrégé.
-- **Plan B** : athanasso/anime-offline-database (ODbL, hebdomadaire, revendique TMDB, récent et sans relecture humaine).
-- **Mapping vers TMDB** : piste Fribb/anime-lists (licence et couverture **à vérifier**, V-03), repli par recherche TMDB titre + année (ADR-017).
+  - Champs (**schéma vérifié par V-01**, `docs/verifications/V-01.md`) : sources, titre et synonymes (sans langue), type, épisodes, **durée** (en secondes), statut (FINISHED / ONGOING / **UPCOMING** / UNKNOWN), saison et année, image et miniature, **studios, producteurs**, tags, relations (URL sans type), score agrégé (trois mesures, **non documenté** par cedya77, absent pour environ 25 % des entrées). Aucun indicateur de contenu adulte. Release `2026-47` : 38 519 entrées, 61,4 Mo.
+  - « Dead entries » : un fichier par fournisseur (5 sur 10), qui contient des identifiants nus (specs 2.4).
+- **Plan B** : athanasso/anime-offline-database (ODbL, hebdomadaire, récent et sans relecture humaine). Les identifiants TMDB qu'il revendique sont une **copie de ceux de Fribb, sans la saison** (V-03 § 2.2). Il ne sert pas pour la correspondance TMDB.
+- **Mapping vers TMDB** (vérifié par V-03, ADR-017 amendé, specs D-41) :
+  - **Wikidata** (CC0) : identifiants TMDB série `P4983`, film `P4947` et saison `P12558`, relevés par les identifiants MAL, AniList et AniDB. Couvre 48,5 % des populaires, plus 34 œuvres par leur saison, et 17,5 % du hasard. Juste sur les films. Pas de décalage d'épisodes ;
+  - **Anime-Lists/anime-lists** (`anime-list-master.xml`, lu directement) : **aucune licence**. Utilisé quand même, car le risque est jugé faible : rien dans le dépôt, jamais republié, désactivable (`TMDB_MAPPING_ANIME_LISTS`), crédité et retiré sur demande (V-03 § 14, § 15). Couvre 99,5 % des populaires et 24 % du hasard. Donne la saison et le décalage d'épisodes. 12,5 % d'erreurs de fiche, surtout des films rattachés à la saison 0 ;
+  - **Fribb/anime-lists n'est plus utilisé** : il reprend Anime-Lists (99,2 % de ses valeurs TMDB) et n'ajoute que 71 valeurs trouvées par l'API TMDB (V-03 § 15) ;
+  - **recherche TMDB** titre + année avec vérification (règle de V-03 § 7.3) ;
+  - **écartés** : athanasso (copie de Fribb), Kometa-Team/Anime-IDs (aucun identifiant TMDB), notseteve/AnimeAggregations (conditions d'AniDB non lues) et les plateformes de streaming (aucune API ouverte ; Anime-Sama est illégal).
 
 ### Mise à jour
 - **Job planifié hebdomadaire** : téléchargement de `latest`, chargement dans des tables de travail, application des seules différences en une transaction, gestion des entrées supprimées et des fusions (ADR-013, specs 6.5). Retard d'environ une semaine au maximum, souvent déjà en statut UPCOMING.
 
 ### Enrichissement (proxy + cache court)
 - **TMDB** : synopsis FR/EN, images, « Où regarder » par pays (attribution à JustWatch).
-- **Jikan** (optionnel) : titres anglais et français, synopsis anglais, relations typées, personnages, staff. Derrière un adaptateur + feature flag.
+- **Jikan** (optionnel) : titres anglais et français, synopsis anglais, relations typées, personnages, staff. Derrière un adaptateur + feature flag. **L'API publique est arrêtée depuis le 01/10/2026** : l'adaptateur vise le contrat Jikan v4 sur l'instance **Tenrai API** (V-08, ADR-029).
 - **Wikidata** (CC0) : plus tard.
 
 ## Manga
@@ -58,10 +65,10 @@ Le back appelle l'API externe à la demande et ne garde les réponses qu'en cach
   - crédit MangaDex sur la page d'attributions et sur les fiches ;
   - **aucune lecture de chapitres ni affichage des groupes de scantrad** : on n'utilise ni les endpoints chapitres ni MangaDex@Home, donc la clause 2 ne s'applique pas ;
   - aucune pub ni service payant, dons possibles.
-- **Données utilisées** : titres et descriptions multilingues (souvent FR), tags, statut, démographie, relations, couvertures, champ `links` (identifiants AniList, MangaUpdates, Kitsu, Anime-Planet… + liens officiels).
+- **Données utilisées** : titres et descriptions multilingues (souvent FR), tags, statut, démographie, relations, couvertures, champ `links` (identifiants AniList, MangaUpdates, Kitsu, Anime-Planet… + liens officiels ; clés retenues pour DISPO-03 en specs 6.3, V-07), note bayésienne et follows (`/statistics/manga`).
 - **Points d'attention techniques** :
-  - **Filtrer `contentRating` explicitement** (exclure le contenu pornographique, l'érotique seulement si la préférence est activée).
-  - Respecter les limites de débit documentées (page « Limitations and Requirements », V-07).
+  - **Filtrer `contentRating` explicitement** (exclure le contenu pornographique, l'érotique seulement si la préférence est activée). Sans paramètre, l'API inclut `erotica` ; `GET /manga/{id}` ne filtre pas du tout : chaque réponse est contrôlée par l'adaptateur (V-02, D-40).
+  - Respecter les limites de débit documentées (page « Limitations and Requirements » : environ 5 req/s par IP, `User-Agent` obligatoire et non usurpé, V-02). Elle interdit aussi l'en-tête `Via` et impose de **proxifier les images** (« you MUST proxy ») : vérifié par V-07 (un `Referer` tiers reçoit une image de remplacement), d'où la route relais des couvertures (ADR-018 amendé, D-45). Un 429 vaut pour tout `*.mangadex.org` : pause de 60 s (specs 4.4).
   - Copie massive du catalogue : non traitée par les conditions → rester en proxy + cache, et ne stocker que le minimum pour les œuvres présentes dans les listes de nos utilisateurs.
   - Le catalogue contient des œuvres disponibles uniquement en scantrad : c'est accepté. On n'affiche que les métadonnées et des liens officiels.
 
@@ -87,11 +94,11 @@ Le back appelle l'API externe à la demande et ne garde les réponses qu'en cach
 - Les fiches doivent tolérer des **données partielles**.
 - **Personnages et staff** : via Jikan (optionnel), **non bloquants**.
 - **Recommandations** : listes de nos utilisateurs + métadonnées (tags du socle anime, tags MangaDex mis en cache).
-- Page **« Sources et attributions »** obligatoire (ODbL cedya77 + manami, TMDB/JustWatch, Jikan/MAL, MangaDex).
+- Page **« Sources et attributions »** obligatoire (ODbL cedya77 + manami, TMDB/JustWatch, MyAnimeList via Tenrai API, MangaDex, Wikidata, Anime-Lists et ScudLee/anime-lists).
 
 ## À vérifier (tâches du jalon M0)
 - Schéma exact du fork cedya77 (V-01).
-- Fribb/anime-lists (licence, mapping vers TMDB, V-03).
-- Conditions de l'API TMDB (V-09).
-- Limites de débit MangaDex et valeur par défaut de `contentRating` (V-02, V-07).
-- Limites et conditions de Jikan (V-08).
+- Fribb/anime-lists (licence, mapping vers TMDB) : **fait** (V-03).
+- Conditions de l'API TMDB : **fait** (V-09 : 6 mois au plus, identifiants tirés de l'API compris ; mention des API Terms of Use ; dons soumis à l'accord écrit de TMDB).
+- Limites de débit MangaDex et valeur par défaut de `contentRating` : **fait** (V-02). Tri, liens et images : **fait** (V-07).
+- Remplaçant de l'API publique Jikan, ses limites et ses conditions : **fait** (V-08, ADR-029 : Tenrai API).

@@ -1,0 +1,5 @@
+# Après activation de « Enforce SSL » sur le projet de recette — 2026-11-30 — poste local → Supavisor eu-west-3
+transaction false REFUSED {"name":"PostgresError","code":"XX000","message":"(ESSLREQUIRED) SSL connection is required for user: postgres"}
+transaction "require" connected {"one":1}
+session false REFUSED {"name":"PostgresError","code":"XX000","message":"(ESSLREQUIRED) SSL connection is required for user: postgres"}
+session "require" connected {"one":1}

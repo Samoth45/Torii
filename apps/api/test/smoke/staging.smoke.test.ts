@@ -1,0 +1,62 @@
+// Smoke tests of the staging deployment (deploy-staging.yml, T-109), through the fixed domain of
+// the front: the request goes through proxy.ts, then the API, as a visitor's would (D-02, D-28).
+// Environment: STAGING_ORIGIN (https://torii-app-staging.vercel.app), DIAGNOSTICS_TOKEN (D-47) and,
+// when the web project of staging is protected, WEB_PROTECTION_BYPASS (its automation token).
+import { describe, expect, it } from 'vitest';
+
+const required = (name: string): string => {
+  const value = process.env[name];
+  if (value === undefined || value === '') throw new Error(`Missing environment variable ${name}`);
+  return value;
+};
+
+const origin = required('STAGING_ORIGIN');
+const bypass = process.env['WEB_PROTECTION_BYPASS'];
+
+const call = (path: string, headers: Record<string, string> = {}) =>
+  fetch(new URL(path, origin), {
+    headers: {
+      ...(bypass === undefined || bypass === '' ? {} : { 'x-vercel-protection-bypass': bypass }),
+      ...headers,
+    },
+    cache: 'no-store',
+  });
+
+/** Public IPv4 of the runner, as any site sees it (GitHub runners have no IPv6 route, V-04 § 5). */
+const runnerIp = async (): Promise<string> => {
+  const response = await fetch('https://checkip.amazonaws.com', { cache: 'no-store' });
+  expect(response.status).toBe(200);
+  return (await response.text()).trim();
+};
+
+const seenIp = async (headers: Record<string, string> = {}): Promise<unknown> => {
+  const response = await call('/api/diagnostics/client-ip', {
+    'x-diagnostics-token': required('DIAGNOSTICS_TOKEN'),
+    ...headers,
+  });
+  expect(response.status).toBe(200);
+  expect(response.headers.get('cache-control')).toBe('no-store');
+  return ((await response.json()) as { ip: unknown }).ip;
+};
+
+describe('staging smoke tests', () => {
+  it('[ADR-025] staging answers /api/health through its fixed domain', async () => {
+    const response = await call('/api/health');
+
+    expect(response.status).toBe(200);
+    expect(await response.json()).toEqual({ postgres: 'ok', redis: 'ok' });
+  });
+
+  it('[NFR-SEC-03] staging sees the real visitor ip and ignores a forged header', async () => {
+    const expected = await runnerIp();
+
+    expect(await seenIp()).toBe(expected);
+    expect(
+      await seenIp({
+        'x-forwarded-for': '198.51.100.1',
+        'x-real-ip': '198.51.100.2',
+        'x-client-ip': '198.51.100.3',
+      }),
+    ).toBe(expected);
+  });
+});

@@ -1,0 +1,606 @@
+{
+  "variant": "privacy",
+  "pageUrl": "http://localhost:53376/works/12345?ref=fake-ref&token=page-secret#section",
+  "storage": {
+    "beforeInit": {
+      "cookies": [
+        "theme=dark (localhost)"
+      ],
+      "localStorage": {
+        "torii-guest-list": "[{\"work\":\"Frieren\",\"status\":\"watching\"}]"
+      },
+      "sessionStorage": {},
+      "indexedDB": [],
+      "cacheStorage": [],
+      "serviceWorkers": 0
+    },
+    "afterInit": {
+      "cookies": [
+        "theme=dark (localhost)"
+      ],
+      "localStorage": {
+        "torii-guest-list": "[{\"work\":\"Frieren\",\"status\":\"watching\"}]"
+      },
+      "sessionStorage": {},
+      "indexedDB": [],
+      "cacheStorage": [],
+      "serviceWorkers": 0
+    },
+    "afterError": {
+      "cookies": [
+        "theme=dark (localhost)"
+      ],
+      "localStorage": {
+        "torii-guest-list": "[{\"work\":\"Frieren\",\"status\":\"watching\"}]"
+      },
+      "sessionStorage": {},
+      "indexedDB": [],
+      "cacheStorage": [],
+      "serviceWorkers": 0
+    },
+    "afterReload": {
+      "cookies": [
+        "theme=dark (localhost)"
+      ],
+      "localStorage": {
+        "torii-guest-list": "[{\"work\":\"Frieren\",\"status\":\"watching\"}]"
+      },
+      "sessionStorage": {},
+      "indexedDB": [],
+      "cacheStorage": [],
+      "serviceWorkers": 0
+    }
+  },
+  "envelopes": [
+    {
+      "url": "https://<org-host>.ingest.de.sentry.io/api/<project-id>/envelope/?sentry_version=7&sentry_key=<public-key>&sentry_client=sentry.javascript.browser%2F11.21.0",
+      "requestHeaders": {
+        "accept": "*/*",
+        "accept-language": "fr-FR",
+        "content-type": "text/plain;charset=UTF-8",
+        "origin": "http://localhost:53376",
+        "referer": "http://localhost:53376/",
+        "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.8154.6 Safari/537.36",
+        "sec-ch-ua": "\"HeadlessChrome\";v=\"159\", \"Not/A)Brand\";v=\"8\", \"Chromium\";v=\"159\"",
+        "sec-ch-ua-mobile": "?0",
+        "sec-ch-ua-platform": "\"Windows\""
+      },
+      "types": [
+        "event"
+      ],
+      "eventIds": [
+        "6d77cf00bb9741bfa7dcc9582f6eb6cd"
+      ],
+      "leaks": [],
+      "fields": [
+        [
+          "header.event_id",
+          "6d77cf00bb9741bfa7dcc9582f6eb6cd"
+        ],
+        [
+          "header.sent_at",
+          "2026-12-01T17:01:27.302Z"
+        ],
+        [
+          "header.sdk.name",
+          "sentry.javascript.browser"
+        ],
+        [
+          "header.sdk.version",
+          "11.21.0"
+        ],
+        [
+          "header.trace.environment",
+          "v05-check"
+        ],
+        [
+          "header.trace.release",
+          "v05-check@1.0.0"
+        ],
+        [
+          "header.trace.public_key",
+          "<public-key>"
+        ],
+        [
+          "header.trace.trace_id",
+          "8e96357f287c4504b4c676a8f97b9232"
+        ],
+        [
+          "header.trace.org_id",
+          "<org-id>"
+        ],
+        [
+          "item0.header.type",
+          "event"
+        ],
+        [
+          "item0.event.exception.values.0.type",
+          "Error"
+        ],
+        [
+          "item0.event.exception.values.0.value",
+          "Load failed for /api/users/[id]/lists"
+        ],
+        [
+          "item0.event.exception.values.0.stacktrace.frames.0.filename",
+          "http://localhost:53376/bundle.js"
+        ],
+        [
+          "item0.event.exception.values.0.stacktrace.frames.0.function",
+          "?"
+        ],
+        [
+          "item0.event.exception.values.0.stacktrace.frames.0.in_app",
+          true
+        ],
+        [
+          "item0.event.exception.values.0.stacktrace.frames.0.lineno",
+          24496
+        ],
+        [
+          "item0.event.exception.values.0.stacktrace.frames.0.colno",
+          13
+        ],
+        [
+          "item0.event.exception.values.0.mechanism.type",
+          "auto.browser.browserapierrors.setTimeout"
+        ],
+        [
+          "item0.event.exception.values.0.mechanism.handled",
+          false
+        ],
+        [
+          "item0.event.level",
+          "error"
+        ],
+        [
+          "item0.event.event_id",
+          "6d77cf00bb9741bfa7dcc9582f6eb6cd"
+        ],
+        [
+          "item0.event.platform",
+          "javascript"
+        ],
+        [
+          "item0.event.request.url",
+          "/works/[workId]"
+        ],
+        [
+          "item0.event.timestamp",
+          1796144487.3
+        ],
+        [
+          "item0.event.environment",
+          "v05-check"
+        ],
+        [
+          "item0.event.release",
+          "v05-check@1.0.0"
+        ],
+        [
+          "item0.event.sdk.integrations.0",
+          "EventFilters"
+        ],
+        [
+          "item0.event.sdk.integrations.1",
+          "FunctionToString"
+        ],
+        [
+          "item0.event.sdk.integrations.2",
+          "BrowserApiErrors"
+        ],
+        [
+          "item0.event.sdk.integrations.3",
+          "Breadcrumbs"
+        ],
+        [
+          "item0.event.sdk.integrations.4",
+          "Console"
+        ],
+        [
+          "item0.event.sdk.integrations.5",
+          "GlobalHandlers"
+        ],
+        [
+          "item0.event.sdk.integrations.6",
+          "LinkedErrors"
+        ],
+        [
+          "item0.event.sdk.integrations.7",
+          "Dedupe"
+        ],
+        [
+          "item0.event.sdk.integrations.8",
+          "HttpContext"
+        ],
+        [
+          "item0.event.sdk.name",
+          "sentry.javascript.browser"
+        ],
+        [
+          "item0.event.sdk.version",
+          "11.21.0"
+        ],
+        [
+          "item0.event.sdk.packages.0.name",
+          "npm:@sentry/browser"
+        ],
+        [
+          "item0.event.sdk.packages.0.version",
+          "11.21.0"
+        ],
+        [
+          "item0.event.sdk.settings.infer_ip",
+          "never"
+        ],
+        [
+          "item0.event.breadcrumbs.0.timestamp",
+          1796144487.296
+        ],
+        [
+          "item0.event.breadcrumbs.0.category",
+          "fetch"
+        ],
+        [
+          "item0.event.breadcrumbs.0.data.method",
+          "GET"
+        ],
+        [
+          "item0.event.breadcrumbs.0.data.status_code",
+          500
+        ],
+        [
+          "item0.event.breadcrumbs.0.data.url",
+          "/api/users/[userId]/lists"
+        ],
+        [
+          "item0.event.breadcrumbs.0.type",
+          "http"
+        ],
+        [
+          "item0.event.breadcrumbs.0.level",
+          "error"
+        ],
+        [
+          "item0.event.breadcrumbs.1.timestamp",
+          1796144487.297
+        ],
+        [
+          "item0.event.breadcrumbs.1.category",
+          "fetch"
+        ],
+        [
+          "item0.event.breadcrumbs.1.data.method",
+          "POST"
+        ],
+        [
+          "item0.event.breadcrumbs.1.data.status_code",
+          500
+        ],
+        [
+          "item0.event.breadcrumbs.1.data.url",
+          "/api/users/[userId]/lists"
+        ],
+        [
+          "item0.event.breadcrumbs.1.type",
+          "http"
+        ],
+        [
+          "item0.event.breadcrumbs.1.level",
+          "error"
+        ],
+        [
+          "item0.event.breadcrumbs.2.timestamp",
+          1796144487.298
+        ],
+        [
+          "item0.event.breadcrumbs.2.category",
+          "navigation"
+        ],
+        [
+          "item0.event.breadcrumbs.2.data.from",
+          "/works/[workId]"
+        ],
+        [
+          "item0.event.breadcrumbs.2.data.to",
+          "/works/[workId]"
+        ],
+        [
+          "item0.event.extra.arguments",
+          "[]"
+        ],
+        [
+          "item0.event.contexts.trace.trace_id",
+          "8e96357f287c4504b4c676a8f97b9232"
+        ],
+        [
+          "item0.event.contexts.trace.span_id",
+          "97e9e66c8b862c41"
+        ]
+      ]
+    },
+    {
+      "url": "https://<org-host>.ingest.de.sentry.io/api/<project-id>/envelope/?sentry_version=7&sentry_key=<public-key>&sentry_client=sentry.javascript.browser%2F11.21.0",
+      "requestHeaders": {
+        "accept": "*/*",
+        "accept-language": "fr-FR",
+        "content-type": "text/plain;charset=UTF-8",
+        "origin": "http://localhost:53376",
+        "referer": "http://localhost:53376/",
+        "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.8154.6 Safari/537.36",
+        "sec-ch-ua": "\"HeadlessChrome\";v=\"159\", \"Not/A)Brand\";v=\"8\", \"Chromium\";v=\"159\"",
+        "sec-ch-ua-mobile": "?0",
+        "sec-ch-ua-platform": "\"Windows\""
+      },
+      "types": [
+        "event"
+      ],
+      "eventIds": [
+        "8f2f67c0e36d40c2a5fff431fa58f74c"
+      ],
+      "leaks": [],
+      "fields": [
+        [
+          "header.event_id",
+          "8f2f67c0e36d40c2a5fff431fa58f74c"
+        ],
+        [
+          "header.sent_at",
+          "2026-12-01T17:01:27.350Z"
+        ],
+        [
+          "header.sdk.name",
+          "sentry.javascript.browser"
+        ],
+        [
+          "header.sdk.version",
+          "11.21.0"
+        ],
+        [
+          "header.trace.environment",
+          "v05-check"
+        ],
+        [
+          "header.trace.release",
+          "v05-check@1.0.0"
+        ],
+        [
+          "header.trace.public_key",
+          "<public-key>"
+        ],
+        [
+          "header.trace.trace_id",
+          "8e96357f287c4504b4c676a8f97b9232"
+        ],
+        [
+          "header.trace.org_id",
+          "<org-id>"
+        ],
+        [
+          "item0.header.type",
+          "event"
+        ],
+        [
+          "item0.event.exception.values.0.type",
+          "Error"
+        ],
+        [
+          "item0.event.exception.values.0.value",
+          "Sync failed for [email]"
+        ],
+        [
+          "item0.event.exception.values.0.stacktrace.frames.0.filename",
+          "http://localhost:53376/bundle.js"
+        ],
+        [
+          "item0.event.exception.values.0.stacktrace.frames.0.function",
+          "?"
+        ],
+        [
+          "item0.event.exception.values.0.stacktrace.frames.0.in_app",
+          true
+        ],
+        [
+          "item0.event.exception.values.0.stacktrace.frames.0.lineno",
+          24499
+        ],
+        [
+          "item0.event.exception.values.0.stacktrace.frames.0.colno",
+          22
+        ],
+        [
+          "item0.event.exception.values.0.mechanism.type",
+          "auto.browser.global_handlers.onunhandledrejection"
+        ],
+        [
+          "item0.event.exception.values.0.mechanism.handled",
+          false
+        ],
+        [
+          "item0.event.level",
+          "error"
+        ],
+        [
+          "item0.event.platform",
+          "javascript"
+        ],
+        [
+          "item0.event.request.url",
+          "/works/[workId]"
+        ],
+        [
+          "item0.event.event_id",
+          "8f2f67c0e36d40c2a5fff431fa58f74c"
+        ],
+        [
+          "item0.event.timestamp",
+          1796144487.349
+        ],
+        [
+          "item0.event.environment",
+          "v05-check"
+        ],
+        [
+          "item0.event.release",
+          "v05-check@1.0.0"
+        ],
+        [
+          "item0.event.sdk.integrations.0",
+          "EventFilters"
+        ],
+        [
+          "item0.event.sdk.integrations.1",
+          "FunctionToString"
+        ],
+        [
+          "item0.event.sdk.integrations.2",
+          "BrowserApiErrors"
+        ],
+        [
+          "item0.event.sdk.integrations.3",
+          "Breadcrumbs"
+        ],
+        [
+          "item0.event.sdk.integrations.4",
+          "Console"
+        ],
+        [
+          "item0.event.sdk.integrations.5",
+          "GlobalHandlers"
+        ],
+        [
+          "item0.event.sdk.integrations.6",
+          "LinkedErrors"
+        ],
+        [
+          "item0.event.sdk.integrations.7",
+          "Dedupe"
+        ],
+        [
+          "item0.event.sdk.integrations.8",
+          "HttpContext"
+        ],
+        [
+          "item0.event.sdk.name",
+          "sentry.javascript.browser"
+        ],
+        [
+          "item0.event.sdk.version",
+          "11.21.0"
+        ],
+        [
+          "item0.event.sdk.packages.0.name",
+          "npm:@sentry/browser"
+        ],
+        [
+          "item0.event.sdk.packages.0.version",
+          "11.21.0"
+        ],
+        [
+          "item0.event.sdk.settings.infer_ip",
+          "never"
+        ],
+        [
+          "item0.event.breadcrumbs.0.timestamp",
+          1796144487.296
+        ],
+        [
+          "item0.event.breadcrumbs.0.category",
+          "fetch"
+        ],
+        [
+          "item0.event.breadcrumbs.0.data.method",
+          "GET"
+        ],
+        [
+          "item0.event.breadcrumbs.0.data.status_code",
+          500
+        ],
+        [
+          "item0.event.breadcrumbs.0.data.url",
+          "/api/users/[userId]/lists"
+        ],
+        [
+          "item0.event.breadcrumbs.0.type",
+          "http"
+        ],
+        [
+          "item0.event.breadcrumbs.0.level",
+          "error"
+        ],
+        [
+          "item0.event.breadcrumbs.1.timestamp",
+          1796144487.297
+        ],
+        [
+          "item0.event.breadcrumbs.1.category",
+          "fetch"
+        ],
+        [
+          "item0.event.breadcrumbs.1.data.method",
+          "POST"
+        ],
+        [
+          "item0.event.breadcrumbs.1.data.status_code",
+          500
+        ],
+        [
+          "item0.event.breadcrumbs.1.data.url",
+          "/api/users/[userId]/lists"
+        ],
+        [
+          "item0.event.breadcrumbs.1.type",
+          "http"
+        ],
+        [
+          "item0.event.breadcrumbs.1.level",
+          "error"
+        ],
+        [
+          "item0.event.breadcrumbs.2.timestamp",
+          1796144487.298
+        ],
+        [
+          "item0.event.breadcrumbs.2.category",
+          "navigation"
+        ],
+        [
+          "item0.event.breadcrumbs.2.data.from",
+          "/works/[workId]"
+        ],
+        [
+          "item0.event.breadcrumbs.2.data.to",
+          "/works/[workId]"
+        ],
+        [
+          "item0.event.breadcrumbs.3.timestamp",
+          1796144487.302
+        ],
+        [
+          "item0.event.breadcrumbs.3.category",
+          "sentry.event"
+        ],
+        [
+          "item0.event.breadcrumbs.3.event_id",
+          "6d77cf00bb9741bfa7dcc9582f6eb6cd"
+        ],
+        [
+          "item0.event.breadcrumbs.3.level",
+          "error"
+        ],
+        [
+          "item0.event.breadcrumbs.3.message",
+          "Error: Load failed for /api/users/[id]/lists"
+        ],
+        [
+          "item0.event.contexts.trace.trace_id",
+          "8e96357f287c4504b4c676a8f97b9232"
+        ],
+        [
+          "item0.event.contexts.trace.span_id",
+          "91c240a1d09532dc"
+        ]
+      ]
+    }
+  ]
+}

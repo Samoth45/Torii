@@ -1,0 +1,29 @@
+# Outbound allowlist used only when TORII_FIREWALL=on (specs D-46).
+# One host name per line; resolved once when the container starts. GitHub ranges come from
+# https://api.github.com/meta and are always added. Changing this file requires a container rebuild.
+
+# npm registry (pnpm, npx)
+registry.npmjs.org
+
+# Claude Code: API, sign-in and token refresh, native auto-updater, docs
+# (https://code.claude.com/docs/en/network-config, "Network access requirements")
+api.anthropic.com
+claude.ai
+claude.com
+platform.claude.com
+downloads.claude.ai
+code.claude.com
+
+# Playwright browsers (post-create.sh, T-110)
+cdn.playwright.dev
+playwright.download.prss.microsoft.com
+
+# GitHub content not covered by the api.github.com/meta ranges
+raw.githubusercontent.com
+objects.githubusercontent.com
+cli.github.com
+
+# VS Code server and extensions
+marketplace.visualstudio.com
+vscode.blob.core.windows.net
+update.code.visualstudio.com

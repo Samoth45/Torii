@@ -1,0 +1,9 @@
+{
+  "name": "torii-v04-check",
+  "private": true,
+  "type": "module",
+  "description": "Throwaway Vercel function for V-04: latency to the Supabase transaction pooler from cdg1. Not production code.",
+  "dependencies": {
+    "postgres": "4.2.0"
+  }
+}

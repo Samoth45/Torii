@@ -1,0 +1,6 @@
+{
+  "name": "torii-t109-redis-latency",
+  "private": true,
+  "type": "module",
+  "description": "Throwaway Vercel function for T-109 (V-06 § 3.1): Upstash latency and entry point from cdg1. Not production code, deleted after the measurement."
+}

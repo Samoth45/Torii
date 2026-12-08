@@ -1,0 +1,61 @@
+// Torii dev container with the outbound firewall on (specs D-46): same image and volumes as
+// ../devcontainer.json, plus TORII_FIREWALL=on and the NET_ADMIN / NET_RAW capabilities that
+// iptables needs. Mainly useful to run Claude Code without permission prompts.
+// Allowlist: ../allowed-domains.txt (rebuild after a change).
+{
+  "name": "Torii (firewall)",
+  "build": { "dockerfile": "../Dockerfile", "context": ".." },
+  "remoteUser": "node",
+  // The feature's entrypoint (docker-init.sh) aligns the docker group with the GID of the host
+  // socket at start. It needs root: run the container's main process as root, everything we
+  // use (VS Code, terminals, lifecycle commands) still runs as node, whose sudo stays limited.
+  "containerUser": "root",
+  // Host Docker (T-105): docker CLI and compose plugin, host socket. Tests reach the published
+  // container ports through host.docker.internal.
+  "features": {
+    "ghcr.io/devcontainers/features/docker-outside-of-docker:1": { "moby": false }
+  },
+  "workspaceMount": "source=${localWorkspaceFolder},target=${localWorkspaceFolder},type=bind",
+  "workspaceFolder": "${localWorkspaceFolder}",
+  "runArgs": [
+    "--add-host=host.docker.internal:host-gateway",
+    "--cap-add=NET_ADMIN",
+    "--cap-add=NET_RAW"
+  ],
+  "mounts": [
+    "source=torii-node-modules-${localWorkspaceFolderBasename},target=${localWorkspaceFolder}/node_modules,type=volume",
+    "source=torii-claude-config,target=/home/node/.claude,type=volume",
+    "source=torii-gh-config,target=/home/node/.config/gh,type=volume",
+    "source=torii-bash-history,target=/commandhistory,type=volume"
+  ],
+  "containerEnv": {
+    "CLAUDE_CONFIG_DIR": "/home/node/.claude",
+    "TESTCONTAINERS_HOST_OVERRIDE": "host.docker.internal",
+    "TORII_FIREWALL": "on"
+  },
+  "forwardPorts": [3000, 4000],
+  "portsAttributes": {
+    "3000": { "label": "web" },
+    "4000": { "label": "api" }
+  },
+  "postCreateCommand": "bash .devcontainer/post-create.sh",
+  "postStartCommand": "bash .devcontainer/post-start.sh",
+  "waitFor": "postStartCommand",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "anthropic.claude-code",
+        "dbaeumer.vscode-eslint",
+        "esbenp.prettier-vscode",
+        "vitest.explorer"
+      ],
+      "settings": {
+        "editor.formatOnSave": true,
+        "editor.defaultFormatter": "esbenp.prettier-vscode",
+        "editor.codeActionsOnSave": { "source.fixAll.eslint": "explicit" },
+        "files.eol": "\n",
+        "terminal.integrated.defaultProfile.linux": "bash"
+      }
+    }
+  }
+}

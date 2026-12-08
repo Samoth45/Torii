@@ -1,0 +1,3346 @@
+{
+ "popular": [
+  {
+   "title": "Sousou no Frieren",
+   "type": "TV",
+   "via": "search",
+   "value": "tv:209867",
+   "fribb": [
+    "tv:209867"
+   ],
+   "verdict": "same_as_fribb"
+  },
+  {
+   "title": "Fullmetal Alchemist: Brotherhood",
+   "type": "TV",
+   "via": "wikidata",
+   "value": "tv:31911",
+   "fribb": [
+    "tv:31911"
+   ]
+  },
+  {
+   "title": "Steins;Gate",
+   "type": "TV",
+   "via": "wikidata",
+   "value": "tv:42509",
+   "fribb": [
+    "tv:42509"
+   ]
+  },
+  {
+   "title": "Kusuriya no Hitorigoto 2nd Season",
+   "type": "TV",
+   "via": "wikidata_season",
+   "value": "tv:220542",
+   "fribb": [
+    "tv:220542"
+   ]
+  },
+  {
+   "title": "Shingeki no Kyojin Season 3 Part 2",
+   "type": "TV",
+   "via": "wikidata_season",
+   "value": "tv:1429",
+   "fribb": [
+    "tv:1429"
+   ]
+  },
+  {
+   "title": "Koe no Katachi",
+   "type": "MOVIE",
+   "via": "wikidata",
+   "value": "movie:378064",
+   "fribb": [
+    "movie:378064"
+   ]
+  },
+  {
+   "title": "Code Geass: Hangyaku no Lelouch R2",
+   "type": "TV",
+   "via": "wikidata",
+   "value": "tv:31724",
+   "fribb": [
+    "tv:31724"
+   ]
+  },
+  {
+   "title": "Kusuriya no Hitorigoto",
+   "type": "TV",
+   "via": "wikidata_season",
+   "value": "tv:220542",
+   "fribb": [
+    "tv:220542"
+   ]
+  },
+  {
+   "title": "Sousou no Frieren 2nd Season",
+   "type": "TV",
+   "via": "none",
+   "value": null,
+   "fribb": [
+    "tv:209867"
+   ]
+  },
+  {
+   "title": "Hunter x Hunter (2011)",
+   "type": "TV",
+   "via": "wikidata",
+   "value": "tv:46298",
+   "fribb": [
+    "tv:46298"
+   ]
+  },
+  {
+   "title": "Gintama°",
+   "type": "TV",
+   "via": "none",
+   "value": null,
+   "fribb": [
+    "tv:57041"
+   ]
+  },
+  {
+   "title": "Kimi no Na wa.",
+   "type": "MOVIE",
+   "via": "wikidata",
+   "value": "movie:372058",
+   "fribb": [
+    "movie:372058"
+   ]
+  },
+  {
+   "title": "Clannad: After Story",
+   "type": "TV",
+   "via": "none",
+   "value": null,
+   "fribb": [
+    "tv:24835"
+   ]
+  },
+  {
+   "title": "Chainsaw Man Movie: Reze-hen",
+   "type": "MOVIE",
+   "via": "wikidata",
+   "value": "movie:1218925",
+   "fribb": [
+    "movie:1218925"
+   ]
+  },
+  {
+   "title": "Gintama'",
+   "type": "TV",
+   "via": "search",
+   "value": "movie:1068679",
+   "fribb": [
+    "tv:57041"
+   ],
+   "verdict": "wrong",
+   "note": "movie:1068679 est un film de pachinko sans rapport"
+  },
+  {
+   "title": "Re:Zero kara Hajimeru Isekai Seikatsu 4th Season",
+   "type": "TV",
+   "via": "none",
+   "value": null,
+   "fribb": [
+    "tv:65942"
+   ]
+  },
+  {
+   "title": "Shingeki no Kyojin: The Final Season",
+   "type": "TV",
+   "via": "wikidata_season",
+   "value": "tv:1429",
+   "fribb": [
+    "tv:1429"
+   ]
+  },
+  {
+   "title": "Gintama': Enchousen",
+   "type": "TV",
+   "via": "none",
+   "value": null,
+   "fribb": [
+    "tv:57041"
+   ]
+  },
+  {
+   "title": "Kaguya-sama wa Kokurasetai: Ultra Romantic",
+   "type": "TV",
+   "via": "none",
+   "value": null,
+   "fribb": [
+    "tv:83121"
+   ]
+  },
+  {
+   "title": "Fruits Basket: The Final",
+   "type": "TV",
+   "via": "wikidata",
+   "value": "tv:85991",
+   "fribb": [
+    "tv:85991"
+   ]
+  },
+  {
+   "title": "Gintama Movie 3: Yoshiwara Daienjou",
+   "type": "MOVIE",
+   "via": "wikidata",
+   "value": "movie:1530941",
+   "fribb": [
+    "movie:1530941"
+   ]
+  },
+  {
+   "title": "Violet Evergarden Movie",
+   "type": "MOVIE",
+   "via": "wikidata",
+   "value": "movie:533514",
+   "fribb": [
+    "movie:533514"
+   ]
+  },
+  {
+   "title": "Sen to Chihiro no Kamikakushi",
+   "type": "MOVIE",
+   "via": "wikidata",
+   "value": "movie:129",
+   "fribb": [
+    "movie:129"
+   ]
+  },
+  {
+   "title": "Shingeki no Kyojin: The Final Season - Kanketsu-hen",
+   "type": "SPECIAL",
+   "via": "wikidata_season",
+   "value": "tv:1429",
+   "fribb": [
+    "tv:1429"
+   ]
+  },
+  {
+   "title": "Death Note",
+   "type": "TV",
+   "via": "wikidata",
+   "value": "tv:13916",
+   "fribb": [
+    "tv:13916"
+   ]
+  },
+  {
+   "title": "Hajime no Ippo",
+   "type": "TV",
+   "via": "wikidata",
+   "value": "tv:42705",
+   "fribb": [
+    "tv:42705"
+   ]
+  },
+  {
+   "title": "Haikyuu!! Karasuno Koukou vs. Shiratorizawa Gakuen Koukou",
+   "type": "TV",
+   "via": "none",
+   "value": null,
+   "fribb": [
+    "tv:60863"
+   ]
+  },
+  {
+   "title": "Gintama.",
+   "type": "TV",
+   "via": "none",
+   "value": null,
+   "fribb": [
+    "tv:57041"
+   ]
+  },
+  {
+   "title": "Code Geass: Hangyaku no Lelouch",
+   "type": "TV",
+   "via": "wikidata",
+   "value": "tv:31724",
+   "fribb": [
+    "tv:31724"
+   ]
+  },
+  {
+   "title": "One Piece",
+   "type": "TV",
+   "via": "wikidata",
+   "value": "tv:37854",
+   "fribb": [
+    "tv:37854"
+   ]
+  },
+  {
+   "title": "Steel Ball Run: JoJo no Kimyou na Bouken",
+   "type": "ONA",
+   "via": "wikidata_season",
+   "value": "tv:45790",
+   "fribb": [
+    "tv:45790"
+   ]
+  },
+  {
+   "title": "Gintama Movie 2: Kanketsu-hen - Yorozuya yo Eien Nare",
+   "type": "MOVIE",
+   "via": "wikidata",
+   "value": "movie:245917",
+   "fribb": [
+    "tv:57041"
+   ]
+  },
+  {
+   "title": "Kimetsu no Yaiba: Yuukaku-hen",
+   "type": "TV",
+   "via": "wikidata_season",
+   "value": "tv:85937",
+   "fribb": [
+    "tv:85937"
+   ]
+  },
+  {
+   "title": "3-gatsu no Lion 2nd Season",
+   "type": "TV",
+   "via": "wikidata_season",
+   "value": "tv:65336",
+   "fribb": [
+    "tv:65336"
+   ]
+  },
+  {
+   "title": "Gintama: The Final",
+   "type": "MOVIE",
+   "via": "wikidata",
+   "value": "movie:732203",
+   "fribb": [
+    "movie:732203"
+   ]
+  },
+  {
+   "title": "Bleach: Sennen Kessen-hen",
+   "type": "TV",
+   "via": "wikidata",
+   "value": "tv:332002",
+   "fribb": [
+    "tv:30984"
+   ]
+  },
+  {
+   "title": "Ore dake Level Up na Ken Season 2: Arise from the Shadow",
+   "type": "TV",
+   "via": "wikidata_season",
+   "value": "tv:127532",
+   "fribb": [
+    "tv:127532"
+   ]
+  },
+  {
+   "title": "Monster",
+   "type": "TV",
+   "via": "wikidata",
+   "value": "tv:30981",
+   "fribb": [
+    "tv:30981"
+   ]
+  },
+  {
+   "title": "[Oshi no Ko] 3rd Season",
+   "type": "TV",
+   "via": "none",
+   "value": null,
+   "fribb": [
+    "tv:203737"
+   ]
+  },
+  {
+   "title": "Vinland Saga",
+   "type": "TV",
+   "via": "wikidata",
+   "value": "tv:88803",
+   "fribb": [
+    "tv:88803"
+   ]
+  },
+  {
+   "title": "Mushoku Tensei III: Isekai Ittara Honki Dasu",
+   "type": "TV",
+   "via": "none",
+   "value": null,
+   "fribb": [
+    "tv:94664"
+   ]
+  },
+  {
+   "title": "Owarimonogatari 2nd Season",
+   "type": "SPECIAL",
+   "via": "none",
+   "value": null,
+   "fribb": [
+    "tv:46195"
+   ]
+  },
+  {
+   "title": "Kimetsu no Yaiba Movie 1: Mugenjou-hen - Akaza Sairai",
+   "type": "MOVIE",
+   "via": "wikidata",
+   "value": "movie:1311031",
+   "fribb": [
+    "movie:1311031"
+   ]
+  },
+  {
+   "title": "Ginga Eiyuu Densetsu",
+   "type": "OVA",
+   "via": "wikidata",
+   "value": "tv:27660",
+   "fribb": [
+    "tv:27660"
+   ]
+  },
+  {
+   "title": "Boku no Kokoro no Yabai Yatsu 2nd Season",
+   "type": "TV",
+   "via": "none",
+   "value": null,
+   "fribb": [
+    "tv:207250"
+   ]
+  },
+  {
+   "title": "Mononoke Hime",
+   "type": "MOVIE",
+   "via": "wikidata",
+   "value": "movie:128",
+   "fribb": [
+    "movie:128"
+   ]
+  },
+  {
+   "title": "Vinland Saga Season 2",
+   "type": "TV",
+   "via": "none",
+   "value": null,
+   "fribb": [
+    "tv:88803"
+   ]
+  },
+  {
+   "title": "Mob Psycho 100 II",
+   "type": "TV",
+   "via": "wikidata_season",
+   "value": "tv:67075",
+   "fribb": [
+    "tv:67075"
+   ]
+  },
+  {
+   "title": "Great Teacher Onizuka",
+   "type": "TV",
+   "via": "wikidata",
+   "value": "tv:43017",
+   "fribb": [
+    "tv:43017"
+   ]
+  },
+  {
+   "title": "Mushishi Zoku Shou",
+   "type": "TV",
+   "via": "none",
+   "value": null,
+   "fribb": [
+    "tv:26867"
+   ]
+  },
+  {
+   "title": "Haikyuu!! Second Season",
+   "type": "TV",
+   "via": "none",
+   "value": null,
+   "fribb": [
+    "tv:60863"
+   ]
+  },
+  {
+   "title": "Hajime no Ippo: New Challenger",
+   "type": "TV",
+   "via": "none",
+   "value": null,
+   "fribb": [
+    "tv:42705"
+   ]
+  },
+  {
+   "title": "Suzumiya Haruhi no Shoushitsu",
+   "type": "MOVIE",
+   "via": "wikidata",
+   "value": "movie:36865",
+   "fribb": [
+    "tv:42511"
+   ]
+  },
+  {
+   "title": "Shingeki no Kyojin: The Final Season Part 2",
+   "type": "TV",
+   "via": "wikidata_season",
+   "value": "tv:1429",
+   "fribb": [
+    "tv:1429"
+   ]
+  },
+  {
+   "title": "Cowboy Bebop",
+   "type": "TV",
+   "via": "wikidata",
+   "value": "tv:30991",
+   "fribb": [
+    "tv:30991"
+   ]
+  },
+  {
+   "title": "Black Clover 2nd Season",
+   "type": "TV",
+   "via": "none",
+   "value": null,
+   "fribb": [
+    "tv:73223"
+   ]
+  },
+  {
+   "title": "Monogatari Series: Second Season",
+   "type": "TV",
+   "via": "none",
+   "value": null,
+   "fribb": [
+    "tv:46195"
+   ]
+  },
+  {
+   "title": "Violet Evergarden",
+   "type": "TV",
+   "via": "wikidata",
+   "value": "tv:75214",
+   "fribb": [
+    "tv:75214"
+   ]
+  },
+  {
+   "title": "Kaguya-sama wa Kokurasetai: First Kiss wa Owaranai",
+   "type": "MOVIE",
+   "via": "wikidata",
+   "value": "movie:997317",
+   "fribb": [
+    "movie:997317"
+   ]
+  },
+  {
+   "title": "Shingeki no Kyojin Season 3",
+   "type": "TV",
+   "via": "wikidata_season",
+   "value": "tv:1429",
+   "fribb": [
+    "tv:1429"
+   ]
+  },
+  {
+   "title": "Rurouni Kenshin: Meiji Kenkaku Romantan - Tsuioku-hen",
+   "type": "OVA",
+   "via": "wikidata",
+   "value": "tv:317885",
+   "fribb": [
+    "tv:28136"
+   ]
+  },
+  {
+   "title": "Bocchi the Rock!",
+   "type": "TV",
+   "via": "search",
+   "value": "tv:119100",
+   "fribb": [
+    "tv:119100"
+   ],
+   "verdict": "same_as_fribb"
+  },
+  {
+   "title": "Shingeki no Kyojin",
+   "type": "TV",
+   "via": "wikidata",
+   "value": "tv:1429",
+   "fribb": [
+    "tv:1429"
+   ]
+  },
+  {
+   "title": "Boku no Hero Academia: Final Season",
+   "type": "TV",
+   "via": "wikidata_season",
+   "value": "tv:65930",
+   "fribb": [
+    "tv:65930"
+   ]
+  },
+  {
+   "title": "Gintama. Shirogane no Tamashii-hen - Kouhan-sen",
+   "type": "TV",
+   "via": "none",
+   "value": null,
+   "fribb": [
+    "tv:57041"
+   ]
+  },
+  {
+   "title": "Made in Abyss",
+   "type": "TV",
+   "via": "wikidata",
+   "value": "tv:72636",
+   "fribb": [
+    "tv:72636"
+   ]
+  },
+  {
+   "title": "Mushishi",
+   "type": "TV",
+   "via": "search",
+   "value": "tv:26867",
+   "fribb": [
+    "tv:26867"
+   ],
+   "verdict": "same_as_fribb"
+  },
+  {
+   "title": "Ikoku Nikki",
+   "type": "TV",
+   "via": "wikidata",
+   "value": "tv:253476",
+   "fribb": [
+    "tv:253476"
+   ]
+  },
+  {
+   "title": "Kimetsu no Yaiba Movie: Mugen Ressha-hen",
+   "type": "MOVIE",
+   "via": "wikidata",
+   "value": "movie:635302",
+   "fribb": [
+    "movie:635302"
+   ]
+  },
+  {
+   "title": "86 Part 2",
+   "type": "TV",
+   "via": "wikidata",
+   "value": "tv:100565",
+   "fribb": [
+    "tv:100565"
+   ]
+  },
+  {
+   "title": "Shingeki no Kyojin Season 2",
+   "type": "TV",
+   "via": "wikidata_season",
+   "value": "tv:1429",
+   "fribb": [
+    "tv:1429"
+   ]
+  },
+  {
+   "title": "Haikyuu!! To the Top Part 2",
+   "type": "TV",
+   "via": "none",
+   "value": null,
+   "fribb": [
+    "tv:60863"
+   ]
+  },
+  {
+   "title": "Mob Psycho 100 III",
+   "type": "TV",
+   "via": "wikidata_season",
+   "value": "tv:67075",
+   "fribb": [
+    "tv:67075"
+   ]
+  },
+  {
+   "title": "Made in Abyss: Retsujitsu no Ougonkyou",
+   "type": "TV",
+   "via": "none",
+   "value": null,
+   "fribb": [
+    "tv:72636"
+   ]
+  },
+  {
+   "title": "Tengen Toppa Gurren Lagann",
+   "type": "TV",
+   "via": "wikidata",
+   "value": "tv:21729",
+   "fribb": [
+    "tv:21729"
+   ]
+  },
+  {
+   "title": "[Oshi no Ko] 2nd Season",
+   "type": "TV",
+   "via": "wikidata_season",
+   "value": "tv:203737",
+   "fribb": [
+    "tv:203737"
+   ]
+  },
+  {
+   "title": "Shigatsu wa Kimi no Uso",
+   "type": "TV",
+   "via": "wikidata",
+   "value": "tv:61663",
+   "fribb": [
+    "tv:61663"
+   ]
+  },
+  {
+   "title": "One Punch Man",
+   "type": "TV",
+   "via": "wikidata_season",
+   "value": "tv:63926",
+   "fribb": [
+    "tv:63926"
+   ]
+  },
+  {
+   "title": "Made in Abyss Movie 3: Fukaki Tamashii no Reimei",
+   "type": "MOVIE",
+   "via": "wikidata",
+   "value": "movie:573730",
+   "fribb": [
+    "movie:573730"
+   ]
+  },
+  {
+   "title": "Bleach: Sennen Kessen-hen - Kashin-tan",
+   "type": "TV",
+   "via": "none",
+   "value": null,
+   "fribb": [
+    "tv:30984"
+   ]
+  },
+  {
+   "title": "Jujutsu Kaisen",
+   "type": "TV",
+   "via": "search",
+   "value": "tv:95479",
+   "fribb": [
+    "tv:95479"
+   ],
+   "verdict": "same_as_fribb"
+  },
+  {
+   "title": "Mushoku Tensei: Isekai Ittara Honki Dasu Part 2",
+   "type": "TV",
+   "via": "search",
+   "value": "tv:94664",
+   "fribb": [
+    "tv:94664"
+   ],
+   "verdict": "same_as_fribb"
+  },
+  {
+   "title": "Natsume Yuujinchou Shi",
+   "type": "TV",
+   "via": "wikidata_season",
+   "value": "tv:69500",
+   "fribb": [
+    "tv:69500"
+   ]
+  },
+  {
+   "title": "Kaguya-sama wa Kokurasetai? Tensai-tachi no Renai Zunousen",
+   "type": "TV",
+   "via": "none",
+   "value": null,
+   "fribb": [
+    "tv:83121"
+   ]
+  },
+  {
+   "title": "Howl no Ugoku Shiro",
+   "type": "MOVIE",
+   "via": "wikidata",
+   "value": "movie:4935",
+   "fribb": [
+    "movie:4935"
+   ]
+  },
+  {
+   "title": "Takopii no Genzai",
+   "type": "ONA",
+   "via": "wikidata",
+   "value": "tv:284445",
+   "fribb": [
+    "tv:284445"
+   ]
+  },
+  {
+   "title": "Kimi no Suizou wo Tabetai",
+   "type": "MOVIE",
+   "via": "wikidata",
+   "value": "movie:504253",
+   "fribb": [
+    "movie:504253"
+   ]
+  },
+  {
+   "title": "Haikyuu!! Movie: Gomisuteba no Kessen",
+   "type": "MOVIE",
+   "via": "wikidata",
+   "value": "movie:1012201",
+   "fribb": [
+    "tv:60863"
+   ]
+  },
+  {
+   "title": "Ookami Kodomo no Ame to Yuki",
+   "type": "MOVIE",
+   "via": "wikidata",
+   "value": "movie:110420",
+   "fribb": [
+    "movie:110420"
+   ]
+  },
+  {
+   "title": "Mushishi Zoku Shou: Suzu no Shizuku",
+   "type": "MOVIE",
+   "via": "wikidata",
+   "value": "movie:312966",
+   "fribb": [
+    "tv:26867"
+   ]
+  },
+  {
+   "title": "Jujutsu Kaisen 2nd Season",
+   "type": "TV",
+   "via": "none",
+   "value": null,
+   "fribb": [
+    "tv:95479"
+   ]
+  },
+  {
+   "title": "Kingdom 3rd Season",
+   "type": "TV",
+   "via": "none",
+   "value": null,
+   "fribb": [
+    "tv:46437"
+   ]
+  },
+  {
+   "title": "Fate/Zero 2nd Season",
+   "type": "TV",
+   "via": "wikidata",
+   "value": "tv:45845",
+   "fribb": [
+    "tv:45845"
+   ]
+  },
+  {
+   "title": "Koukaku Kidoutai: Stand Alone Complex 2nd GIG",
+   "type": "TV",
+   "via": "none",
+   "value": null,
+   "fribb": [
+    "tv:1095"
+   ]
+  },
+  {
+   "title": "Gintama",
+   "type": "TV",
+   "via": "wikidata",
+   "value": "tv:57041",
+   "fribb": [
+    "tv:57041"
+   ]
+  },
+  {
+   "title": "Hajime no Ippo: Rising",
+   "type": "TV",
+   "via": "wikidata",
+   "value": "tv:315288",
+   "fribb": [
+    "tv:42705"
+   ]
+  },
+  {
+   "title": "Mushishi: Hihamukage",
+   "type": "SPECIAL",
+   "via": "wikidata",
+   "value": "movie:1593368",
+   "fribb": [
+    "tv:26867"
+   ]
+  },
+  {
+   "title": "Kimetsu no Yaiba",
+   "type": "TV",
+   "via": "wikidata_season",
+   "value": "tv:85937",
+   "fribb": [
+    "tv:85937"
+   ]
+  },
+  {
+   "title": "[Oshi no Ko]",
+   "type": "TV",
+   "via": "wikidata",
+   "value": "tv:203737",
+   "fribb": [
+    "tv:203737"
+   ]
+  },
+  {
+   "title": "Kusuriya no Hitorigoto 3rd Season",
+   "type": "TV",
+   "via": "none",
+   "value": null,
+   "fribb": [
+    "tv:220542"
+   ]
+  },
+  {
+   "title": "Hibike! Euphonium 3",
+   "type": "TV",
+   "via": "wikidata_season",
+   "value": "tv:62564",
+   "fribb": [
+    "tv:62564"
+   ]
+  },
+  {
+   "title": "Fruits Basket 2nd Season",
+   "type": "TV",
+   "via": "wikidata",
+   "value": "tv:85991",
+   "fribb": [
+    "tv:85991"
+   ]
+  },
+  {
+   "title": "Natsume Yuujinchou San",
+   "type": "TV",
+   "via": "wikidata_season",
+   "value": "tv:69500",
+   "fribb": [
+    "tv:69500"
+   ]
+  },
+  {
+   "title": "Shouwa Genroku Rakugo Shinjuu: Sukeroku Futatabi-hen",
+   "type": "TV",
+   "via": "wikidata",
+   "value": "tv:66862",
+   "fribb": [
+    "tv:66862"
+   ]
+  },
+  {
+   "title": "Seishun Buta Yarou wa Dear Friend no Yume wo Minai",
+   "type": "MOVIE",
+   "via": "search",
+   "value": "movie:1553200",
+   "fribb": [
+    "movie:1553200"
+   ],
+   "verdict": "same_as_fribb"
+  },
+  {
+   "title": "Odd Taxi",
+   "type": "TV",
+   "via": "wikidata",
+   "value": "tv:116727",
+   "fribb": [
+    "tv:116727"
+   ]
+  },
+  {
+   "title": "Spy x Family",
+   "type": "TV",
+   "via": "wikidata_season",
+   "value": "tv:120089",
+   "fribb": [
+    "tv:120089"
+   ]
+  },
+  {
+   "title": "Seishun Buta Yarou wa Yumemiru Shoujo no Yume wo Minai",
+   "type": "MOVIE",
+   "via": "wikidata",
+   "value": "movie:572154",
+   "fribb": [
+    "tv:82739"
+   ]
+  },
+  {
+   "title": "Usagi Drop",
+   "type": "TV",
+   "via": "wikidata",
+   "value": "tv:45213",
+   "fribb": [
+    "tv:45213"
+   ]
+  },
+  {
+   "title": "Natsume Yuujinchou Roku",
+   "type": "TV",
+   "via": "wikidata_season",
+   "value": "tv:69500",
+   "fribb": [
+    "tv:69500"
+   ]
+  },
+  {
+   "title": "Haikyuu!!",
+   "type": "TV",
+   "via": "search",
+   "value": "tv:60863",
+   "fribb": [
+    "tv:60863"
+   ],
+   "verdict": "same_as_fribb"
+  },
+  {
+   "title": "Cyberpunk: Edgerunners",
+   "type": "ONA",
+   "via": "wikidata",
+   "value": "tv:105248",
+   "fribb": [
+    "tv:105248"
+   ]
+  },
+  {
+   "title": "Bakuman. 3rd Season",
+   "type": "TV",
+   "via": "wikidata",
+   "value": "tv:36041",
+   "fribb": [
+    "tv:36041"
+   ]
+  },
+  {
+   "title": "Hotaru no Haka",
+   "type": "MOVIE",
+   "via": "wikidata",
+   "value": "movie:12477",
+   "fribb": [
+    "movie:12477"
+   ]
+  },
+  {
+   "title": "Kingdom 6th Season",
+   "type": "TV",
+   "via": "none",
+   "value": null,
+   "fribb": [
+    "tv:46437"
+   ]
+  },
+  {
+   "title": "Ashita no Joe 2",
+   "type": "TV",
+   "via": "search",
+   "value": "movie:301513",
+   "fribb": [
+    "tv:25117"
+   ],
+   "verdict": "wrong",
+   "note": "movie:301513 est le film de 1980 qui reprend la 1re série"
+  },
+  {
+   "title": "Nana",
+   "type": "TV",
+   "via": "wikidata",
+   "value": "tv:56568",
+   "fribb": [
+    "tv:56568"
+   ]
+  },
+  {
+   "title": "Natsume Yuujinchou Shichi",
+   "type": "TV",
+   "via": "wikidata_season",
+   "value": "tv:69500",
+   "fribb": [
+    "tv:69500"
+   ]
+  },
+  {
+   "title": "Samurai Champloo",
+   "type": "TV",
+   "via": "wikidata",
+   "value": "tv:1063",
+   "fribb": [
+    "tv:1063"
+   ]
+  },
+  {
+   "title": "Kaguya-sama wa Kokurasetai: Otona e no Kaidan",
+   "type": "SPECIAL",
+   "via": "none",
+   "value": null,
+   "fribb": [
+    "tv:83121"
+   ]
+  },
+  {
+   "title": "Seihantai na Kimi to Boku 2nd Season",
+   "type": "TV",
+   "via": "none",
+   "value": null,
+   "fribb": [
+    "tv:278043"
+   ]
+  },
+  {
+   "title": "Zoku Natsume Yuujinchou",
+   "type": "TV",
+   "via": "wikidata_season",
+   "value": "tv:69500",
+   "fribb": [
+    "tv:69500"
+   ]
+  },
+  {
+   "title": "Yakusoku no Neverland",
+   "type": "TV",
+   "via": "search",
+   "value": "tv:83097",
+   "fribb": [
+    "tv:83097"
+   ],
+   "verdict": "same_as_fribb"
+  },
+  {
+   "title": "Ousama Ranking",
+   "type": "TV",
+   "via": "wikidata",
+   "value": "tv:112613",
+   "fribb": [
+    "tv:112613"
+   ]
+  },
+  {
+   "title": "Violet Evergarden Gaiden: Eien to Jidou Shuki Ningyou",
+   "type": "MOVIE",
+   "via": "wikidata",
+   "value": "movie:610892",
+   "fribb": [
+    "movie:610892"
+   ]
+  },
+  {
+   "title": "Kenpuu Denki Berserk",
+   "type": "TV",
+   "via": "wikidata",
+   "value": "tv:35935",
+   "fribb": [
+    "tv:35935"
+   ]
+  },
+  {
+   "title": "Bleach: Sennen Kessen-hen - Soukoku-tan",
+   "type": "TV",
+   "via": "none",
+   "value": null,
+   "fribb": [
+    "tv:30984"
+   ]
+  },
+  {
+   "title": "Look Back",
+   "type": "MOVIE",
+   "via": "wikidata",
+   "value": "movie:1244492",
+   "fribb": [
+    "movie:1244492"
+   ]
+  },
+  {
+   "title": "Kimetsu no Yaiba: Mugen Ressha-hen",
+   "type": "TV",
+   "via": "wikidata_season",
+   "value": "tv:85937",
+   "fribb": [
+    "tv:85937"
+   ]
+  },
+  {
+   "title": "Tengen Toppa Gurren Lagann Movie 2: Lagann-hen",
+   "type": "MOVIE",
+   "via": "search",
+   "value": "movie:23452",
+   "fribb": [
+    "tv:21729"
+   ],
+   "verdict": "ok_better_than_fribb",
+   "note": "fiche film juste (Fribb : série S0)"
+  },
+  {
+   "title": "Bleach: Sennen Kessen-hen - Ketsubetsu-tan",
+   "type": "TV",
+   "via": "none",
+   "value": null,
+   "fribb": [
+    "tv:30984"
+   ]
+  },
+  {
+   "title": "Natsume Yuujinchou Go",
+   "type": "TV",
+   "via": "wikidata_season",
+   "value": "tv:69500",
+   "fribb": [
+    "tv:69500"
+   ]
+  },
+  {
+   "title": "Dandadan 2nd Season",
+   "type": "TV",
+   "via": "none",
+   "value": null,
+   "fribb": [
+    "tv:240411"
+   ]
+  },
+  {
+   "title": "Ansatsu Kyoushitsu 2nd Season",
+   "type": "TV",
+   "via": "none",
+   "value": null,
+   "fribb": [
+    "tv:62110"
+   ]
+  },
+  {
+   "title": "Hunter x Hunter",
+   "type": "TV",
+   "via": "wikidata",
+   "value": "tv:45952",
+   "fribb": [
+    "tv:45952"
+   ]
+  },
+  {
+   "title": "Kaoru Hana wa Rin to Saku",
+   "type": "TV",
+   "via": "wikidata",
+   "value": "tv:271607",
+   "fribb": [
+    "tv:271607"
+   ]
+  },
+  {
+   "title": "Sora yori mo Tooi Basho",
+   "type": "TV",
+   "via": "wikidata",
+   "value": "tv:76059",
+   "fribb": [
+    "tv:76059"
+   ]
+  },
+  {
+   "title": "Mob Psycho 100",
+   "type": "TV",
+   "via": "wikidata_season",
+   "value": "tv:67075",
+   "fribb": [
+    "tv:67075"
+   ]
+  },
+  {
+   "title": "Dungeon Meshi",
+   "type": "TV",
+   "via": "search",
+   "value": "tv:207784",
+   "fribb": [
+    "tv:207784"
+   ],
+   "verdict": "same_as_fribb"
+  },
+  {
+   "title": "Tensei shitara Slime Datta Ken 2nd Season",
+   "type": "TV",
+   "via": "none",
+   "value": null,
+   "fribb": [
+    "tv:82684"
+   ]
+  },
+  {
+   "title": "JoJo no Kimyou na Bouken Part 5: Ougon no Kaze",
+   "type": "TV",
+   "via": "wikidata_season",
+   "value": "tv:45790",
+   "fribb": [
+    "tv:45790"
+   ]
+  },
+  {
+   "title": "Yuru Camp△ Season 2",
+   "type": "TV",
+   "via": "none",
+   "value": null,
+   "fribb": [
+    "tv:76075"
+   ]
+  },
+  {
+   "title": "JoJo no Kimyou na Bouken Part 4: Diamond wa Kudakenai",
+   "type": "TV",
+   "via": "wikidata_season",
+   "value": "tv:45790",
+   "fribb": [
+    "tv:45790"
+   ]
+  },
+  {
+   "title": "Tongari Boushi no Atelier",
+   "type": "TV",
+   "via": "search",
+   "value": "tv:196950",
+   "fribb": [
+    "tv:196950"
+   ],
+   "verdict": "same_as_fribb"
+  },
+  {
+   "title": "Steins;Gate Movie: Fuka Ryouiki no Déjà vu",
+   "type": "MOVIE",
+   "via": "wikidata",
+   "value": "movie:225745",
+   "fribb": [
+    "movie:225745"
+   ]
+  },
+  {
+   "title": "Steins;Gate 0",
+   "type": "TV",
+   "via": "wikidata",
+   "value": "tv:78102",
+   "fribb": [
+    "tv:78102"
+   ]
+  },
+  {
+   "title": "Haikyuu!! To the Top",
+   "type": "TV",
+   "via": "none",
+   "value": null,
+   "fribb": [
+    "tv:60863"
+   ]
+  },
+  {
+   "title": "Chi. Chikyuu no Undou ni Tsuite",
+   "type": "TV",
+   "via": "wikidata",
+   "value": "tv:204635",
+   "fribb": [
+    "tv:204635"
+   ]
+  },
+  {
+   "title": "Mahou Shoujo Madoka☆Magica",
+   "type": "TV",
+   "via": "wikidata",
+   "value": "tv:39218",
+   "fribb": [
+    "tv:39218"
+   ]
+  },
+  {
+   "title": "Boku dake ga Inai Machi",
+   "type": "TV",
+   "via": "wikidata",
+   "value": "tv:65249",
+   "fribb": [
+    "tv:65249"
+   ]
+  },
+  {
+   "title": "Evangelion Movie 2: Ha",
+   "type": "MOVIE",
+   "via": "wikidata",
+   "value": "movie:22843",
+   "fribb": [
+    "tv:890"
+   ]
+  },
+  {
+   "title": "Cross Game",
+   "type": "TV",
+   "via": "wikidata",
+   "value": "tv:46337",
+   "fribb": [
+    "tv:46337"
+   ]
+  },
+  {
+   "title": "The First Slam Dunk",
+   "type": "MOVIE",
+   "via": "wikidata",
+   "value": "movie:783675",
+   "fribb": []
+  },
+  {
+   "title": "Chainsaw Man",
+   "type": "TV",
+   "via": "wikidata",
+   "value": "tv:114410",
+   "fribb": [
+    "tv:114410"
+   ]
+  },
+  {
+   "title": "Ano Hi Mita Hana no Namae wo Bokutachi wa Mada Shiranai.",
+   "type": "TV",
+   "via": "wikidata",
+   "value": "tv:39434",
+   "fribb": [
+    "tv:39434"
+   ]
+  },
+  {
+   "title": "Chihayafuru 3",
+   "type": "TV",
+   "via": "none",
+   "value": null,
+   "fribb": [
+    "tv:45247"
+   ]
+  },
+  {
+   "title": "Uma Musume: Cinderella Gray Part 2",
+   "type": "TV",
+   "via": "wikidata",
+   "value": "tv:262700",
+   "fribb": [
+    "tv:262700"
+   ]
+  },
+  {
+   "title": "Kono Subarashii Sekai ni Shukufuku wo! Movie: Kurenai Densetsu",
+   "type": "MOVIE",
+   "via": "wikidata",
+   "value": "movie:532067",
+   "fribb": [
+    "movie:532067"
+   ]
+  },
+  {
+   "title": "Kono Oto Tomare! Part 2",
+   "type": "TV",
+   "via": "none",
+   "value": null,
+   "fribb": [
+    "tv:85843"
+   ]
+  },
+  {
+   "title": "Ping Pong the Animation",
+   "type": "TV",
+   "via": "wikidata",
+   "value": "tv:60811",
+   "fribb": [
+    "tv:60811"
+   ]
+  },
+  {
+   "title": "Ookami to Koushinryou II",
+   "type": "TV",
+   "via": "wikidata",
+   "value": "tv:26707",
+   "fribb": [
+    "tv:26707"
+   ]
+  },
+  {
+   "title": "Uma Musume: Pretty Derby - Shin Jidai no Tobira",
+   "type": "MOVIE",
+   "via": "search",
+   "value": "movie:1223178",
+   "fribb": [
+    "movie:1223178"
+   ],
+   "verdict": "same_as_fribb"
+  },
+  {
+   "title": "Dr. Stone: Science Future Part 2",
+   "type": "TV",
+   "via": "none",
+   "value": null,
+   "fribb": [
+    "tv:86031"
+   ]
+  },
+  {
+   "title": "Jujutsu Kaisen: Shimetsu Kaiyuu - Zenpen",
+   "type": "TV",
+   "via": "none",
+   "value": null,
+   "fribb": [
+    "tv:95479"
+   ]
+  },
+  {
+   "title": "Kiseijuu: Sei no Kakuritsu",
+   "type": "TV",
+   "via": "wikidata",
+   "value": "tv:61459",
+   "fribb": [
+    "tv:61459"
+   ]
+  },
+  {
+   "title": "Saiki Kusuo no Ψ-nan 2",
+   "type": "TV",
+   "via": "none",
+   "value": null,
+   "fribb": [
+    "tv:67676"
+   ]
+  },
+  {
+   "title": "Jujutsu Kaisen 0 Movie",
+   "type": "MOVIE",
+   "via": "wikidata",
+   "value": "movie:810693",
+   "fribb": [
+    "movie:810693"
+   ]
+  },
+  {
+   "title": "Shinseiki Evangelion Movie: Air/Magokoro wo, Kimi ni",
+   "type": "MOVIE",
+   "via": "wikidata",
+   "value": "movie:18491",
+   "fribb": [
+    "tv:890"
+   ]
+  },
+  {
+   "title": "Bungou Stray Dogs 5th Season",
+   "type": "TV",
+   "via": "none",
+   "value": null,
+   "fribb": [
+    "tv:65931"
+   ]
+  },
+  {
+   "title": "Re:Zero kara Hajimeru Isekai Seikatsu 2nd Season Part 2",
+   "type": "TV",
+   "via": "none",
+   "value": null,
+   "fribb": [
+    "tv:65942"
+   ]
+  },
+  {
+   "title": "Shin Evangelion Movie:||",
+   "type": "MOVIE",
+   "via": "wikidata",
+   "value": "movie:283566",
+   "fribb": [
+    "tv:890"
+   ]
+  },
+  {
+   "title": "Josee to Tora to Sakana-tachi",
+   "type": "MOVIE",
+   "via": "wikidata",
+   "value": "movie:652837",
+   "fribb": [
+    "movie:652837"
+   ]
+  },
+  {
+   "title": "Hellsing Ultimate",
+   "type": "OVA",
+   "via": "wikidata",
+   "value": "tv:61752",
+   "fribb": [
+    "tv:61752"
+   ]
+  },
+  {
+   "title": "Uma Musume: Cinderella Gray",
+   "type": "TV",
+   "via": "wikidata",
+   "value": "tv:262700",
+   "fribb": [
+    "tv:262700"
+   ]
+  },
+  {
+   "title": "Owarimonogatari",
+   "type": "TV",
+   "via": "search",
+   "value": "tv:336855",
+   "fribb": [
+    "tv:46195"
+   ],
+   "verdict": "ok_better_than_fribb",
+   "note": "fiche dédiée (Fribb : série Monogatari)"
+  },
+  {
+   "title": "JoJo no Kimyou na Bouken Part 3: Stardust Crusaders - Egypt-hen",
+   "type": "TV",
+   "via": "none",
+   "value": null,
+   "fribb": [
+    "tv:45790"
+   ]
+  },
+  {
+   "title": "Mushoku Tensei II: Isekai Ittara Honki Dasu Part 2",
+   "type": "TV",
+   "via": "none",
+   "value": null,
+   "fribb": [
+    "tv:94664"
+   ]
+  },
+  {
+   "title": "Kaguya-sama wa Kokurasetai: Tensai-tachi no Renai Zunousen",
+   "type": "TV",
+   "via": "search",
+   "value": "tv:83121",
+   "fribb": [
+    "tv:83121"
+   ],
+   "verdict": "same_as_fribb"
+  },
+  {
+   "title": "Tensei shitara Slime Datta Ken 2nd Season Part 2",
+   "type": "TV",
+   "via": "none",
+   "value": null,
+   "fribb": [
+    "tv:82684"
+   ]
+  },
+  {
+   "title": "Tu Bian Yingxiong X",
+   "type": "ONA",
+   "via": "wikidata",
+   "value": "tv:272059",
+   "fribb": [
+    "tv:272059"
+   ]
+  },
+  {
+   "title": "Kaze no Tani no Nausicaä",
+   "type": "MOVIE",
+   "via": "wikidata",
+   "value": "movie:81",
+   "fribb": [
+    "movie:81"
+   ]
+  },
+  {
+   "title": "Koukaku Kidoutai: Stand Alone Complex",
+   "type": "TV",
+   "via": "wikidata",
+   "value": "tv:1095",
+   "fribb": [
+    "tv:1095"
+   ]
+  },
+  {
+   "title": "Sayonara no Asa ni Yakusoku no Hana wo Kazarou",
+   "type": "MOVIE",
+   "via": "wikidata",
+   "value": "movie:476292",
+   "fribb": [
+    "movie:476292"
+   ]
+  },
+  {
+   "title": "Mushoku Tensei: Isekai Ittara Honki Dasu",
+   "type": "TV",
+   "via": "search",
+   "value": "tv:94664",
+   "fribb": [
+    "tv:94664"
+   ],
+   "verdict": "same_as_fribb"
+  },
+  {
+   "title": "Bakuman. 2nd Season",
+   "type": "TV",
+   "via": "wikidata",
+   "value": "tv:36041",
+   "fribb": [
+    "tv:36041"
+   ]
+  },
+  {
+   "title": "Kimetsu no Yaiba: Katanakaji no Sato-hen",
+   "type": "TV",
+   "via": "wikidata_season",
+   "value": "tv:85937",
+   "fribb": [
+    "tv:85937"
+   ]
+  },
+  {
+   "title": "Hunter x Hunter: Original Video Animation",
+   "type": "OVA",
+   "via": "search",
+   "value": "tv:330103",
+   "fribb": [
+    "tv:45952"
+   ],
+   "verdict": "ok_better_than_fribb",
+   "note": "fiche dédiée"
+  },
+  {
+   "title": "Tenki no Ko",
+   "type": "MOVIE",
+   "via": "wikidata",
+   "value": "movie:568160",
+   "fribb": [
+    "movie:568160"
+   ]
+  },
+  {
+   "title": "Aria the Origination",
+   "type": "TV",
+   "via": "wikidata",
+   "value": "tv:53787",
+   "fribb": [
+    "tv:53787"
+   ]
+  },
+  {
+   "title": "Hibike! Euphonium 2",
+   "type": "TV",
+   "via": "wikidata_season",
+   "value": "tv:62564",
+   "fribb": [
+    "tv:62564"
+   ]
+  },
+  {
+   "title": "Medalist 2nd Season",
+   "type": "TV",
+   "via": "none",
+   "value": null,
+   "fribb": [
+    "tv:237529"
+   ]
+  },
+  {
+   "title": "Kage no Jitsuryokusha ni Naritakute! 2nd Season",
+   "type": "TV",
+   "via": "none",
+   "value": null,
+   "fribb": [
+    "tv:119495"
+   ]
+  },
+  {
+   "title": "Monogatari Series: Off & Monster Season",
+   "type": "ONA",
+   "via": "none",
+   "value": null,
+   "fribb": [
+    "tv:46195"
+   ]
+  },
+  {
+   "title": "Baccano!",
+   "type": "TV",
+   "via": "wikidata",
+   "value": "tv:34121",
+   "fribb": [
+    "tv:34121"
+   ]
+  },
+  {
+   "title": "NHK ni Youkoso!",
+   "type": "TV",
+   "via": "wikidata",
+   "value": "tv:42821",
+   "fribb": [
+    "tv:42821"
+   ]
+  },
+  {
+   "title": "Boku no Hero Academia 6th Season",
+   "type": "TV",
+   "via": "wikidata_season",
+   "value": "tv:65930",
+   "fribb": [
+    "tv:65930"
+   ]
+  },
+  {
+   "title": "Boku no Hero Academia 3rd Season",
+   "type": "TV",
+   "via": "wikidata_season",
+   "value": "tv:65930",
+   "fribb": [
+    "tv:65930"
+   ]
+  },
+  {
+   "title": "K-On! Movie",
+   "type": "MOVIE",
+   "via": "wikidata",
+   "value": "movie:120811",
+   "fribb": [
+    "tv:42253"
+   ]
+  },
+  {
+   "title": "Golden Kamuy 3rd Season",
+   "type": "TV",
+   "via": "none",
+   "value": null,
+   "fribb": [
+    "tv:76757"
+   ]
+  },
+  {
+   "title": "Tonari no Totoro",
+   "type": "MOVIE",
+   "via": "wikidata",
+   "value": "movie:8392",
+   "fribb": [
+    "movie:8392"
+   ]
+  }
+ ],
+ "random": [
+  {
+   "title": "Annyeong Jadoo: Eondeo Deo Ssi",
+   "type": "SPECIAL",
+   "via": "none",
+   "value": null,
+   "fribb": []
+  },
+  {
+   "title": "Sand Land",
+   "type": "MOVIE",
+   "via": "wikidata",
+   "value": "movie:1062372",
+   "fribb": [
+    "movie:1062372"
+   ]
+  },
+  {
+   "title": "Mahou Shoujo Liese Prettia",
+   "type": "SPECIAL",
+   "via": "none",
+   "value": null,
+   "fribb": []
+  },
+  {
+   "title": "Golden Kamuy: Barato no Youjinbou/Kaiki! Nazo no Kyodai Tori",
+   "type": "OVA",
+   "via": "none",
+   "value": null,
+   "fribb": []
+  },
+  {
+   "title": "Beastars Final Season Part 2",
+   "type": "ONA",
+   "via": "wikidata_season",
+   "value": "tv:90937",
+   "fribb": [
+    "tv:90937"
+   ]
+  },
+  {
+   "title": "Prince of Tennis: THE BAND OF PRINCES FILM KICK THE FUTURE",
+   "type": "SPECIAL",
+   "via": "none",
+   "value": null,
+   "fribb": []
+  },
+  {
+   "title": "Match Shoujo PV",
+   "type": "SPECIAL",
+   "via": "none",
+   "value": null,
+   "fribb": []
+  },
+  {
+   "title": "Granblue Fantasy The Animation",
+   "type": "TV",
+   "via": "search",
+   "value": "tv:69820",
+   "fribb": [
+    "tv:69820"
+   ],
+   "verdict": "same_as_fribb"
+  },
+  {
+   "title": "Hot Minute: Gudetama",
+   "type": "ONA",
+   "via": "none",
+   "value": null,
+   "fribb": []
+  },
+  {
+   "title": "Appleseed Saga Ex Machina",
+   "type": "MOVIE",
+   "via": "wikidata",
+   "value": "movie:13981",
+   "fribb": [
+    "tv:45348"
+   ]
+  },
+  {
+   "title": "Choujigen Kakumei Anime: Dimension High School",
+   "type": "TV",
+   "via": "wikidata",
+   "value": "tv:84662",
+   "fribb": [
+    "tv:84662"
+   ]
+  },
+  {
+   "title": "Tabisuru Nuigurumi: Traveling Daru",
+   "type": "MOVIE",
+   "via": "search",
+   "value": "movie:132037",
+   "fribb": [],
+   "verdict": "ok_new"
+  },
+  {
+   "title": "Gasaraki",
+   "type": "TV",
+   "via": "wikidata",
+   "value": "tv:34782",
+   "fribb": [
+    "tv:34782"
+   ]
+  },
+  {
+   "title": "BLUE LOCK Additional Time! (2024)",
+   "type": "ONA",
+   "via": "none",
+   "value": null,
+   "fribb": []
+  },
+  {
+   "title": "Kashi no Ki Mokku",
+   "type": "TV",
+   "via": "wikidata",
+   "value": "tv:11520",
+   "fribb": [
+    "tv:11520"
+   ]
+  },
+  {
+   "title": "Pacusi no Uta",
+   "type": "SPECIAL",
+   "via": "none",
+   "value": null,
+   "fribb": []
+  },
+  {
+   "title": "Urineun Beat Monster",
+   "type": "TV",
+   "via": "none",
+   "value": null,
+   "fribb": []
+  },
+  {
+   "title": "Tower of Etruria",
+   "type": "OVA",
+   "via": "none",
+   "value": null,
+   "fribb": []
+  },
+  {
+   "title": "Crazy for It",
+   "type": "MOVIE",
+   "via": "none",
+   "value": null,
+   "fribb": []
+  },
+  {
+   "title": "Sangokushi: Dai Ni Bu - Choukou Moyu!",
+   "type": "MOVIE",
+   "via": "none",
+   "value": null,
+   "fribb": [
+    "movie:473200"
+   ]
+  },
+  {
+   "title": "40meterP: Kokoro＊Palette",
+   "type": "SPECIAL",
+   "via": "none",
+   "value": null,
+   "fribb": []
+  },
+  {
+   "title": "Yaoguai Mingdan",
+   "type": "ONA",
+   "via": "none",
+   "value": null,
+   "fribb": []
+  },
+  {
+   "title": "Blue Gale Xabungle Side L",
+   "type": "SPECIAL",
+   "via": "none",
+   "value": null,
+   "fribb": []
+  },
+  {
+   "title": "kcg.edu × Gainax: Kyocotan CM",
+   "type": "SPECIAL",
+   "via": "none",
+   "value": null,
+   "fribb": []
+  },
+  {
+   "title": "Shen Shou Jin Gang",
+   "type": "TV",
+   "via": "none",
+   "value": null,
+   "fribb": []
+  },
+  {
+   "title": "90's Love (SQUAR Remix)",
+   "type": "SPECIAL",
+   "via": "none",
+   "value": null,
+   "fribb": []
+  },
+  {
+   "title": "Kara no Kyoukai Movie 3: Tsuukaku Zanryuu",
+   "type": "MOVIE",
+   "via": "wikidata",
+   "value": "movie:23153",
+   "fribb": []
+  },
+  {
+   "title": "Ten",
+   "type": "MOVIE",
+   "via": "search",
+   "value": "movie:388648",
+   "fribb": [],
+   "verdict": "ok_new"
+  },
+  {
+   "title": "Poltergeist",
+   "type": "SPECIAL",
+   "via": "none",
+   "value": null,
+   "fribb": []
+  },
+  {
+   "title": "Bokutachi wa Benkyou ga Dekinai! Chapel no Kane wa [X] wo Shukufuku Suru",
+   "type": "OVA",
+   "via": "none",
+   "value": null,
+   "fribb": [
+    "tv:87432"
+   ]
+  },
+  {
+   "title": "Animeka",
+   "type": "OVA",
+   "via": "none",
+   "value": null,
+   "fribb": []
+  },
+  {
+   "title": "Yat-chan to Shinnyuusei",
+   "type": "MOVIE",
+   "via": "none",
+   "value": null,
+   "fribb": []
+  },
+  {
+   "title": "Shadowverse Flame",
+   "type": "TV",
+   "via": "none",
+   "value": null,
+   "fribb": [
+    "tv:98823"
+   ]
+  },
+  {
+   "title": "The Star Seekers: Hoshi wo Ou Shounen-tachi",
+   "type": "ONA",
+   "via": "none",
+   "value": null,
+   "fribb": []
+  },
+  {
+   "title": "'LEMONADE (Marlon Hoffstadt Remix)'",
+   "type": "SPECIAL",
+   "via": "none",
+   "value": null,
+   "fribb": []
+  },
+  {
+   "title": "Tejime",
+   "type": "SPECIAL",
+   "via": "none",
+   "value": null,
+   "fribb": []
+  },
+  {
+   "title": "Xi Xing Ji: Chongsheng Pian",
+   "type": "ONA",
+   "via": "none",
+   "value": null,
+   "fribb": []
+  },
+  {
+   "title": "Machikado no Märchen",
+   "type": "OVA",
+   "via": "none",
+   "value": null,
+   "fribb": []
+  },
+  {
+   "title": "Yoroiden Samurai Troopers Kikoutei Densetsu",
+   "type": "OVA",
+   "via": "search",
+   "value": "tv:74483",
+   "fribb": [
+    "tv:35993"
+   ],
+   "verdict": "ok_better_than_fribb",
+   "note": "fiche dédiée"
+  },
+  {
+   "title": "Akuyaku Reijou wa Ringoku no Outaishi ni Dekiai sareru",
+   "type": "TV",
+   "via": "wikidata",
+   "value": "tv:295483",
+   "fribb": [
+    "tv:295483"
+   ]
+  },
+  {
+   "title": "Jigoku Shoujo Mitsuganae",
+   "type": "TV",
+   "via": "none",
+   "value": null,
+   "fribb": [
+    "tv:8974"
+   ]
+  },
+  {
+   "title": "Zhu Zhu Xia: Jing Qiu Xiao Yingxiong",
+   "type": "TV",
+   "via": "none",
+   "value": null,
+   "fribb": []
+  },
+  {
+   "title": "Bangongshi Na Dian Shi er",
+   "type": "ONA",
+   "via": "none",
+   "value": null,
+   "fribb": []
+  },
+  {
+   "title": "Neru: Kodama, Hekikai, Nayuta wo Misadamu Aglaophonos no Shihen",
+   "type": "SPECIAL",
+   "via": "none",
+   "value": null,
+   "fribb": []
+  },
+  {
+   "title": "Strawberry Panic",
+   "type": "TV",
+   "via": "wikidata",
+   "value": "tv:36157",
+   "fribb": [
+    "tv:36157"
+   ]
+  },
+  {
+   "title": "Sengoku Basara Ni: Ryuko, Itadaki no Chikai! Atsuki Mirai e Kakeru Tamashii!!",
+   "type": "SPECIAL",
+   "via": "none",
+   "value": null,
+   "fribb": []
+  },
+  {
+   "title": "Jinpai Bang Bang Bang: Jia Yu Xiwang",
+   "type": "TV",
+   "via": "none",
+   "value": null,
+   "fribb": []
+  },
+  {
+   "title": "Bai Hua Yuan Li De Gushi",
+   "type": "ONA",
+   "via": "none",
+   "value": null,
+   "fribb": []
+  },
+  {
+   "title": "Ano Hi no Kanojo-tachi: Day 09 - Miu Takigawa",
+   "type": "ONA",
+   "via": "none",
+   "value": null,
+   "fribb": []
+  },
+  {
+   "title": "Tiger Mask",
+   "type": "TV",
+   "via": "wikidata",
+   "value": "tv:25114",
+   "fribb": [
+    "tv:25114"
+   ]
+  },
+  {
+   "title": "GR86 x Initial D",
+   "type": "SPECIAL",
+   "via": "none",
+   "value": null,
+   "fribb": []
+  },
+  {
+   "title": "Seireitsukai no Blade Dance Specials",
+   "type": "SPECIAL",
+   "via": "none",
+   "value": null,
+   "fribb": []
+  },
+  {
+   "title": "Muv-Luv Alternative 2nd Season",
+   "type": "TV",
+   "via": "none",
+   "value": null,
+   "fribb": [
+    "tv:112010"
+   ]
+  },
+  {
+   "title": "Yoshida Katsuko no Yabai wa! SDGs: Araburu! Trouble! Sustainable!",
+   "type": "TV",
+   "via": "none",
+   "value": null,
+   "fribb": []
+  },
+  {
+   "title": "Dan Jihua: Long Shou Xingqiu",
+   "type": "TV",
+   "via": "none",
+   "value": null,
+   "fribb": []
+  },
+  {
+   "title": "Princess Principal: Crown Handler",
+   "type": "MOVIE",
+   "via": "search",
+   "value": "movie:542507",
+   "fribb": [
+    "movie:542507",
+    "movie:843267",
+    "movie:893250"
+   ],
+   "verdict": "same_as_fribb"
+  },
+  {
+   "title": "Lego Elves: Secrets of Elvendale",
+   "type": "ONA",
+   "via": "none",
+   "value": null,
+   "fribb": []
+  },
+  {
+   "title": "Lianai Shang Shang Qian",
+   "type": "ONA",
+   "via": "none",
+   "value": null,
+   "fribb": []
+  },
+  {
+   "title": "Lan Pi Shu Yu Da Lian Mao",
+   "type": "TV",
+   "via": "none",
+   "value": null,
+   "fribb": []
+  },
+  {
+   "title": "Ai Zai Xiyuan Qian 2nd Season",
+   "type": "ONA",
+   "via": "none",
+   "value": null,
+   "fribb": []
+  },
+  {
+   "title": "Big X Episode 0",
+   "type": "SPECIAL",
+   "via": "none",
+   "value": null,
+   "fribb": []
+  },
+  {
+   "title": "Kutsujoku 2 The Animation",
+   "type": "OVA",
+   "via": "none",
+   "value": null,
+   "fribb": []
+  },
+  {
+   "title": "Moufu no Hi",
+   "type": "SPECIAL",
+   "via": "none",
+   "value": null,
+   "fribb": []
+  },
+  {
+   "title": "Free!: FrFr - Short Movie",
+   "type": "SPECIAL",
+   "via": "none",
+   "value": null,
+   "fribb": []
+  },
+  {
+   "title": "Jewelpet Happiness",
+   "type": "TV",
+   "via": "none",
+   "value": null,
+   "fribb": []
+  },
+  {
+   "title": "Amai Koibito",
+   "type": "SPECIAL",
+   "via": "none",
+   "value": null,
+   "fribb": []
+  },
+  {
+   "title": "Xiao Tianshi Yu Boss Zhang",
+   "type": "ONA",
+   "via": "none",
+   "value": null,
+   "fribb": []
+  },
+  {
+   "title": "Shissou no Fanfare: Arima Kinen-hen",
+   "type": "SPECIAL",
+   "via": "none",
+   "value": null,
+   "fribb": []
+  },
+  {
+   "title": "Minimini Minini",
+   "type": "TV",
+   "via": "none",
+   "value": null,
+   "fribb": []
+  },
+  {
+   "title": "Tenchi Souzou Design-bu",
+   "type": "TV",
+   "via": "wikidata",
+   "value": "tv:105044",
+   "fribb": [
+    "tv:105044"
+   ]
+  },
+  {
+   "title": "Hetalia: The World Twinkle",
+   "type": "ONA",
+   "via": "none",
+   "value": null,
+   "fribb": [
+    "tv:35138"
+   ]
+  },
+  {
+   "title": "San Zhi Songshu: Songshu Xiao Zhen",
+   "type": "TV",
+   "via": "none",
+   "value": null,
+   "fribb": []
+  },
+  {
+   "title": "Ira Ira Shiteiru!",
+   "type": "SPECIAL",
+   "via": "none",
+   "value": null,
+   "fribb": []
+  },
+  {
+   "title": "Sore Ike! Anpanman: Anpanman to Chiisana Santa no Christmas",
+   "type": "SPECIAL",
+   "via": "none",
+   "value": null,
+   "fribb": []
+  },
+  {
+   "title": "Jue Qu Ling: Juese PVs",
+   "type": "SPECIAL",
+   "via": "none",
+   "value": null,
+   "fribb": []
+  },
+  {
+   "title": "Hun Hou Richang",
+   "type": "ONA",
+   "via": "none",
+   "value": null,
+   "fribb": []
+  },
+  {
+   "title": "Manzoku desu",
+   "type": "SPECIAL",
+   "via": "none",
+   "value": null,
+   "fribb": []
+  },
+  {
+   "title": "Eodumi Jinamyeon",
+   "type": "MOVIE",
+   "via": "none",
+   "value": null,
+   "fribb": []
+  },
+  {
+   "title": "Saint Beast: Kouin Jojishi Tenshi Tan",
+   "type": "TV",
+   "via": "wikidata",
+   "value": "tv:206719",
+   "fribb": [
+    "tv:117595"
+   ]
+  },
+  {
+   "title": "Kingyo no Ohirune",
+   "type": "MOVIE",
+   "via": "none",
+   "value": null,
+   "fribb": []
+  },
+  {
+   "title": "Injutsu no Yakata The Animation",
+   "type": "OVA",
+   "via": "none",
+   "value": null,
+   "fribb": []
+  },
+  {
+   "title": "A Place Further Than the Universe: Yokoku",
+   "type": "ONA",
+   "via": "none",
+   "value": null,
+   "fribb": []
+  },
+  {
+   "title": "Hello Kitty and Friends",
+   "type": "TV",
+   "via": "none",
+   "value": null,
+   "fribb": []
+  },
+  {
+   "title": "Ninja Kamui",
+   "type": "TV",
+   "via": "wikidata",
+   "value": "tv:202284",
+   "fribb": [
+    "tv:202284"
+   ]
+  },
+  {
+   "title": "Jujutsu Kaisen Movie: Shibuya Jihen Tokubetsu Henshuu-ban x Shimetsu Kaiyuu Senkou Jouei",
+   "type": "MOVIE",
+   "via": "wikidata",
+   "value": "movie:1539104",
+   "fribb": []
+  },
+  {
+   "title": "Kayoe! Chuugaku",
+   "type": "TV",
+   "via": "none",
+   "value": null,
+   "fribb": []
+  },
+  {
+   "title": "Timeless",
+   "type": "SPECIAL",
+   "via": "none",
+   "value": null,
+   "fribb": []
+  },
+  {
+   "title": "BACKSEAT",
+   "type": "SPECIAL",
+   "via": "none",
+   "value": null,
+   "fribb": []
+  },
+  {
+   "title": "Sidonia no Kishi: Daikyuu Wakusei Seneki",
+   "type": "TV",
+   "via": "none",
+   "value": null,
+   "fribb": [
+    "tv:60831"
+   ]
+  },
+  {
+   "title": "Ming Jing Gao Xuan",
+   "type": "MOVIE",
+   "via": "none",
+   "value": null,
+   "fribb": []
+  },
+  {
+   "title": "Xiongmao Sanbao: Meng Chong Weishi 2nd Season",
+   "type": "TV",
+   "via": "none",
+   "value": null,
+   "fribb": []
+  },
+  {
+   "title": "Yuujou Complex",
+   "type": "SPECIAL",
+   "via": "none",
+   "value": null,
+   "fribb": []
+  },
+  {
+   "title": "Mu Ling Baobei",
+   "type": "TV",
+   "via": "none",
+   "value": null,
+   "fribb": []
+  },
+  {
+   "title": "Himitsukessha Taka no Tsume MAX",
+   "type": "TV",
+   "via": "none",
+   "value": null,
+   "fribb": []
+  },
+  {
+   "title": "Mahou no Yousei Persia: Kaiten Mokuba",
+   "type": "OVA",
+   "via": "search",
+   "value": "movie:845494",
+   "fribb": [
+    "tv:35678"
+   ],
+   "verdict": "ok_better_than_fribb",
+   "note": "fiche dédiée"
+  },
+  {
+   "title": "Aoharu x Kikanjuu: Kemono-tachi no Senjou da na!",
+   "type": "SPECIAL",
+   "via": "none",
+   "value": null,
+   "fribb": []
+  },
+  {
+   "title": "Onegai☆Teacher: Himitsu na Futari",
+   "type": "OVA",
+   "via": "none",
+   "value": null,
+   "fribb": []
+  },
+  {
+   "title": "Tamayura: Sotsugyou Shashin Part 2 - Hibiki",
+   "type": "MOVIE",
+   "via": "wikidata",
+   "value": "movie:347181",
+   "fribb": []
+  },
+  {
+   "title": "Tsuihou sareta Cheat Fuyo Majutsushi wa Kimama na Second Life wo Ouka suru. Ore wa Buki dake ja Naku, Arayuru Mono ni \"Kyouka Point\" wo Fuyo Dekiru shi, Ore no Ishi de Itsudemo Kouka wo Kaijo Dekiru kedo, Nokotta Hitotachi Daijoubu?",
+   "type": "TV",
+   "via": "wikidata",
+   "value": "tv:313346",
+   "fribb": [
+    "tv:313346"
+   ]
+  },
+  {
+   "title": "Puzzle & Dragon",
+   "type": "TV",
+   "via": "wikidata",
+   "value": "tv:80559",
+   "fribb": [
+    "tv:80559"
+   ]
+  },
+  {
+   "title": "The Old Man and the Sea (2011)",
+   "type": "MOVIE",
+   "via": "none",
+   "value": null,
+   "fribb": []
+  },
+  {
+   "title": "Milkyway",
+   "type": "OVA",
+   "via": "none",
+   "value": null,
+   "fribb": []
+  },
+  {
+   "title": "Himitsukessha Taka no Tsume GT",
+   "type": "ONA",
+   "via": "none",
+   "value": null,
+   "fribb": []
+  },
+  {
+   "title": "Hokuto no Ken: Fist of the North Star Part 2",
+   "type": "TV",
+   "via": "none",
+   "value": null,
+   "fribb": []
+  },
+  {
+   "title": "Namu Amida Butsu! Rendai Utena",
+   "type": "TV",
+   "via": "wikidata",
+   "value": "tv:87474",
+   "fribb": [
+    "tv:87474"
+   ]
+  },
+  {
+   "title": "San-biki no Koguma-san",
+   "type": "MOVIE",
+   "via": "search",
+   "value": "movie:388878",
+   "fribb": [],
+   "verdict": "ok_new"
+  },
+  {
+   "title": "Mao Yu Tao Hua Yuan",
+   "type": "MOVIE",
+   "via": "wikidata",
+   "value": "movie:513386",
+   "fribb": []
+  },
+  {
+   "title": "Hato yo: Hiroshima no Sora wo",
+   "type": "OVA",
+   "via": "none",
+   "value": null,
+   "fribb": []
+  },
+  {
+   "title": "Fate/Grand Order: Cosmos in the Lostbelt - Lostbelt No. 2 Event PV",
+   "type": "ONA",
+   "via": "none",
+   "value": null,
+   "fribb": []
+  },
+  {
+   "title": "Kumi to Tulip",
+   "type": "MOVIE",
+   "via": "search",
+   "value": "movie:428711",
+   "fribb": [],
+   "verdict": "ok_new"
+  },
+  {
+   "title": "Pyunpyunmaru",
+   "type": "TV",
+   "via": "none",
+   "value": null,
+   "fribb": []
+  },
+  {
+   "title": "Gum & Drop",
+   "type": "SPECIAL",
+   "via": "none",
+   "value": null,
+   "fribb": []
+  },
+  {
+   "title": "School Days: Magical Heart Kokoro-chan",
+   "type": "OVA",
+   "via": "none",
+   "value": null,
+   "fribb": [
+    "tv:28061"
+   ]
+  },
+  {
+   "title": "Sup Sok Gujodae Myeongtamjeong Peet 2",
+   "type": "TV",
+   "via": "none",
+   "value": null,
+   "fribb": []
+  },
+  {
+   "title": "Pokemon (2019): Harukanaru Aoi Sora",
+   "type": "SPECIAL",
+   "via": "none",
+   "value": null,
+   "fribb": []
+  },
+  {
+   "title": "Druaga no Tou: The Aegis of Uruk - Jil no Bouken",
+   "type": "SPECIAL",
+   "via": "none",
+   "value": null,
+   "fribb": []
+  },
+  {
+   "title": "Final Fantasy XIV x Taka no Tsume Dan: Futari no Yoshida-san",
+   "type": "ONA",
+   "via": "none",
+   "value": null,
+   "fribb": []
+  },
+  {
+   "title": "Blue Horizon!!",
+   "type": "SPECIAL",
+   "via": "none",
+   "value": null,
+   "fribb": []
+  },
+  {
+   "title": "Koukaku Kidoutai: Stand Alone Complex - Solid State Society",
+   "type": "SPECIAL",
+   "via": "wikidata",
+   "value": "movie:18874",
+   "fribb": [
+    "tv:1095"
+   ]
+  },
+  {
+   "title": "Pokemon Movie 23: Koko",
+   "type": "MOVIE",
+   "via": "wikidata",
+   "value": "movie:662708",
+   "fribb": [
+    "movie:662708"
+   ]
+  },
+  {
+   "title": "Master of Torque 2",
+   "type": "ONA",
+   "via": "none",
+   "value": null,
+   "fribb": []
+  },
+  {
+   "title": "Yeluoli: Shijian Yu",
+   "type": "ONA",
+   "via": "none",
+   "value": null,
+   "fribb": []
+  },
+  {
+   "title": "Sougen Jouka",
+   "type": "SPECIAL",
+   "via": "none",
+   "value": null,
+   "fribb": []
+  },
+  {
+   "title": "Nanyou Zong Zai Xiuluochang",
+   "type": "ONA",
+   "via": "none",
+   "value": null,
+   "fribb": []
+  },
+  {
+   "title": "Kobayashi-san Chi no Maid Dragon S: Nippon no Omotenashi - Attend wa Dragon desu",
+   "type": "SPECIAL",
+   "via": "none",
+   "value": null,
+   "fribb": []
+  },
+  {
+   "title": "Long Wa",
+   "type": "TV",
+   "via": "search",
+   "value": "movie:112545",
+   "fribb": [],
+   "verdict": "wrong",
+   "note": "movie:112545 est un film Keroro"
+  },
+  {
+   "title": "Yeluoli: Mo Shui Yu",
+   "type": "ONA",
+   "via": "none",
+   "value": null,
+   "fribb": []
+  },
+  {
+   "title": "McDonald's: Yoru Mac - Potato & Nuggets",
+   "type": "ONA",
+   "via": "none",
+   "value": null,
+   "fribb": []
+  },
+  {
+   "title": "Mahou Shoujo Pretty Sammy Specials",
+   "type": "SPECIAL",
+   "via": "none",
+   "value": null,
+   "fribb": []
+  },
+  {
+   "title": "Ku Jie de Kexue Zhi Lu: Konglong Da Zuozhan",
+   "type": "TV",
+   "via": "none",
+   "value": null,
+   "fribb": []
+  },
+  {
+   "title": "Shingeki no Kyojin Season 3 Specials",
+   "type": "SPECIAL",
+   "via": "none",
+   "value": null,
+   "fribb": []
+  },
+  {
+   "title": "Maoujou de Oyasumi",
+   "type": "TV",
+   "via": "wikidata",
+   "value": "tv:97923",
+   "fribb": [
+    "tv:97923"
+   ]
+  },
+  {
+   "title": "Mirai e no Kouro",
+   "type": "MOVIE",
+   "via": "none",
+   "value": null,
+   "fribb": []
+  },
+  {
+   "title": "Say My Name",
+   "type": "SPECIAL",
+   "via": "none",
+   "value": null,
+   "fribb": []
+  },
+  {
+   "title": "Yoroi Shin Den Samurai Troopers Part 2",
+   "type": "TV",
+   "via": "none",
+   "value": null,
+   "fribb": [
+    "tv:293629"
+   ]
+  },
+  {
+   "title": "Full Metal Panic! The Second Raid",
+   "type": "TV",
+   "via": "none",
+   "value": null,
+   "fribb": [
+    "tv:39379"
+   ]
+  },
+  {
+   "title": "Aria the Crepuscolo",
+   "type": "MOVIE",
+   "via": "wikidata",
+   "value": "movie:726550",
+   "fribb": [
+    "movie:726550"
+   ]
+  },
+  {
+   "title": "BanG Dream! Yume∞Mita (Shinsaku Animation)",
+   "type": "UNKNOWN",
+   "via": "none",
+   "value": null,
+   "fribb": []
+  },
+  {
+   "title": "Five Vignettes",
+   "type": "MOVIE",
+   "via": "none",
+   "value": null,
+   "fribb": []
+  },
+  {
+   "title": "Futatsu no Kurumi",
+   "type": "SPECIAL",
+   "via": "wikidata",
+   "value": "movie:467995",
+   "fribb": []
+  },
+  {
+   "title": "Shucai Baobao Yao Hui Jia",
+   "type": "TV",
+   "via": "none",
+   "value": null,
+   "fribb": []
+  },
+  {
+   "title": "Nandemo Bakukai! Koyori-chan",
+   "type": "ONA",
+   "via": "none",
+   "value": null,
+   "fribb": []
+  },
+  {
+   "title": "Sore Ike! Anpanman: 12 Seiza wo Sukui Dase",
+   "type": "MOVIE",
+   "via": "none",
+   "value": null,
+   "fribb": []
+  },
+  {
+   "title": "Haruzora to Akizora",
+   "type": "MOVIE",
+   "via": "none",
+   "value": null,
+   "fribb": []
+  },
+  {
+   "title": "Kyonyuu Hitozuma Onna Kyoushi Saimin",
+   "type": "OVA",
+   "via": "none",
+   "value": null,
+   "fribb": []
+  },
+  {
+   "title": "Konoha-kun",
+   "type": "SPECIAL",
+   "via": "none",
+   "value": null,
+   "fribb": []
+  },
+  {
+   "title": "Senlin Li De Jin Yueliang",
+   "type": "MOVIE",
+   "via": "none",
+   "value": null,
+   "fribb": []
+  },
+  {
+   "title": "Fast Week",
+   "type": "ONA",
+   "via": "none",
+   "value": null,
+   "fribb": []
+  },
+  {
+   "title": "Necronomico no Cosmic Horror Show",
+   "type": "TV",
+   "via": "wikidata",
+   "value": "tv:279993",
+   "fribb": [
+    "tv:279993"
+   ]
+  },
+  {
+   "title": "Seitokai Yakuindomo Movie 2",
+   "type": "MOVIE",
+   "via": "search",
+   "value": "movie:653858",
+   "fribb": [
+    "movie:653858"
+   ],
+   "verdict": "same_as_fribb"
+  },
+  {
+   "title": "Sakura Kaze",
+   "type": "SPECIAL",
+   "via": "none",
+   "value": null,
+   "fribb": []
+  },
+  {
+   "title": "RideBack",
+   "type": "TV",
+   "via": "wikidata",
+   "value": "tv:30987",
+   "fribb": [
+    "tv:30987"
+   ]
+  },
+  {
+   "title": "Shinchou Yuusha: Kono Yuusha ga Ore Tueee Kuse ni Shinchou Sugiru",
+   "type": "TV",
+   "via": "wikidata",
+   "value": "tv:93256",
+   "fribb": [
+    "tv:93256"
+   ]
+  },
+  {
+   "title": "Re:Creators",
+   "type": "TV",
+   "via": "wikidata",
+   "value": "tv:70592",
+   "fribb": [
+    "tv:70592"
+   ]
+  },
+  {
+   "title": "Hifana: Hanabeam",
+   "type": "SPECIAL",
+   "via": "none",
+   "value": null,
+   "fribb": []
+  },
+  {
+   "title": "9: Ruler's Crown",
+   "type": "TV",
+   "via": "wikidata",
+   "value": "tv:270931",
+   "fribb": [
+    "tv:270931"
+   ]
+  },
+  {
+   "title": "Gundam: Mission to the Rise",
+   "type": "SPECIAL",
+   "via": "wikidata",
+   "value": "movie:265819",
+   "fribb": [
+    "tv:21731"
+   ]
+  },
+  {
+   "title": "Kedamono-tachi no Sumu Ie de",
+   "type": "OVA",
+   "via": "none",
+   "value": null,
+   "fribb": []
+  },
+  {
+   "title": "Line Rangers (2018)",
+   "type": "ONA",
+   "via": "none",
+   "value": null,
+   "fribb": []
+  },
+  {
+   "title": "3-gatsu no Lion meets Bump of Chicken",
+   "type": "SPECIAL",
+   "via": "none",
+   "value": null,
+   "fribb": [
+    "tv:65336"
+   ]
+  },
+  {
+   "title": "Shimajirou no Wow! Movie 5: Shimajirou to Niji no Oasis",
+   "type": "MOVIE",
+   "via": "none",
+   "value": null,
+   "fribb": []
+  },
+  {
+   "title": "Jonjae",
+   "type": "TV",
+   "via": "none",
+   "value": null,
+   "fribb": []
+  },
+  {
+   "title": "Yongheng Jian Zu",
+   "type": "ONA",
+   "via": "none",
+   "value": null,
+   "fribb": []
+  },
+  {
+   "title": "20001-nen Chikyuu no Tabi (Pilot)",
+   "type": "ONA",
+   "via": "none",
+   "value": null,
+   "fribb": []
+  },
+  {
+   "title": "Taimanin Asagi Special",
+   "type": "SPECIAL",
+   "via": "none",
+   "value": null,
+   "fribb": []
+  },
+  {
+   "title": "Tetsujin 28-gou",
+   "type": "TV",
+   "via": "wikidata",
+   "value": "tv:6153",
+   "fribb": [
+    "tv:6153"
+   ]
+  },
+  {
+   "title": "Senpai wa Otokonoko",
+   "type": "TV",
+   "via": "wikidata",
+   "value": "tv:239761",
+   "fribb": [
+    "tv:239761"
+   ]
+  },
+  {
+   "title": "Yubisaki kara Honki no Netsujou: Osananajimi wa Shouboushi",
+   "type": "ONA",
+   "via": "search",
+   "value": "tv:90388",
+   "fribb": [],
+   "verdict": "ok_new"
+  },
+  {
+   "title": "Fushigi no Umi no Nadia: Nautilus Story",
+   "type": "OVA",
+   "via": "search",
+   "value": "movie:969054",
+   "fribb": [],
+   "verdict": "ok_new"
+  },
+  {
+   "title": "Shiawase no Kaban",
+   "type": "SPECIAL",
+   "via": "none",
+   "value": null,
+   "fribb": []
+  },
+  {
+   "title": "Akubi wo Suru ni wa Wake ga Aru",
+   "type": "SPECIAL",
+   "via": "none",
+   "value": null,
+   "fribb": []
+  },
+  {
+   "title": "Pokemon Dai Koushin!",
+   "type": "ONA",
+   "via": "none",
+   "value": null,
+   "fribb": []
+  },
+  {
+   "title": "Yakiniku-ten Sengoku",
+   "type": "ONA",
+   "via": "none",
+   "value": null,
+   "fribb": []
+  },
+  {
+   "title": "Baby",
+   "type": "ONA",
+   "via": "none",
+   "value": null,
+   "fribb": []
+  },
+  {
+   "title": "Ochou Fujin no Gensou",
+   "type": "MOVIE",
+   "via": "search",
+   "value": "movie:388876",
+   "fribb": [
+    "movie:388876"
+   ],
+   "verdict": "same_as_fribb"
+  },
+  {
+   "title": "Soredemo Machi wa Mawatteiru",
+   "type": "TV",
+   "via": "wikidata",
+   "value": "tv:37102",
+   "fribb": [
+    "tv:37102"
+   ]
+  },
+  {
+   "title": "Kagirinaku Haiiro e",
+   "type": "SPECIAL",
+   "via": "none",
+   "value": null,
+   "fribb": []
+  },
+  {
+   "title": "Easier to Love You",
+   "type": "SPECIAL",
+   "via": "none",
+   "value": null,
+   "fribb": []
+  },
+  {
+   "title": "Kin’iro no Corda Starlight Orchestra",
+   "type": "SPECIAL",
+   "via": "none",
+   "value": null,
+   "fribb": []
+  },
+  {
+   "title": "Kamen no Maid Guy",
+   "type": "TV",
+   "via": "wikidata",
+   "value": "tv:36360",
+   "fribb": [
+    "tv:36360"
+   ]
+  },
+  {
+   "title": "Jijii: Owari no Hajimari",
+   "type": "SPECIAL",
+   "via": "none",
+   "value": null,
+   "fribb": []
+  },
+  {
+   "title": "Ultra Maniac OVA",
+   "type": "OVA",
+   "via": "search",
+   "value": "movie:888902",
+   "fribb": [
+    "tv:38061"
+   ],
+   "verdict": "ok_better_than_fribb",
+   "note": "fiche dédiée"
+  },
+  {
+   "title": "A Letter to Hanako",
+   "type": "MOVIE",
+   "via": "none",
+   "value": null,
+   "fribb": []
+  },
+  {
+   "title": "Kenda Master Ken",
+   "type": "MOVIE",
+   "via": "none",
+   "value": null,
+   "fribb": []
+  },
+  {
+   "title": "Wan Jie Shen Zhu",
+   "type": "ONA",
+   "via": "none",
+   "value": null,
+   "fribb": []
+  },
+  {
+   "title": "Peter Pan to Hoshi no Kuni e Ikou!",
+   "type": "MOVIE",
+   "via": "none",
+   "value": null,
+   "fribb": []
+  },
+  {
+   "title": "Higashi no Eden Movie I: The King of Eden",
+   "type": "MOVIE",
+   "via": "wikidata",
+   "value": "movie:35435",
+   "fribb": [
+    "tv:21750"
+   ]
+  },
+  {
+   "title": "Sin: Nanatsu no Taizai Zange-roku Specials",
+   "type": "SPECIAL",
+   "via": "none",
+   "value": null,
+   "fribb": []
+  },
+  {
+   "title": "Gacha wo Mawashite Nakama wo Fuyasu: Saikyou no Bishoujo Gundan wo Tsukuriagero",
+   "type": "TV",
+   "via": "wikidata",
+   "value": "tv:327596",
+   "fribb": [
+    "tv:327596"
+   ]
+  },
+  {
+   "title": "Kaigo to Ikiru",
+   "type": "SPECIAL",
+   "via": "none",
+   "value": null,
+   "fribb": []
+  },
+  {
+   "title": "Pray",
+   "type": "SPECIAL",
+   "via": "none",
+   "value": null,
+   "fribb": []
+  },
+  {
+   "title": "Ququ Bucai, Zaixia Yeguai",
+   "type": "ONA",
+   "via": "none",
+   "value": null,
+   "fribb": []
+  },
+  {
+   "title": "Baltic",
+   "type": "SPECIAL",
+   "via": "none",
+   "value": null,
+   "fribb": []
+  },
+  {
+   "title": "Hokahoka Oden no Uta",
+   "type": "SPECIAL",
+   "via": "none",
+   "value": null,
+   "fribb": []
+  },
+  {
+   "title": "Xin Datou Er Zi He Xiao Tou Baba: Chuanqi Doudou",
+   "type": "SPECIAL",
+   "via": "none",
+   "value": null,
+   "fribb": []
+  },
+  {
+   "title": "Planetes Picture Drama",
+   "type": "SPECIAL",
+   "via": "none",
+   "value": null,
+   "fribb": []
+  },
+  {
+   "title": "Xian Yu Ge Specials",
+   "type": "ONA",
+   "via": "none",
+   "value": null,
+   "fribb": []
+  },
+  {
+   "title": "Kyokou Uranai",
+   "type": "ONA",
+   "via": "none",
+   "value": null,
+   "fribb": []
+  },
+  {
+   "title": "Succubus Yondara Gibo ga Kita!?",
+   "type": "OVA",
+   "via": "none",
+   "value": null,
+   "fribb": []
+  },
+  {
+   "title": "Fangkai Nage Nuwu",
+   "type": "ONA",
+   "via": "none",
+   "value": null,
+   "fribb": []
+  }
+ ],
+ "method": "Wikidata (P4983/P4947, puis P12558 via la série parente), sinon recherche titre + année avec la règle automatique du § 7.3 ; verdicts manuels le 29/11/2026 pour les résultats de recherche qui diffèrent de Fribb ou que Fribb n'a pas (V-03 § 13)"
+}

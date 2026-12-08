@@ -1,0 +1,162 @@
+{
+ "_fixture": {
+  "request": "GET https://api.tenrai.org/v1/anime/52991/characters",
+  "status": 200,
+  "fetched_at": "2026-12-03T21:38:38Z",
+  "headers": {
+   "content-type": "application/json; charset=utf-8",
+   "cache-control": "public, max-age=600, s-maxage=21600",
+   "etag": "W/\"FcmyPTDgmjd4oM4TdPYvnu8BEhc=\""
+  },
+  "reduced": "3 personnages, 2 doubleurs chacun"
+ },
+ "data": [
+  {
+   "character": {
+    "mal_id": 188176,
+    "url": "https://myanimelist.net/character/188176/Fern",
+    "images": {
+     "jpg": {
+      "image_url": "https://cdn.myanimelist.net/images/characters/12/619183.jpg",
+      "small_image_url": "https://cdn.myanimelist.net/images/characters/12/619183t.jpg"
+     },
+     "webp": {
+      "image_url": "https://cdn.myanimelist.net/images/characters/12/619183.webp",
+      "small_image_url": "https://cdn.myanimelist.net/images/characters/12/619183t.webp"
+     }
+    },
+    "name": "Fern"
+   },
+   "role": "Main",
+   "favorites": 6134,
+   "voice_actors": [
+    {
+     "person": {
+      "mal_id": 47097,
+      "url": "https://myanimelist.net/people/47097/Kana_Ichinose",
+      "images": {
+       "jpg": {
+        "image_url": "https://cdn.myanimelist.net/images/voiceactors/3/86543.jpg"
+       }
+      },
+      "name": "Ichinose, Kana",
+      "favorites": 2173
+     },
+     "language": "Japanese"
+    },
+    {
+     "person": {
+      "mal_id": 41966,
+      "url": "https://myanimelist.net/people/41966/Jill_Harris",
+      "images": {
+       "jpg": {
+        "image_url": "https://cdn.myanimelist.net/images/voiceactors/2/43821.jpg"
+       }
+      },
+      "name": "Harris, Jill",
+      "favorites": 210
+     },
+     "language": "English"
+    }
+   ]
+  },
+  {
+   "character": {
+    "mal_id": 184947,
+    "url": "https://myanimelist.net/character/184947/Frieren",
+    "images": {
+     "jpg": {
+      "image_url": "https://cdn.myanimelist.net/images/characters/7/525105.jpg",
+      "small_image_url": "https://cdn.myanimelist.net/images/characters/7/525105t.jpg"
+     },
+     "webp": {
+      "image_url": "https://cdn.myanimelist.net/images/characters/7/525105.webp",
+      "small_image_url": "https://cdn.myanimelist.net/images/characters/7/525105t.webp"
+     }
+    },
+    "name": "Frieren"
+   },
+   "role": "Main",
+   "favorites": 33590,
+   "voice_actors": [
+    {
+     "person": {
+      "mal_id": 17215,
+      "url": "https://myanimelist.net/people/17215/Atsumi_Tanezaki",
+      "images": {
+       "jpg": {
+        "image_url": "https://cdn.myanimelist.net/images/voiceactors/3/77190.jpg"
+       }
+      },
+      "name": "Tanezaki, Atsumi",
+      "favorites": 6338
+     },
+     "language": "Japanese"
+    },
+    {
+     "person": {
+      "mal_id": 35117,
+      "url": "https://myanimelist.net/people/35117/Mallorie_Rodak",
+      "images": {
+       "jpg": {
+        "image_url": "https://cdn.myanimelist.net/images/voiceactors/2/40976.jpg"
+       }
+      },
+      "name": "Rodak, Mallorie",
+      "favorites": 287
+     },
+     "language": "English"
+    }
+   ]
+  },
+  {
+   "character": {
+    "mal_id": 188177,
+    "url": "https://myanimelist.net/character/188177/Stark",
+    "images": {
+     "jpg": {
+      "image_url": "https://cdn.myanimelist.net/images/characters/7/621924.jpg",
+      "small_image_url": "https://cdn.myanimelist.net/images/characters/7/621924t.jpg"
+     },
+     "webp": {
+      "image_url": "https://cdn.myanimelist.net/images/characters/7/621924.webp",
+      "small_image_url": "https://cdn.myanimelist.net/images/characters/7/621924t.webp"
+     }
+    },
+    "name": "Stark"
+   },
+   "role": "Main",
+   "favorites": 3970,
+   "voice_actors": [
+    {
+     "person": {
+      "mal_id": 47439,
+      "url": "https://myanimelist.net/people/47439/Chiaki_Kobayashi",
+      "images": {
+       "jpg": {
+        "image_url": "https://cdn.myanimelist.net/images/voiceactors/2/66505.jpg"
+       }
+      },
+      "name": "Kobayashi, Chiaki",
+      "favorites": 2233
+     },
+     "language": "Japanese"
+    },
+    {
+     "person": {
+      "mal_id": 47046,
+      "url": "https://myanimelist.net/people/47046/Jordan_Dash_Cruz",
+      "images": {
+       "jpg": {
+        "image_url": "https://cdn.myanimelist.net/images/voiceactors/1/50962.jpg"
+       }
+      },
+      "name": "Cruz, Jordan Dash",
+      "favorites": 70
+     },
+     "language": "English"
+    }
+   ]
+  }
+ ]
+}

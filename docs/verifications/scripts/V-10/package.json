@@ -1,0 +1,14 @@
+{
+  "name": "v10-tooling-compat",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@12.26.0",
+  "engines": { "node": "26.x" },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "dependency-cruiser": "18.9.0",
+    "eslint": "10.16.0",
+    "typescript": "catalog:",
+    "typescript-eslint": "8.74.0"
+  }
+}

@@ -48,13 +48,18 @@ interface LocalEntry {
 }
 interface WorkSummary {
   id: string; mediaType: string; defaultTitle: string; titles?: { fr?: string; en?: string };
-  imageUrl?: string; total?: number; durationSeconds?: number; year?: number; season?: string;
+  imageUrl?: string;                                       // manga : URL relative de la route relais signée (D-45)
+  total?: number; durationSeconds?: number; year?: number; season?: string;
   mangadexId?: string;                                     // manga : pour les recos invité (4.3)
   tags: string[]; contentRating: 'safe'|'suggestive'|'erotica'; state: string; updatedAt: number;
 }
 type MetaKey = 'mode'|'userId'|'deviceId'|'cursor'|'lastSyncAt'|'syncState';
 ```
-- **Types complets** : les types cités ici et en sections 4 et 5 sans définition (`LocalPreferences`, `LocalActivityDay`, `Meta`, `LocalImport`, `ImportItem`, `ServerEntry`, `ServerPreferences`, `ServerActivityDay`, `PreferenceField`, `AnimeDetails`, `MangaDetails`) sont définis en Zod par **T-103**, avec une contrainte : **`ServerEntry` a la même forme que `LocalEntry`** (horodatages par champ `fieldUpdatedAt` et `deletedAt` compris) plus `version`, et de même pour les préférences et l'activité. Le client applique ainsi les mêmes règles de fusion aux deux.
+- **Types complets** : les types cités ici et en sections 4 et 5 sans définition sont définis en Zod dans `packages/shared`, avec une contrainte : **`ServerEntry` a la même forme que `LocalEntry`** (horodatages par champ `fieldUpdatedAt` et `deletedAt` compris) plus `version`, et de même pour les préférences et l'activité. Le client applique ainsi les mêmes règles de fusion aux deux.
+  - **T-103** : `ServerEntry`, `LocalPreferences` et `ServerPreferences` (champs de `app.preferences`, 2.6, un horodatage par champ), `PreferenceField`, `LocalActivityDay` et `ServerActivityDay` (champs de `app.activity_days`, 2.6), `Meta`.
+  - **`Meta`** : un enregistrement `{ key, value }` par clé `MetaKey`. `mode` : `guest` ou `account` (5.6, glossaire). `syncState` : `synced`, `pending`, `offline`, `error` (5.3). `userId` : uuid (2.5). `deviceId` : chaîne. `cursor` et `lastSyncAt` : entiers (ms pour `lastSyncAt`).
+  - **Reportés** (aucun champ n'est écrit dans les specs) : `LocalImport` et `ImportItem` à **T-606** (assistant d'import, reprise après fermeture), `AnimeDetails` à **T-304** (`GET /anime/:id`), `MangaDetails` à **T-306** (`GET /manga/:mangadexId`).
+  - Les schémas échouent avec le **code d'erreur** de 4.2 comme message (`SCORE_OUT_OF_RANGE`, `STATUS_INVALID`…) : client et serveur rapportent le même code, sans texte (NFR-I18N-04). Le commentaire se compte en caractères Unicode, comme `char_length` en base.
 - JSON et TypeScript en `camelCase` ; base en `snake_case` (conversion dans les adapters Drizzle).
 - **Invité** : aucune opération en file ; `fieldUpdatedAt` et `deletedAt` sont tout de même tenus, pour la fusion à la connexion. Les suppressions d'invité suivent D-05 localement.
 - **Compte** : chaque écriture modifie `entries` **et** ajoute une opération dans `operations`, dans la **même transaction Dexie**.

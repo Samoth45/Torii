@@ -1,0 +1,124 @@
+/*
+ * Tailwind CSS 4 entry point of the design system (specs 7.4). Colors, radii, spacing, shadow and
+ * typography come from the generated tokens.css: the default Tailwind colors and radii are removed.
+ */
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import './tokens.css';
+
+/* Dark is the default theme (no attribute); light only under data-theme="light". */
+@custom-variant dark (&:where(:not([data-theme="light"], [data-theme="light"] *)));
+
+/*
+ * Touch targets of at least 40 px on mobile (design system, accessibility), without changing the
+ * visual size: an invisible hit area centered on the control. The control must be positioned
+ * (`relative` or `absolute`). From the md breakpoint, the pointer is precise enough.
+ */
+@utility touch-target {
+  &::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: max(100%, 40px);
+    height: max(100%, 40px);
+    transform: translate(-50%, -50%);
+  }
+
+  @variant md {
+    &::after {
+      display: none;
+    }
+  }
+}
+
+/*
+ * Side margins of the page (design system): space-4 on mobile, space-8 from md, space-12 from 2xl
+ * (D-52). The top bar, the content and the footer share them, so their edges line up.
+ */
+@utility px-page {
+  padding-inline: var(--space-4);
+
+  @variant md {
+    padding-inline: var(--space-8);
+  }
+
+  @variant 2xl {
+    padding-inline: var(--space-12);
+  }
+}
+
+/* Grid of covers (UI-05, WorkGrid): a column is added each time `cover-min` fits. */
+@utility grid-cols-covers {
+  grid-template-columns: repeat(auto-fill, minmax(var(--cover-min), 1fr));
+}
+
+/* Bottom safe area of the device (home indicator), under the BottomTabBar. */
+@utility pb-safe-bottom {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+/* Room left at the bottom of the page for the BottomTabBar, below md only (UI-03). */
+@utility pb-tabbar {
+  padding-bottom: calc(var(--tabbar-height) + env(safe-area-inset-bottom));
+
+  @variant md {
+    padding-bottom: 0;
+  }
+}
+
+/* Sizes Radix computes at run time, for its floating content (no arbitrary values, specs 7.4). */
+@utility max-h-radix-select {
+  max-height: var(--radix-select-content-available-height);
+}
+
+@utility origin-radix-select {
+  transform-origin: var(--radix-select-content-transform-origin);
+}
+
+@utility min-w-radix-select-trigger {
+  min-width: var(--radix-select-trigger-width);
+}
+
+@utility h-radix-select-trigger {
+  height: var(--radix-select-trigger-height);
+}
+
+@utility max-h-radix-dropdown {
+  max-height: var(--radix-dropdown-menu-content-available-height);
+}
+
+@utility origin-radix-dropdown {
+  transform-origin: var(--radix-dropdown-menu-content-transform-origin);
+}
+
+@utility origin-radix-popover {
+  transform-origin: var(--radix-popover-content-transform-origin);
+}
+
+@utility w-radix-popover-trigger {
+  width: var(--radix-popover-trigger-width);
+}
+
+@utility origin-radix-tooltip {
+  transform-origin: var(--radix-tooltip-content-transform-origin);
+}
+
+@layer base {
+  /* Native controls and scrollbars follow the theme of the page, not the system's. */
+  :root {
+    color-scheme: dark;
+  }
+
+  [data-theme='light'] {
+    color-scheme: light;
+  }
+
+  * {
+    @apply border-border outline-focus-ring;
+  }
+
+  body {
+    @apply bg-bg font-sans text-body text-text;
+  }
+}

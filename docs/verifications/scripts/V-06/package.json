@@ -1,0 +1,13 @@
+{
+  "name": "v06-upstash-check",
+  "private": true,
+  "type": "module",
+  "description": "Throwaway verification for V-06 (Upstash region, latency and command costs). Not production code.",
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "@upstash/ratelimit": "2.2.4",
+    "@upstash/redis": "1.41.1"
+  }
+}

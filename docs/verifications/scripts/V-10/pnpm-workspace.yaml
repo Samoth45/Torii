@@ -1,0 +1,12 @@
+packages:
+  - apps/*
+  - packages/*
+
+# Version de TypeScript testée : remplacée par run-checks.sh à chaque passe (7.x puis 6.x).
+catalog:
+  typescript: 7.0.2
+
+# pnpm 12 : `allowBuilds` remplace `onlyBuiltDependencies` (sinon ERR_PNPM_IGNORED_BUILDS).
+allowBuilds:
+  "@swc/core": true
+  esbuild: true

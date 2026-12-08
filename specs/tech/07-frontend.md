@@ -20,11 +20,37 @@
 | `/auth/done`, `/auth/error` | Client | fusion après connexion ; erreurs OAuth | ACC-04/05 |
 | `/legal/notice`, `/legal/privacy`, `/legal/terms`, `/sources` | Server (MDX FR/EN) | pages légales | LEG-* |
 
-- `proxy.ts` : réécriture `/api/*` + `x-proxy-secret` (D-02) + `x-client-ip` via `ipAddress()` (D-26) + en recette et dans les aperçus `x-vercel-protection-bypass` (D-28) ; cookies `locale` et `theme`. Avec `AUTH_ENABLED=false` (aperçus), les boutons de connexion sont masqués.
-- `app/layout.tsx` : Inter via `next/font` (auto-hébergée), `data-theme`, `NextIntlClientProvider`, `TopBar` / `BottomTabBar`, `Footer`, `SyncProvider` (démarre le moteur si `meta.mode = 'account'`).
+- `proxy.ts` : réécriture `/api/*` + `x-proxy-secret` (D-02) + `x-client-ip` via `ipAddress()` (D-26) + en recette et dans les aperçus `x-vercel-protection-bypass` (D-28). Les cookies `theme` et `locale` n'y passent pas : le thème est lu par `app/layout.tsx` (D-14), la langue par `src/i18n/request.ts` (D-13). Sur les pages : CSP avec nonce par vue (D-49). Avec `AUTH_ENABLED=false` (aperçus), les boutons de connexion sont masqués.
+- `app/layout.tsx` : Inter via `next/font/google` (téléchargée au build, auto-hébergée, variable `--font-inter` reprise par `--font-sans` dans `app/globals.css`, T-209), `data-theme` lu du cookie `theme` au rendu serveur, sombre par défaut sans suivre le système (D-14, T-203 : `src/features/theme/`, action `setTheme`, cookie d'un an), styles du design system (`app/globals.css` importe `@torii/ui/styles/globals.css`, Tailwind par `@tailwindcss/postcss`), `NextIntlClientProvider`, `QueryClientProvider` de TanStack Query (`src/features/query/`, un client par onglet, D-22), `TopBar` / `BottomTabBar`, un seul `<main>` pleine largeur plafonné à `content-max` avec les marges `px-page` (UI-05, D-52 : les pages n'en rendent pas d'autre), `Footer`, `SyncProvider` (démarre le moteur si `meta.mode = 'account'`).
 
 ### 7.2 Composants
 **Primitives** (`packages/ui/src/primitives`, shadcn/ui restylés) : Button, Input, Textarea, Select, Combobox, Dialog, Sheet, DropdownMenu, Popover, Tabs, Tooltip, Toast (Sonner), Skeleton, Switch, Badge, Progress, Chart.
+- Mise en œuvre (T-204) : un dossier par primitive (`src/primitives/<Nom>/`, stories à côté), sur `radix-ui`, `sonner` et `cmdk`. Chart est reporté à T-802, son premier usage (Recharts, D-21).
+  - Combobox suit le modèle de shadcn/ui : un Popover qui contient une liste Command (cmdk, aussi exportée). Sans option, la fenêtre n'affiche que le message vide (une liste vide n'est pas un ARIA valide).
+  - Sonner insère sa feuille de style sans nonce : la CSP l'autorise par empreinte (D-49, `@torii/ui/csp`). Après une montée de version de Sonner, recopier la nouvelle empreinte que donne l'échec du test `csp.test.ts`.
+  - Aucun texte en dur : les noms accessibles que les bibliothèques fourniraient en anglais sont des props traduites (`closeLabel` de Dialog et Sheet, `labels` de Toaster et Combobox, `label` de CommandList). Le bouton ✕ n'apparaît qu'avec `closeLabel`.
+  - Focus (NFR-A11Y-01) : contour 2 px `focus-ring` décalé de 2 px (`focusRing`, `src/lib/focus.ts`). Dans un menu ou une liste, l'élément en surbrillance prend le fond de survol et le même contour, dessiné à l'intérieur (`itemFocus`).
+  - Cibles tactiles : la taille visuelle du design system reste (36 px, 28 px en `sm`). Sous `breakpoint-md`, l'utilitaire `touch-target` (`globals.css`) ajoute une zone de clic invisible de 40 × 40 px au moins. Les champs montent à 40 px sur mobile, les éléments de menu aussi.
+  - Les variables que Radix calcule à l'exécution (`--radix-select-content-available-height`…) passent par des utilitaires nommés de `globals.css` (`max-h-radix-select`…), pas par des valeurs arbitraires.
+  - Tests : `Primitives/Accessibility` tabule sur toutes les primitives interactives (`[NFR-A11Y-01]`), vérifie rôles et noms (`[NFR-A11Y-03]`) et les zones tactiles à 360 px. Chaque primitive interactive a une story `Keyboard` avec `play`.
+  - Les stories `Open` de Select et DropdownMenu coupent la seule règle axe `aria-hidden-focus` : Radix masque la page derrière la liste ouverte et y piège le focus, axe signale quand même le déclencheur. Les stories `Keyboard` ouvrent et ferment la liste avec toutes les règles.
+
+**Composants d'œuvre** (T-206, `src/components/<Nom>/`) :
+- `WorkTitle` applique LANG-02 avec `resolveWorkTitle` (fonction pure, testée en Node). Les titres vides ou faits d'espaces comptent comme inconnus. « Identique » veut dire égal après suppression des espaces de début et de fin (sans ignorer la casse).
+- `CoverImage` affiche le repli neutre si l'URL manque, si c'est une image par défaut du socle (7.6, `PLACEHOLDER_COVER_URLS`) ou si l'image échoue (`onerror`). L'image est décorative (`alt=""`) : le titre voisin nomme l'œuvre.
+- `WorkGrid` utilise l'utilitaire `grid-cols-covers` (`globals.css`), plafonné à `content-max`.
+- `WorkCard` et `WorkRow` s'ouvrent par le titre principal, étendu à toute la carte ou la ligne : lien vers la fiche (`href`, avec le `Link` de l'app en `linkComponent`) ou bouton qui ouvre le panneau d'édition (`onOpen`). Le nom accessible du bouton **+1** est « +1 » suivi du libellé traduit (« Épisode suivant »), pour contenir le texte visible (règle axe `label-content-name-mismatch`).
+- Les textes formatés (métadonnées, note, progression « ch. 214 / ? ») viennent de l'appelant. `WorkRowList` porte l'en-tête des colonnes. Le tri arrive avec la page « Ma liste ».
+
+**Navigation** (T-207, `src/components/<Nom>/`) :
+- `Logo` : variantes `lockup` et `mark`, symbole en SVG inline avec un masque par instance (`useId`), mot « Torii » en texte (`BRAND_NAME`, jamais traduit).
+- `TopBar` reçoit les entrées (`NavItem`), la page active, le champ de recherche et un emplacement `actions` à droite. Au MVP, `actions` porte la bascule de thème. L'indicateur de sync et le menu du compte (« Se connecter » en invité) y arrivent avec T-503. Sous `breakpoint-md` : symbole seul, navigation masquée, recherche en icône.
+- `BottomTabBar` : sous `breakpoint-md` seulement, fixée en bas, au-dessus de la zone de sécurité (`pb-safe-bottom`). Sa bordure est comprise dans `tabbar-height`. La page lui laisse la place avec `pb-tabbar` (`globals.css`).
+- `SearchField` : formulaire `role="search"`. Sous `breakpoint-md`, une icône ouvre un champ plein écran (Dialog). La touche `/` donne le focus au champ, ou ouvre le champ plein écran sur mobile, sauf pendant une saisie (`shouldFocusSearch`, fonction pure testée en Node : champs texte, `contenteditable`, rôles `textbox` / `combobox` / `searchbox`, composition IME, touches de modification). Une requête vide n'est pas envoyée. L'app envoie vers `/discover?q=…` (DISC-01).
+- `Footer` : liens légaux (`/legal/notice`, `/legal/privacy`, `/legal/terms`, `/sources`) à **toutes** les largeurs. LEG-05 permet le menu du compte sur mobile, le pied de page suffit et reste accessible sans compte.
+- Dans l'app (`src/features/navigation/`) : `AppTopBar` et `AppBottomTabBar` (client, page active d'après `usePathname`), `SiteFooter` (serveur). Les trois sont dans `app/layout.tsx`, donc sur toutes les pages, page 404 comprise.
+- Un composant de `packages/ui` qui utilise un hook d'état (`useState`, `useEffect`, `useRef`…) porte `'use client'`. Sans la directive, importer `@torii/ui` depuis un Server Component casse le build (cas de `CoverImage`, corrigé par T-207).
+- Tant que les pages liées n'existent pas, le préchargement de `next/link` reçoit des 404 dont le routeur ne lit pas le corps : Chromium garde ces requêtes ouvertes et `networkidle` n'arrive jamais. Les tests Playwright attendent un signal de l'app (`window.next`), pas `networkidle`.
 
 **Composants métier** (`packages/ui/src/domain`) — ★ = déjà dans le design system :
 | Composant | Rôle | Exigences |
@@ -72,6 +98,12 @@
 
 Chaque état a sa **story Storybook** (NFR-MAINT-06).
 
+Composants (T-208, `packages/ui/src/components/<Nom>/`) :
+- `EmptyState`, `ErrorState`, `OfflineState` reposent sur `StateMessage` : icône, titre (niveau `h2` par défaut, `headingLevel` sinon), texte et `action` (un ou plusieurs boutons ou liens). Taille `page` (centré dans l'écran) ou `inline` (dans une section, une rangée de l'accueil).
+- Rôles : la section est nommée par son titre. `ErrorState` est une alerte (`role="alert"`, icône `danger`), `OfflineState` une région `status` (annoncée sans interrompre), `EmptyState` une simple région. Icônes Lucide : `inbox` par défaut pour le vide (l'appelant peut la changer), `triangle-alert`, `wifi-off`.
+- `ScreenSkeleton` : variantes `grid` (Découvrir, saisons, classements), `row` (rangée de l'accueil), `rows` (Ma liste), `tiles` (Stats), `detail` (fiche). Les blocs sont masqués aux lecteurs d'écran, la région `status` ne contient que le libellé traduit (« Chargement… », masqué visuellement).
+- Textes génériques dans `messages/*.json` (`states.*` : chargement, réessayer, erreur, hors ligne, vide). Chaque écran donne ses textes propres (« Aucun résultat », « Liste vide »…). Formulations neutres, sans tutoiement (design system).
+
 ### 7.4 Tailwind CSS, shadcn/ui et tokens
 - **Tailwind CSS 4.3** (`@theme`), **shadcn/ui** dans `packages/ui` (icônes Lucide, `cssVariables: true`).
 - **Tokens** : `packages/ui/tokens/tokens.json`, **copie exacte** de `project/tokens.json` du design system ; `pnpm tokens` génère `packages/ui/src/styles/tokens.css` (jamais édité à la main) :
@@ -98,17 +130,49 @@ Chaque état a sa **story Storybook** (NFR-MAINT-06).
   | `--radius` | `--radius-lg` |
 - `@theme` expose aussi `--color-brand`, `--color-brand-hover`, `--color-brand-text`, `--color-brand-soft`, `--color-on-brand`, `--color-status-*`, `--spacing-*`, `--radius-*`, `--shadow-popover`, `--breakpoint-md: 768px`.
 - **Interdit** : couleurs et arrondis par défaut de Tailwind/shadcn (`bg-zinc-900`, `rounded-xl`…) et valeurs arbitraires → règle de lint + liste blanche.
+  - Mise en œuvre (T-201) : `tokens.css` vide les espaces `--color-*` et `--radius-*` de Tailwind, les classes par défaut n'existent donc plus. ESLint (`eslint-plugin-better-tailwindcss`, `packages/config/eslint.js`) lit `packages/ui/src/styles/globals.css` et rejette les classes inconnues (`no-unknown-classes`) et les valeurs arbitraires (`no-restricted-classes`), dans `apps/web/src` et `packages/ui/src`, stories et tests compris.
+  - Les **variantes** arbitraires restent permises (`data-[state=open]:`, `[&_svg]:`), shadcn en a besoin.
+  - Liste blanche `ALLOWED_ARBITRARY_VALUES` : les références aux tokens de mise en page, qui n'ont pas d'utilitaire (`w-(--panel-width)`, `h-(--topbar-height)`…). Un test vérifie que chaque entrée est un token de `layout`.
+- **Code de génération** : `packages/ui/scripts/tokens/` (exécuté par Node, hors du paquet publié). Thème sombre sur `:root` et `[data-theme="dark"]`, clair sur `[data-theme="light"]`. Les variables shadcn sont redéclarées sur `:root, [data-theme]` : `var()` se résout là où la variable est déclarée, un sous-arbre clair doit donc relire ses propres tokens. Les tokens dont le nom existe aussi dans le thème Tailwind (`radius-*`, `breakpoint-md`) y reçoivent leur valeur littérale, sans auto-référence.
+- **Contrastes (NFR-A11Y-02)** : paires texte / fond déclarées dans `packages/ui/scripts/tokens/contrast.ts`, vérifiées à 4,5:1 dans les deux thèmes. `text`, `text-muted`, `text-subtle`, `brand-text`, `danger` sur `bg` et `surface-1` (règle du README du design system). `text` et `text-muted` sur `surface-2` et `surface-3`. `on-brand` sur `brand` et `brand-hover`. Les couleurs de statut sont des pastilles à côté d'un libellé en `text` (3:1 suffit, non contrôlé ici). Écarts connus, hors paires : `text-subtle` sur `surface-2` en clair (4,32:1) et sur `surface-3` en sombre (4,46:1). Un composant qui en aurait besoin ajoute d'abord la paire et corrige le token dans le design system.
 - Typographie : utilitaires générés depuis les styles du design system (`text-display`, `text-h1`, `text-body-strong`, `text-small`, `text-caption`…).
 
 ### 7.5 Storybook
-- Dans `packages/ui` : **Storybook 10.6** (React + Vite), addons **a11y** et **themes** (`data-theme` dark/light), viewport mobile 360 px par défaut.
+- Dans `packages/ui` : **Storybook 11.0** (React + Vite), addons **a11y** et **themes** (`data-theme` dark/light), viewport mobile 360 px par défaut.
 - Une story par état (`Default`, `Loading`, `Empty`, `Error`, `Offline`, variantes) ; `*.stories.tsx` à côté de chaque composant.
-- CI : tests des stories via **`@storybook/addon-vitest`** (rendu + `play`) et **axe** sur chaque story ; échec sur violation (NFR-A11Y-04, NFR-MAINT-06). Compatibilité Storybook 10.6 ↔ Vitest 5 vérifiée par V-10.
+- CI : tests des stories via **`@storybook/addon-vitest`** (rendu + `play`) et **axe** sur chaque story ; échec sur violation (NFR-A11Y-04, NFR-MAINT-06). Compatibilité Storybook 11.0 ↔ Vitest 5 vérifiée par V-10 (rendu, `play`, échec sur violation axe avec `parameters.a11y.test: 'error'`). Docgen : `react-docgen` par défaut (indépendant de la version de TypeScript).
+- Mise en œuvre (T-202) :
+  - `packages/ui/.storybook/` : styles du design system (`globals.css`, Tailwind via `@tailwindcss/vite`), thème par `withThemeByDataAttribute` sur `<html>` (sombre par défaut, une story passe en clair avec `globals: { theme: 'light' }`), viewport `mobile360` par défaut, `parameters.a11y.test: 'error'`.
+  - `vitest.config.ts` à deux projets : `unit` (Node, `pnpm test`) et `storybook` (Chromium, `pnpm test-storybook`, rapport `test-results/vitest-storybook.json`). La configuration partagée est reprise sans `include` ni `reporters`, que `mergeConfig` concatènerait.
+  - Playwright à la même version que `apps/web`, pour réutiliser le même Chromium en CI.
+  - CI (`checks.yml`) : `pnpm build-storybook`, puis `pnpm test-storybook` avant la traçabilité. Le Storybook statique est publié en artefact `storybook`.
+  - `[NFR-MAINT-06] every component has stories` (`packages/ui/scripts/stories/`) : chaque `.tsx` de `packages/ui/src`, hors stories et tests, a un `<Nom>.stories.tsx` à côté.
+  - Première story : `Design system/Tokens` (`TokenPalette`), couleurs et échelle typographique dans les deux thèmes.
 
 ### 7.6 Images, polices, observabilité
-- `<img>` natifs (pas d'optimisation Next.js, ADR-018), `loading="lazy"`, `decoding="async"`, `referrerpolicy="no-referrer"`. CSP `img-src` : `'self' data:` + `cdn.myanimelist.net`, `uploads.mangadex.org`, `image.tmdb.org` et les autres CDN du socle relevés par V-01.
+- `<img>` natifs (pas d'optimisation Next.js, ADR-018), `loading="lazy"`, `decoding="async"`, `referrerpolicy="no-referrer"`.
+- **Couvertures MangaDex** (D-45, ADR-018 amendé par V-07) : route relais `app/img/md/[sig]/[mangaId]/[file]/route.ts` (`/img/md/{sig}/{mangaId}/{fileName}.{256|512}.jpg`), hors du matcher `/api/*` de `proxy.ts`.
+  - Elle vérifie la forme du chemin (deux UUID en minuscules, une extension `jpg|jpeg|png|gif|webp`, une taille de 256 ou 512) et la signature HMAC (`IMAGE_PROXY_SECRET`), sinon 404 en `no-store`.
+  - **Signature** (T-107) : base64url des 16 premiers octets de HMAC-SHA256(`IMAGE_PROXY_SECRET`, `{mangaId}/{fileName}`), soit 22 caractères. `signCoverPath` (API, T-305) et `verifyCoverSignature` (route) sont dans `packages/shared`.
+  - Elle appelle `https://uploads.mangadex.org/covers/…` avec le seul `User-Agent` de `MANGADEX_USER_AGENT`.
+  - Elle renvoie `502` en `no-store` si la réponse n'est pas 200, n'est pas en `image/*` (SVG refusé, il peut porter du script), dépasse 2 Mo (lecture bornée, même sans `Content-Length`), est en `private`/`no-store` (image de remplacement de MangaDex) ou si l'appel échoue (délai de 10 s, redirection refusée) ; sinon `CDN-Cache-Control: public, max-age=31536000` et `Cache-Control: public, max-age=2592000`.
+  - 256 px pour les cartes et les listes, 512 px pour la fiche.
+- CSP `img-src` : `'self' data:` (couvertures MangaDex comprises) + `image.tmdb.org` + les **9 CDN du socle** relevés par V-01 (release `2026-47`, toutes les images en `https`) : `cdn.myanimelist.net`, `cdn.anime-planet.com`, `cdn.anisearch.com`, `media.kitsu.app`, `s4.anilist.co`, `cdn.animenewsnetwork.com`, `cdn.anidb.net`, `simkl.in`, `u.livechart.me`.
+- **Images par défaut du socle** : le socle n'a jamais de `picture` vide et utilise une image par défaut. Le front remplace ces URL connues par notre propre visuel « sans image » (design system) : `https://raw.githubusercontent.com/cedya77/anime-offline-database/main/pics/no_pic.png` et `…/no_pic_thumbnail.png`, `https://cdn.anime-planet.com/images/anime/default/default-anime-fall.png`, `https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/default.jpg`. `raw.githubusercontent.com` n'est donc **pas** dans la CSP. Une image d'un domaine absent de la CSP est bloquée et tombe sur le même visuel (`onerror`) ; l'import compte les domaines d'images inconnus (6.5).
 - Inter via `next/font` (téléchargée au build, auto-hébergée) — aucun appel à Google au runtime (NFR-RGPD-09).
-- Sentry Next.js : `sendDefaultPii: false`, **pas de Replay**, pas de traces navigateur au MVP, `beforeSend` qui retire URL complète (garde le gabarit), cookies, corps et en-têtes ; aucun stockage local (V-05).
+- **Sentry Next.js** (`@sentry/nextjs`, `instrumentation-client.ts`, D-43, configuration commentée : V-05 § 3). Aucun stockage local, aucun identifiant persistant (vérifié, V-05 § 4.1, § 6) :
+  - **`dataCollection`** (remplace `sendDefaultPii`, supprimé en v11 ; sans lui, le SDK collecte tout, IP comprise) : `userInfo: false` (pas de déduction de l'IP), `cookies: false`, `httpHeaders: false`, `httpBodies: []`, `urlQueryParams: false`, `stackFrameVariables: false`, `frameContextLines: 0` ;
+  - **intégrations retirées** : `BrowserTracing` (ajoutée par défaut par `@sentry/nextjs` ; pas de traces navigateur au MVP), `BrowserSession` (sessions de release health : une requête par page vue ; réactivables sans bandeau, car sans identifiant persistant), `CultureContext` (locale, fuseau), `ConversationId` ; **pas de Replay**, pas de Feedback, pas de `tracesSampleRate` ; `sendClientReports: false` ;
+  - **`beforeBreadcrumb`** : supprime les breadcrumbs `console` et `ui.*` ; pour `fetch`/`xhr`, ne garde que la méthode, le statut et le gabarit de l'URL ; navigation en gabarits ;
+  - **`beforeSend`** : `request` réduit au gabarit de la route ; `user` et `extra` supprimés ; URL, adresses e-mail et IP masquées dans les messages d'erreur ; pas de `beforeSendTransaction` (ignoré en 11.23, D-48) ;
+  - **pas de tunnel** au MVP (le tunnel géré transmet l'IP et le user agent du visiteur, V-05 § 8) : CSP `connect-src 'self' https://<org>.ingest.de.sentry.io` (hôte tiré du DSN au build) ;
+  - **pas de propagation de trace** (`tracePropagationTargets: []`, serveur et navigateur) : sans cela, le SDK serveur ajoute `sentry-trace` et `baggage` (id de l'organisation, clé publique, release, environnement) à **toute** requête sortante, celle de la route relais vers MangaDex comprise (D-45). Relevé le 06/12/2026 sur la recette, corrigé par `fix/T-110-sentry-propagation` ;
+  - **en-tête `Server-Timing` des pages** : le SDK serveur y écrit `sentry-trace` et `baggage` de la requête, pour un navigateur qui continuerait la trace. Aucune option ne le coupe en 11.23 (`addServerTimingTraceHeader`, appelé par `init`). Il est accepté : identifiant de trace aléatoire par requête, rien de personnel ni de stocké sur le terminal, et ni span ni transaction envoyés (pas de `tracesSampleRate`) ;
+  - réglages côté Sentry (IP, géolocalisation, IA) : 8.5.
+  - **Mise en œuvre (T-110)** : `src/instrumentation-client.ts` (navigateur) et `src/instrumentation.ts` (serveur Node, `onRequestError`), options et nettoyage dans `src/sentry/`, fonctions de masquage communes avec l'API dans `packages/shared/src/scrub.ts`. Sans DSN de la région UE (dev, CI, aperçus sans DSN), Sentry reste éteint. `environment` du navigateur = `APP_ENV` au build (`NEXT_PUBLIC_APP_ENV`, posé par `next.config.ts`).
+  - **Build** (`withSentryConfig` de `@sentry/nextjs/config`, URL `https://de.sentry.io/`) : les source maps du client sont envoyées quand `SENTRY_AUTH_TOKEN`, `SENTRY_ORG` et `SENTRY_PROJECT` sont posées, puis supprimées de la sortie (`deleteSourcemapsAfterUpload`). Elles ne sont jamais servies. Télémétrie du plugin coupée. Les options d'instrumentation webpack sont sans effet sous Turbopack et ne sont pas posées. **`tunnelRoute: false` est obligatoire** malgré son avertissement d'obsolescence : sans lui, `vercel build` génère une route `/sentry-tunnel` qui relaie des envois vers Sentry (constaté au premier déploiement de recette, 06/12/2026). Le jeton d'envoi vient d'un secret GitHub (9.1).
+  - La CSP `connect-src` vers le domaine d'ingestion est posée avec les autres en-têtes de sécurité (T-112).
+  - **Test** : `apps/web/e2e/sentry.e2e.ts` (Playwright) construit l'app avec un DSN UE factice et intercepte les envois. Il vérifie qu'une erreur ne laisse rien dans le stockage du navigateur et que seul un événement part, sans donnée personnelle. Procédure de contrôle sur la recette : `docs/operations/sentry.md`.
 
 ### 7.7 Formulaires
 react-hook-form + `zodResolver` avec les **mêmes schémas** que la revalidation serveur ; messages traduits via les codes d'erreur.

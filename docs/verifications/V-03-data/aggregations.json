@@ -1,0 +1,421 @@
+{
+ "kometa_entries": 17050,
+ "kometa_fields": {
+  "tvdb_id": 7526,
+  "tvdb_season": 7526,
+  "tvdb_epoffset": 17050,
+  "mal_id": 14076,
+  "anilist_id": 13479,
+  "imdb_id": 1660
+ },
+ "aggregations_entries": 16257,
+ "aggregations_with_tmdb": 3577,
+ "popular": {
+  "matched": 77,
+  "n": 200,
+  "rate": 0.385,
+  "by_type": {
+   "TV": "48/148",
+   "MOVIE": "24/39",
+   "SPECIAL": "1/4",
+   "ONA": "3/5",
+   "OVA": "1/4"
+  },
+  "vs_fribb": {
+   "both_same": 69,
+   "fribb_only": 123,
+   "both_disagree": 6,
+   "both_overlap": 1,
+   "agg_only": 1
+  },
+  "agg_only": [
+   {
+    "title": "The First Slam Dunk",
+    "type": "MOVIE",
+    "agg": [
+     "movie:783675"
+    ]
+   }
+  ]
+ },
+ "random": {
+  "matched": 12,
+  "n": 200,
+  "rate": 0.06,
+  "by_type": {
+   "SPECIAL": "1/59",
+   "MOVIE": "5/32",
+   "OVA": "1/18",
+   "ONA": "4/38",
+   "TV": "1/52",
+   "UNKNOWN": "0/1"
+  },
+  "vs_fribb": {
+   "neither": 144,
+   "both_same": 3,
+   "fribb_only": 44,
+   "agg_only": 7,
+   "both_disagree": 2
+  },
+  "agg_only": [
+   {
+    "title": "Crazy for It",
+    "type": "MOVIE",
+    "agg": [
+     "movie:438465"
+    ]
+   },
+   {
+    "title": "Yaoguai Mingdan",
+    "type": "ONA",
+    "agg": [
+     "tv:74335"
+    ]
+   },
+   {
+    "title": "Mao Yu Tao Hua Yuan",
+    "type": "MOVIE",
+    "agg": [
+     "movie:513386"
+    ]
+   },
+   {
+    "title": "Kumi to Tulip",
+    "type": "MOVIE",
+    "agg": [
+     "movie:428711"
+    ]
+   },
+   {
+    "title": "Yongheng Jian Zu",
+    "type": "ONA",
+    "agg": [
+     "tv:279706"
+    ]
+   },
+   {
+    "title": "Ququ Bucai, Zaixia Yeguai",
+    "type": "ONA",
+    "agg": [
+     "tv:222783"
+    ]
+   },
+   {
+    "title": "Fangkai Nage Nuwu",
+    "type": "ONA",
+    "agg": [
+     "tv:261240"
+    ]
+   }
+  ]
+ },
+ "verified_40": [
+  {
+   "title": "Koe no Katachi",
+   "type": "MOVIE",
+   "fribb": "movie:378064",
+   "fribb_verdict": "ok",
+   "agg": [
+    "movie:378064"
+   ]
+  },
+  {
+   "title": "Code Geass: Hangyaku no Lelouch R2",
+   "type": "TV",
+   "fribb": "tv:31724 S2 +0",
+   "fribb_verdict": "ok",
+   "agg": [
+    "tv:31724"
+   ]
+  },
+  {
+   "title": "Kimi no Na wa.",
+   "type": "MOVIE",
+   "fribb": "movie:372058",
+   "fribb_verdict": "ok",
+   "agg": [
+    "movie:372058"
+   ]
+  },
+  {
+   "title": "Chainsaw Man Movie: Reze-hen",
+   "type": "MOVIE",
+   "fribb": "movie:1218925",
+   "fribb_verdict": "ok",
+   "agg": [
+    "movie:1218925"
+   ]
+  },
+  {
+   "title": "Gintama Movie 3: Yoshiwara Daienjou",
+   "type": "MOVIE",
+   "fribb": "movie:1530941",
+   "fribb_verdict": "ok",
+   "agg": []
+  },
+  {
+   "title": "Monster",
+   "type": "TV",
+   "fribb": "tv:30981 S1 +0",
+   "fribb_verdict": "ok",
+   "agg": []
+  },
+  {
+   "title": "Mushoku Tensei III: Isekai Ittara Honki Dasu",
+   "type": "TV",
+   "fribb": "tv:94664 S3 +0",
+   "fribb_verdict": "ok",
+   "agg": []
+  },
+  {
+   "title": "Mushishi Zoku Shou",
+   "type": "TV",
+   "fribb": "tv:26867 S2 +0",
+   "fribb_verdict": "ok",
+   "agg": [
+    "tv:26867"
+   ]
+  },
+  {
+   "title": "Bocchi the Rock!",
+   "type": "TV",
+   "fribb": "tv:119100 S1 +0",
+   "fribb_verdict": "ok",
+   "agg": [
+    "tv:119100"
+   ]
+  },
+  {
+   "title": "[Oshi no Ko] 2nd Season",
+   "type": "TV",
+   "fribb": "tv:203737 S1 +11",
+   "fribb_verdict": "ok",
+   "agg": []
+  },
+  {
+   "title": "Made in Abyss Movie 3: Fukaki Tamashii no Reimei",
+   "type": "MOVIE",
+   "fribb": "movie:573730",
+   "fribb_verdict": "ok",
+   "agg": [
+    "movie:573730"
+   ]
+  },
+  {
+   "title": "Mushishi: Hihamukage",
+   "type": "SPECIAL",
+   "fribb": "tv:26867 S0 +0",
+   "fribb_verdict": "ok",
+   "agg": [
+    "tv:26867",
+    "tv:323503"
+   ]
+  },
+  {
+   "title": "Fruits Basket 2nd Season",
+   "type": "TV",
+   "fribb": "tv:85991 S2 +0",
+   "fribb_verdict": "ok",
+   "agg": []
+  },
+  {
+   "title": "Usagi Drop",
+   "type": "TV",
+   "fribb": "tv:45213 S1 +0",
+   "fribb_verdict": "ok",
+   "agg": []
+  },
+  {
+   "title": "Ousama Ranking",
+   "type": "TV",
+   "fribb": "tv:112613 S1 +0",
+   "fribb_verdict": "ok",
+   "agg": []
+  },
+  {
+   "title": "Kaoru Hana wa Rin to Saku",
+   "type": "TV",
+   "fribb": "tv:271607 S1 +0",
+   "fribb_verdict": "ok",
+   "agg": []
+  },
+  {
+   "title": "Uma Musume: Pretty Derby - Shin Jidai no Tobira",
+   "type": "MOVIE",
+   "fribb": "movie:1223178",
+   "fribb_verdict": "ok",
+   "agg": [
+    "movie:1223178"
+   ]
+  },
+  {
+   "title": "Uma Musume: Cinderella Gray",
+   "type": "TV",
+   "fribb": "tv:262700 S1 +0",
+   "fribb_verdict": "ok",
+   "agg": []
+  },
+  {
+   "title": "Kimetsu no Yaiba: Katanakaji no Sato-hen",
+   "type": "TV",
+   "fribb": "tv:85937 S4 +0",
+   "fribb_verdict": "ok",
+   "agg": []
+  },
+  {
+   "title": "K-On! Movie",
+   "type": "MOVIE",
+   "fribb": "tv:42253 S0 +0",
+   "fribb_verdict": "type_error",
+   "agg": [
+    "movie:120811"
+   ]
+  },
+  {
+   "title": "Sand Land",
+   "type": "MOVIE",
+   "fribb": "movie:1062372",
+   "fribb_verdict": "ok",
+   "agg": [
+    "movie:1062372"
+   ]
+  },
+  {
+   "title": "Beastars Final Season Part 2",
+   "type": "ONA",
+   "fribb": "tv:90937 S3 +12",
+   "fribb_verdict": "ok",
+   "agg": []
+  },
+  {
+   "title": "Appleseed Saga Ex Machina",
+   "type": "MOVIE",
+   "fribb": "tv:45348 S0 +2",
+   "fribb_verdict": "wrong_entity",
+   "agg": []
+  },
+  {
+   "title": "Gasaraki",
+   "type": "TV",
+   "fribb": "tv:34782 S1 +0",
+   "fribb_verdict": "ok",
+   "agg": []
+  },
+  {
+   "title": "Strawberry Panic",
+   "type": "TV",
+   "fribb": "tv:36157 S1 +0",
+   "fribb_verdict": "ok",
+   "agg": []
+  },
+  {
+   "title": "Muv-Luv Alternative 2nd Season",
+   "type": "TV",
+   "fribb": "tv:112010 S2 +0",
+   "fribb_verdict": "season_error",
+   "agg": []
+  },
+  {
+   "title": "Hetalia: The World Twinkle",
+   "type": "ONA",
+   "fribb": "tv:35138 S6 +0",
+   "fribb_verdict": "season_error",
+   "agg": []
+  },
+  {
+   "title": "Namu Amida Butsu! Rendai Utena",
+   "type": "TV",
+   "fribb": "tv:87474 S1 +0",
+   "fribb_verdict": "ok",
+   "agg": []
+  },
+  {
+   "title": "Koukaku Kidoutai: Stand Alone Complex - Solid State Society",
+   "type": "SPECIAL",
+   "fribb": "tv:1095 S0 +0",
+   "fribb_verdict": "type_error",
+   "agg": [
+    "movie:18874"
+   ]
+  },
+  {
+   "title": "Pokemon Movie 23: Koko",
+   "type": "MOVIE",
+   "fribb": "movie:662708",
+   "fribb_verdict": "ok",
+   "agg": []
+  },
+  {
+   "title": "Full Metal Panic! The Second Raid",
+   "type": "TV",
+   "fribb": "tv:39379 S3 +0",
+   "fribb_verdict": "ok",
+   "agg": []
+  },
+  {
+   "title": "Aria the Crepuscolo",
+   "type": "MOVIE",
+   "fribb": "movie:726550",
+   "fribb_verdict": "ok",
+   "agg": [
+    "movie:726550"
+   ]
+  },
+  {
+   "title": "Shinchou Yuusha: Kono Yuusha ga Ore Tueee Kuse ni Shinchou Sugiru",
+   "type": "TV",
+   "fribb": "tv:93256 S1 +0",
+   "fribb_verdict": "ok",
+   "agg": []
+  },
+  {
+   "title": "9: Ruler's Crown",
+   "type": "TV",
+   "fribb": "tv:270931 S1 +0",
+   "fribb_verdict": "ok",
+   "agg": []
+  },
+  {
+   "title": "Gundam: Mission to the Rise",
+   "type": "SPECIAL",
+   "fribb": "tv:21731 S0 +0",
+   "fribb_verdict": "wrong_entity",
+   "agg": []
+  },
+  {
+   "title": "3-gatsu no Lion meets Bump of Chicken",
+   "type": "SPECIAL",
+   "fribb": "tv:65336 S0 +0",
+   "fribb_verdict": "type_error",
+   "agg": []
+  },
+  {
+   "title": "Tetsujin 28-gou",
+   "type": "TV",
+   "fribb": "tv:6153 S1 +0",
+   "fribb_verdict": "ok",
+   "agg": []
+  },
+  {
+   "title": "Senpai wa Otokonoko",
+   "type": "TV",
+   "fribb": "tv:239761 S1 +0",
+   "fribb_verdict": "ok",
+   "agg": []
+  },
+  {
+   "title": "Ochou Fujin no Gensou",
+   "type": "MOVIE",
+   "fribb": "movie:388876",
+   "fribb_verdict": "ok",
+   "agg": []
+  },
+  {
+   "title": "Soredemo Machi wa Mawatteiru",
+   "type": "TV",
+   "fribb": "tv:37102 S1 +0",
+   "fribb_verdict": "ok",
+   "agg": []
+  }
+ ]
+}

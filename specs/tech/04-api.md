@@ -3,22 +3,25 @@
 ## 4. Contrat de l'API
 
 ### 4.1 Règles générales
-- Base : `https://<origine de l'app>/api` (D-02, D-37 : `torii.vercel.app` en prod). JSON UTF-8 en `camelCase`. Dates `YYYY-MM-DD`, horodatages en **millisecondes epoch**.
+- Base : `https://<origine de l'app>/api` (D-02, D-37 : `torii-app.vercel.app` en prod). JSON UTF-8 en `camelCase`. Dates `YYYY-MM-DD`, horodatages en **millisecondes epoch**.
 - **Authentification** : cookie `__Host-sid` ; `401 AUTH_REQUIRED` si absent ou invalide. Le guard met à jour `last_active_at` au plus une fois par 24 h.
-- **CSRF** : `SameSite=Lax` + en-tête `x-requested-with: torii` exigé sur toute requête qui modifie l'état + vérification d'`Origin` = `APP_ORIGIN`.
-- **IP du visiteur** : lue dans `x-client-ip`, posé par le proxy, et seulement si `x-proxy-secret` est valide (D-26).
+- **CSRF** : `SameSite=Lax` + en-tête `x-requested-with: torii` exigé sur toute requête qui modifie l'état + vérification d'`Origin` = `APP_ORIGIN`. *(T-112)* `CsrfGuard`, global, après `ProxySecretGuard` et `CronGuard` : toute méthode autre que `GET`, `HEAD` et `OPTIONS` sans cet en-tête (valeur exacte, envoyé une fois) ou sans `Origin` égal à l'origine d'`APP_ORIGIN` reçoit `403 ORIGIN_REJECTED`. Un `Origin` absent ou `null` est refusé. `/internal/*` en est exempté (appel serveur à serveur du cron, protégé par `CronGuard`). Les aperçus de PR, d'une autre origine, ne peuvent donc pas écrire dans l'API de recette (D-28).
+- **IP du visiteur** : lue dans `x-client-ip`, posé par le proxy, et seulement si `x-proxy-secret` est valide (D-26). Une valeur qui n'est pas une adresse IPv4 ou IPv6 est ignorée. Le proxy retire toujours le `x-client-ip` envoyé par le visiteur.
+- **Guards globaux** (T-107, D-02) : `ProxySecretGuard` exige `x-proxy-secret` sur toutes les routes sauf `/internal/*`. `CronGuard` exige `Authorization: Bearer <CRON_SECRET>` sur `/internal/*`, et le secret de proxy n'y suffit pas (le proxy l'ajoute à toute requête de visiteur). Échec → `403 ORIGIN_REJECTED`. Secrets comparés en temps constant. Un en-tête répété compte comme absent. La route interne est reconnue sur la route déclarée, quelle que soit la casse de l'URL (Express ignore la casse).
 - **Format d'erreur** (aucun texte en langue naturelle, NFR-I18N-04) :
   ```json
   { "error": { "code": "SCORE_OUT_OF_RANGE", "details": { "field": "score" } } }
   ```
-- **Validation** : schémas Zod de `packages/shared`, branchés sur la validation Standard Schema de NestJS 12 → `400 VALIDATION_FAILED` avec les chemins fautifs dans `details`.
-- **En-têtes de sécurité** (front et API) : CSP stricte (images depuis les CDN listés en 7.6), `X-Content-Type-Options`, `Referrer-Policy: strict-origin-when-cross-origin`, `Permissions-Policy` restrictive.
+- **Validation** : schémas Zod de `packages/shared`, branchés sur la validation Standard Schema de NestJS 12 → `400 VALIDATION_FAILED` avec les chemins fautifs dans `details.paths` (segments joints par des points, ex. `["entries.0.score"]`, chaîne vide pour la racine, T-104).
+- **Erreurs du framework** (T-104) : route absente → `404 NOT_FOUND`, JSON illisible → `400 VALIDATION_FAILED` sans `details`, corps au-delà de la limite d'Express (100 ko par défaut, à relever par route quand l'entrée l'exige) → `413 BATCH_TOO_LARGE`. Toute autre exception donne `500 INTERNAL_ERROR` sans `details`. Le journal ne garde que le nom de l'erreur, la pile et le gabarit de route, jamais le message ni le corps.
+- **Préfixe** (T-104) : l'app NestJS monte ses routes sous `/api` (`setGlobalPrefix`). Le proxy transmet donc le chemin sans le modifier, et `/health` se joint par `/api/health`.
+- **En-têtes de sécurité** (front et API) : CSP stricte (images depuis `'self'`, dont les couvertures MangaDex servies par la route relais, et depuis les CDN listés en 7.6 ; `connect-src` limité à `'self'` et au domaine d'ingestion Sentry du DSN, 7.6), `X-Content-Type-Options`, `Referrer-Policy: strict-origin-when-cross-origin`, `Permissions-Policy` restrictive. *(T-112, D-49)* Pages : CSP à nonce posée par `proxy.ts`. API : `default-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'` sur toute réponse, erreurs comprises, sans `X-Powered-By`.
 
 ### 4.2 Codes d'erreur (`packages/shared/src/errors.ts`)
 | Code | HTTP | Usage |
 |---|---|---|
 | `AUTH_REQUIRED` | 401 | pas de session valide |
-| `ORIGIN_REJECTED` | 403 | secret de proxy absent, `Origin` ou en-tête CSRF invalide |
+| `ORIGIN_REJECTED` | 403 | secret de proxy absent, secret de cron invalide sur `/internal/*`, `Origin` ou en-tête CSRF invalide |
 | `FORBIDDEN` | 403 | ressource d'un autre utilisateur |
 | `VALIDATION_FAILED` | 400 | entrée non conforme au schéma |
 | `CONFIRMATION_REQUIRED` | 400 | suppression de compte sans confirmation |
@@ -62,7 +65,7 @@ Un code n'est **jamais réutilisé** avec un autre sens (NFR-MAINT-05). Traducti
 | Méthode | Route | Sortie |
 |---|---|---|
 | GET | `/catalog/search` `?q&type=anime|manga|all&format&status&year&season&genres&exclude&demographic&studio&sort&page` | `{ results: WorkSummary[], page, hasMore }` — anime : Postgres ; manga : MangaDex (proxy + cache) |
-| GET | `/anime/:id` | `AnimeDetails` (socle + nos décisions, sans enrichissement) |
+| GET | `/anime/:id` | `AnimeDetails` (socle + nos décisions, sans enrichissement), avec `state`, voir l'état de l'œuvre ci-dessous |
 | GET | `/anime/:id/enrichment?locale&country` | `{ titles, synopsis, bannerUrl, typedRelations, characters, staff, availability, attributions }` — chaque bloc peut être `null` (CAT-07, DISPO-01 CA3) |
 | GET | `/anime/seasons/:year/:season` | `WorkSummary[]` (DISC-03) |
 | GET | `/anime/rankings?format&year&page` | DISC-04 |
@@ -74,6 +77,11 @@ Un code n'est **jamais réutilisé** avec un autre sens (NFR-MAINT-05). Traducti
 | GET | `/tags?source` | classification des tags (filtres, libellés FR/EN) |
 | POST | `/works/summaries` | `{ ids: string[] ≤ 100 }` → `WorkSummary[]` (alimente `works` dans Dexie) |
 
+- **`GET /anime/:id` selon l'état de l'œuvre** (`works.state`, 2.4) :
+  - `active` : `200`
+  - `merged` : `200` avec `state: 'merged'` et `mergedInto` (identifiant de l'œuvre cible). La page `/anime/[id]` redirige en `308` vers `/anime/{mergedInto}` (T-309)
+  - `retired` : `200` avec `state: 'retired'`. La page reste consultable, avec la mention « retirée du catalogue » (SRC-01 CA1 : les entrées des listes restent)
+  - `excluded` : `404 WORK_NOT_FOUND` (4.2).
 - Paramètre `?erotica=1` seulement si la préférence est activée ; sinon le contenu `erotica` est filtré (DISC-07). Le pornographique n'est jamais renvoyé.
 - Réponses publiques : `Cache-Control: public, s-maxage=300, stale-while-revalidate=3600`.
 
@@ -97,9 +105,10 @@ Un code n'est **jamais réutilisé** avec un autre sens (NFR-MAINT-05). Traducti
 |---|---|---|---|
 | GET | `/health` | secret de proxy | `{ postgres: 'ok'|'down', redis: 'ok'|'down' }` (200 / 503) |
 | GET | `/internal/cleanup` | `Bearer CRON_SECRET` | purges (8.2), trace dans `job_runs` |
+| GET | `/diagnostics/client-ip` | secret de proxy + `x-diagnostics-token` | `{ ip: string \| null }`, `Cache-Control: no-store`. Absente en prod, `404 NOT_FOUND` sans le bon jeton (D-47) |
 
 ### 4.4 Limitation de débit
-Entrante (`@upstash/ratelimit`, fenêtre glissante), sur les routes sensibles uniquement :
+Entrante (`@upstash/ratelimit`, fenêtre glissante, `analytics: false`, limiteurs créés hors du handler pour garder le cache éphémère des refus), sur les routes sensibles uniquement. Coût : 5 commandes facturées par appel accepté, 3 par refus, 0 par refus servi par le cache éphémère (V-06 § 6) :
 
 | Route | Clé | Limite |
 |---|---|---|
@@ -111,12 +120,22 @@ Entrante (`@upstash/ratelimit`, fenêtre glissante), sur les routes sensibles un
 - **Pas de limitation sur `GET /sync/pull`** (D-18) : la route exige une session, et chaque pull limité coûterait plusieurs commandes Redis.
 - `POST /imports/resolve` à 30/min : un import de 1 000 entrées demande 40 appels ; un `429` met simplement l'import en pause jusqu'au `Retry-After` (T-606).
 - IP = `x-client-ip` transmis par le proxy (D-26) ; IP hachée = `HMAC-SHA256(ip, RATE_LIMIT_SALT)` tronqué à 16 octets ; durée de vie = fenêtre (1 min). Sans IP fiable, la route n'est pas limitée par IP (et l'événement est journalisé).
-- Redis indisponible → pas de limitation (mode dégradé, NFR-RES-01) + erreur Sentry.
+- Redis indisponible (ou plus lent que 1 s) → pas de limitation (mode dégradé, NFR-RES-01) + erreur Sentry. Le quota Upstash épuisé (les commandes renvoient une erreur, V-06) est traité de la même façon.
+- Mise en œuvre (T-113, D-50) : `@RateLimit('syncPush' | 'recommendations' | 'importsResolve' | 'auth')` sur la route. Clé Redis `{prefix}:ratelimit:{policy}:user:{userId}` ou `…:ip:{IP hachée}`.
 
-Sortante (jeton partagé par source, ADR-017) : MangaDex 4 req/s · Jikan 2 req/s et 50/min (V-08) · TMDB 20 req/s. Jeton indisponible après 2 s → cache servable si possible, sinon `SOURCE_UNAVAILABLE`.
+Sortante (jeton partagé par source, ADR-017) : MangaDex 4 req/s (limite documentée : environ 5 req/s par IP, V-02 ; aucun en-tête `X-RateLimit-*` hors des endpoints à limite propre, V-07 § 4) · Jikan (Tenrai, ADR-029) **2 req/s** (limite documentée : 4 req/s et 120 req/min par IP, sans clé, V-08) · TMDB 20 req/s (limite documentée : environ 40 req/s, modifiable à tout moment, V-03, V-09 § 3.5). Les sources lues par le seul job hebdomadaire (Wikidata : 3 requêtes SPARQL espacées d'au moins 60 s ; Anime-Lists : un téléchargement) ne passent pas par le jeton partagé (6.5, étape 6). Jeton indisponible après 2 s → cache servable si possible, sinon `SOURCE_UNAVAILABLE`. Le jeton est une **fenêtre fixe** d'une seconde par source (`Ratelimit.fixedWindow`, sans cache éphémère) : 3 commandes facturées par appel, 2 par nouvelle tentative pendant l'attente, contre 5 et 3 en fenêtre glissante (D-44). Un jeton reçu après la fin de sa fenêtre est abandonné et redemandé : l'appel partirait dans la fenêtre suivante, hors quota, et une requête arrivée en retard peut être comptée dans une clé déjà expirée (la clé d'une fenêtre expire 1 s après son premier usage). **Redis indisponible → aucun jeton**, donc aucun appel à la source (SRC-06 prime sur le mode dégradé, D-50) : cache servable si possible, sinon `SOURCE_UNAVAILABLE`. Port `OutboundTokens` (`common/rate-limit/`), clé `{prefix}:token:{source}`.
+
+**Pause sur 429 ou 403 MangaDex** (V-07 § 4) : un 429 vaut pour tout `*.mangadex.org`, couvertures comprises, et insister mène à un 403 (bannissement temporaire, durée non documentée). Sur 429 ou 403, l'adaptateur pose une clé `{prefix}:pause:mangadex` (TTL **60 s**) et n'appelle plus la source tant qu'elle existe : cache servable si possible, sinon `SOURCE_UNAVAILABLE`, avec une alerte Sentry. Les IP de sortie de Vercel sont partagées avec d'autres clients : un 429 peut arriver sous notre propre débit. Les couvertures (`uploads.mangadex.org`, hors de la limite de l'API) ne passent pas par le jeton : le cache CDN de la route relais absorbe les répétitions (D-45).
+
+**Pause sur 429 Tenrai** (V-08 § 6) : sur 429, l'adaptateur Jikan pose une clé `{prefix}:pause:jikan`, de TTL égal à `Retry-After` (60 s au moins, ou 60 s si l'en-tête manque), et n'appelle plus la source tant qu'elle existe : cache servable si possible, sinon blocs `null` (ADR-014), avec une alerte Sentry. Tenrai n'envoie aucun en-tête `X-RateLimit-*`. Sa limite est comptée par IP, et les IP de sortie de Vercel sont partagées. Délai d'attente des appels : **5 s**. Une fiche au cache vide coûte 3 appels (`/full`, qui contient les relations, `/characters`, `/staff`).
+
+**Pause sur 429 TMDB** (V-09 § 3.5) : TMDB demande de respecter le 429. Sur 429, l'adaptateur pose une clé `{prefix}:pause:tmdb`, de TTL égal à `Retry-After` (10 s au moins, ou 10 s si l'en-tête manque), et n'appelle plus la source tant qu'elle existe : cache servable si possible, sinon blocs `null` (synopsis, bannière, « disponibilité inconnue »), avec une alerte Sentry.
 
 ### 4.5 Cache des sources
 - Clé : `{REDIS_PREFIX}:cache:{source}:{resource}:{id}[:{params}]` ; valeur `{ data, fetchedAt }` ; TTL Redis = durée « encore servable » (ADR-015).
 - Frais → servi ; périmé mais servable → servi **et** rafraîchi si la source répond ; absent → appel à la source.
-- Anti-ruée : verrou `{prefix}:lock:{key}` (`SET NX`, 10 s).
-- Préfixes : `dev`, `ci`, `staging`, `prod`.
+- Anti-ruée : verrou `{prefix}:lock:cache:…` (`SET NX`, 10 s), **libéré par son TTL**, sans `DEL` (D-44). Sans le verrou : entrée périmée servie si elle existe, sinon la clé est relue pendant 2 s au plus avant d'appeler la source (D-50).
+- Port `SourceCache` et fonction `readThrough` (`common/cache/source-cache.ts`, T-113). Seul `SOURCE_UNAVAILABLE` fait servir une entrée périmée. Redis indisponible → lecture vide, écriture ignorée, erreur Sentry (NFR-RES-01).
+- Les clés nécessaires à une même réponse (par exemple les blocs de `/anime/:id/enrichment`) sont lues en **un seul `MGET`**, facturé comme une commande (D-44).
+- Coût : 1 commande pour un accès réussi ; environ 6 pour un accès absent ou périmé puis rafraîchi (lecture, verrou, jeton sortant à 3, écriture) (V-06 § 6).
+- Préfixes : `dev`, `ci`, `staging`, `prod`. Éviction activée sur la base (8.6) : toutes les clés ont un TTL.

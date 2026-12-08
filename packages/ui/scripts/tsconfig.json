@@ -1,0 +1,12 @@
+{
+  "extends": "@torii/config/tsconfig.base.json",
+  "compilerOptions": {
+    "types": ["node"],
+    "noEmit": true,
+    // The token scripts run as TypeScript in Node (type stripping, like packages/config):
+    // `.ts` imports, erasable syntax only.
+    "allowImportingTsExtensions": true,
+    "erasableSyntaxOnly": true
+  },
+  "include": ["."]
+}

@@ -13,18 +13,24 @@
 | Rôle | Utilisé par | Droits |
 |---|---|---|
 | `postgres` (propriétaire) | migrations (CI) | tout ; jamais utilisé par l'app |
-| `app_api` | API (requêtes utilisateur) | `SELECT` catalogue ; CRUD tables utilisateur **sous RLS** ; `INSERT/UPDATE` `works` **sous RLS limitée aux manga** (`origin = 'mangadex'`, 2.4), `manga_snapshots`, `external_ids` ; `INSERT` `server_errors` ; `EXECUTE` `app.auth_*` |
-| `app_jobs` | API, `/api/internal/cleanup` | suppressions et mises à jour sur les tables utilisateur via des politiques `TO app_jobs` ; `SELECT/DELETE` `manga_snapshots` et `server_errors` ; `INSERT/UPDATE/DELETE` `job_runs` |
-| `app_import` | `apps/jobs` via GitHub Actions (import du socle, contrôle) | écriture tables du socle et tables de travail `anime_dataset_load_*`, `works`, `external_ids`, `anime_title_search`, `tag_frequencies`, `tag_corpus`, `job_runs` ; **aucun accès** aux tables utilisateur |
+| `app_api` | API (requêtes utilisateur) | `SELECT` catalogue ; CRUD tables utilisateur **sous RLS** ; `INSERT/UPDATE` `works` **sous RLS limitée aux manga** (`origin = 'mangadex'`, 2.4), `manga_snapshots`, `external_ids` ; `INSERT/UPDATE` `anime_tmdb_links` **sous RLS** : lignes `search` seulement, plus la conversion `tmdb_season_id` → `tmdb_season` sur toutes les lignes (D-41, politiques écrites par T-301) ; `INSERT` `server_errors` ; `EXECUTE` `app.auth_*` |
+| `app_jobs` | API, `/api/internal/cleanup` | suppressions et mises à jour sur les tables utilisateur via des politiques `TO app_jobs` ; `SELECT` `works` ; `SELECT/DELETE` `manga_snapshots` et `server_errors` ; `SELECT/UPDATE/DELETE` `anime_tmdb_links` (purge des informations TMDB de plus de 6 mois, 8.2, V-09) ; `SELECT/INSERT/UPDATE/DELETE` `job_runs` (`SELECT` sert aux `update … where` et aux `returning`, T-301) |
+| `app_import` | `apps/jobs` via GitHub Actions (import du socle, contrôle) | écriture tables du socle et tables de travail `anime_dataset_load_*`, `works`, `external_ids`, `anime_tmdb_links` (lignes `wikidata` et `mapping`), `anime_title_search`, `tag_classifications`, `adult_overrides`, `tag_frequencies`, `tag_corpus`, `job_runs` ; lecture `catalog_corrections` et `media_types` ; `SELECT` sur toutes les tables qu'il écrit ; `TRUNCATE` et `MAINTAIN` (pour `analyze`, T-302) sur les tables de travail ; jamais de `DELETE` sur `works` (SRC-01) ; **aucun accès** aux tables utilisateur |
 | `app_backup` *(lancement public)* | `pg_dump` depuis le dépôt privé `backups` | lecture seule du schéma `app` |
 
-Aucun rôle n'a `BYPASSRLS`. `REVOKE ALL ON SCHEMA public, app FROM anon, authenticated`.
+Aucun rôle n'a `BYPASSRLS`. `REVOKE ALL ON SCHEMA public, app, drizzle FROM PUBLIC, anon, authenticated` : sans `PUBLIC`, `anon` et `authenticated` gardent par héritage l'`USAGE` que Postgres donne à tous sur `public` (T-106). Les rôles applicatifs reçoivent `USAGE` sur `public` (extensions utilisées par `app.normalize`) et sur `app`, et n'ont aucun droit sur le schéma `drizzle` (suivi des migrations, 2.10).
+- **Création** (migration `0001_roles_and_functions`, T-106) : `app_api`, `app_jobs` et `app_import` en `LOGIN NOINHERIT NOBYPASSRLS`, **sans mot de passe** (aucun secret dans une migration). Le mot de passe est posé à la main une fois par environnement (8.4). En local, `pnpm --filter @torii/db db:local-roles` donne à chaque rôle son nom pour mot de passe. `startTestDatabase()` fait de même.
 
 ### 2.3 Fonctions utilitaires
 ```sql
 create function app.normalize(t text) returns text
   language sql immutable parallel safe
   as $$ select lower(public.unaccent('public.unaccent'::regdictionary, t)) $$;
+
+-- même normalisation appliquée à chaque élément d'une liste (index des studios du socle, 2.4, V-01)
+create function app.normalize_array(t text[]) returns text[]
+  language sql immutable parallel safe
+  as $$ select array(select app.normalize(x) from unnest(t) x) $$;
 
 -- utilisateur courant, posé par l'API au début de chaque transaction
 create function app.current_app_user() returns uuid
@@ -50,7 +56,7 @@ create table app.works (
   merged_into           uuid references app.works(id),
   content_rating        text not null default 'safe'
                         check (content_rating in ('safe','suggestive','erotica')),
-  content_rating_source text check (content_rating_source in ('tag','jikan','mangadex','manual')),
+  content_rating_source text check (content_rating_source in ('tag','mal','mangadex','manual')),   -- 'mal' : correction de la liste tirée de MAL (D-39)
   created_at            timestamptz not null default now(),
   updated_at            timestamptz not null default now(),
   check ((state = 'merged') = (merged_into is not null))
@@ -65,40 +71,49 @@ create policy update_manga on app.works for update to app_api using (origin = 'm
 create policy import_all on app.works to app_import using (true) with check (true);
 create policy jobs_read  on app.works for select to app_jobs using (true);
 ```
-- Le **pornographique n'est jamais une valeur** : une œuvre pornographique du socle reçoit `state = 'excluded'` (SRC-05) ; un manga pornographique n'est jamais demandé à MangaDex.
+- Le **pornographique n'est jamais une valeur** : une œuvre pornographique du socle reçoit `state = 'excluded'` (SRC-05) ; un manga pornographique n'est jamais demandé à MangaDex, et une réponse MangaDex `pornographic` (possible sur `GET /manga/{id}`, qui ne filtre pas) est rejetée par l'adaptateur (D-40, SRC-05 CA3).
+- **`suggestive` n'est jamais attribué aux anime** au MVP : aucune règle du socle ne le donne et aucune exigence ne s'en sert (V-02, E-18). Il reste le vocabulaire MangaDex.
 
-**Socle anime (copie non modifiée, ADR-016)** — écrit uniquement par `app_import` :
+**Socle anime (copie non modifiée, ADR-016)** — écrit uniquement par `app_import`. Les champs viennent d'une ligne de la release cedya77 (schéma réel relevé par V-01, `docs/verifications/V-01.md` § 3). Les listes du socle sont des **colonnes `text[]`** et non des tables filles : c'est 145 Mo de moins (D-38).
 ```sql
 create table app.anime_dataset_entries (
   work_id          uuid primary key references app.works(id),
-  default_title    text not null,
-  type             text,             -- TV, MOVIE, OVA, ONA, SPECIAL, UNKNOWN
-  episodes         int,
-  status           text,             -- FINISHED, ONGOING, UPCOMING, UNKNOWN
-  season           text,             -- WINTER, SPRING, SUMMER, FALL, UNDEFINED
-  year             int,
-  picture_url      text,
-  thumbnail_url    text,
-  duration_seconds int,
-  score            numeric(5,2),     -- moyenne arithmético-géométrique (à confirmer, V-01)
-  sources          text[] not null,  -- URLs des bases d'origine
-  fingerprint      text not null,    -- SHA-256 de la ligne JSONL d'origine
-  release          text not null     -- release où l'entrée a été écrite pour la dernière fois (ex. '2026-48')
+  default_title    text not null,                -- title
+  type             text,                         -- type : TV, MOVIE, OVA, ONA, SPECIAL, UNKNOWN
+  episodes         int,                          -- episodes : jamais absent ; 0 = total inconnu (voir ci-dessous)
+  status           text,                         -- status : FINISHED, ONGOING, UPCOMING, UNKNOWN
+  season           text,                         -- animeSeason.season : WINTER, SPRING, SUMMER, FALL, UNDEFINED
+  year             int,                          -- animeSeason.year : facultatif
+  picture_url      text,                         -- picture : jamais absent, peut être une image par défaut
+  thumbnail_url    text,                         -- thumbnail
+  duration_seconds int,                          -- duration.value (unité toujours SECONDS) ; facultatif
+  sources          text[] not null,              -- sources : URLs des bases d'origine
+  synonyms         text[] not null default '{}', -- synonyms : sans langue
+  tags             text[] not null default '{}', -- tags
+  studios          text[] not null default '{}', -- studios (minuscules)
+  producers        text[] not null default '{}', -- producers (minuscules)
+  related_urls     text[] not null default '{}', -- relatedAnime : URLs telles quelles
+  fingerprint      text not null,                -- SHA-256 de la ligne JSONL d'origine SANS le champ score (D-38)
+  release          text not null                 -- release où l'entrée a été écrite pour la dernière fois (ex. '2026-48')
 );
 create index on app.anime_dataset_entries (year, season);
 create index on app.anime_dataset_entries (type);
 create index on app.anime_dataset_entries (status);
-create index on app.anime_dataset_entries (score desc nulls last);
+create index on app.anime_dataset_entries using gin (tags);                          -- filtres, candidats des recos
+create index on app.anime_dataset_entries using gin (app.normalize_array(studios));  -- filtre studio
 
-create table app.anime_dataset_synonyms  (work_id uuid references app.anime_dataset_entries(work_id) on delete cascade, synonym  text not null, primary key (work_id, synonym));
-create table app.anime_dataset_tags      (work_id uuid references app.anime_dataset_entries(work_id) on delete cascade, tag      text not null, primary key (work_id, tag));
-create table app.anime_dataset_studios   (work_id uuid references app.anime_dataset_entries(work_id) on delete cascade, studio   text not null, primary key (work_id, studio));
-create table app.anime_dataset_producers (work_id uuid references app.anime_dataset_entries(work_id) on delete cascade, producer text not null, primary key (work_id, producer));
-create table app.anime_dataset_relations (work_id uuid references app.anime_dataset_entries(work_id) on delete cascade, url      text not null, primary key (work_id, url));
-create index on app.anime_dataset_tags (tag);
-create index on app.anime_dataset_studios (app.normalize(studio));
+-- score du socle, séparé de l'entrée car il change chaque semaine (D-38)
+create table app.anime_dataset_scores (
+  work_id uuid primary key references app.anime_dataset_entries(work_id) on delete cascade,
+  score   numeric(4,2) not null      -- score.arithmeticGeometricMean arrondi à 2 décimales (bornes 1–10)
+);
+create index on app.anime_dataset_scores (score desc);
 ```
-- Les relations du socle sont des **URLs** sans type : elles sont résolues vers des œuvres via `external_ids`. Le **type** de relation (suite, préquelle…) vient de Jikan quand il est en cache ; sinon « œuvre liée ».
+- **Score** : `score` est un objet `{arithmeticGeometricMean, arithmeticMean, median}`. Il **n'est pas documenté** dans le schéma JSON de cedya77, qui ne donne que `scoreRange` (1–10) dans la ligne de métadonnées, et il manque pour environ 25 % des entrées. On garde la moyenne arithmético-géométrique arrondie. Une entrée sans score n'a pas de ligne dans `anime_dataset_scores`. L'import doit supporter la disparition du champ.
+- **`episodes = 0`** signifie « total inconnu » (705 entrées, dont 389 `UPCOMING`) : la valeur reste telle quelle (ADR-016). Le **domaine** la traite comme une absence de total : pas de borne de progression (2.1), pas d'affichage « 0 épisode ».
+- **Images par défaut** : quand le socle n'a pas d'image, `picture_url` et `thumbnail_url` pointent vers une image par défaut. Les URL connues sont listées en 7.6 ; le front les remplace par notre propre visuel.
+- Les relations du socle sont des **URLs** sans type : elles sont résolues vers des œuvres via `external_ids`, par la même table de motifs que `sources`. Le **type** de relation (suite, préquelle…) vient de Jikan quand il est en cache ; sinon « œuvre liée ».
+- **Budget d'espace** (V-01, mesuré sur 4 imports réels) : environ 212 Mo en régime établi et 323 Mo au pic d'un import, en local. Cela fait environ 245–265 Mo et 355–375 Mo sur Supabase, pour un quota de 500 Mo. La taille de la base est notée à chaque import dans `job_runs` (6.5).
 
 **Tables de travail de l'import (D-29)** — `unlogged`, vidées au début et à la fin de chaque import, écrites uniquement par `app_import` :
 ```sql
@@ -106,18 +121,36 @@ create unlogged table app.anime_dataset_load_entries (
   line_no     int primary key,
   sources     text[] not null,       -- URLs d'origine, telles quelles
   source_ids  text[] not null,       -- mêmes sources converties en 'source:valeur' (ex. 'mal:5114', 'anidb:6107')
-  mal_id      text,                  -- identifiant MAL s'il existe (règle de scission, 6.5)
-  fingerprint text not null,
+  mal_ids     text[] not null,       -- identifiants MAL de la ligne (souvent 0 ou 1, parfois 2 : règle de scission, 6.5)
+  fingerprint text not null,         -- sans le champ score (D-38)
   payload     jsonb not null         -- ligne JSONL d'origine
 );
 create index on app.anime_dataset_load_entries using gin (source_ids);
 create unlogged table app.anime_dataset_load_dead (
-  raw       text primary key,        -- valeur telle que fournie par le fichier « dead entries » (format relevé par V-01)
-  source_id text                     -- même valeur convertie en 'source:valeur' quand c'est possible
+  source    text not null,           -- déduite du nom du fichier « dead entries » (table ci-dessous)
+  raw       text not null,           -- identifiant tel que fourni (chaîne, ex. '10002')
+  source_id text not null,           -- source || ':' || raw
+  primary key (source, raw)          -- raw seul n'est pas unique : le même identifiant peut être mort chez plusieurs fournisseurs
 );
 ```
-- La conversion URL → `source:valeur` se fait au chargement, par une table de motifs d'URL par source (myanimelist.net, anidb.net, kitsu.app…) établie par V-01. Les identifiants `dataset` de `external_ids` sont stockés sous la même forme (`source`, `value`), ce qui permet le rattachement par égalité (6.5).
-- Elles doublent temporairement l'espace occupé par le socle pendant l'import : V-01 vérifie que le pic tient dans les 500 Mo de l'offre gratuite.
+- La conversion URL → `source:valeur` se fait au chargement, par la **table de motifs d'URL** de V-01 (`docs/verifications/V-01.md` § 5). Elle couvre les 10 fournisseurs du socle et 100 % des URL de `sources` et de `relatedAnime` de la release `2026-47`. Les motifs sont **ancrés** :
+
+| `source` | Motif |
+|---|---|
+| `mal` | `^https://myanimelist\.net/anime/(\d+)$` |
+| `anilist` | `^https://anilist\.co/anime/(\d+)$` |
+| `anidb` | `^https://anidb\.net/anime/(\d+)$` |
+| `kitsu` | `^https://kitsu\.app/anime/(\d+)$` |
+| `anime_planet` | `^https://anime-planet\.com/anime/([a-z0-9-]+)$` (slug, et non un nombre) |
+| `anisearch` | `^https://anisearch\.com/anime/(\d+)$` |
+| `livechart` | `^https://livechart\.me/anime/(\d+)$` |
+| `simkl` | `^https://simkl\.com/anime/(\d+)$` |
+| `ann` | `^https://animenewsnetwork\.com/encyclopedia/anime\.php\?id=(\d+)$` (identifiant dans la query string) |
+| `animecountdown` | `^https://animecountdown\.com/(\d+)$` |
+
+- Une URL qui ne correspond à aucun motif (par exemple un fournisseur qui change de domaine) est **comptée et signalée** dans `job_runs`, jamais ignorée en silence (6.5). Les identifiants `dataset` de `external_ids` sont stockés sous la même forme (`source`, `value`), ce qui permet le rattachement par égalité (6.5).
+- **Dead entries** : il y a un fichier par fournisseur, `<fournisseur>-minified.json`, à la racine de la release. L'objet a la forme `{"$schema", "license", "repository", "lastUpdate", "deadEntries": ["10002", …]}`, où `deadEntries` contient des identifiants nus. Seuls 5 fournisseurs en publient : `anidb-` → `anidb`, `anilist-` → `anilist`, `animenewsnetwork-` → `ann`, `kitsu-` → `kitsu`, `myanimelist-` → `mal`. D'après le schéma cedya77, un identifiant y figure s'il n'existe plus **ou** s'il mène à un contenu adulte non public.
+- Les tables de travail pleines pèsent environ 100 Mo (`load_entries` 78 Mo, `load_dead` 23 Mo). Le pic mesuré par V-01 tient dans les 500 Mo de l'offre gratuite (D-38).
 
 **Index de recherche (dérivé, reconstruit par l'import)** :
 ```sql
@@ -131,7 +164,8 @@ create table app.anime_title_search (
 create index anime_title_trgm on app.anime_title_search using gin (title_norm gin_trgm_ops);
 create index anime_title_fts  on app.anime_title_search using gin (to_tsvector('simple', title_norm));
 ```
-- Reconstruit **uniquement pour les œuvres ajoutées ou modifiées** par l'import (et supprimé pour les œuvres retirées).
+- Reconstruit **uniquement pour les œuvres ajoutées ou modifiées** par l'import (et supprimé pour les œuvres retirées ou fusionnées).
+- Le titre par défaut est inséré **en premier** (`is_default = true`), puis les synonymes avec `on conflict do nothing`. Après `app.normalize`, environ 19 000 synonymes se confondent avec un autre titre de la même œuvre (accents, casse) : la clé `(work_id, title_norm)` les absorbe, et `is_default` reste sur le titre.
 
 **Tags (nos ajouts)** :
 ```sql
@@ -153,6 +187,22 @@ create table app.tag_corpus (          -- taille du corpus N par source (D-35), 
 ```
 - Au MVP, seules les lignes `anime_dataset` de `tag_frequencies` et `tag_corpus` sont alimentées ; les tags manga n'ont pas d'IDF (D-35).
 
+**Classement adulte du socle (D-39, V-02)** :
+```sql
+create table app.adult_overrides (     -- corrections par œuvre de la liste versionnée (work_overrides)
+  source         text not null,        -- 'mal' au MVP ; même vocabulaire que external_ids.source
+  value          text not null,        -- identifiant dans la source
+  classification text check (classification in ('erotica','pornographic')),  -- null = non marqué
+  rule           text not null,        -- règle de V-02 qui l'a produite : R3, R4, R5 ou M
+  note           text not null,
+  primary key (source, value)
+);
+```
+- La **liste versionnée** `apps/jobs/data/adult-tags.json` (issue de V-02) est la seule source des classements adultes : à chaque import, elle remplace les colonnes `adult` de `tag_classifications` (source `anime_dataset`) et le contenu de `adult_overrides`. Sa version est notée dans `job_runs`.
+- Au MVP, seuls deux tags sont classés : `hentai` → `pornographic`, `erotica` → `erotica`. Les autres tags « adultes » du socle (`pornography`, `adult audience only`, `borderline porn`…) sont écartés : trop bruités au regard du classement MAL (V-02 § 4).
+- **Aucune ligne `mangadex`** n'a de classement adulte : MangaDex n'a pas de tag érotique ou pornographique, son classement vient de `contentRating` (V-02 § 5).
+- Une correction s'applique par `external_ids` (`source`, `value`) ; une valeur qui ne correspond à aucune œuvre est comptée dans `job_runs` (`unmatched_overrides`).
+
 **Manga minimal durable (SRC-03, ADR-015)** :
 ```sql
 create table app.manga_snapshots (
@@ -160,13 +210,13 @@ create table app.manga_snapshots (
   mangadex_id     uuid not null unique,
   default_title   text not null,
   titles          jsonb not null default '{}',   -- {"en": "...", "fr": "..."}
-  cover_url       text,
+  cover_file      text,                          -- fileName MangaDex de la couverture (relation cover_art) ; URL relais construite à la lecture (D-45)
   tags            text[] not null default '{}',  -- identifiants de tags MangaDex
   chapter_count   int,
   status          text,                          -- ongoing, completed, hiatus, cancelled
   demographic     text,
   year            int,
-  mangadex_rating numeric(4,2),
+  mangadex_rating numeric(4,2),                  -- statistics.rating.bayesian (GET /statistics/manga), arrondie (V-07)
   refreshed_at    timestamptz not null
 );
 create index on app.manga_snapshots using gin (tags);
@@ -178,15 +228,46 @@ create table app.external_ids (
   work_id    uuid not null references app.works(id) on delete cascade,
   media_type text not null references app.media_types(code),   -- les id MAL anime et manga se chevauchent
   source     text not null check (source in ('mal','anilist','anidb','kitsu','anime_planet','anisearch',
-                  'livechart','simkl','ann','animecountdown','mangadex','mangaupdates','tmdb','wikidata')),
-  value      text not null,             -- tmdb : 'tv:1234' ou 'movie:5678'
-  origin     text not null check (origin in ('dataset','mangadex','import','mapping','search','manual')),
+                  'livechart','simkl','ann','animecountdown','mangadex','mangaupdates','wikidata')),
+  value      text not null,             -- TMDB n'est plus ici : table anime_tmdb_links (D-41)
+  origin     text not null check (origin in ('dataset','mangadex','import','search','manual')),
   verified   boolean not null default true,
   created_at timestamptz not null default now(),
   unique (media_type, source, value)
 );
 create index on app.external_ids (work_id);
 ```
+
+**Correspondance anime → TMDB (D-41, V-03)** : une ligne par œuvre. TMDB regroupe les saisons sous une seule série, donc plusieurs œuvres peuvent pointer vers la même fiche TMDB, d'où un index **non unique**.
+```sql
+create table app.anime_tmdb_links (
+  work_id         uuid primary key references app.works(id) on delete cascade,
+  tmdb_kind       text not null check (tmdb_kind in ('tv','movie')),
+  tmdb_id         int  not null,
+  tmdb_season     int,                 -- numéro de saison TMDB ; null = série entière, ou film
+  tmdb_season_id  int,                 -- identifiant de saison TMDB (Wikidata P12558), converti en numéro au premier usage
+  episode_offset  int,                 -- décalage d'épisodes dans la saison (Anime-Lists seulement)
+  origin          text not null check (origin in ('manual','wikidata','mapping','search')),
+  verified        boolean not null,    -- false pour une correspondance trouvée par recherche, tant qu'elle n'est pas confirmée
+  mapping_ref     text,                -- 'wikidata:Q…' ; 'anime-lists:<sha du fichier>' ; null pour search et manual
+  checked_at      timestamptz not null,
+  tmdb_fetched_at timestamptz,         -- dernière information obtenue de l'API TMDB pour cette ligne (recherche, conversion de saison, revalidation) ; null si rien n'en vient (V-09)
+  check (tmdb_kind = 'tv' or (tmdb_season is null and tmdb_season_id is null and episode_offset is null))
+);
+create index on app.anime_tmdb_links (tmdb_kind, tmdb_id);
+```
+- **Politiques** (T-301, migration `0005_catalog_security`) :
+  - `app_api` lit toutes les lignes, insère et modifie les lignes `search`, et sur les autres lignes ne change que `tmdb_season` et `tmdb_fetched_at`. Une politique RLS ne peut pas limiter les colonnes selon la ligne : le trigger `guard_api_update` (`app.guard_api_tmdb_link_update`) refuse à `app_api` tout changement d'`origin` et, hors `search`, tout autre changement de colonne. `app_api` n'a pas de `DELETE`.
+  - `app_import` lit toutes les lignes, insère des lignes `wikidata` ou `mapping`, peut remplacer une ligne `search` (priorité) mais jamais une ligne `manual`, et ne supprime que des lignes `wikidata` ou `mapping`.
+  - `app_jobs` a tous les droits de sa purge, sur toutes les lignes.
+  - **À trancher par la tâche de l'adaptateur TMDB** : la revalidation supprime une ligne dont la fiche TMDB n'existe plus, mais `app_api` n'a pas de `DELETE` (2.2).
+- **Priorité** : `manual` > `wikidata` > `mapping` > `search`. Une ligne n'est remplacée que par une origine de rang supérieur, ou par la même origine quand la valeur change. Le job supprime une ligne `wikidata` ou `mapping` dont la source ne donne plus rien. Il ne le fait que si cette source a été lue avec succès (6.5, étape 6).
+- **`mapping` = Anime-Lists/anime-lists, lu directement, sans licence** (V-03 § 14, § 15). Ces lignes ne sont **jamais republiées** : ni dans `modifications.jsonl`, ni dans un export, ni dans le dépôt. Elles disparaissent en une requête (`delete … where origin = 'mapping'`) si leur retrait est demandé ou si `TMDB_MAPPING_ANIME_LISTS = disabled`.
+- **Wikidata** est sous CC0 et ne donne pas de décalage. Le décalage d'Anime-Lists n'est repris que si Anime-Lists désigne la même série et la même saison.
+- **Limite de 6 mois des conditions TMDB** (API Terms of Use 1.C, V-09 § 2.1) : un identifiant ou un numéro de saison **obtenu par l'API** est une information tirée de TMDB. `tmdb_fetched_at` est posé par la recherche (lignes `search`), par la conversion `tmdb_season_id` → `tmdb_season` et par chaque revalidation (appel `/tv/{id}` ou `/movie/{id}`).
+  - **Revalidation** à la prochaine consultation quand `tmdb_fetched_at` a plus de **5 mois** : la ligne est confirmée (nouvelle date) ou supprimée si la fiche TMDB n'existe plus.
+  - **Purge quotidienne** (8.2) quand `tmdb_fetched_at` a plus de **6 mois** : ligne `search` supprimée (nouvelle recherche au prochain usage) ; autre ligne : `tmdb_season` et `tmdb_fetched_at` remis à `null` (nouvelle conversion au prochain usage).
+  - Les lignes `wikidata`, `mapping` et `manual` n'ont pas de limite pour leur identifiant : il vient d'un tiers ou du site, pas de l'API (V-09 § 2.1).
 - Les lignes `works` d'un manga ne sont **jamais supprimées** par les purges (seuls les `manga_snapshots` non référencés le sont), pour que les correspondances MAL → MangaDex restent mémorisées (ADR-017).
 
 **Corrections manuelles (fichier de modifications ODbL, ADR-016)** :
@@ -201,12 +282,13 @@ create table app.catalog_corrections (
 );
 ```
 Le fichier publié sous ODbL (`modifications.jsonl`) est généré à chaque import à partir de `works.state`, `works.content_rating`, `works.merged_into` et `catalog_corrections`.
+- Correction manuelle du classement adulte : `field = 'adult'`, `value = {"classification": "erotica" | "pornographic" | null}` (null = non marqué). Elle l'emporte sur `adult_overrides` et sur les tags (D-39).
 
 ### 2.5 Comptes et sessions
 ```sql
 create table app.users (
   id                        uuid primary key default gen_random_uuid(),
-  display_name              text not null check (char_length(display_name) between 1 and 64),
+  display_name              text not null check (char_length(display_name) between 1 and 64),  -- global_name Discord, sinon username, recopié à chaque connexion (ACC-03, V-09)
   created_at                timestamptz not null default now(),
   last_active_at            timestamptz not null default now(),   -- ACC-07
   sync_version              bigint not null default 0,            -- D-07
@@ -317,11 +399,13 @@ create index on app.activity_days (user_id, version);
 ```sql
 create table app.job_runs (
   id          bigint generated always as identity primary key,
-  job         text not null,     -- 'dataset_import', 'cleanup', 'backup', 'job_check'
+  job         text not null,     -- 'dataset_import', 'tmdb_mapping', 'cleanup', 'backup', 'job_check'
   started_at  timestamptz not null default now(),
   finished_at timestamptz,
   status      text not null default 'running' check (status in ('running','succeeded','failed')),
-  counters    jsonb not null default '{}',   -- ex. import : release, added, changed, retired, merged, unchanged
+  counters    jsonb not null default '{}',   -- ex. import : release, added, changed, retired, merged, unchanged,
+                                             -- reactivated, scores_updated, unmatched_urls, unknown_image_hosts, db_size_bytes, skipped,
+                                             -- adult_list_version, reclassified, unmatched_overrides (6.5)
   error       text
 );
 create index on app.job_runs (job, started_at desc);
@@ -370,5 +454,15 @@ create policy maintenance on app.list_entries to app_jobs using (true) with chec
 
 ### 2.10 Connexions (Drizzle, `packages/db`)
 - `packages/db` exporte le schéma, une fabrique de clients et l'adapter du port `Transaction` (avec `set_config`), **sans dépendance à NestJS** (D-30).
-- API : driver `postgres` (postgres.js), **`prepare: false`** (Supavisor, mode transaction, port 6543), `max: 5` par instance, TLS. Deux clients : `db` (`app_api`) et `jobsDb` (`app_jobs`, uniquement pour `/api/internal/cleanup`).
-- Migrations et import du socle (GitHub Actions) : pooler en **mode session** (port 5432) ; la connexion directe Supabase serait en IPv6 seulement (V-04).
+- API : driver `postgres` (postgres.js), pooler Supavisor en **mode transaction** (port 6543), qui ne prend en charge ni les requêtes préparées ni le pipelining (D-42, V-04) :
+  - **`prepare: false`** ;
+  - **`max_pipeline: 1`** : sans cette option, postgres.js envoie plusieurs requêtes à la suite sur une connexion, et elles restent sans réponse dès que les requêtes concurrentes hors transaction dépassent `max` (V-04 § 3.3) ;
+  - `max: 5` par instance ; `query_timeout: 10` (secondes, T-106) comme filet si le pooler ne répond plus ;
+  - **`ssl: 'require'`** explicite (le pooler accepte aussi les connexions en clair, voir 8.4).
+  - Deux clients : `db` (`app_api`) et `jobsDb` (`app_jobs`, uniquement pour `/api/internal/cleanup`, `max: 1`).
+- Mise en œuvre (T-106) : `createDbClient({ kind: 'api' | 'jobs' | 'import', url })` ; `ssl` découle de l'hôte de l'URL et n'est pas une option : `'require'` pour toute base qui n'est pas sur la machine (`localhost`, `127.0.0.1`, `host.docker.internal`, hôte de Testcontainers compris), `false` sinon. Même règle pour `migrateDatabase` et `drizzle.config.ts`. Le mot de passe local des rôles n'est posé que sur une base de la machine. Dans le dev container, l'hôte de Testcontainers est `host.docker.internal` grâce à `TESTCONTAINERS_HOST_OVERRIDE`, que `turbo.json` laisse passer (`passThroughEnv`) : sans elle, Testcontainers renvoie l'IP de la passerelle Docker, TLS est exigé et la connexion échoue. Client `import` : `prepare` par défaut, `max` réglable (T-302), pas de `query_timeout`. Adapter du port : `new DrizzleTransaction(db).run(userId, work)`, validé si `work` aboutit, annulé si elle lève une exception.
+- Migrations et import du socle (GitHub Actions) : pooler en **mode session** (port 5432), `ssl: 'require'`.
+- **TLS de drizzle-kit** (constaté sur la recette, T-106) : quand `dbCredentials` contient une `url`, drizzle-kit 0.31 **ignore `ssl`** et se connecte en clair. Supabase refuse alors la connexion (`ESSLREQUIRED`), et drizzle-kit sort en code 1 sans afficher l'erreur. `drizzle.config.ts` ajoute donc `sslmode=require` à l'URL (`withSslMode`, sauf pour une base de la machine), que postgres.js lit. L'option `dbCredentials: { url, ssl: 'require' }` de V-04 § 7 ne suffit pas. À revoir au passage à drizzle-kit 1.0. La connexion directe Supabase est en IPv6 seulement et échoue depuis les runners GitHub, qui n'ont que l'IPv4 (vérifié, V-04 § 5).
+- Utilisateur sur le pooler partagé : `<rôle>.<project-ref>` (ex. `app_api.<project-ref>`). URLs et options par contexte : V-04 § 7.
+- **Suivi des migrations** : table par défaut de drizzle-kit, **`drizzle.__drizzle_migrations`**, propriété de `postgres`. Elle ne doit pas être rangée dans `app` : le migrator crée le schéma de sa table de suivi avant d'appliquer les migrations, et la première migration (`CREATE SCHEMA "app"`) échouerait (V-04 § 5.3).
+- Limites de l'offre gratuite (Nano) : 200 clients sur le pooler, pool de 15 connexions serveur **par rôle**, 60 connexions Postgres au total.

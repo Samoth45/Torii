@@ -1,0 +1,17 @@
+{
+  "extends": "@torii/config/tsconfig.base.json",
+  "compilerOptions": {
+    "types": ["node"],
+    "noEmit": true,
+    // NestJS decorators. Every injection names its token with @Inject(), so the code does not
+    // depend on emitted parameter types (Vitest's transformer does not emit them).
+    "experimentalDecorators": true
+  },
+  "include": [
+    "src",
+    "test",
+    "vitest.config.ts",
+    "vitest.integration.config.ts",
+    "vitest.smoke.config.ts"
+  ]
+}
