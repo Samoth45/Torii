@@ -139,7 +139,7 @@ describe('dataset import run', () => {
           retired_confirmed_dead: 2,
           reactivated: 1,
           scores_updated: 6,
-          database_size_bytes: 123_456,
+          db_size_bytes: 123_456,
         },
       },
     ]);

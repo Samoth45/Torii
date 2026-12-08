@@ -49,9 +49,9 @@ L'API valide ses variables au démarrage (`apps/api/src/common/config/env.ts`) e
 ### 9.3 apps/jobs et GitHub Actions (secrets)
 | Secret | Usage |
 |---|---|
-| `IMPORT_DATABASE_URL_PROD` / `_STAGING` | `app_import`, pooler session (port 5432) |
+| `IMPORT_DATABASE_URL_PROD` / `_STAGING` | `app_import`, pooler session (port 5432). `dataset-import.yml` les passe au job sous le nom `IMPORT_DATABASE_URL`, avec `GITHUB_TOKEN` (jeton du workflow, pour l'API des releases). Le job valide ses variables au démarrage (`apps/jobs/src/config/env.ts`) |
 | `MIGRATION_DATABASE_URL_PROD` / `_STAGING` | rôle propriétaire, migrations, pooler session (port 5432 ; la connexion directe est en IPv6 seulement, V-04) |
-| `DATASET_RELEASE_URL` | release `latest` de cedya77 |
+| `JOBS_USER_AGENT` (variable, pas un secret) | nom de client explicite envoyé à GitHub, Wikidata et Anime-Lists par le passage hebdomadaire (V-03 § 13.2). L'adresse de la release `latest` de cedya77 est une constante du code (T-302) |
 | `TMDB_MAPPING_ANIME_LISTS` (variable, pas un secret) | `enabled` ou `disabled` : Anime-Lists/anime-lists dans les correspondances anime → TMDB. `disabled` supprime les lignes `mapping` au passage suivant (D-41, V-03 § 14.4) |
 | `HEALTH_URL_PROD` / `_STAGING`, `PROXY_SECRET_PROD` / `_STAGING` | contrôle quotidien (et maintien en activité de la recette) |
 | `VERCEL_TOKEN`, `VERCEL_ORG_ID`, `VERCEL_PROJECT_ID_WEB`, `VERCEL_PROJECT_ID_API` | déploiements |

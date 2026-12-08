@@ -129,7 +129,7 @@ export const importDataset = async ({
       scores_updated: applied.scoresUpdated,
     });
     await store.clearWorkTables();
-    counters['database_size_bytes'] = await store.databaseSize();
+    counters['db_size_bytes'] = await store.databaseSize();
     return await finish({ status: 'succeeded', counters });
   } catch (error) {
     const code = error instanceof ImportFailure ? error.code : 'DATASET_IMPORT_FAILED';
