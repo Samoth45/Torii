@@ -466,7 +466,7 @@ describe('dataset import run', () => {
         skipped: false,
       },
     });
-    expect(runs[0]?.['counters']).toHaveProperty('database_size_bytes', expect.any(Number));
+    expect(runs[0]?.['counters']).toHaveProperty('db_size_bytes', expect.any(Number));
     const [works] = await admin`select count(*)::int as count from app.works
       where origin = 'anime_dataset' and state = 'active'`;
     expect(works).toEqual({ count: 3 });

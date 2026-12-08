@@ -399,12 +399,12 @@ create index on app.activity_days (user_id, version);
 ```sql
 create table app.job_runs (
   id          bigint generated always as identity primary key,
-  job         text not null,     -- 'dataset_import', 'cleanup', 'backup', 'job_check'
+  job         text not null,     -- 'dataset_import', 'tmdb_mapping', 'cleanup', 'backup', 'job_check'
   started_at  timestamptz not null default now(),
   finished_at timestamptz,
   status      text not null default 'running' check (status in ('running','succeeded','failed')),
   counters    jsonb not null default '{}',   -- ex. import : release, added, changed, retired, merged, unchanged,
-                                             -- scores_updated, unmatched_urls, unknown_image_hosts, db_size_bytes, skipped,
+                                             -- reactivated, scores_updated, unmatched_urls, unknown_image_hosts, db_size_bytes, skipped,
                                              -- adult_list_version, reclassified, unmatched_overrides (6.5)
   error       text
 );

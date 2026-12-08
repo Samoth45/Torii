@@ -1,7 +1,9 @@
 # apps/jobs — scripts run by GitHub Actions
 
-Dataset import being built by T-302 in 3 PRs: load, differences and apply are done
-(`src/dataset-import/`). TMDB mapping, `modifications.jsonl`, entry point and workflow come next.
+Weekly run (T-302): `src/main.ts` (`pnpm --filter @torii/jobs start`, needs a build) runs the
+dataset import then the anime → TMDB mapping (`job_runs` rows `dataset_import` and `tmdb_mapping`),
+from `.github/workflows/dataset-import.yml`. Variables in `src/config/env.ts`. It calls GitHub,
+Wikidata and Anime-Lists: never from tests or CI. `modifications.jsonl` is T-905.
 
 - `pnpm --filter @torii/jobs test:integration`: Testcontainers (`@torii/db/testing`). Fixtures of the
   dataset are synthetic (`test/fixtures/dataset/`, identifiers `9000xx`): never copy real lines.
