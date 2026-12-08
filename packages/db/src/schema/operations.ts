@@ -1,6 +1,6 @@
 // Operations tables (specs 2.7).
 import { sql } from 'drizzle-orm';
-import { bigint, index, integer, text, timestamp } from 'drizzle-orm/pg-core';
+import { bigint, check, index, integer, jsonb, text, timestamp } from 'drizzle-orm/pg-core';
 
 import { app } from './app.js';
 
@@ -23,4 +23,30 @@ export const serverErrors = app.table(
     message: text('message'),
   },
   (table) => [index('server_errors_occurred_at_idx').on(table.occurredAt)],
+);
+
+/**
+ * One row per job run (ADR-024): dataset import, cleanup, backup, job check. The counters hold
+ * figures only, never personal data (6.5), e.g. the release and the database size of an import.
+ */
+export const jobRuns = app.table(
+  'job_runs',
+  {
+    id: bigint('id', { mode: 'number' }).primaryKey().generatedAlwaysAsIdentity(),
+    job: text('job').notNull(),
+    startedAt: timestamp('started_at', { withTimezone: true })
+      .notNull()
+      .default(sql`now()`),
+    finishedAt: timestamp('finished_at', { withTimezone: true }),
+    status: text('status').notNull().default('running'),
+    counters: jsonb('counters')
+      .$type<Record<string, unknown>>()
+      .notNull()
+      .default(sql`'{}'`),
+    error: text('error'),
+  },
+  (table) => [
+    index('job_runs_job_started_at_idx').on(table.job, table.startedAt.desc()),
+    check('job_runs_status_check', sql`${table.status} in ('running', 'succeeded', 'failed')`),
+  ],
 );
