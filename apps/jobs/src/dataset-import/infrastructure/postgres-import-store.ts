@@ -5,7 +5,8 @@ import type { Db } from '@torii/db';
 import { and, desc, eq, sql } from 'drizzle-orm';
 
 import type { LoadEntry } from '../application/dataset-line.js';
-import type { DifferenceCounts, ImportStore, RunOutcome } from '../application/ports.js';
+import type { ApplyCounts, ImportStore, RunOutcome } from '../application/ports.js';
+import { applyDifferences } from './apply.js';
 import { countDifferences, planDifferences } from './differences.js';
 
 const { animeDatasetLoadDead, animeDatasetLoadEntries, jobRuns } = schema;
@@ -80,11 +81,21 @@ export class PostgresImportStore implements ImportStore {
     }
   }
 
-  async computeDifferences(): Promise<DifferenceCounts> {
+  async applyRelease(release: string): Promise<ApplyCounts> {
     await this.db.execute(sql`analyze ${animeDatasetLoadEntries}, ${animeDatasetLoadDead}`);
     return this.db.transaction(async (tx) => {
       await planDifferences(tx);
-      return countDifferences(tx);
+      const differences = await countDifferences(tx);
+      const scoresUpdated = await applyDifferences(tx, release);
+      return { ...differences, scoresUpdated };
     });
+  }
+
+  async databaseSize(): Promise<number> {
+    const [row] = await this.db.execute<{ size: number }>(
+      sql`select pg_database_size(current_database())::float8 as size`,
+    );
+    if (row === undefined) throw new Error('No database size');
+    return row.size;
   }
 }

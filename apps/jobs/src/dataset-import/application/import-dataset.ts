@@ -1,5 +1,5 @@
-// Dataset import, steps 1 to 3 of specs 6.5 (ADR-013, D-29, D-38): load the release into the work
-// tables, then compute the differences in SQL. Nothing in the dataset tables is written here.
+// Dataset import, steps 1 to 5 of specs 6.5 (ADR-013, D-29, D-38): load the release into the work
+// tables, then compute and apply the differences in one transaction.
 import { parseEntryLine, parseMetadataLine } from './dataset-line.js';
 import type { LoadEntry } from './dataset-line.js';
 import { DEAD_ENTRIES_FILES } from './ports.js';
@@ -57,6 +57,7 @@ export const importDataset = async ({
     if (!opened.ok) throw new ImportFailure(opened.error);
     const file = opened.value;
 
+    let release = '';
     let lineNo = -1;
     let entries = 0;
     let urls = 0;
@@ -69,7 +70,8 @@ export const importDataset = async ({
       if (lineNo === 0) {
         const metadata = parseMetadataLine(line);
         if (metadata === null) throw new ImportFailure('DATASET_METADATA_INVALID');
-        counters['release'] = metadata.release;
+        release = metadata.release;
+        counters['release'] = release;
         counters['last_update'] = metadata.lastUpdate;
         if ((await store.lastImportedRelease()) === metadata.release) {
           counters['skipped'] = true;
@@ -115,16 +117,19 @@ export const importDataset = async ({
     }
     counters['dead_entries'] = deadEntries;
 
-    const differences = await store.computeDifferences();
+    const applied = await store.applyRelease(release);
     Object.assign(counters, {
-      added: differences.added,
-      changed: differences.changed,
-      unchanged: differences.unchanged,
-      merged: differences.merged,
-      retired: differences.retired,
-      retired_confirmed_dead: differences.retiredConfirmedDead,
+      added: applied.added,
+      changed: applied.changed,
+      unchanged: applied.unchanged,
+      merged: applied.merged,
+      retired: applied.retired,
+      retired_confirmed_dead: applied.retiredConfirmedDead,
+      reactivated: applied.reactivated,
+      scores_updated: applied.scoresUpdated,
     });
     await store.clearWorkTables();
+    counters['database_size_bytes'] = await store.databaseSize();
     return await finish({ status: 'succeeded', counters });
   } catch (error) {
     const code = error instanceof ImportFailure ? error.code : 'DATASET_IMPORT_FAILED';

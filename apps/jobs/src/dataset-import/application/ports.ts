@@ -50,6 +50,13 @@ export interface DifferenceCounts {
   readonly retired: number;
   /** Retired works with an identifier listed in the dead entries (V-01: they confirm, not detect). */
   readonly retiredConfirmedDead: number;
+  /** Retired works found again in a line: back to `active`, their entry rewritten (T-302). */
+  readonly reactivated: number;
+}
+
+export interface ApplyCounts extends DifferenceCounts {
+  /** Rows of `anime_dataset_scores` inserted, changed or deleted. */
+  readonly scoresUpdated: number;
 }
 
 export type RunCounters = Readonly<Record<string, string | number | boolean | readonly string[]>>;
@@ -69,5 +76,11 @@ export interface ImportStore {
   clearWorkTables(): Promise<void>;
   loadEntries(entries: readonly LoadEntry[]): Promise<void>;
   loadDeadEntries(source: string, raws: readonly string[]): Promise<void>;
-  computeDifferences(): Promise<DifferenceCounts>;
+  /**
+   * Steps 3 and 4 of specs 6.5 in one transaction: differences with the loaded release, then
+   * only the changes written in the catalog. On failure nothing is written.
+   */
+  applyRelease(release: string): Promise<ApplyCounts>;
+  /** `pg_database_size` of the current database, in bytes (D-38). */
+  databaseSize(): Promise<number>;
 }
