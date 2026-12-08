@@ -282,6 +282,9 @@ importers:
       '@torii/db':
         specifier: workspace:*
         version: link:../../packages/db
+      drizzle-orm:
+        specifier: 0.45.4
+        version: 0.45.4(@opentelemetry/api@1.10.0)(@upstash/redis@1.41.1)(postgres@4.2.0)
     devDependencies:
       '@torii/config':
         specifier: workspace:*
@@ -292,6 +295,12 @@ importers:
       eslint:
         specifier: 10.16.0
         version: 10.16.0(jiti@2.7.0)(supports-color@7.2.0)
+      postgres:
+        specifier: 4.2.0
+        version: 4.2.0
+      testcontainers:
+        specifier: 12.2.2
+        version: 12.2.2(bare-buffer@3.7.4)(supports-color@7.2.0)
       typescript:
         specifier: 'catalog:'
         version: 6.0.3
