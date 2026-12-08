@@ -418,7 +418,7 @@ Avant toute tâche de ce jalon : lire le README du design system ([[design-front
 ## M3 — Catalogue
 
 ### T-301 — Tables du catalogue
-- **Objectif** : migrations des tables de la section 2.4 (`media_types`, `works` et ses politiques RLS, `anime_dataset_*`, tables de travail `anime_dataset_load_*`, `anime_title_search`, `tag_classifications`, `tag_frequencies`, `tag_corpus`, `manga_snapshots`, `external_ids`, `anime_tmdb_links`, `catalog_corrections`) et de `job_runs` (2.7), schéma Drizzle dans `packages/db`.
+- **Objectif** : migrations des tables de la section 2.4 (`media_types`, `works` et ses politiques RLS, `anime_dataset_*`, tables de travail `anime_dataset_load_*`, `anime_title_search`, `tag_classifications`, `tag_frequencies`, `tag_corpus`, `manga_snapshots`, `external_ids`, `anime_tmdb_links`, `catalog_corrections`, `adult_overrides`) et de `job_runs` (2.7), schéma Drizzle dans `packages/db`.
 - **Exigences** : CAT-09
 - **Réf.** : ADR-013, ADR-016, D-29, D-30, D-38, D-41, specs 2.4, V-01, V-03.
 - **CA** : contraintes et index de la section 2.4, dont `anime_dataset_scores`, `anime_tmdb_links` (index non unique sur `(tmdb_kind, tmdb_id)`, politiques de 2.2 : `app_api` n'écrit que les lignes `search` et la conversion de saison), les listes `text[]` du socle et leurs index GIN, et `app.normalize_array` ; pas de colonne `last_seen_at` ; tables de travail `unlogged` ; `app_import` seul écrit dans les tables du socle et les tables de travail ; données de référence `media_types` (anime, manga).

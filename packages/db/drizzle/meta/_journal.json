@@ -29,6 +29,20 @@
       "when": 1796555065408,
       "tag": "0003_server_errors_grants",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1796746576914,
+      "tag": "0004_catalog",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1796746580689,
+      "tag": "0005_catalog_security",
+      "breakpoints": true
     }
   ]
 }
