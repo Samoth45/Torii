@@ -1,0 +1,5 @@
+# CodeQL configuration (ADR-025, T-109). `docs/verifications/` holds the throwaway scripts of the
+# V-xx verifications: outside the product, never deployed nor run by CI. They are not analyzed.
+name: torii
+paths-ignore:
+  - docs/verifications/**

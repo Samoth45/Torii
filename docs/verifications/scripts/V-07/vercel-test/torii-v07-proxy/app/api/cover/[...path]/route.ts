@@ -1,6 +1,6 @@
 // V-07 : option (b) route qui relaie la couverture, mise en cache au CDN Vercel.
 const UUID = "[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}";
-const ALLOWED = new RegExp(`^${UUID}/${UUID}\.(jpg|jpeg|png|gif|webp)\.(256|512)\.jpg$`);
+const ALLOWED = new RegExp(`^${UUID}/${UUID}\\.(jpg|jpeg|png|gif|webp)\\.(256|512)\\.jpg$`);
 
 export async function GET(_req: Request, ctx: { params: Promise<{ path: string[] }> }) {
   const path = (await ctx.params).path.join("/");
