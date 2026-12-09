@@ -13,6 +13,7 @@ import type {
   TmdbLinkStore,
   TmdbRunOutcome,
 } from '../application/ports.js';
+import { importTransaction } from './import-transaction.js';
 
 const { jobRuns } = schema;
 
@@ -80,7 +81,7 @@ export class PostgresTmdbLinkStore implements TmdbLinkStore {
       ...candidateRows('wikidata', plan.wikidata),
       ...candidateRows('mapping', plan.animeListsEnabled ? plan.mapping : null),
     ];
-    return this.db.transaction(async (tx) => {
+    return importTransaction(this.db, async (tx) => {
       await tx.execute(sql`
         create temp table tmdb_candidates on commit drop as
         select * from jsonb_to_recordset(${JSON.stringify(candidates)}::jsonb) as c(
