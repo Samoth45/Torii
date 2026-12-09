@@ -8,6 +8,7 @@ import type { LoadEntry } from '../application/dataset-line.js';
 import type { ApplyCounts, ImportStore, RunOutcome } from '../application/ports.js';
 import { applyDifferences } from './apply.js';
 import { countDifferences, planDifferences } from './differences.js';
+import { importTransaction } from './import-transaction.js';
 
 const { animeDatasetLoadDead, animeDatasetLoadEntries, jobRuns } = schema;
 
@@ -83,7 +84,7 @@ export class PostgresImportStore implements ImportStore {
 
   async applyRelease(release: string): Promise<ApplyCounts> {
     await this.db.execute(sql`analyze ${animeDatasetLoadEntries}, ${animeDatasetLoadDead}`);
-    return this.db.transaction(async (tx) => {
+    return importTransaction(this.db, async (tx) => {
       await planDifferences(tx);
       const differences = await countDifferences(tx);
       const scoresUpdated = await applyDifferences(tx, release);
