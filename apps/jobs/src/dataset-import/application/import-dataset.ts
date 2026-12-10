@@ -1,9 +1,13 @@
 // Dataset import, steps 1 to 5 of specs 6.5 (ADR-013, D-29, D-38): load the release into the work
-// tables, then compute and apply the differences in one transaction.
+// tables, then compute and apply the differences in one transaction, with the adult classification
+// of the versioned list (D-39). A release already imported is classified again when the list
+// changed, without loading anything.
 import { parseEntryLine, parseMetadataLine } from './dataset-line.js';
 import type { LoadEntry } from './dataset-line.js';
 import { DEAD_ENTRIES_FILES } from './ports.js';
 import type {
+  AdultListSource,
+  ClassificationCounts,
   DatasetImportErrorCode,
   DatasetSource,
   DeadEntriesProvider,
@@ -23,6 +27,7 @@ const IMAGE_HOST_NAMES_LIMIT = 20;
 export interface ImportDatasetDependencies {
   readonly source: DatasetSource;
   readonly store: ImportStore;
+  readonly adultList: AdultListSource;
 }
 
 export interface ImportReport {
@@ -39,9 +44,15 @@ class ImportFailure extends Error {
   }
 }
 
+const classificationCounters = (counts: ClassificationCounts): RunCounters => ({
+  reclassified: counts.reclassified,
+  unmatched_overrides: counts.unmatchedOverrides,
+});
+
 export const importDataset = async ({
   source,
   store,
+  adultList,
 }: ImportDatasetDependencies): Promise<ImportReport> => {
   const runId = await store.startRun();
   const counters: Record<string, RunCounters[string]> = {};
@@ -53,6 +64,11 @@ export const importDataset = async ({
   };
 
   try {
+    const listed = await adultList.read();
+    if (!listed.ok) throw new ImportFailure(listed.error);
+    const list = listed.value;
+    counters['adult_list_version'] = list.version;
+
     const opened = await source.openEntries();
     if (!opened.ok) throw new ImportFailure(opened.error);
     const file = opened.value;
@@ -73,8 +89,17 @@ export const importDataset = async ({
         release = metadata.release;
         counters['release'] = release;
         counters['last_update'] = metadata.lastUpdate;
-        if ((await store.lastImportedRelease()) === metadata.release) {
-          counters['skipped'] = true;
+        const last = await store.lastImport();
+        if (last?.release === metadata.release) {
+          if (last.adultListVersion === list.version) {
+            counters['skipped'] = true;
+            return await finish({ status: 'succeeded', counters });
+          }
+          // Only the list changed: every work is classified again, nothing is loaded (D-39).
+          counters['skipped'] = false;
+          counters['adult_list_only'] = true;
+          Object.assign(counters, classificationCounters(await store.reclassify(list)));
+          counters['db_size_bytes'] = await store.databaseSize();
           return await finish({ status: 'succeeded', counters });
         }
         counters['skipped'] = false;
@@ -117,7 +142,7 @@ export const importDataset = async ({
     }
     counters['dead_entries'] = deadEntries;
 
-    const applied = await store.applyRelease(release);
+    const applied = await store.applyRelease(release, list);
     Object.assign(counters, {
       added: applied.added,
       changed: applied.changed,
@@ -127,6 +152,7 @@ export const importDataset = async ({
       retired_confirmed_dead: applied.retiredConfirmedDead,
       reactivated: applied.reactivated,
       scores_updated: applied.scoresUpdated,
+      ...classificationCounters(applied),
     });
     await store.clearWorkTables();
     counters['db_size_bytes'] = await store.databaseSize();

@@ -120,7 +120,14 @@ export const applyDifferences = async (tx: DbTransaction, release: string): Prom
     where e.work_id in (${rewritten})
     on conflict (work_id, title_norm) do nothing`);
 
-  // Tag frequencies over the active works and corpus size (D-35), rows written only on change.
+  return scores?.written ?? 0;
+};
+
+/**
+ * Tag frequencies over the active works and corpus size (D-35), rows written only on change.
+ * After the adult classification, which decides which works are active (D-39).
+ */
+export const refreshTagFrequencies = async (tx: DbTransaction): Promise<void> => {
   await tx.execute(sql`
     create temp table import_tag_counts on commit drop as
     select t.tag, count(distinct e.work_id)::int as work_count
@@ -144,6 +151,4 @@ export const applyDifferences = async (tx: DbTransaction, release: string): Prom
     join app.works w on w.id = e.work_id and w.state = 'active'
     on conflict (source) do update set work_count = excluded.work_count
     where app.tag_corpus.work_count <> excluded.work_count`);
-
-  return scores?.written ?? 0;
 };

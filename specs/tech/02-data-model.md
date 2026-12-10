@@ -201,7 +201,8 @@ create table app.adult_overrides (     -- corrections par œuvre de la liste ver
 - La **liste versionnée** `apps/jobs/data/adult-tags.json` (issue de V-02) est la seule source des classements adultes : à chaque import, elle remplace les colonnes `adult` de `tag_classifications` (source `anime_dataset`) et le contenu de `adult_overrides`. Sa version est notée dans `job_runs`.
 - Au MVP, seuls deux tags sont classés : `hentai` → `pornographic`, `erotica` → `erotica`. Les autres tags « adultes » du socle (`pornography`, `adult audience only`, `borderline porn`…) sont écartés : trop bruités au regard du classement MAL (V-02 § 4).
 - **Aucune ligne `mangadex`** n'a de classement adulte : MangaDex n'a pas de tag érotique ou pornographique, son classement vient de `contentRating` (V-02 § 5).
-- Une correction s'applique par `external_ids` (`source`, `value`) ; une valeur qui ne correspond à aucune œuvre est comptée dans `job_runs` (`unmatched_overrides`).
+- Une correction s'applique par `external_ids` (`source`, `value`, `media_type = 'anime'`) ; une valeur qui ne correspond à aucune œuvre est comptée dans `job_runs` (`unmatched_overrides`). Deux corrections qui atteignent la même œuvre : la plus stricte l'emporte (`pornographic` > `erotica` > non marqué, T-303).
+- Un tag de la liste absent de `tag_classifications` y est ajouté avec la catégorie `other`, en attendant notre classement des tags.
 
 **Manga minimal durable (SRC-03, ADR-015)** :
 ```sql
