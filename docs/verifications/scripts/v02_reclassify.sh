@@ -2,7 +2,7 @@
 # V-02 — E-15 : mesure du reclassement complet du contenu adulte (Postgres 17 jetable, Docker).
 # Usage : v02_reclassify.sh <dossier_parent_des_releases> <dossier_verifications> <sortie.csv> <sortie_plan.txt>
 #   <parent>/data-2026-47/anime-offline-database.jsonl et <parent>/pgio/dead.tsv (fichiers de V-01) ;
-#   <dossier_verifications> contient V-02-adult-tags.json et scripts/.
+#   <dossier_verifications> contient V-02-adult-tags.json (copie de apps/jobs/data/adult-tags.json depuis T-303) et scripts/.
 # Le conteneur est supprimé à la fin.
 set -euo pipefail
 PARENT="$1"; VERIF="$2"; OUT="$3"; PLAN="$4"; NAME=v02-pg

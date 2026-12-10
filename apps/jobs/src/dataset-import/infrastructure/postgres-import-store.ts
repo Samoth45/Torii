@@ -4,9 +4,17 @@ import { schema } from '@torii/db';
 import type { Db } from '@torii/db';
 import { and, desc, eq, sql } from 'drizzle-orm';
 
+import type { AdultList } from '../application/adult-list.js';
 import type { LoadEntry } from '../application/dataset-line.js';
-import type { ApplyCounts, ImportStore, RunOutcome } from '../application/ports.js';
-import { applyDifferences } from './apply.js';
+import type {
+  ApplyCounts,
+  ClassificationCounts,
+  ImportStore,
+  LastImport,
+  RunOutcome,
+} from '../application/ports.js';
+import { classifyWorks, loadAdultList } from './adult-classification.js';
+import { applyDifferences, refreshTagFrequencies } from './apply.js';
 import { countDifferences, planDifferences } from './differences.js';
 import { importTransaction } from './import-transaction.js';
 
@@ -41,14 +49,18 @@ export class PostgresImportStore implements ImportStore {
       .where(eq(jobRuns.id, runId));
   }
 
-  async lastImportedRelease(): Promise<string | null> {
+  async lastImport(): Promise<LastImport | null> {
     const [run] = await this.db
-      .select({ release: sql<string | null>`${jobRuns.counters} ->> 'release'` })
+      .select({
+        release: sql<string | null>`${jobRuns.counters} ->> 'release'`,
+        adultListVersion: sql<string | null>`${jobRuns.counters} ->> 'adult_list_version'`,
+      })
       .from(jobRuns)
       .where(and(eq(jobRuns.job, DATASET_IMPORT_JOB), eq(jobRuns.status, 'succeeded')))
       .orderBy(desc(jobRuns.startedAt), desc(jobRuns.id))
       .limit(1);
-    return run?.release ?? null;
+    if (run?.release == null) return null;
+    return { release: run.release, adultListVersion: run.adultListVersion };
   }
 
   async clearWorkTables(): Promise<void> {
@@ -82,13 +94,25 @@ export class PostgresImportStore implements ImportStore {
     }
   }
 
-  async applyRelease(release: string): Promise<ApplyCounts> {
+  async applyRelease(release: string, adultList: AdultList): Promise<ApplyCounts> {
     await this.db.execute(sql`analyze ${animeDatasetLoadEntries}, ${animeDatasetLoadDead}`);
     return importTransaction(this.db, async (tx) => {
       await planDifferences(tx);
       const differences = await countDifferences(tx);
       const scoresUpdated = await applyDifferences(tx, release);
-      return { ...differences, scoresUpdated };
+      await loadAdultList(tx, adultList);
+      const classification = await classifyWorks(tx);
+      await refreshTagFrequencies(tx);
+      return { ...differences, scoresUpdated, ...classification };
+    });
+  }
+
+  async reclassify(adultList: AdultList): Promise<ClassificationCounts> {
+    return importTransaction(this.db, async (tx) => {
+      await loadAdultList(tx, adultList);
+      const classification = await classifyWorks(tx);
+      await refreshTagFrequencies(tx);
+      return classification;
     });
   }
 
