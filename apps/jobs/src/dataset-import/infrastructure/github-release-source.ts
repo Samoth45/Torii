@@ -55,13 +55,21 @@ export class GithubReleaseSource implements DatasetSource {
           const decoder = new TextDecoder('utf-8', { fatal: true });
           let pending = '';
           const reader = body.getReader();
-          for (let read = await reader.read(); !read.done; read = await reader.read()) {
-            const chunk = read.value;
-            hash.update(chunk);
-            pending += decoder.decode(chunk, { stream: true });
-            const parts = pending.split('\n');
-            pending = parts.pop() ?? '';
-            yield* parts;
+          let finished = false;
+          try {
+            for (let read = await reader.read(); !read.done; read = await reader.read()) {
+              const chunk = read.value;
+              hash.update(chunk);
+              pending += decoder.decode(chunk, { stream: true });
+              const parts = pending.split('\n');
+              pending = parts.pop() ?? '';
+              yield* parts;
+            }
+            finished = true;
+          } finally {
+            // A reader that stops early (release already imported) cancels the download: an open
+            // response keeps its socket, and the process would never exit (staging, 10/12/2026).
+            if (!finished) await reader.cancel().catch(() => undefined);
           }
           pending += decoder.decode();
           actual = hash.digest('hex');
