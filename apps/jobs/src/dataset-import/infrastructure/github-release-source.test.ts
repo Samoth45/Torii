@@ -111,4 +111,32 @@ describe('GitHub release source', () => {
     });
     expect(await down.openEntries()).toEqual({ ok: false, error: 'DATASET_SOURCE_UNAVAILABLE' });
   });
+
+  it('[D-29] a reader that stops after the metadata line cancels the download', async () => {
+    let cancelled = false;
+    const body = new ReadableStream<Uint8Array>({
+      start(controller) {
+        controller.enqueue(new TextEncoder().encode('{"$schema":"x"}\n{"title":"a"}\n'));
+        // Never closed: like a large download that is still coming.
+      },
+      cancel() {
+        cancelled = true;
+      },
+    });
+    const fetch = (input: string | URL | Request): Promise<Response> =>
+      Promise.resolve(
+        (input instanceof Request ? input.url : input.toString()) === API
+          ? Response.json({
+              assets: [{ name: DATASET_FILE, browser_download_url: `${DOWNLOAD}${DATASET_FILE}` }],
+            })
+          : new Response(body),
+      );
+    const opened = await new GithubReleaseSource({ fetch, userAgent: 'test' }).openEntries();
+    if (!opened.ok) throw new Error(opened.error);
+    for await (const line of opened.value.lines()) {
+      expect(line).toBe('{"$schema":"x"}');
+      break;
+    }
+    expect(cancelled).toBe(true);
+  });
 });
