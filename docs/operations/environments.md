@@ -84,6 +84,9 @@ Projet `torii-app-api`, environnement **Preview** (= la recette, le projet n'a p
 | `PROXY_SECRET`, `CRON_SECRET`, `RATE_LIMIT_SALT` | secrets de recette, 32 caractères au moins (`openssl rand -base64 32`). `RATE_LIMIT_SALT` (T-113) hache l'IP des visiteurs dans les clés de limitation : le changer remet les compteurs à zéro, sans autre effet |
 | `DIAGNOSTICS_TOKEN` | secret de recette (D-47), même valeur que le secret GitHub `DIAGNOSTICS_TOKEN_STAGING` |
 | `DISCORD_CLIENT_ID`, `DISCORD_CLIENT_SECRET`, `DISCORD_REDIRECT_URI` | § 4 (lues par T-502) |
+| `SOURCES_MODE` | `live` (T-305) |
+| `IMAGE_PROXY_SECRET` | secret de recette, **même valeur** que dans `torii-app` (signature des couvertures, D-45, T-305) |
+| `MANGADEX_USER_AGENT` | `Torii-staging/0.1 (https://github.com/Samoth45/Torii)` (T-305) |
 
 Environnement **Production** des deux projets : valeurs de prod de 9.1 et 9.2, posées par T-1004. **Ne jamais définir `DIAGNOSTICS_TOKEN` en production.**
 

@@ -55,6 +55,8 @@ beforeAll(async () => {
     PROXY_SECRET,
     CRON_SECRET,
     RATE_LIMIT_SALT: 'rate-limit-salt-for-tests-0123456789ab',
+    SOURCES_MODE: 'fixtures',
+    IMAGE_PROXY_SECRET: 'image-proxy-secret-for-tests-0123456789',
   });
   const moduleRef = await Test.createTestingModule({
     imports: [ConfigModule.forRoot(config), TestObservabilityModule, ErrorsModule, SecurityModule],

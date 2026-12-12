@@ -13,6 +13,9 @@ const validEnv = {
   PROXY_SECRET: 'secret-proxy-0123456789abcdef0123456789',
   CRON_SECRET: 'secret-cron-0123456789abcdef0123456789',
   RATE_LIMIT_SALT: 'rate-limit-salt-for-tests-0123456789ab',
+  SOURCES_MODE: 'fixtures',
+  IMAGE_PROXY_SECRET: 'image-proxy-secret-for-tests-0123456789',
+  MANGADEX_USER_AGENT: 'Torii-test/0.1',
 };
 
 describe('environment', () => {
@@ -66,5 +69,21 @@ describe('environment', () => {
     expect(() => parseEnv({ ...validEnv, DIAGNOSTICS_TOKEN: 'short' })).toThrow(
       /DIAGNOSTICS_TOKEN/,
     );
+  });
+
+  it('[D-45] cover signature secret is required, and at least 32 characters', () => {
+    const { IMAGE_PROXY_SECRET: _absent, ...withoutSecret } = validEnv;
+    expect(() => parseEnv(withoutSecret)).toThrow(/IMAGE_PROXY_SECRET/);
+    expect(() => parseEnv({ ...validEnv, IMAGE_PROXY_SECRET: 'short' })).toThrow(
+      /IMAGE_PROXY_SECRET/,
+    );
+  });
+
+  it('[NFR-MAINT-02] sources mode is live or fixtures, and MangaDex user agent is optional only in CI', () => {
+    expect(parseEnv(validEnv).SOURCES_MODE).toBe('fixtures');
+    expect(() => parseEnv({ ...validEnv, SOURCES_MODE: 'recorded' })).toThrow(/SOURCES_MODE/);
+    const { MANGADEX_USER_AGENT: _agent, ...withoutAgent } = validEnv;
+    expect(() => parseEnv(withoutAgent)).toThrow(/MANGADEX_USER_AGENT/);
+    expect(parseEnv({ ...withoutAgent, APP_ENV: 'ci' }).MANGADEX_USER_AGENT).toBeUndefined();
   });
 });

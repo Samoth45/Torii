@@ -25,7 +25,8 @@ export type CacheOperation =
   | 'outbound-token'
   | 'source-cache-read'
   | 'source-cache-write'
-  | 'source-cache-lock';
+  | 'source-cache-lock'
+  | 'source-pause';
 
 /** Redis unreachable or Upstash quota exhausted: the API goes on in degraded mode (NFR-RES-01). */
 export class CacheUnavailableError extends Error {
@@ -78,6 +79,20 @@ export class ErrorReporter {
       scope.setTag('code', 'CACHE_UNAVAILABLE');
       scope.setTag('cause', cause);
       Sentry.captureException(new CacheUnavailableError(operation));
+    });
+  }
+
+  /**
+   * A source refused us (MangaDex 429 or 403, specs 4.4) and is paused: a Sentry alert, since
+   * insisting leads to a ban. Source name and status only.
+   */
+  sourcePaused(source: SourceName, httpStatus: number, seconds: number): void {
+    this.logger.warn(`${source} answered ${httpStatus}: source paused for ${seconds} s`);
+    Sentry.withScope((scope) => {
+      scope.setTag('code', 'SOURCE_PAUSED');
+      scope.setTag('source', source);
+      scope.setTag('httpStatus', String(httpStatus));
+      Sentry.captureMessage(`${source} paused for ${seconds} s after ${httpStatus}`, 'warning');
     });
   }
 

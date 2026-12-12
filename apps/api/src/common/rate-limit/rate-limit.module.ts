@@ -1,5 +1,5 @@
 // Inbound rate limit and outbound tokens (specs 4.4). Global: `@RateLimit()` puts the guard on
-// routes of any module, and the source adapters (T-305) inject OUTBOUND_TOKENS.
+// routes of any module, and the source adapters (T-305) inject OUTBOUND_TOKENS and SOURCE_PAUSE.
 import { Global, Module } from '@nestjs/common';
 import type { Redis } from '@upstash/redis';
 
@@ -14,6 +14,8 @@ import type { InboundPolicies } from './inbound-policies.js';
 import { InboundRateLimitGuard } from './inbound-rate-limit.guard.js';
 import { OUTBOUND_TOKENS } from './outbound-tokens.js';
 import { RedisOutboundTokens } from './outbound-tokens.redis.js';
+import { SOURCE_PAUSE } from './source-pause.js';
+import { RedisSourcePause } from './source-pause.redis.js';
 
 @Global()
 @Module({
@@ -35,8 +37,20 @@ import { RedisOutboundTokens } from './outbound-tokens.redis.js';
         new RedisOutboundTokens(redis, config.REDIS_PREFIX, reporter),
       inject: [REDIS, APP_CONFIG, ErrorReporter],
     },
+    {
+      provide: SOURCE_PAUSE,
+      useFactory: (redis: Redis, config: AppConfig, reporter: ErrorReporter) =>
+        new RedisSourcePause(redis, config.REDIS_PREFIX, reporter),
+      inject: [REDIS, APP_CONFIG, ErrorReporter],
+    },
     InboundRateLimitGuard,
   ],
-  exports: [INBOUND_POLICIES, INBOUND_LIMITER, OUTBOUND_TOKENS, InboundRateLimitGuard],
+  exports: [
+    INBOUND_POLICIES,
+    INBOUND_LIMITER,
+    OUTBOUND_TOKENS,
+    SOURCE_PAUSE,
+    InboundRateLimitGuard,
+  ],
 })
 export class RateLimitModule {}
