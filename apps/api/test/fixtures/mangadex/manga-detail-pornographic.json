@@ -216,13 +216,7 @@
       "createdAt": "2023-06-30T22:51:32+00:00",
       "updatedAt": "2026-04-18T13:50:37+00:00",
       "version": 53,
-      "availableTranslatedLanguages": [
-        "id",
-        "en",
-        "fr",
-        "pt-br",
-        "vi"
-      ],
+      "availableTranslatedLanguages": ["id", "en", "fr", "pt-br", "vi"],
       "latestUploadedChapter": "1b05ecb8-8614-4f10-83da-8eede2996093"
     },
     "relationships": [

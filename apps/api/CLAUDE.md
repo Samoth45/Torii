@@ -25,6 +25,11 @@ Since T-104: `main.ts` → `parseEnv` (`common/config/env.ts`, refuses to start 
   `readThrough`). Redis down: requests pass unlimited, cache reads are empty, no outbound token (SRC-06).
   The user of the request: `setCurrentUserId` / `currentUserIdOf` (`common/security/current-user.ts`).
   Tests: `startRateLimitTestApp` (`rate-limit.testing.ts`).
+- Sources (T-305): `sources/` exports `MANGA_SOURCE` and `MANGA_LOOKUP` (`index.ts`). Adapters take an
+  `HttpGet` transport: `liveHttpGet`, or `fixtureHttpGet(source)` when `SOURCES_MODE=fixtures` (recorded
+  files of `test/fixtures/<source>/`, re-recorded locally only with `pnpm --filter @torii/api record-fixtures`).
+  Each call checks `SOURCE_PAUSE`, then takes an outbound token. `disabledSource()` gives the "absent" variant of
+  any port. Unit-test fakes: `sources/sources.testing.ts`.
 - `GET /api/diagnostics/client-ip` (D-47): staging smoke test only, never registered when `APP_ENV=prod`,
   404 without `x-diagnostics-token`. Smoke tests: `test/smoke/*.smoke.test.ts` (`pnpm test:smoke`).
 

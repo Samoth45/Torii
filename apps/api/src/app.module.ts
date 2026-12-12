@@ -12,6 +12,7 @@ import { ObservabilityModule } from './common/observability/observability.module
 import { SecurityModule } from './common/security/security.module.js';
 import { DiagnosticsModule } from './diagnostics/diagnostics.module.js';
 import { HealthModule } from './health/health.module.js';
+import { SourcesModule } from './sources/index.js';
 
 @Module({})
 export class AppModule {
@@ -27,6 +28,7 @@ export class AppModule {
         SecurityModule,
         RateLimitModule,
         HealthModule,
+        SourcesModule,
         CatalogModule,
         // Never registered in production: the route does not exist there (D-47).
         ...(config.APP_ENV === 'prod' ? [] : [DiagnosticsModule]),

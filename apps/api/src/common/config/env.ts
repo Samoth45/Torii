@@ -7,36 +7,54 @@ const nonEmpty = z.string().min(1);
 /** Shared secrets: at least 32 characters (`openssl rand -base64 32`). */
 const secret = z.string().min(32);
 
-export const envSchema = z.object({
-  APP_ENV: z.enum(['dev', 'ci', 'staging', 'prod']),
-  APP_ORIGIN: z.url({ protocol: /^https?$/ }),
-  /** Role app_api, transaction pooler in staging and production (D-42). */
-  DATABASE_URL: postgresUrl,
-  /** Role app_jobs (cleanup). */
-  JOBS_DATABASE_URL: postgresUrl,
-  UPSTASH_REDIS_REST_URL: z.url({ protocol: /^https?$/ }),
-  UPSTASH_REDIS_REST_TOKEN: nonEmpty,
-  /** Key prefix of the environment (`dev`, `ci`, `staging`, `prod`): one Upstash database for all. */
-  REDIS_PREFIX: nonEmpty,
-  /** Added by the front proxy to every `/api/*` request (D-02): required on every route but `/internal/*`. */
-  PROXY_SECRET: secret,
-  /** `Authorization: Bearer` of the Vercel cron on `/api/internal/*` (D-02, ADR-024). */
-  CRON_SECRET: secret,
-  /** Key of the HMAC that hashes the visitor IP in rate-limit keys (specs 4.4, ADR-009). */
-  RATE_LIMIT_SALT: secret,
-  /**
-   * `x-diagnostics-token` of `GET /api/diagnostics/client-ip` (D-47): staging and CI secret, never
-   * set in production, where the route is not even registered. Empty counts as absent.
-   */
-  DIAGNOSTICS_TOKEN: z.preprocess((value) => (value === '' ? undefined : value), secret.optional()),
-  /** DSN of the Sentry project `api`, EU region (ADR-024, specs 9.2). Empty in dev and CI: Sentry off. */
-  SENTRY_DSN: z.preprocess(
-    (value) => (value === '' ? undefined : value),
-    z.url({ protocol: /^https$/, hostname: /\.ingest\.de\.sentry\.io$/ }).optional(),
-  ),
-  /** Port of `node dist/main.js` (`pnpm dev`: 4000). */
-  PORT: z.coerce.number().int().min(1).max(65_535).default(4000),
-});
+export const envSchema = z
+  .object({
+    APP_ENV: z.enum(['dev', 'ci', 'staging', 'prod']),
+    APP_ORIGIN: z.url({ protocol: /^https?$/ }),
+    /** Role app_api, transaction pooler in staging and production (D-42). */
+    DATABASE_URL: postgresUrl,
+    /** Role app_jobs (cleanup). */
+    JOBS_DATABASE_URL: postgresUrl,
+    UPSTASH_REDIS_REST_URL: z.url({ protocol: /^https?$/ }),
+    UPSTASH_REDIS_REST_TOKEN: nonEmpty,
+    /** Key prefix of the environment (`dev`, `ci`, `staging`, `prod`): one Upstash database for all. */
+    REDIS_PREFIX: nonEmpty,
+    /** Added by the front proxy to every `/api/*` request (D-02): required on every route but `/internal/*`. */
+    PROXY_SECRET: secret,
+    /** `Authorization: Bearer` of the Vercel cron on `/api/internal/*` (D-02, ADR-024). */
+    CRON_SECRET: secret,
+    /** Key of the HMAC that hashes the visitor IP in rate-limit keys (specs 4.4, ADR-009). */
+    RATE_LIMIT_SALT: secret,
+    /**
+     * `x-diagnostics-token` of `GET /api/diagnostics/client-ip` (D-47): staging and CI secret, never
+     * set in production, where the route is not even registered. Empty counts as absent.
+     */
+    DIAGNOSTICS_TOKEN: z.preprocess(
+      (value) => (value === '' ? undefined : value),
+      secret.optional(),
+    ),
+    /** DSN of the Sentry project `api`, EU region (ADR-024, specs 9.2). Empty in dev and CI: Sentry off. */
+    SENTRY_DSN: z.preprocess(
+      (value) => (value === '' ? undefined : value),
+      z.url({ protocol: /^https$/, hostname: /\.ingest\.de\.sentry\.io$/ }).optional(),
+    ),
+    /** Port of `node dist/main.js` (`pnpm dev`: 4000). */
+    PORT: z.coerce.number().int().min(1).max(65_535).default(4000),
+    /** `fixtures`: recorded responses, never a real source (mandatory in CI, NFR-MAINT-02). */
+    SOURCES_MODE: z.enum(['live', 'fixtures']),
+    /** Key of the cover relay URL signature (D-45), same value as in apps/web. */
+    IMAGE_PROXY_SECRET: secret,
+    /** `User-Agent` of every MangaDex call (V-02): required everywhere but in CI (fixtures). */
+    MANGADEX_USER_AGENT: z.preprocess(
+      (value) => (value === '' ? undefined : value),
+      nonEmpty.optional(),
+    ),
+  })
+  .superRefine((env, context) => {
+    if (env.APP_ENV !== 'ci' && env.MANGADEX_USER_AGENT === undefined) {
+      context.addIssue({ code: 'custom', path: ['MANGADEX_USER_AGENT'], message: 'required' });
+    }
+  });
 
 export type AppConfig = z.infer<typeof envSchema>;
 

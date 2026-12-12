@@ -26,6 +26,8 @@ export const startTestApi = async (database: TestDatabase, redis: TestRedis): Pr
       PROXY_SECRET,
       CRON_SECRET: 'cron-secret-for-tests-0123456789abcdef',
       RATE_LIMIT_SALT: 'rate-limit-salt-for-tests-0123456789ab',
+      SOURCES_MODE: 'fixtures',
+      IMAGE_PROXY_SECRET: 'image-proxy-secret-for-tests-0123456789',
     }),
     { logger: false },
   );

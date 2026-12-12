@@ -41,6 +41,8 @@ const config = parseEnv({
   PROXY_SECRET: 'proxy-secret-for-tests-0123456789abcdef',
   CRON_SECRET: 'cron-secret-for-tests-0123456789abcdef',
   RATE_LIMIT_SALT: SALT,
+  SOURCES_MODE: 'fixtures',
+  IMAGE_PROXY_SECRET: 'image-proxy-secret-for-tests-0123456789',
 });
 
 const contextFor = (policy: InboundPolicyName | undefined, request: object) => {
