@@ -1,4 +1,5 @@
 // Ports of the dataset import (ADR-027, D-30): the use case never sees HTTP or SQL.
+import type { AdultList } from './adult-list.js';
 import type { LoadEntry } from './dataset-line.js';
 
 /** Stable codes written in `job_runs.error` (no message text). */
@@ -8,6 +9,7 @@ export type DatasetImportErrorCode =
   | 'DATASET_METADATA_INVALID'
   | 'DATASET_SOURCE_UNAVAILABLE'
   | 'DATASET_UNMATCHED_URLS'
+  | 'DATASET_ADULT_LIST_INVALID'
   | 'DATASET_IMPORT_FAILED';
 
 export type SourceResult<T, E extends string = DatasetImportErrorCode> =
@@ -41,6 +43,26 @@ export interface DatasetSource {
   deadEntries(provider: DeadEntriesProvider): Promise<SourceResult<readonly string[]>>;
 }
 
+/** The versioned adult list of the repository (D-39). */
+export interface AdultListSource {
+  read(): Promise<SourceResult<AdultList>>;
+}
+
+/** The adult classification of every dataset work, step 4 of specs 6.5 (D-39). */
+export interface ClassificationCounts {
+  /** Works whose `(state, content_rating, content_rating_source)` was written. */
+  readonly reclassified: number;
+  /** Overrides of the list whose identifier matches no anime work. */
+  readonly unmatchedOverrides: number;
+}
+
+/** What the last successful import applied. */
+export interface LastImport {
+  readonly release: string;
+  /** Null for a run before the adult list (T-302). */
+  readonly adultListVersion: string | null;
+}
+
 export interface DifferenceCounts {
   readonly added: number;
   readonly changed: number;
@@ -53,7 +75,7 @@ export interface DifferenceCounts {
   readonly reactivated: number;
 }
 
-export interface ApplyCounts extends DifferenceCounts {
+export interface ApplyCounts extends DifferenceCounts, ClassificationCounts {
   /** Rows of `anime_dataset_scores` inserted, changed or deleted. */
   readonly scoresUpdated: number;
 }
@@ -70,16 +92,22 @@ export interface ImportStore {
   /** A `job_runs` row for `dataset_import`, status `running`. */
   startRun(): Promise<number>;
   finishRun(runId: number, outcome: RunOutcome): Promise<void>;
-  /** Release of the last successful import, or null. */
-  lastImportedRelease(): Promise<string | null>;
+  /** Release and adult list version of the last successful import, or null. */
+  lastImport(): Promise<LastImport | null>;
   clearWorkTables(): Promise<void>;
   loadEntries(entries: readonly LoadEntry[]): Promise<void>;
   loadDeadEntries(source: string, raws: readonly string[]): Promise<void>;
   /**
    * Steps 3 and 4 of specs 6.5 in one transaction: differences with the loaded release, then
-   * only the changes written in the catalog. On failure nothing is written.
+   * only the changes written in the catalog, then the adult classification of every dataset work
+   * by this list. On failure nothing is written.
    */
-  applyRelease(release: string): Promise<ApplyCounts>;
+  applyRelease(release: string, adultList: AdultList): Promise<ApplyCounts>;
+  /**
+   * The adult classification alone, in one transaction, when only the list changed since the
+   * last import (D-39): the list is loaded, then every dataset work classified again.
+   */
+  reclassify(adultList: AdultList): Promise<ClassificationCounts>;
   /** `pg_database_size` of the current database, in bytes (D-38). */
   databaseSize(): Promise<number>;
 }

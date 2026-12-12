@@ -1,13 +1,17 @@
 import { describe, expect, it } from 'vitest';
 
+import type { AdultList } from './adult-list.js';
 import type { LoadEntry } from './dataset-line.js';
 import { importDataset } from './import-dataset.js';
 import type {
+  AdultListSource,
+  ClassificationCounts,
   DatasetFile,
   DatasetSource,
   DeadEntriesProvider,
   ApplyCounts,
   ImportStore,
+  LastImport,
   RunOutcome,
   SourceResult,
 } from './ports.js';
@@ -36,7 +40,26 @@ const APPLIED: ApplyCounts = {
   retiredConfirmedDead: 2,
   reactivated: 1,
   scoresUpdated: 6,
+  reclassified: 7,
+  unmatchedOverrides: 1,
 };
+
+const RECLASSIFIED: ClassificationCounts = { reclassified: 134, unmatchedOverrides: 0 };
+
+const LIST: AdultList = {
+  version: '2',
+  tags: [{ tag: 'hentai', classification: 'pornographic' }],
+  overrides: [],
+};
+
+const adultList = (list: AdultList | null = LIST): AdultListSource => ({
+  read: () =>
+    Promise.resolve(
+      list === null
+        ? { ok: false, error: 'DATASET_ADULT_LIST_INVALID' }
+        : { ok: true, value: list },
+    ),
+});
 
 class FakeStore implements ImportStore {
   runs: RunOutcome[] = [];
@@ -46,13 +69,15 @@ class FakeStore implements ImportStore {
   clears = 0;
   diffs = 0;
   applied: string[] = [];
-  constructor(private readonly lastRelease: string | null = null) {}
+  lists: string[] = [];
+  reclassified: string[] = [];
+  constructor(private readonly last: LastImport | null = null) {}
   startRun = () => Promise.resolve(1);
   finishRun = (_runId: number, outcome: RunOutcome) => {
     this.runs.push(outcome);
     return Promise.resolve();
   };
-  lastImportedRelease = () => Promise.resolve(this.lastRelease);
+  lastImport = () => Promise.resolve(this.last);
   clearWorkTables = () => {
     this.clears += 1;
     return Promise.resolve();
@@ -66,10 +91,15 @@ class FakeStore implements ImportStore {
     this.dead.set(source, raws);
     return Promise.resolve();
   };
-  applyRelease = (release: string) => {
+  applyRelease = (release: string, list: AdultList) => {
     this.diffs += 1;
     this.applied.push(release);
+    this.lists.push(list.version);
     return Promise.resolve(APPLIED);
+  };
+  reclassify = (list: AdultList) => {
+    this.reclassified.push(list.version);
+    return Promise.resolve(RECLASSIFIED);
   };
   databaseSize = () => Promise.resolve(123_456);
 }
@@ -112,16 +142,18 @@ const source = (
 
 describe('dataset import run', () => {
   it('[NFR-OPS-01] import run is recorded in job_runs with its counters', async () => {
-    const store = new FakeStore('2026-46');
+    const store = new FakeStore({ release: '2026-46', adultListVersion: '2' });
     const report = await importDataset({
       source: source([metadata('2026-47'), line(1), '', line(2), '']),
       store,
+      adultList: adultList(),
     });
     expect(report.status).toBe('succeeded');
     expect(store.runs).toEqual([
       {
         status: 'succeeded',
         counters: {
+          adult_list_version: '2',
           release: '2026-47',
           last_update: '2026-11-22',
           skipped: false,
@@ -139,22 +171,26 @@ describe('dataset import run', () => {
           retired_confirmed_dead: 2,
           reactivated: 1,
           scores_updated: 6,
+          reclassified: 7,
+          unmatched_overrides: 1,
           db_size_bytes: 123_456,
         },
       },
     ]);
     expect(store.applied).toEqual(['2026-47']);
+    expect(store.lists).toEqual(['2']);
     expect(store.dead.get('mal')).toEqual(['11']);
     expect(store.dead.get('ann')).toEqual(['16']);
     expect(store.clears).toBe(2);
   });
 
   it('[SRC-01] a release already imported writes nothing in the dataset', async () => {
-    const store = new FakeStore('2026-47');
+    const store = new FakeStore({ release: '2026-47', adultListVersion: '2' });
     const fake = source([metadata('2026-47'), line(1), line(2)]);
-    const report = await importDataset({ source: fake, store });
+    const report = await importDataset({ source: fake, store, adultList: adultList() });
     expect(report.status).toBe('succeeded');
     expect(store.runs[0]?.counters).toEqual({
+      adult_list_version: '2',
       release: '2026-47',
       last_update: '2026-11-22',
       skipped: true,
@@ -162,12 +198,51 @@ describe('dataset import run', () => {
     expect(fake.read).toBe(1);
     expect(store.entries).toEqual([]);
     expect(store.diffs).toBe(0);
+    expect(store.reclassified).toEqual([]);
+  });
+
+  it('[SRC-05] new list version reclassifies a release already imported', async () => {
+    for (const previous of ['1', null]) {
+      const store = new FakeStore({ release: '2026-47', adultListVersion: previous });
+      const fake = source([metadata('2026-47'), line(1), line(2)]);
+      const report = await importDataset({ source: fake, store, adultList: adultList() });
+      expect(report.status).toBe('succeeded');
+      expect(store.runs[0]?.counters).toEqual({
+        adult_list_version: '2',
+        release: '2026-47',
+        last_update: '2026-11-22',
+        skipped: false,
+        adult_list_only: true,
+        reclassified: 134,
+        unmatched_overrides: 0,
+        db_size_bytes: 123_456,
+      });
+      expect(store.reclassified).toEqual(['2']);
+      expect(fake.read).toBe(1);
+      expect(store.entries).toEqual([]);
+      expect(store.clears).toBe(0);
+      expect(store.diffs).toBe(0);
+    }
+  });
+
+  it('[D-39] an invalid adult list fails the run before the release is read', async () => {
+    const store = new FakeStore();
+    const fake = source([metadata('2026-47'), line(1)]);
+    const report = await importDataset({ source: fake, store, adultList: adultList(null) });
+    expect(report).toMatchObject({ status: 'failed', error: 'DATASET_ADULT_LIST_INVALID' });
+    expect(store.runs).toMatchObject([{ status: 'failed', error: 'DATASET_ADULT_LIST_INVALID' }]);
+    expect(fake.read).toBe(0);
+    expect(store.diffs).toBe(0);
   });
 
   it('[SRC-01] lines are loaded in batches of 1 000', async () => {
     const store = new FakeStore();
     const lines = Array.from({ length: 2_500 }, (_, index) => line(index + 1));
-    await importDataset({ source: source([metadata('2026-47'), ...lines]), store });
+    await importDataset({
+      source: source([metadata('2026-47'), ...lines]),
+      store,
+      adultList: adultList(),
+    });
     expect(store.batches).toBe(3);
     expect(store.entries.map((entry) => entry.lineNo).slice(0, 2)).toEqual([1, 2]);
     expect(store.entries.at(-1)?.lineNo).toBe(2_500);
@@ -179,6 +254,7 @@ describe('dataset import run', () => {
     const ok = await importDataset({
       source: source([metadata('2026-47'), ...lines, line(1000, ['https://kitsu.io/anime/1'])]),
       store,
+      adultList: adultList(),
     });
     expect(ok.status).toBe('succeeded');
     expect(store.runs[0]?.counters).toMatchObject({ urls: 1001, unmatched_urls: 1 });
@@ -191,6 +267,7 @@ describe('dataset import run', () => {
         line(1000, ['https://kitsu.io/anime/1', 'https://kitsu.io/anime/2']),
       ]),
       store: failing,
+      adultList: adultList(),
     });
     expect(report).toMatchObject({ status: 'failed', error: 'DATASET_UNMATCHED_URLS' });
     expect(failing.runs[0]).toMatchObject({
@@ -211,7 +288,7 @@ describe('dataset import run', () => {
     ] as const;
     for (const [fake, error] of cases) {
       const store = new FakeStore();
-      const report = await importDataset({ source: fake, store });
+      const report = await importDataset({ source: fake, store, adultList: adultList() });
       expect(report, error).toMatchObject({ status: 'failed', error });
       expect(store.runs, error).toMatchObject([{ status: 'failed', error }]);
       expect(store.diffs, error).toBe(0);
