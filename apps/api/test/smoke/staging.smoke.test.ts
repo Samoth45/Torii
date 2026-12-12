@@ -85,10 +85,24 @@ describe('staging smoke tests', () => {
     };
     // Warm-up round (cold start of the function), then three timed rounds.
     for (const query of searches) await timed(query, 0);
-    const durations: number[] = [];
+    const timings: { query: string; ms: number }[] = [];
     for (let round = 1; round <= 3; round += 1)
-      for (const query of searches) durations.push(await timed(query, round));
-    durations.sort((a, b) => a - b);
-    expect(durations[Math.ceil(durations.length * 0.95) - 1]).toBeLessThan(1_000);
-  });
+      for (const query of searches)
+        timings.push({ query, ms: Math.round(await timed(query, round)) });
+    // The timings of each search (fixed queries, no user data) are in the log and in the failure.
+    const report = searches
+      .map(
+        (query) =>
+          `${query}: ${timings
+            .filter((t) => t.query === query)
+            .map((t) => t.ms)
+            .join(' / ')} ms`,
+      )
+      .join('\n');
+    const durations = timings.map((t) => t.ms).sort((a, b) => a - b);
+    const p95 = durations[Math.ceil(durations.length * 0.95) - 1]!;
+    console.info(`[NFR-PERF-03] staging search p95 ${p95} ms\n${report}`);
+    expect(p95, report).toBeLessThan(1_000);
+    // 40 requests in a row: the 30 s of the smoke config are not enough (first run, 12/12/2026).
+  }, 180_000);
 });
