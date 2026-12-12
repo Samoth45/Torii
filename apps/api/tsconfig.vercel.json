@@ -1,0 +1,12 @@
+{
+  // The type check of the Vercel build (NestJS preset), reproduced by `pnpm typecheck`: no
+  // strictNullChecks, and no `undici-types` (deploy-staging of 12/12/2026), so the fetch
+  // `Response` is empty. Code that reads a fetch response types it locally (FetchResponse).
+  "extends": "./tsconfig.build.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "strictNullChecks": false,
+    "exactOptionalPropertyTypes": false,
+    "paths": { "undici-types": ["./test/support/undici-types-absent.d.ts"] }
+  }
+}

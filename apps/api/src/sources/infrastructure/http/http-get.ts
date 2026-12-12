@@ -17,15 +17,26 @@ export type HttpGet = (
 export const SOURCE_TIMEOUT_MS = 5_000;
 
 /**
+ * The members of the fetch `Response` read here, typed locally. The Vercel build does not resolve
+ * `undici-types`, where @types/node takes the fetch types from: `Response` is an empty interface
+ * there (deploy-staging of 12/12/2026). `pnpm typecheck` checks this case (`tsconfig.vercel.json`).
+ */
+export interface FetchResponse {
+  readonly status: number;
+  readonly headers: { get(name: string): string | null };
+  text(): Promise<string>;
+}
+
+/**
  * Sends only the headers given (never a visitor header, never `Via`, V-07 § 4) and follows no
  * redirect. Throws on a network error or a timeout: the adapter reports it.
  */
 export const liveHttpGet: HttpGet = async (url, headers) => {
-  const response = await fetch(url, {
+  const response = (await fetch(url, {
     headers,
     redirect: 'error',
     signal: AbortSignal.timeout(SOURCE_TIMEOUT_MS),
-  });
+  })) as unknown as FetchResponse;
   return {
     status: response.status,
     contentType: response.headers.get('content-type'),

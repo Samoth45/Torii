@@ -140,6 +140,13 @@ export const startRateLimitTestApp = async (options: {
   };
 };
 
+/** The fetch `Response` members read here: typed locally, see `tsconfig.vercel.json`. */
+interface TestResponse {
+  readonly status: number;
+  readonly headers: { get(name: string): string | null };
+  json(): Promise<unknown>;
+}
+
 /** A call through the front proxy, with the CSRF headers on writes. */
 export const callTestApp = async (
   testApp: RateLimitTestApp,
@@ -149,10 +156,10 @@ export const callTestApp = async (
 ) => {
   const writeHeaders =
     method === 'POST' ? { 'x-requested-with': 'torii', origin: TEST_APP_ORIGIN } : {};
-  const response = await fetch(`${testApp.baseUrl}${path}`, {
+  const response = (await fetch(`${testApp.baseUrl}${path}`, {
     method,
     headers: { 'x-proxy-secret': TEST_PROXY_SECRET, ...writeHeaders, ...headers },
-  });
+  })) as unknown as TestResponse;
   return {
     status: response.status,
     retryAfter: response.headers.get('retry-after'),
