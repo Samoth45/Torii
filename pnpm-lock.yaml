@@ -329,8 +329,8 @@ importers:
         specifier: workspace:*
         version: link:../../packages/ui
       '@vercel/functions':
-        specifier: 3.12.1
-        version: 3.12.1(ws@8.23.1)
+        specifier: 3.12.2
+        version: 3.12.2(ws@8.23.1)
       next:
         specifier: 16.5.0
         version: 16.5.0(@opentelemetry/api@1.10.0)(@playwright/test@1.65.2)(@types/node@26.6.11)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -4269,6 +4269,9 @@ packages:
   '@vercel/cli-config@0.4.0':
     resolution: {integrity: sha512-7+DnWjfcHA/u2FjiPMknhlqZFmJZZq1qS5ziIxNH+3zNBo2U4NQjkJABKDGMZlLBlBLK94RXuA2dceC4SCFumA==}
 
+  '@vercel/cli-config@0.5.0':
+    resolution: {integrity: sha512-ERn+yBAmw/SpMRZnA1CAIUxG2RfA+KbQqLtN41AltXxZSyTDVHfXoZprmXrCVIEQmYdWOQ7grmfyESTAS+K7yA==}
+
   '@vercel/cli-exec@1.0.1':
     resolution: {integrity: sha512-g9XerViJ/paZujufXYcu5XYI2vU2rtB4sgdpjUHde5RnOkdmpu0ngH46LCFGHoPXO/C+qDPSczIHIRN+8Q2YKQ==}
     engines: {node: '>= 18'}
@@ -4313,8 +4316,8 @@ packages:
     resolution: {integrity: sha512-c05ioJxn3ShXAPoQAX7UbLVaKw7HSMDfJt2yljfCsDqGHN+Iw6mK4AMor4vcA+zsGFPngmJO0kVWP4zF2Q9rTQ==}
     engines: {node: '>= 20'}
 
-  '@vercel/functions@3.12.1':
-    resolution: {integrity: sha512-SuKIj/2jfPFoIOBQVv0EWyVa8gZH2hkzypncDwT7hK9p7LoazDmMSVPtN2Kd5TUPBIT7L7Bz3KwfN0+B2ISJMg==}
+  '@vercel/functions@3.12.2':
+    resolution: {integrity: sha512-EW6Q6aHVwrZt5bdxAuuGObNnOzU6x+4bJ1rMcTnXVZgbnkqYpKOjXCA4AR2yyz3T0t0HBCVf0nCUnBdRX2kuWw==}
     engines: {node: '>= 20'}
     peerDependencies:
       '@aws-sdk/credential-provider-web-identity': '*'
@@ -4380,8 +4383,8 @@ packages:
     resolution: {integrity: sha512-sPw1kIfQEA6/2dB+zlAJHnhhNBRJ8t/t4HfFvKO+g0EPBA7NbCKyGovuhgAV6Mnl865ka7HqCEguIy596czdAw==}
     engines: {node: '>= 20'}
 
-  '@vercel/oidc@5.0.1':
-    resolution: {integrity: sha512-AaJchX1vXUOJy8WsBFRqJ0nANcCzyPebYE5tu4Ld6WC0O4/bMQM9C5EmZrI0lrFXdcGcy2QyVmTma8GcncmTTw==}
+  '@vercel/oidc@5.0.2':
+    resolution: {integrity: sha512-ZCwJ923DzaGq+j5B0LB1cTacQ+kCp9q6QbHkEeRvaDmrYKSBHouzHTEzwjEajpfB/+hw9qKSAD4cQUBTBzSbaw==}
     engines: {node: '>= 20'}
 
   '@vercel/prepare-flags-definitions@0.8.0':
@@ -9963,6 +9966,12 @@ snapshots:
     dependencies:
       xdg-app-paths: 5.1.0
       zod: 4.6.7
+    optional: true
+
+  '@vercel/cli-config@0.5.0':
+    dependencies:
+      xdg-app-paths: 5.1.0
+      zod: 4.6.7
 
   '@vercel/cli-exec@1.0.1':
     dependencies:
@@ -10101,9 +10110,9 @@ snapshots:
       - supports-color
     optional: true
 
-  '@vercel/functions@3.12.1(ws@8.23.1)':
+  '@vercel/functions@3.12.2(ws@8.23.1)':
     dependencies:
-      '@vercel/oidc': 5.0.1
+      '@vercel/oidc': 5.0.2
     optionalDependencies:
       ws: 8.23.1
 
@@ -10262,9 +10271,9 @@ snapshots:
       jose: 5.9.6
     optional: true
 
-  '@vercel/oidc@5.0.1':
+  '@vercel/oidc@5.0.2':
     dependencies:
-      '@vercel/cli-config': 0.4.0
+      '@vercel/cli-config': 0.5.0
       '@vercel/cli-exec': 1.1.0
 
   '@vercel/prepare-flags-definitions@0.8.0':
