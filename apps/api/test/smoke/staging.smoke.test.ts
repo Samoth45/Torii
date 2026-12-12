@@ -59,4 +59,36 @@ describe('staging smoke tests', () => {
       }),
     ).toBe(expected);
   });
+
+  it('[NFR-PERF-03] staging search answers under one second on the real catalog', async () => {
+    // Varied searches on the real catalog. The unknown `run` parameter is ignored by the API and
+    // keeps the CDN from answering from its cache (s-maxage, 4.3).
+    const run = `${Date.now()}`;
+    const searches = [
+      'q=shingeki no kyojin',
+      'q=attack on titan',
+      `q=${encodeURIComponent("l'attaque des titans")}`,
+      'q=cowboy bebob',
+      'q=kimets',
+      'q=k',
+      'q=no',
+      'q=season 2',
+      'genres=action&genres=comedy&exclude=romance',
+      'format=tv&status=finished&sort=title&page=50',
+    ];
+    const timed = async (query: string, round: number) => {
+      const started = performance.now();
+      const response = await call(`/api/catalog/search?${query}&run=${run}-${round}`);
+      expect(response.status).toBe(200);
+      await response.arrayBuffer();
+      return performance.now() - started;
+    };
+    // Warm-up round (cold start of the function), then three timed rounds.
+    for (const query of searches) await timed(query, 0);
+    const durations: number[] = [];
+    for (let round = 1; round <= 3; round += 1)
+      for (const query of searches) durations.push(await timed(query, round));
+    durations.sort((a, b) => a - b);
+    expect(durations[Math.ceil(durations.length * 0.95) - 1]).toBeLessThan(1_000);
+  });
 });

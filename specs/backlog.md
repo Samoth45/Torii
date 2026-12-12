@@ -450,7 +450,7 @@ Avant toute tâche de ce jalon : lire le README du design system ([[design-front
 - **Réf.** : ADR-013, specs 3.2, 4.2, 4.3.
 - **CA** : résultat en moins de 1 s sur le catalogue complet ; filtres combinables ; pagination ; contenu `erotica` filtré sans `?erotica=1`, `excluded` jamais renvoyé.
 - **CA (fiche)** : définit `AnimeDetails` en Zod dans `packages/shared` (report de T-103) et complète specs 3.2. Réponse selon l'état de l'œuvre (4.3) : `merged` → `200` avec `state` et `mergedInto`, `retired` → `200` avec `state`, `excluded` → `404 WORK_NOT_FOUND`.
-- **Tests** : `[DISC-01] search finds a work by romaji, English or French title` ; `[DISC-01] one-letter typo still matches` ; `[DISC-02] combined filters all apply` ; `[NFR-PERF-03] search answers under one second on the full catalog` (intégration avec la release réelle, hors CI rapide) ; `[CAT-01] excluded work details answer WORK_NOT_FOUND` ; `[CAT-01] merged work details carry the target work` ; `[CAT-01] retired work details stay available with their state` (intégration API).
+- **Tests** : `[DISC-01] search finds a work by romaji, English or French title` ; `[DISC-01] one-letter typo still matches` ; `[DISC-02] combined filters all apply` ; `[NFR-PERF-03] search answers under one second on the full catalog` (intégration sur un catalogue synthétique de taille réelle, hors CI rapide, plus une mesure sur la recette dans le test de fumée, specs 10) ; `[CAT-01] excluded work details answer WORK_NOT_FOUND` ; `[CAT-01] merged work details carry the target work` ; `[CAT-01] retired work details stay available with their state` (intégration API).
 - **Dépend de** : T-302
 - **Taille** : M
 

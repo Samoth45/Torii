@@ -282,6 +282,9 @@ importers:
       '@torii/db':
         specifier: workspace:*
         version: link:../../packages/db
+      '@torii/shared':
+        specifier: workspace:*
+        version: link:../../packages/shared
       drizzle-orm:
         specifier: 0.45.4
         version: 0.45.4(@opentelemetry/api@1.10.0)(@upstash/redis@1.41.1)(postgres@4.2.0)
