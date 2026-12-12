@@ -1,0 +1,95 @@
+import { describe, expect, it } from 'vitest';
+
+import {
+  SEARCH_MAX_PAGE,
+  SEARCH_MAX_TAGS,
+  animeDetailsSchema,
+  catalogSearchQuerySchema,
+} from './catalog.js';
+
+const parse = (query: Record<string, unknown>) => catalogSearchQuerySchema.safeParse(query);
+const failingPaths = (query: Record<string, unknown>) =>
+  parse(query).error?.issues.map((issue) => issue.path.join('.'));
+
+describe('catalogSearchQuerySchema', () => {
+  it('[DISC-02] filters are parsed together from the query string', () => {
+    expect(
+      parse({
+        q: '  steins gate ',
+        type: 'anime',
+        format: 'tv',
+        status: 'finished',
+        year: '2011',
+        season: 'spring',
+        genres: [' Sci-Fi ', 'time  travel'],
+        exclude: 'Romance',
+        studio: 'White Fox',
+        page: '2',
+        erotica: '1',
+      }).data,
+    ).toEqual({
+      q: 'steins gate',
+      type: 'anime',
+      format: 'tv',
+      status: 'finished',
+      year: 2011,
+      season: 'spring',
+      genres: ['sci-fi', 'time travel'],
+      exclude: ['romance'],
+      studio: 'White Fox',
+      sort: 'relevance',
+      page: 2,
+      erotica: true,
+    });
+  });
+
+  it('[DISC-02] defaults: all types, page 1, score order without a query, erotica hidden', () => {
+    expect(parse({}).data).toEqual({
+      type: 'all',
+      genres: [],
+      exclude: [],
+      sort: 'score',
+      page: 1,
+      erotica: false,
+    });
+    expect(parse({ q: '   ' }).data?.sort).toBe('score');
+  });
+
+  it('[DISC-02] relevance order without a query is refused', () => {
+    expect(failingPaths({ sort: 'relevance' })).toEqual(['sort']);
+    expect(parse({ q: 'k', sort: 'relevance' }).success).toBe(true);
+  });
+
+  it('[DISC-02] tags, pages and values out of bounds are refused', () => {
+    const tags = Array.from({ length: SEARCH_MAX_TAGS + 1 }, (_, index) => `tag ${index}`);
+    expect(failingPaths({ genres: tags })).toEqual(['genres']);
+    expect(failingPaths({ exclude: tags })).toEqual(['exclude']);
+    expect(parse({ genres: tags.slice(1) }).success).toBe(true);
+    expect(failingPaths({ page: String(SEARCH_MAX_PAGE + 1) })).toEqual(['page']);
+    expect(failingPaths({ page: '0' })).toEqual(['page']);
+    expect(failingPaths({ page: '-1' })).toEqual(['page']);
+    expect(failingPaths({ year: '20x1' })).toEqual(['year']);
+    expect(failingPaths({ format: 'TV' })).toEqual(['format']);
+    expect(failingPaths({ genres: '  ' })).toEqual(['genres.0']);
+  });
+});
+
+describe('animeDetailsSchema', () => {
+  it('[CAT-01] details omit missing values instead of sending null', () => {
+    const details = {
+      id: '0190a8b2-7c3e-7f00-8000-000000000001',
+      mediaType: 'anime',
+      defaultTitle: 'Synthetic',
+      tags: [],
+      contentRating: 'safe',
+      state: 'active',
+      updatedAt: 0,
+      synonyms: [],
+      studios: [],
+      producers: [],
+      relations: [],
+    };
+    expect(animeDetailsSchema.safeParse(details).success).toBe(true);
+    expect(animeDetailsSchema.safeParse({ ...details, year: null }).success).toBe(false);
+  });
+});

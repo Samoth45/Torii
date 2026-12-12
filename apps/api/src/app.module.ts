@@ -1,6 +1,7 @@
 import { Module } from '@nestjs/common';
 import type { DynamicModule } from '@nestjs/common';
 
+import { CatalogModule } from './catalog/index.js';
 import { CacheModule } from './common/cache/cache.module.js';
 import { ConfigModule } from './common/config/config.module.js';
 import type { AppConfig } from './common/config/env.js';
@@ -26,6 +27,7 @@ export class AppModule {
         SecurityModule,
         RateLimitModule,
         HealthModule,
+        CatalogModule,
         // Never registered in production: the route does not exist there (D-47).
         ...(config.APP_ENV === 'prod' ? [] : [DiagnosticsModule]),
       ],

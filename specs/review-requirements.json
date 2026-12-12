@@ -12,6 +12,12 @@
       "test": "[NFR-SEC-03] staging sees the real visitor ip and ignores a forged header",
       "file": "apps/api/test/smoke/staging.smoke.test.ts",
       "workflow": ".github/workflows/deploy-staging.yml"
+    },
+    {
+      "id": "NFR-PERF-03",
+      "test": "[NFR-PERF-03] staging search answers under one second on the real catalog",
+      "file": "apps/api/test/smoke/staging.smoke.test.ts",
+      "workflow": ".github/workflows/deploy-staging.yml"
     }
   ]
 }
