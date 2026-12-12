@@ -41,18 +41,39 @@ const ORDER: Record<CatalogSearchQuery['sort'], SQL> = {
 };
 
 /**
+ * Below 3 characters (spaces and accents left out) a query has no trigram of its own: trigrams
+ * match tens of thousands of titles and rank them badly, full text finds the word (V-01 § 8.6).
+ */
+export const SHORT_QUERY_LENGTH = 3;
+
+const isShort = (q: string): boolean =>
+  q.normalize('NFKD').replace(/\p{M}|\s/gu, '').length < SHORT_QUERY_LENGTH;
+
+/**
  * Works whose title or a synonym matches `q`, with their best rank: similarity of the whole title
  * (V-01 § 8.6: it ranks the expected work first), plus 1 for an exact title.
+ * One branch per condition, joined by `union all`: with an `or`, Postgres rechecks every
+ * candidate of every index against the three conditions, and the word similarity of tens of
+ * thousands of rows took 90 % of the time (T-304 correction, CI runner).
  */
-const titleMatches = (q: string): SQL => sql`
-  select t.work_id,
-    max(similarity(t.title_norm, n.q) + case when t.title_norm = n.q then 1 else 0 end) as rank
-  from (select app.normalize(${q}) as q) n
-  join app.anime_title_search t
-    on t.title_norm % n.q
-    or n.q <% t.title_norm
-    or to_tsvector('simple', t.title_norm) @@ plainto_tsquery('simple', n.q)
-  group by t.work_id`;
+const titleMatches = (q: string): SQL => {
+  const normalized = sql`app.normalize(${q})`;
+  const fullText = sql`
+    select work_id, title_norm from app.anime_title_search
+    where to_tsvector('simple', title_norm) @@ plainto_tsquery('simple', ${normalized})`;
+  const candidates = isShort(q)
+    ? fullText
+    : sql`
+      select work_id, title_norm from app.anime_title_search where title_norm % ${normalized}
+      union all
+      select work_id, title_norm from app.anime_title_search where ${normalized} <% title_norm
+      union all ${fullText}`;
+  return sql`
+    select c.work_id,
+      max(similarity(c.title_norm, n.q) + case when c.title_norm = n.q then 1 else 0 end) as rank
+    from (${candidates}) c, (select app.normalize(${q}) as q) n
+    group by c.work_id`;
+};
 
 /** The SQL of one page, also used by the EXPLAIN check of NFR-PERF-03. */
 export const searchAnimeSql = (query: CatalogSearchQuery): SQL => {
@@ -71,6 +92,20 @@ export const searchAnimeSql = (query: CatalogSearchQuery): SQL => {
     limit ${SEARCH_PAGE_SIZE + 1} offset ${offset}`;
 };
 
+/** Similarity threshold of `%` in a title search (pg_trgm default 0.3). */
+export const TITLE_SIMILARITY_THRESHOLD = 0.5;
+
+/**
+ * Settings of a title search, local to its transaction (T-304 correction, measured on the CI
+ * runner). At the default 0.3, `%` gives tens of thousands of candidates for a title of common
+ * words, each rechecked; at 0.5 a one-letter typo still matches (`cowboy bebob`: 0.79) and `<%`
+ * covers typos inside a longer title. pg_trgm operators are estimated with a fixed selectivity:
+ * the planner then prefers reading the 260 000 titles to the GIN indexes, ten times slower.
+ */
+export const titleSearchSettings = sql`
+  select set_config('pg_trgm.similarity_threshold', ${String(TITLE_SIMILARITY_THRESHOLD)}, true),
+    set_config('enable_seqscan', 'off', true)`;
+
 /** Filters that no anime can satisfy: the anime part is then empty (DISC-02 CA1). */
 const excludesAnime = (query: CatalogSearchQuery): boolean =>
   query.type === 'manga' || query.demographic !== undefined;
@@ -81,7 +116,13 @@ export class SearchWorksQuery {
   /** Manga results join with T-306; until then `type=all` gives the anime results. */
   async execute(query: CatalogSearchQuery): Promise<CatalogSearchResponse> {
     if (excludesAnime(query)) return { results: [], page: query.page, hasMore: false };
-    const rows = await this.db.execute<WorkSummaryRow>(searchAnimeSql(query));
+    const rows =
+      query.q === undefined
+        ? await this.db.execute<WorkSummaryRow>(searchAnimeSql(query))
+        : await this.db.transaction(async (tx) => {
+            await tx.execute(titleSearchSettings);
+            return tx.execute<WorkSummaryRow>(searchAnimeSql(query));
+          });
     return {
       results: rows.slice(0, SEARCH_PAGE_SIZE).map(toWorkSummary),
       page: query.page,
