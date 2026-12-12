@@ -15,7 +15,7 @@ import postgres from 'postgres';
 import type { Sql } from 'postgres';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 
-import { searchAnimeSql } from '../src/catalog/queries/search-works.query.js';
+import { searchAnimeSql, titleSearchSettings } from '../src/catalog/queries/search-works.query.js';
 import { startTestApi } from './support/app.js';
 import type { TestApi } from './support/app.js';
 import { startTestRedis } from './support/redis.js';
@@ -234,13 +234,15 @@ interface PlanNode {
 
 const nodesOf = (node: PlanNode): PlanNode[] => [node, ...(node.Plans ?? []).flatMap(nodesOf)];
 
-/** Every node of the plan of a search page, as the API role runs it. */
-const plan = async (query: Record<string, string>): Promise<PlanNode[]> => {
-  const [row] = await client.db.execute<{ 'QUERY PLAN': [{ Plan: PlanNode }] }>(
-    sql`explain (format json) ${searchAnimeSql(catalogSearchQuerySchema.parse(query))}`,
-  );
-  return nodesOf(row!['QUERY PLAN'][0].Plan);
-};
+/** Every node of the plan of a search page, as the API role runs it, with its settings. */
+const plan = async (query: Record<string, string>): Promise<PlanNode[]> =>
+  client.db.transaction(async (tx) => {
+    await tx.execute(titleSearchSettings);
+    const [row] = await tx.execute<{ 'QUERY PLAN': [{ Plan: PlanNode }] }>(
+      sql`explain (format json) ${searchAnimeSql(catalogSearchQuerySchema.parse(query))}`,
+    );
+    return nodesOf(row!['QUERY PLAN'][0].Plan);
+  });
 
 describe('search on a catalog of real size', () => {
   it('[NFR-PERF-03] search uses the title GIN indexes on the full catalog', async () => {
@@ -249,7 +251,7 @@ describe('search on a catalog of real size', () => {
     // About 260 000 title rows, as measured on 2026-47 once the duplicates are merged.
     expect(row?.count).toBeGreaterThan(240_000);
 
-    for (const q of ['shingeki no kyojin', 'cowboy bebob', 'kimets', "l'attaque des titans"]) {
+    for (const q of ['shingeki no kyojin', 'cowboy bebob', 'kimets', "l'attaque des titans", 'k']) {
       const nodes = await plan({ q });
       const indexes = nodes.map((node) => node['Index Name']);
       expect(
