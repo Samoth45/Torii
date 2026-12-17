@@ -78,7 +78,8 @@ describe('staging smoke tests', () => {
     ];
     const timed = async (query: string, round: number) => {
       const started = performance.now();
-      const response = await call(`/api/catalog/search?${query}&run=${run}-${round}`);
+      // NFR-PERF-03 is about the local anime catalog: the anime block alone (T-306).
+      const response = await call(`/api/catalog/search?type=anime&${query}&run=${run}-${round}`);
       expect(response.status).toBe(200);
       await response.arrayBuffer();
       return performance.now() - started;

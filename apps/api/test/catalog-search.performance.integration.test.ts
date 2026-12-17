@@ -267,18 +267,19 @@ describe('search on a catalog of real size', () => {
   });
 
   it('[NFR-PERF-03] search answers under one second on the full catalog', async () => {
-    const first = (await api.get('/catalog/search?q=shingeki no kyojin')).body as {
-      results: { defaultTitle: string }[];
+    // NFR-PERF-03 is about the local anime catalog: the anime block alone (T-306).
+    const first = (await api.get('/catalog/search?type=anime&q=shingeki no kyojin')).body as {
+      anime: { results: { defaultTitle: string }[] };
     };
-    expect(first.results[0]?.defaultTitle).toBe('Shingeki no Kyojin');
+    expect(first.anime.results[0]?.defaultTitle).toBe('Shingeki no Kyojin');
     // Warm-up round, then three timed rounds.
     for (const query of SEARCHES)
-      expect((await api.get(`/catalog/search?${query}`)).status).toBe(200);
+      expect((await api.get(`/catalog/search?type=anime&${query}`)).status).toBe(200);
     const durations: number[] = [];
     for (let round = 0; round < 3; round += 1)
       for (const query of SEARCHES) {
         const started = performance.now();
-        const response = await api.get(`/catalog/search?${query}`);
+        const response = await api.get(`/catalog/search?type=anime&${query}`);
         durations.push(performance.now() - started);
         expect(response.status).toBe(200);
       }

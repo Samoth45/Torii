@@ -32,6 +32,9 @@ Since T-104: `main.ts` → `parseEnv` (`common/config/env.ts`, refuses to start 
   files of `test/fixtures/<source>/`, re-recorded locally only with `pnpm --filter @torii/api record-fixtures`).
   Each call checks `SOURCE_PAUSE`, then takes an outbound token. `disabledSource()` gives the "absent" variant of
   any port. Unit-test fakes: `sources/sources.testing.ts`.
+- Manga routes (T-306): `catalog/` reads manga through `MANGA_LOOKUP`; `manga-works.sql.ts` reads their
+  `works` rows and refreshes an existing `manga_snapshots` row (never creates one, T-506 does). A manga's
+  `works.id` is `mangaWorkId(mangadexId)` (`@torii/shared`, D-09). `GET /catalog/search` answers two blocks.
 - `GET /api/diagnostics/client-ip` (D-47): staging smoke test only, never registered when `APP_ENV=prod`,
   404 without `x-diagnostics-token`. Smoke tests: `test/smoke/*.smoke.test.ts` (`pnpm test:smoke`).
 

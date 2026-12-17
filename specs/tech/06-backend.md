@@ -88,7 +88,8 @@ apps/api/src/
 ├── recommendations/     ── hexagonal ── compute-recommendations.query.ts ; ports AnimeCandidates, MangaCandidates, UserList, RecommendationCache
 ├── sources/             ── hexagonal ── ports MangaSource, AnimeEnrichmentSource (Jikan), AvailabilitySource (TMDB) ;
 │                         adapters HTTP + « fixtures » (CI) + « disabled » ; script `record-fixtures` (T-305)
-├── catalog/             ── CQRS, sans ports ── queries SQL directes (search, details, seasons, rankings, popular, studios, authors, summaries)
+├── catalog/             ── CQRS, sans ports ── queries SQL directes (search, details, seasons, rankings, popular, studios, authors, summaries) ;
+│                         manga lus par `MANGA_LOOKUP` (module sources), la fiche manga rafraîchit le snapshot existant (`manga-works.sql.ts`, T-306)
 ├── accounts/            ── couches ── auth.controller, me.controller, sessions.service, discord.strategy, export.service
 ├── cleanup/             ── couches ── cleanup.controller (/internal/cleanup), cleanup.service
 └── health/              ── couches ──
@@ -110,10 +111,11 @@ apps/api/src/
   - L'adaptateur **ignore les champs inconnus** (Tenrai en ajoute : `moreinfo`, `favorites`, `images` et `media_type` des relations) et retire la mention `[Written by MAL Rewrite]` du synopsis (le crédit reste porté par la source, LEG-04).
   - **Erreurs** : enveloppe `{status, type, message, error, path}` ; 404 `ResourceNotFoundException` = introuvable (blocs `null`).
 - **MangaDex** : `contentRating[]` toujours explicite (`safe`, `suggestive`, + `erotica` si PREF-02), car le défaut de l'API inclut `erotica`. L'adaptateur **rejette toute réponse dont `attributes.contentRating` vaut `pornographic`** (traitée comme introuvable), et toute réponse `erotica` quand PREF-02 est inactif. C'est indispensable pour `GET /manga/{id}`, qui ne filtre pas (D-40, V-02 § 5).
-  - **Requêtes** (V-07) : `includes[]=cover_art` pour lire `fileName`, listes comprises ; classements `order[rating]=desc` (DISC-05) et `order[followedCount]=desc` (DISC-06) ; recherche par titre avec `order[relevance]=desc` (le défaut est le dernier chapitre publié) ; `offset + limit ≤ 10 000` et `limit ≤ 100`. Accès groupés, pour éviter les « abusive patterns » : `ids[]` (100 au plus) et `GET /statistics/manga?manga[]=…` (100 identifiants testés).
+  - **Requêtes** (V-07) : `includes[]=cover_art` pour lire `fileName`, listes comprises, plus `author` et `artist` pour les œuvres d'une personne (`authorOrArtist`, CAT-05) ; filtres de la recherche (`year`, `status[]`, `publicationDemographic[]`, `includedTags[]` et `excludedTags[]` avec leurs modes explicites, 4.3) ; liste des tags par `GET /manga/tag` (cache 4.5) ; classements `order[rating]=desc` (DISC-05) et `order[followedCount]=desc` (DISC-06) ; recherche par titre avec `order[relevance]=desc` (le défaut est le dernier chapitre publié) ; `offset + limit ≤ 10 000` et `limit ≤ 100`. Accès groupés, pour éviter les « abusive patterns » : `ids[]` (100 au plus) et `GET /statistics/manga?manga[]=…` (100 identifiants testés).
   - **Note MangaDex** = `statistics.rating.bayesian`, arrondie à 2 décimales : elle n'est pas dans `GET /manga`, et c'est elle qui détermine l'ordre du tri.
   - **Liens officiels** (DISPO-03) : `engtl`, `raw`, `amz`, `ebj`, `cdj`, `bw` (préfixé par `https://bookwalker.jp/`) et les valeurs d'`officialLinks` ; URL `https` seulement, domaines `mangadex.org` exclus ; autres clés ignorées, dont `bl` (non documentée). `links` peut valoir `{}` ou `null`.
   - **Erreurs** : un 400 peut avoir un corps en texte brut (`limit` > 100) ; un 429 ou un 403 met la source en pause (4.4).
+  - **Nombre de chapitres** (T-306) : `lastChapter` des attributs de l'œuvre, seulement si le statut est `completed` et la valeur un entier positif. Sinon inconnu (CAT-02 CA2, LIST-03 CA2). Les endpoints de chapitres ne sont jamais appelés.
   - **Couverture** : l'adaptateur rend `cover_file` ; l'API construit l'URL relais signée (`/img/md/{sig}/{mangaId}/{fileName}.{256|512}.jpg`, HMAC avec `IMAGE_PROXY_SECRET`, D-45) pour les seules œuvres acceptées.
 - **Démarrage à froid** : rien de lourd au démarrage ; clients Drizzle et Redis créés paresseusement.
 

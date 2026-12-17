@@ -101,7 +101,7 @@ La fiche d'un anime affiche, quand l'information existe : titres (voir LANG-02),
 **CAT-02 — Fiche manga** · **MVP**
 La fiche d'un manga affiche, quand l'information existe : titres, description, statut, démographie, genres et tags, couverture, auteurs et artistes, relations, note MangaDex (note bayésienne, celle du classement DISC-05), liens officiels (DISPO-03).
 - CA1 : Étant donné un manga MangaDex, quand j'ouvre sa fiche, alors ses auteurs et artistes sont affichés et chacun mène à la liste de ses œuvres (CAT-05).
-- CA2 : Aucune information de chapitre, de groupe de scantrad ou de lien de lecture non officiel n'apparaît.
+- CA2 : Aucune liste de chapitres, aucun groupe de scantrad, aucun lien de lecture non officiel. Le nombre total de chapitres d'une œuvre terminée est autorisé.
 
 **CAT-03 — Tolérance aux données partielles** · **MVP**
 Toutes les vues (fiche, carte, liste, recherche, stats) acceptent des œuvres auxquelles il manque des champs.

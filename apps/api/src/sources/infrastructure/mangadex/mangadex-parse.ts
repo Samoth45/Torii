@@ -31,7 +31,7 @@ const relationshipSchema = z.object({
   attributes: z.record(z.string(), z.unknown()).nullish(),
 });
 
-const tagSchema = z.object({
+export const tagSchema = z.object({
   id: z.string(),
   attributes: z.object({ name: localized, group: z.string() }),
 });
@@ -171,18 +171,32 @@ const titlesOf = (manga: MangaDexManga): Record<string, string> => {
   return titles;
 };
 
-const chapterCountOf = (lastChapter: string | null | undefined): number | null => {
-  if (lastChapter === null || lastChapter === undefined || lastChapter.trim() === '') return null;
-  const count = Math.floor(Number(lastChapter));
-  return Number.isFinite(count) && count > 0 ? count : null;
+/**
+ * Known total of chapters (CAT-02 CA2, LIST-03 CA2): `lastChapter` of a completed work, when it is
+ * a positive integer. A running work, an empty or decimal value (`12.5`) give no total: progress
+ * then has no upper bound.
+ */
+export const chapterCountOf = (
+  status: string | null | undefined,
+  lastChapter: string | null | undefined,
+): number | null => {
+  if (status !== 'completed' || lastChapter === null || lastChapter === undefined) return null;
+  const value = lastChapter.trim();
+  if (!/^\d+$/.test(value)) return null;
+  const count = Number(value);
+  return Number.isSafeInteger(count) && count > 0 ? count : null;
 };
 
-const tagsOf = (manga: MangaDexManga): MangaTag[] =>
-  manga.attributes.tags.map((tag) => ({
-    id: tag.id,
-    name: tag.attributes.name.en ?? Object.values(tag.attributes.name)[0] ?? tag.id,
-    group: tag.attributes.group,
-  }));
+export const toMangaTag = (tag: z.infer<typeof tagSchema>): MangaTag => ({
+  id: tag.id,
+  name: tag.attributes.name.en ?? Object.values(tag.attributes.name)[0] ?? tag.id,
+  group: tag.attributes.group,
+});
+
+const tagsOf = (manga: MangaDexManga): MangaTag[] => manga.attributes.tags.map(toMangaTag);
+
+/** `{ result, data[] }` of `GET /manga/tag`. A tag that cannot be read is left out. */
+export const tagListSchema = z.object({ data: z.array(z.unknown()) });
 
 const MAL_ID = /^\d+$/;
 
@@ -214,7 +228,7 @@ export const parseManga = (value: unknown): ParsedManga | undefined => {
     demographic: manga.attributes.publicationDemographic ?? null,
     year: manga.attributes.year ?? null,
     originalLanguage: manga.attributes.originalLanguage ?? null,
-    chapterCount: chapterCountOf(manga.attributes.lastChapter),
+    chapterCount: chapterCountOf(manga.attributes.status, manga.attributes.lastChapter),
     tags: tagsOf(manga),
     authors: peopleOf(manga, 'author'),
     artists: peopleOf(manga, 'artist'),

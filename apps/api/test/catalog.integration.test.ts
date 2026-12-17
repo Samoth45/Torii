@@ -4,7 +4,7 @@ import { randomUUID } from 'node:crypto';
 import { startTestDatabase } from '@torii/db/testing';
 import type { TestDatabase } from '@torii/db/testing';
 import { SEARCH_PAGE_SIZE } from '@torii/shared';
-import type { AnimeDetails, CatalogSearchResponse, WorkSummary } from '@torii/shared';
+import type { AnimeDetails, CatalogSearchResponse, SearchBlock, WorkSummary } from '@torii/shared';
 import postgres from 'postgres';
 import type { Sql } from 'postgres';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
@@ -131,8 +131,15 @@ const search = async (query: string): Promise<CatalogSearchResponse> => {
   return response.body as CatalogSearchResponse;
 };
 
+/** The anime block of a search (T-306): the dataset part of the catalog. */
+const animeOf = async (query: string): Promise<SearchBlock> => {
+  const { anime } = await search(query);
+  if (anime === null) throw new Error(`no anime block for ${query}`);
+  return anime;
+};
+
 const titles = async (query: string): Promise<string[]> =>
-  (await search(query)).results.map((work) => work.defaultTitle);
+  (await animeOf(query)).results.map((work) => work.defaultTitle);
 
 const details = async (id: string, query = '') => {
   const response = await api.get(`/anime/${id}${query}`);
@@ -162,7 +169,11 @@ describe('GET /api/catalog/search', () => {
   });
 
   it('[DISC-01] a search without match answers an empty page', async () => {
-    expect(await search('q=zzqqxxwwvv')).toEqual({ results: [], page: 1, hasMore: false });
+    expect(await search('q=zzqqxxwwvv')).toEqual({
+      page: 1,
+      anime: { results: [], hasMore: false },
+      manga: { results: [], hasMore: false },
+    });
   });
 
   it('[DISC-01] results are work summaries without missing values', async () => {
@@ -170,7 +181,7 @@ describe('GET /api/catalog/search', () => {
     expect(response.headers.get('cache-control')).toBe(
       'public, s-maxage=300, stale-while-revalidate=3600',
     );
-    const [first] = (response.body as CatalogSearchResponse).results;
+    const [first] = (response.body as CatalogSearchResponse).anime?.results ?? [];
     expect(first).toEqual({
       id: ids['snk']!,
       mediaType: 'anime',
@@ -222,17 +233,16 @@ describe('GET /api/catalog/search', () => {
     otherStudio.set('studio', 'sunrise');
     expect(await titles(otherStudio.toString())).toEqual([]);
     expect(await titles('genres=action&exclude=dark%20fantasy')).toEqual(['Cowboy Bebop']);
-    // No anime has a demographic and `type=manga` waits for T-306: the anime part is empty.
-    expect(await titles('genres=action&demographic=seinen')).toEqual([]);
-    expect(await titles('type=manga&q=titan')).toEqual([]);
+    // A manga filter does not touch the anime block (T-306).
+    expect(await titles('genres=action&demographic=seinen')).toEqual(await titles('genres=action'));
     // An unknown tag gives fewer results, not an error.
     expect(await titles('genres=unknown%20tag')).toEqual([]);
   });
 
   it('[DISC-02] each order is applied with unknown values last', async () => {
     const fillers = async (sort: string) =>
-      (await search(`genres=filler&sort=${sort}`)).results.concat(
-        (await search(`genres=filler&sort=${sort}&page=2`)).results,
+      (await animeOf(`genres=filler&sort=${sort}`)).results.concat(
+        (await animeOf(`genres=filler&sort=${sort}&page=2`)).results,
       );
 
     const byScore = await fillers('score');
@@ -251,7 +261,7 @@ describe('GET /api/catalog/search', () => {
     expect(byTitle).toEqual([...byTitle].sort());
 
     // Without a query the default order is the score; with one, the relevance.
-    expect((await search('genres=filler')).results).toEqual(byScore.slice(0, SEARCH_PAGE_SIZE));
+    expect((await animeOf('genres=filler')).results).toEqual(byScore.slice(0, SEARCH_PAGE_SIZE));
     expect((await titles('q=attack on titan season 2'))[0]).toBe('Shingeki no Kyojin Season 2');
   });
 
@@ -259,12 +269,27 @@ describe('GET /api/catalog/search', () => {
     for (const sort of ['score', 'year', 'title']) {
       const first = await search(`genres=filler&sort=${sort}`);
       const second = await search(`genres=filler&sort=${sort}&page=2`);
-      expect(first).toMatchObject({ page: 1, hasMore: true });
-      expect(first.results).toHaveLength(SEARCH_PAGE_SIZE);
-      expect(second).toMatchObject({ page: 2, hasMore: false });
-      const seen = [...first.results, ...second.results].map((work) => work.id);
+      expect(first).toMatchObject({ page: 1, anime: { hasMore: true } });
+      expect(first.anime?.results).toHaveLength(SEARCH_PAGE_SIZE);
+      expect(second).toMatchObject({ page: 2, anime: { hasMore: false } });
+      const seen = [...(first.anime?.results ?? []), ...(second.anime?.results ?? [])].map(
+        (work) => work.id,
+      );
       expect(new Set(seen).size).toBe(30);
     }
+  });
+
+  it('[DISC-01] each media type has its own block, null when the type is not asked for', async () => {
+    const all = await search('q=titan');
+    expect(all.anime?.results.length).toBeGreaterThan(0);
+    // MangaDex answers from recorded fixtures (SOURCES_MODE=fixtures): no manga for this title.
+    expect(all.manga).toEqual({ results: [], hasMore: false });
+    expect(await search('type=anime&q=titan')).toMatchObject({ manga: null });
+    expect(await search('type=manga&q=titan')).toEqual({
+      page: 1,
+      anime: null,
+      manga: { results: [], hasMore: false },
+    });
   });
 
   it('[DISC-02] invalid parameters answer VALIDATION_FAILED', async () => {

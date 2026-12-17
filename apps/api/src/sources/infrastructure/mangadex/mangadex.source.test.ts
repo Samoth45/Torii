@@ -12,9 +12,10 @@ import { jsonReply, mangaDexTestRig } from '../../sources.testing.js';
 import { FIXTURES_DIR, fixtureHttpGet } from '../http/fixture-http-get.js';
 import type { HttpGet, HttpReply } from '../http/http-get.js';
 import { disabledMangaSource } from './disabled-manga.source.js';
-import { officialLinksOf } from './mangadex-parse.js';
+import { chapterCountOf, officialLinksOf } from './mangadex-parse.js';
 
 const SOLO_LEVELING = '32d76d19-8a05-4db0-9fc2-e0b0648fe9d0';
+const AUTHOR_ID = '820b13ef-dc7d-42b1-999a-65393b8b4040';
 const PORNOGRAPHIC = 'c2c8e42b-b242-4c69-ad99-6b3ce4ad55de';
 const STEEL_BALL_RUN = '1044287a-73df-48d0-b0b2-5327f32dd651';
 const RANKED = [
@@ -325,5 +326,93 @@ describe('MangaDex adapter', () => {
     });
     const ratings = await source.ratings(RANKED);
     expect('value' in ratings && ratings.value.size).toBe(0);
+  });
+
+  it('[DISC-02] search filters, tag modes and order direction reach MangaDex', async () => {
+    const { source, urls } = mangaDexTestRig(answering(jsonReply(200, { data: [], total: 0 })));
+    await source.search(
+      {
+        title: 'solo',
+        year: 2018,
+        statuses: ['completed'],
+        demographic: 'seinen',
+        includedTags: ['tag-a', 'tag-b'],
+        excludedTags: ['tag-c'],
+        order: 'title',
+        limit: 24,
+        offset: 24,
+      },
+      NO_EROTICA,
+    );
+    await source.search({ order: 'year', limit: 24, offset: 0 }, NO_EROTICA);
+
+    const [filtered, plain] = urls.map((url) => new URL(url).searchParams);
+    expect(filtered?.get('title')).toBe('solo');
+    expect(filtered?.get('year')).toBe('2018');
+    expect(filtered?.getAll('status[]')).toEqual(['completed']);
+    expect(filtered?.getAll('publicationDemographic[]')).toEqual(['seinen']);
+    expect(filtered?.getAll('includedTags[]')).toEqual(['tag-a', 'tag-b']);
+    expect(filtered?.get('includedTagsMode')).toBe('AND');
+    expect(filtered?.getAll('excludedTags[]')).toEqual(['tag-c']);
+    expect(filtered?.get('excludedTagsMode')).toBe('OR');
+    expect(filtered?.get('order[title]')).toBe('asc');
+    expect(filtered?.get('offset')).toBe('24');
+    expect(filtered?.getAll('contentRating[]')).toEqual(['safe', 'suggestive']);
+    expect(plain?.get('order[year]')).toBe('desc');
+    expect(plain?.has('includedTagsMode')).toBe(false);
+  });
+
+  it('[CAT-05] works of a person are read with their authors and artists', async () => {
+    const { source, urls } = mangaDexTestRig(answering(jsonReply(200, { data: [], total: 0 })));
+    await source.search(
+      { authorOrArtist: AUTHOR_ID, order: 'year', limit: 100, offset: 0 },
+      NO_EROTICA,
+    );
+    await source.search({ title: 'solo', order: 'relevance', limit: 24, offset: 0 }, NO_EROTICA);
+    const [byPerson, byTitle] = urls.map((url) => new URL(url).searchParams);
+    expect(byPerson?.get('authorOrArtist')).toBe(AUTHOR_ID);
+    expect(byPerson?.getAll('includes[]')).toEqual(['cover_art', 'author', 'artist']);
+    expect(byTitle?.getAll('includes[]')).toEqual(['cover_art']);
+  });
+
+  it('[DISC-02] the MangaDex tag list is read once and cached', async () => {
+    const tag = (id: string, name: string) => ({
+      id,
+      type: 'tag',
+      attributes: { name: { en: name }, group: 'genre' },
+    });
+    const { source, urls } = mangaDexTestRig(
+      answering(
+        jsonReply(200, {
+          result: 'ok',
+          data: [tag('tag-action', 'Action'), { id: 'broken' }, tag('tag-scifi', 'Sci-Fi')],
+        }),
+      ),
+    );
+    const first = await source.tags();
+    const second = await source.tags();
+    expect('value' in first && first.value).toEqual([
+      { id: 'tag-action', name: 'Action', group: 'genre' },
+      { id: 'tag-scifi', name: 'Sci-Fi', group: 'genre' },
+    ]);
+    expect(second).toEqual(first);
+    expect(urls.map((url) => new URL(url).pathname)).toEqual(['/manga/tag']);
+  });
+
+  it('[CAT-02] the chapter total is the last chapter of a completed work, read from its attributes', async () => {
+    expect(chapterCountOf('completed', '200')).toBe(200);
+    expect(chapterCountOf('completed', ' 12 ')).toBe(12);
+    const { source, urls } = mangaDexTestRig(fixtures());
+    const details = await source.findById(SOLO_LEVELING, NO_EROTICA);
+    expect('value' in details && details.value?.chapterCount).toBe(200);
+    // Never through the chapter endpoints.
+    expect(urls.every((url) => !new URL(url).pathname.includes('chapter'))).toBe(true);
+  });
+
+  it('[LIST-03] a running work or an unusable last chapter gives no total, so no progress bound', () => {
+    for (const status of ['ongoing', 'hiatus', 'cancelled', null])
+      expect(chapterCountOf(status, '200')).toBeNull();
+    for (const lastChapter of ['', '  ', '12.5', '0', '-3', 'abc', null, undefined])
+      expect(chapterCountOf('completed', lastChapter)).toBeNull();
   });
 });

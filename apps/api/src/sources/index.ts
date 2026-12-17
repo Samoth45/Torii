@@ -9,9 +9,14 @@ export type {
   MangaSearchQuery,
   MangaSource,
   MangaSourceError,
+  MangaTag,
   OfficialLink,
 } from './application/ports/manga-source.js';
-export { MANGA_LOOKUP, MangaLookup } from './application/queries/manga-lookup.query.js';
+export {
+  AUTHOR_MAX_WORKS,
+  MANGA_LOOKUP,
+  MangaLookup,
+} from './application/queries/manga-lookup.query.js';
 export type {
   CoverUrls,
   MangaView,

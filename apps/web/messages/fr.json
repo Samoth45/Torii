@@ -79,6 +79,7 @@
     "CONFIRMATION_REQUIRED": "Confirmation requise.",
     "NOT_FOUND": "Page introuvable.",
     "WORK_NOT_FOUND": "Œuvre introuvable.",
+    "AUTHOR_NOT_FOUND": "Auteur introuvable.",
     "SCORE_OUT_OF_RANGE": "La note doit être un entier de 1 à 10.",
     "PROGRESS_INVALID": "Progression invalide.",
     "STATUS_INVALID": "Statut inconnu.",

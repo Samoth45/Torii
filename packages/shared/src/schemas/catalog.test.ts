@@ -5,6 +5,9 @@ import {
   SEARCH_MAX_TAGS,
   animeDetailsSchema,
   catalogSearchQuerySchema,
+  mangaAuthorQuerySchema,
+  mangaDetailsSchema,
+  officialLinkSchema,
 } from './catalog.js';
 
 const parse = (query: Record<string, unknown>) => catalogSearchQuerySchema.safeParse(query);
@@ -91,5 +94,54 @@ describe('animeDetailsSchema', () => {
     };
     expect(animeDetailsSchema.safeParse(details).success).toBe(true);
     expect(animeDetailsSchema.safeParse({ ...details, year: null }).success).toBe(false);
+  });
+});
+
+describe('mangaDetailsSchema', () => {
+  const details = {
+    id: 'b56b9e02-3584-5b0c-971e-159f55f3aa5a',
+    mediaType: 'manga',
+    mangadexId: '32d76d19-8a05-4db0-9fc2-e0b0648fe9d0',
+    defaultTitle: 'Na Honjaman Level-Up',
+    tags: ['action'],
+    contentRating: 'safe',
+    state: 'active',
+    updatedAt: 0,
+    descriptions: { en: 'Synthetic' },
+    authors: [{ id: '0190a8b2-7c3e-7f00-8000-000000000002', name: 'Chugong' }],
+    artists: [],
+    officialLinks: [],
+    attribution: 'mangadex',
+  };
+
+  it('[CAT-02] details omit missing values and carry authors and the MangaDex credit', () => {
+    expect(mangaDetailsSchema.safeParse(details).success).toBe(true);
+    expect(mangaDetailsSchema.safeParse({ ...details, rating: null }).success).toBe(false);
+    expect(mangaDetailsSchema.safeParse({ ...details, attribution: undefined }).success).toBe(
+      false,
+    );
+  });
+
+  it('[DISPO-03] an official link is an https url with its domain', () => {
+    const link = { key: 'engtl', url: 'https://www.viz.com/x', domain: 'www.viz.com' };
+    expect(officialLinkSchema.safeParse(link).success).toBe(true);
+    expect(officialLinkSchema.safeParse({ ...link, url: 'http://www.viz.com/x' }).success).toBe(
+      false,
+    );
+  });
+});
+
+describe('mangaAuthorQuerySchema', () => {
+  it('[CAT-05] author pages sort by year by default, by rating on demand, within page bounds', () => {
+    expect(mangaAuthorQuerySchema.parse({})).toEqual({ sort: 'year', page: 1, erotica: false });
+    expect(mangaAuthorQuerySchema.parse({ sort: 'rating', page: '3', erotica: '1' })).toEqual({
+      sort: 'rating',
+      page: 3,
+      erotica: true,
+    });
+    expect(mangaAuthorQuerySchema.safeParse({ sort: 'title' }).success).toBe(false);
+    expect(mangaAuthorQuerySchema.safeParse({ page: String(SEARCH_MAX_PAGE + 1) }).success).toBe(
+      false,
+    );
   });
 });

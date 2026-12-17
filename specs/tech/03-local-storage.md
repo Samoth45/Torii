@@ -69,7 +69,32 @@ type MetaKey = 'mode'|'userId'|'deviceId'|'cursor'|'lastSyncAt'|'syncState';
       relations: { type: null; work: WorkSummary }[];        // voir 4.3
     }
     ```
-  - **Reportés** (aucun champ n'est écrit dans les specs) : `LocalImport` et `ImportItem` à **T-606** (assistant d'import, reprise après fermeture), `MangaDetails` à **T-306** (`GET /manga/:mangadexId`).
+  - **T-306** : `MangaDetails` (`GET /manga/:mangadexId`), `CatalogSearchResponse` en deux blocs (remplace la forme de T-304), `MangaAuthorQuery` et `MangaAuthorResponse` (`GET /manga/authors/:mangadexAuthorId`), dans `packages/shared/src/schemas/catalog.ts`. L'identifiant d'un manga est `mangaWorkId(mangadexId)` (`packages/shared/src/manga-id.ts`, D-09). Valeurs absentes omises, jamais `null`.
+    ```ts
+    interface SearchBlock { results: WorkSummary[]; hasMore: boolean }
+    interface CatalogSearchResponse {
+      page: number;
+      anime: SearchBlock | null;                             // null si type=manga
+      manga: (SearchBlock & { error?: 'SOURCE_UNAVAILABLE' }) | null;   // null si type=anime (4.3)
+    }
+    interface MangaDetails extends WorkSummary {
+      mediaType: 'manga'; mangadexId: string;
+      descriptions: Record<string, string>;                  // par code de langue MangaDex
+      status?: 'ongoing'|'completed'|'hiatus'|'cancelled';
+      demographic?: 'shounen'|'shoujo'|'seinen'|'josei'; originalLanguage?: string;
+      largeImageUrl?: string;                                // route relais 512 px (D-45), imageUrl en 256 px
+      authors: { id: string; name: string }[]; artists: { id: string; name: string }[];   // id MangaDex (CAT-05)
+      rating?: number;                                       // note bayésienne MangaDex, 2 décimales
+      officialLinks: { key: string; url: string; domain: string }[];   // DISPO-03
+      attribution: 'mangadex';                               // LEG-04
+    }
+    interface MangaAuthorResponse {
+      author: { id: string; name: string };
+      results: (WorkSummary & { roles: ('author'|'artist')[] })[]; page: number; hasMore: boolean;
+    }
+    ```
+    `WorkSummary` d'un manga : `tags` = noms anglais des tags MangaDex, normalisés comme le filtre `genres`. `total` = nombre de chapitres d'une œuvre `completed` seulement (4.3).
+  - **Reportés** (aucun champ n'est écrit dans les specs) : `LocalImport` et `ImportItem` à **T-606** (assistant d'import, reprise après fermeture).
   - Les schémas échouent avec le **code d'erreur** de 4.2 comme message (`SCORE_OUT_OF_RANGE`, `STATUS_INVALID`…) : client et serveur rapportent le même code, sans texte (NFR-I18N-04). Le commentaire se compte en caractères Unicode, comme `char_length` en base.
 - JSON et TypeScript en `camelCase` ; base en `snake_case` (conversion dans les adapters Drizzle).
 - **Invité** : aucune opération en file ; `fieldUpdatedAt` et `deletedAt` sont tout de même tenus, pour la fusion à la connexion. Les suppressions d'invité suivent D-05 localement.
