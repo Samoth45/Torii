@@ -6,6 +6,8 @@ export interface HttpReply {
   readonly status: number;
   readonly contentType: string | null;
   readonly body: string;
+  /** `Retry-After` of a 429 (Tenrai, specs 4.4), as sent: seconds or an HTTP date. */
+  readonly retryAfter?: string | null;
 }
 
 export type HttpGet = (
@@ -40,6 +42,7 @@ export const liveHttpGet: HttpGet = async (url, headers) => {
   return {
     status: response.status,
     contentType: response.headers.get('content-type'),
+    retryAfter: response.headers.get('retry-after'),
     body: await response.text(),
   };
 };

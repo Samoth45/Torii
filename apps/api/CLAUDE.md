@@ -27,11 +27,12 @@ Since T-104: `main.ts` → `parseEnv` (`common/config/env.ts`, refuses to start 
   `readThrough`). Redis down: requests pass unlimited, cache reads are empty, no outbound token (SRC-06).
   The user of the request: `setCurrentUserId` / `currentUserIdOf` (`common/security/current-user.ts`).
   Tests: `startRateLimitTestApp` (`rate-limit.testing.ts`).
-- Sources (T-305): `sources/` exports `MANGA_SOURCE` and `MANGA_LOOKUP` (`index.ts`). Adapters take an
+- Sources (T-305): `sources/` exports `MANGA_SOURCE`, `MANGA_LOOKUP` and `ANIME_ENRICHMENT_SOURCE` (Jikan v4 on
+  Tenrai, T-307: `enrichment(malId)` answers three parts that fail alone; `SOURCE_JIKAN`, `JIKAN_BASE_URL`) (`index.ts`). Adapters take an
   `HttpGet` transport: `liveHttpGet`, or `fixtureHttpGet(source)` when `SOURCES_MODE=fixtures` (recorded
   files of `test/fixtures/<source>/`, re-recorded locally only with `pnpm --filter @torii/api record-fixtures`).
   Each call checks `SOURCE_PAUSE`, then takes an outbound token. `disabledSource()` gives the "absent" variant of
-  any port. Unit-test fakes: `sources/sources.testing.ts`.
+  a port whose methods answer a `Result` (Jikan: `disabledAnimeEnrichmentSource()`). Unit-test fakes: `sources/sources.testing.ts`.
 - Manga routes (T-306): `catalog/` reads manga through `MANGA_LOOKUP`; `manga-works.sql.ts` reads their
   `works` rows and refreshes an existing `manga_snapshots` row (never creates one, T-506 does). A manga's
   `works.id` is `mangaWorkId(mangadexId)` (`@torii/shared`, D-09). `GET /catalog/search` answers two blocks.

@@ -1,8 +1,12 @@
 // Records real source responses as test fixtures (NFR-MAINT-02, T-305), into
 // `apps/api/test/fixtures/<source>/`. LOCAL ONLY: it calls the real source, which tests and CI
-// never do. Run on purpose: `pnpm --filter @torii/api record-fixtures mangadex`.
+// never do. Run on purpose: `pnpm --filter @torii/api record-fixtures mangadex|jikan`.
 //
-// Same reduction as V-07 (fixtures README): lists keep 3 works (`total`, `limit` and `offset`
+// Jikan (T-307): Tenrai API (ADR-029), same reduction as V-08 (`scripts/V-08/v08_fixtures.py`):
+// synopsis and background cut to 120 characters, 4 relation groups of 2 entries, 3 characters
+// with 2 voice actors each, 3 staff members.
+//
+// MangaDex: same reduction as V-07 (fixtures README): lists keep 3 works (`total`, `limit` and `offset`
 // unchanged), descriptions and biographies cut to 120 characters in `en`, `fr`, `ja` and `ja-ro`
 // only (emptied for a pornographic work), details keep 2 `manga` relations. Nothing else changes.
 // Each file starts with `_fixture`: exact request, status, date. No image is ever downloaded.
@@ -142,8 +146,99 @@ const recordMangaDex = async (folder: string, userAgent: string): Promise<void> 
   }
 };
 
+const TENRAI_API = 'https://api.tenrai.org/v1';
+/** Tenrai allows 4 calls per second, our outbound quota is 2 (specs 4.4): one call every 1.1 s. */
+const JIKAN_PAUSE_MS = 1_100;
+
+const cut = (text: unknown): unknown =>
+  typeof text === 'string' && text.length > TEXT_LIMIT ? `${text.slice(0, TEXT_LIMIT)}…` : text;
+
+const reduceRelations = (relations: unknown): unknown =>
+  Array.isArray(relations)
+    ? (relations as unknown[])
+        .slice(0, 4)
+        .map((group: unknown) =>
+          isObject(group) && Array.isArray(group.entry)
+            ? { ...group, entry: group.entry.slice(0, 2) }
+            : group,
+        )
+    : relations;
+
+const reduceFull = (body: Json): Json =>
+  isObject(body.data)
+    ? {
+        data: {
+          ...body.data,
+          synopsis: cut(body.data.synopsis),
+          background: cut(body.data.background),
+          relations: reduceRelations(body.data.relations),
+        },
+      }
+    : body;
+
+const listOf = (body: Json): unknown[] => (Array.isArray(body.data) ? body.data : []);
+
+/** The requests the Jikan adapter makes, as its tests read them (fixtures README). */
+const JIKAN_REQUESTS: readonly { file: string; path: string; reduce: (body: Json) => Json }[] = [
+  { file: 'anime-full.json', path: '/anime/16498/full', reduce: reduceFull },
+  { file: 'anime-full-default-is-english.json', path: '/anime/1535/full', reduce: reduceFull },
+  { file: 'anime-full-r-plus.json', path: '/anime/11617/full', reduce: reduceFull },
+  {
+    file: 'anime-relations.json',
+    path: '/anime/16498/relations',
+    reduce: (body) => ({ data: reduceRelations(body.data) }),
+  },
+  {
+    file: 'anime-characters.json',
+    path: '/anime/52991/characters',
+    reduce: (body) => ({
+      data: listOf(body)
+        .slice(0, 3)
+        .map((character) =>
+          isObject(character) && Array.isArray(character.voice_actors)
+            ? { ...character, voice_actors: character.voice_actors.slice(0, 2) }
+            : character,
+        ),
+    }),
+  },
+  {
+    file: 'anime-staff.json',
+    path: '/anime/52991/staff',
+    reduce: (body) => ({ data: listOf(body).slice(0, 3) }),
+  },
+  { file: 'error-not-found.json', path: '/anime/999999999/full', reduce: (body) => body },
+];
+
+const recordJikan = async (folder: string, userAgent: string): Promise<void> => {
+  for (const [index, request] of JIKAN_REQUESTS.entries()) {
+    if (index > 0) await sleep(JIKAN_PAUSE_MS);
+    const url = `${TENRAI_API}${request.path}`;
+    const response = await fetch(url, {
+      headers: { 'User-Agent': userAgent, Accept: 'application/json' },
+      redirect: 'error',
+      signal: AbortSignal.timeout(10_000),
+    });
+    if (response.status === 429) {
+      throw new Error('Tenrai answered 429: stop, wait for Retry-After, retry later (specs 4.4)');
+    }
+    const fixture = {
+      _fixture: {
+        source: 'api.tenrai.org',
+        request: url,
+        status: response.status,
+        recorded: new Date().toISOString().slice(0, 10),
+        note: 'réduite, voir README.md',
+      },
+      ...request.reduce((await response.json()) as Json),
+    };
+    writeFileSync(join(folder, request.file), `${JSON.stringify(fixture, null, 2)}\n`);
+    console.log(`${response.status} ${request.file}`);
+  }
+};
+
 const RECORDERS: Readonly<Record<string, (folder: string, userAgent: string) => Promise<void>>> = {
   mangadex: recordMangaDex,
+  jikan: recordJikan,
 };
 
 const main = async (): Promise<void> => {
@@ -157,6 +252,7 @@ const main = async (): Promise<void> => {
   }
   const userAgent = process.env.MANGADEX_USER_AGENT;
   if (userAgent === undefined || userAgent === '') {
+    // Sent to every source the script calls: it identifies the developer's local runs.
     throw new Error('MANGADEX_USER_AGENT is required (root .env)');
   }
   const folder = fileURLToPath(new URL(`../test/fixtures/${source}/`, import.meta.url));

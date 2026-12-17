@@ -5,6 +5,11 @@ import type { ErrorReporter, SourceErrorReport } from '../common/observability/e
 import type { OutboundSource, OutboundTokens } from '../common/rate-limit/outbound-tokens.js';
 import type { SourcePause } from '../common/rate-limit/source-pause.js';
 import type { HttpGet, HttpReply } from './infrastructure/http/http-get.js';
+import {
+  JikanAnimeEnrichmentSource,
+  TENRAI_BASE_URL,
+} from './infrastructure/jikan/jikan.source.js';
+import type { JikanSourceDependencies } from './infrastructure/jikan/jikan.source.js';
 import { MangaDexMangaSource } from './infrastructure/mangadex/mangadex.source.js';
 import type { MangaDexSourceDependencies } from './infrastructure/mangadex/mangadex.source.js';
 
@@ -128,6 +133,36 @@ export const mangaDexTestRig = (
     cache,
     reporter,
     userAgent: 'Torii-test/0.1',
+    ...overrides,
+  });
+  return { source, urls: recorded.urls, cache, tokens, pause, reporter };
+};
+
+export interface JikanTestRig {
+  readonly source: JikanAnimeEnrichmentSource;
+  readonly urls: string[];
+  readonly cache: MemorySourceCache;
+  readonly tokens: FakeOutboundTokens;
+  readonly pause: FakeSourcePause;
+  readonly reporter: FakeReporter;
+}
+
+export const jikanTestRig = (
+  http: HttpGet,
+  overrides: Partial<JikanSourceDependencies> = {},
+): JikanTestRig => {
+  const recorded = recording(http);
+  const cache = new MemorySourceCache();
+  const tokens = new FakeOutboundTokens();
+  const pause = new FakeSourcePause();
+  const reporter = new FakeReporter();
+  const source = new JikanAnimeEnrichmentSource({
+    http: recorded.http,
+    tokens,
+    pause,
+    cache,
+    reporter,
+    baseUrl: TENRAI_BASE_URL,
     ...overrides,
   });
   return { source, urls: recorded.urls, cache, tokens, pause, reporter };

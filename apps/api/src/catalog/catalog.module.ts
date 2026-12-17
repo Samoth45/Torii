@@ -2,10 +2,12 @@ import { Module } from '@nestjs/common';
 import type { DbClient } from '@torii/db';
 
 import { DB } from '../common/db/db.module.js';
-import type { MangaLookup } from '../sources/index.js';
-import { MANGA_LOOKUP, SourcesModule } from '../sources/index.js';
+import type { AnimeEnrichmentSource, MangaLookup } from '../sources/index.js';
+import { ANIME_ENRICHMENT_SOURCE, MANGA_LOOKUP, SourcesModule } from '../sources/index.js';
 import { AnimeController, CatalogSearchController, MangaController } from './catalog.controller.js';
 import { AnimeDetailsQuery } from './queries/anime-details.query.js';
+import { AnimeEnrichmentQuery } from './queries/anime-enrichment.query.js';
+import { sqlAnimeEnrichmentWorks } from './queries/anime-enrichment.sql.js';
 import { MangaAuthorQuery } from './queries/manga-author.query.js';
 import { MangaDetailsQuery } from './queries/manga-details.query.js';
 import { sqlMangaWorks } from './queries/manga-works.sql.js';
@@ -15,6 +17,7 @@ import { SearchWorksQuery } from './queries/search-works.query.js';
 /**
  * CQRS queries only, direct SQL read models without ports (ADR-027, specs 6.3). Manga come from
  * the sources module; the details page also refreshes the snapshot of a referenced manga (T-306).
+ * The anime enrichment reads the Jikan v4 source through the same module (T-307).
  */
 @Module({
   imports: [SourcesModule],
@@ -30,6 +33,12 @@ import { SearchWorksQuery } from './queries/search-works.query.js';
       provide: AnimeDetailsQuery,
       useFactory: (db: DbClient) => new AnimeDetailsQuery(db.db),
       inject: [DB],
+    },
+    {
+      provide: AnimeEnrichmentQuery,
+      useFactory: (db: DbClient, source: AnimeEnrichmentSource) =>
+        new AnimeEnrichmentQuery(source, sqlAnimeEnrichmentWorks(db.db)),
+      inject: [DB, ANIME_ENRICHMENT_SOURCE],
     },
     {
       provide: MangaDetailsQuery,

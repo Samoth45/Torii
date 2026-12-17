@@ -61,6 +61,11 @@ export interface ReadThroughOptions {
   readonly lockWaitMs?: number;
   readonly pollMs?: number;
   readonly sleep?: (ms: number) => Promise<void>;
+  /**
+   * The entry, when the caller already read it with the other keys of the same response in one
+   * MGET (D-44): it is not read again.
+   */
+  readonly cached?: CacheLookup<unknown>;
 }
 
 const defaultSleep = (ms: number): Promise<void> =>
@@ -77,7 +82,8 @@ export const readThrough = async <T, E extends ErrorCode>(
   options: ReadThroughOptions = {},
 ): Promise<Result<T, E>> => {
   const { lockWaitMs = 2_000, pollMs = 250, sleep = defaultSleep } = options;
-  const [cached] = await cache.readMany<T>([key]);
+  const cached =
+    (options.cached as CacheLookup<T> | undefined) ?? (await cache.readMany<T>([key]))[0];
   if (cached?.state === 'fresh') return ok(cached.data);
   if (!(await cache.acquireLock(key))) {
     // Another request is refreshing: serve what is there, or wait for its result.

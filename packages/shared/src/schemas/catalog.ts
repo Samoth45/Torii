@@ -150,6 +150,105 @@ export const animeDetailsQuerySchema = z
   .transform(({ erotica }) => ({ erotica: erotica === '1' }));
 export type AnimeDetailsQuery = z.infer<typeof animeDetailsQuerySchema>;
 
+// --- Anime enrichment (T-307) ---
+
+/** Interface language (LANG-01): the localized title and the synopsis are chosen for it. */
+export const interfaceLocaleSchema = z.enum(['fr', 'en']);
+export type InterfaceLocale = z.infer<typeof interfaceLocaleSchema>;
+
+/**
+ * Query string of `GET /anime/:id/enrichment` (4.3). `erotica=1` lists erotic related works, as
+ * on `GET /anime/:id` (DISC-07). `country` comes with the availability block (T-308).
+ */
+export const animeEnrichmentQuerySchema = z
+  .object({ locale: interfaceLocaleSchema, erotica: z.enum(['0', '1']).optional() })
+  .transform(({ locale, erotica }) => ({ locale, erotica: erotica === '1' }));
+export type AnimeEnrichmentQuery = z.infer<typeof animeEnrichmentQuerySchema>;
+
+/** Relation types of the Jikan v4 contract (CAT-04); a type the contract adds reads `other`. */
+export const relationTypeSchema = z.enum([
+  'sequel',
+  'prequel',
+  'side_story',
+  'spin_off',
+  'adaptation',
+  'alternative_version',
+  'alternative_setting',
+  'parent_story',
+  'full_story',
+  'summary',
+  'character',
+  'other',
+]);
+export type RelationType = z.infer<typeof relationTypeSchema>;
+
+/**
+ * A typed relation (CAT-04). Anime: `workId` is our work. Manga: `workId` and `mangadexId` only
+ * when the MyAnimeList id is matched to a MangaDex work (`external_ids`). A work outside the
+ * catalog has `workId: null`: shown without a link, never as a broken one (CA2).
+ */
+export const typedRelationSchema = z.object({
+  type: relationTypeSchema,
+  mediaType: z.enum(['anime', 'manga']),
+  /** Title on MyAnimeList, for a work outside the catalog. */
+  name: z.string(),
+  workId: workIdSchema.nullable(),
+  mangadexId: z.uuid().optional(),
+});
+export type TypedRelation = z.infer<typeof typedRelationSchema>;
+
+export const animeCharacterSchema = z.object({
+  name: z.string(),
+  role: z.enum(['main', 'supporting']),
+});
+export type AnimeCharacter = z.infer<typeof animeCharacterSchema>;
+
+export const animeStaffMemberSchema = z.object({
+  name: z.string(),
+  /** As MyAnimeList writes them (`Director`, `Script (eps 17, 21)`). */
+  positions: z.array(z.string()),
+});
+export type AnimeStaffMember = z.infer<typeof animeStaffMemberSchema>;
+
+/** Blocks a source provides, for the credit shown with them (CAT-08, LEG-04). */
+export const enrichmentBlockSchema = z.enum([
+  'titles',
+  'synopsis',
+  'typedRelations',
+  'characters',
+  'staff',
+]);
+export type EnrichmentBlock = z.infer<typeof enrichmentBlockSchema>;
+
+/**
+ * Credit of the source of some blocks (CAT-08): `myanimelist` via `tenrai` reads "MyAnimeList
+ * (via Tenrai)" (ADR-029, V-08 § 9.3). A code, never a text: the front writes it.
+ */
+export const attributionSchema = z.object({
+  source: z.literal('myanimelist'),
+  via: z.literal('tenrai'),
+  blocks: z.array(enrichmentBlockSchema),
+});
+export type Attribution = z.infer<typeof attributionSchema>;
+
+/**
+ * `GET /anime/:id/enrichment` (4.3, ADR-014). Every block may be null: source disabled, down or
+ * paused, or the work unknown to it (CAT-07 CA1, SRC-04). Then the default title is shown alone
+ * (LANG-02 CA3). `synopsis.language` tells which language it is in (LANG-03).
+ * `bannerUrl` and `availability` come from TMDB (T-308): null until then.
+ */
+export const animeEnrichmentSchema = z.object({
+  titles: z.object({ en: z.string().optional(), fr: z.string().optional() }).nullable(),
+  synopsis: z.object({ text: z.string(), language: interfaceLocaleSchema }).nullable(),
+  bannerUrl: z.null(),
+  typedRelations: z.array(typedRelationSchema).nullable(),
+  characters: z.array(animeCharacterSchema).nullable(),
+  staff: z.array(animeStaffMemberSchema).nullable(),
+  availability: z.null(),
+  attributions: z.array(attributionSchema),
+});
+export type AnimeEnrichment = z.infer<typeof animeEnrichmentSchema>;
+
 /** One block of `GET /catalog/search` (4.3): 24 results at most, in the block's own order. */
 export const searchBlockSchema = z.object({
   results: z.array(workSummarySchema),

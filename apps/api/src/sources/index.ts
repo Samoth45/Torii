@@ -1,4 +1,12 @@
 export { SourcesModule } from './sources.module.js';
+export { ANIME_ENRICHMENT_SOURCE } from './application/ports/anime-enrichment-source.js';
+export type {
+  AnimeEnrichmentError,
+  AnimeEnrichmentParts,
+  AnimeEnrichmentRecord,
+  AnimeEnrichmentSource,
+  SourceRelation,
+} from './application/ports/anime-enrichment-source.js';
 export { MANGA_SOURCE } from './application/ports/manga-source.js';
 export type {
   MangaContentFilter,
