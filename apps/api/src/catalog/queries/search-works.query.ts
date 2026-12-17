@@ -1,11 +1,15 @@
-// GET /catalog/search, anime part (DISC-01, DISC-02, ADR-013, specs 4.3): direct SQL read model.
+// GET /catalog/search (DISC-01, DISC-02, ADR-013, specs 4.3): one block per media type, each with
+// its own order and pages (T-306). Anime block: direct SQL read model below. Manga block:
+// SearchMangaQuery (MangaDex). Filters of one type apply to its block only.
 // Titles: trigram similarity, word similarity and full text on `anime_title_search`, all served
 // by its GIN indexes (V-01 § 8.6). Filters on indexed columns of `anime_dataset_entries`.
 import { sql } from 'drizzle-orm';
 import type { SQL } from 'drizzle-orm';
 import type { Db } from '@torii/db';
 import { SEARCH_PAGE_SIZE } from '@torii/shared';
-import type { CatalogSearchQuery, CatalogSearchResponse } from '@torii/shared';
+import type { CatalogSearchQuery, CatalogSearchResponse, SearchBlock } from '@torii/shared';
+
+import type { SearchMangaQuery } from './search-manga.query.js';
 
 import { toWorkSummary, workSummaryColumns } from './work-summary.js';
 import type { WorkSummaryRow } from './work-summary.js';
@@ -16,7 +20,10 @@ const textArray = (values: readonly string[]): SQL =>
     sql`, `,
   )}]::text[]`;
 
-/** Anime filters of DISC-02, all combined (CA1). Only active works; erotica hidden by default. */
+/**
+ * Anime filters of DISC-02, all combined (CA1). Only active works; erotica hidden by default.
+ * `demographic` is a manga filter: it does not apply to this block (T-306).
+ */
 const animeFilters = (query: CatalogSearchQuery): SQL => {
   const filters: SQL[] = [sql`w.media_type = 'anime'`, sql`w.state = 'active'`];
   if (!query.erotica) filters.push(sql`w.content_rating <> 'erotica'`);
@@ -106,16 +113,22 @@ export const titleSearchSettings = sql`
   select set_config('pg_trgm.similarity_threshold', ${String(TITLE_SIMILARITY_THRESHOLD)}, true),
     set_config('enable_seqscan', 'off', true)`;
 
-/** Filters that no anime can satisfy: the anime part is then empty (DISC-02 CA1). */
-const excludesAnime = (query: CatalogSearchQuery): boolean =>
-  query.type === 'manga' || query.demographic !== undefined;
-
 export class SearchWorksQuery {
-  constructor(private readonly db: Db) {}
+  constructor(
+    private readonly db: Db,
+    private readonly manga: SearchMangaQuery,
+  ) {}
 
-  /** Manga results join with T-306; until then `type=all` gives the anime results. */
+  /** A block is null when its type is not asked for; both blocks are read at once. */
   async execute(query: CatalogSearchQuery): Promise<CatalogSearchResponse> {
-    if (excludesAnime(query)) return { results: [], page: query.page, hasMore: false };
+    const [anime, manga] = await Promise.all([
+      query.type === 'manga' ? null : this.anime(query),
+      query.type === 'anime' ? null : this.manga.execute(query),
+    ]);
+    return { page: query.page, anime, manga };
+  }
+
+  private async anime(query: CatalogSearchQuery): Promise<SearchBlock> {
     const rows =
       query.q === undefined
         ? await this.db.execute<WorkSummaryRow>(searchAnimeSql(query))
@@ -125,7 +138,6 @@ export class SearchWorksQuery {
           });
     return {
       results: rows.slice(0, SEARCH_PAGE_SIZE).map(toWorkSummary),
-      page: query.page,
       hasMore: rows.length > SEARCH_PAGE_SIZE,
     };
   }

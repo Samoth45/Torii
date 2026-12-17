@@ -1,30 +1,53 @@
 // Public catalog routes (specs 4.3). Answers may be cached by the CDN: no user data in them.
-import { Controller, Get, Header, Inject, Param, Query } from '@nestjs/common';
-import { animeDetailsQuerySchema, catalogSearchQuerySchema, workIdSchema } from '@torii/shared';
+import { Controller, Get, Header, Inject, Param, Query, Res } from '@nestjs/common';
+import {
+  animeDetailsQuerySchema,
+  catalogSearchQuerySchema,
+  mangaAuthorQuerySchema,
+  mangaDetailsQuerySchema,
+  mangadexIdSchema,
+  workIdSchema,
+} from '@torii/shared';
 import type {
   AnimeDetails,
   AnimeDetailsQuery as AnimeDetailsOptions,
   CatalogSearchQuery,
   CatalogSearchResponse,
+  MangaAuthorQuery as MangaAuthorOptions,
+  MangaAuthorResponse,
+  MangaDetails,
+  MangaDetailsQuery as MangaDetailsOptions,
 } from '@torii/shared';
 
 import { resultToHttp } from '../common/errors/result-to-http.js';
 import { AnimeDetailsQuery } from './queries/anime-details.query.js';
+import { MangaAuthorQuery } from './queries/manga-author.query.js';
+import { MangaDetailsQuery } from './queries/manga-details.query.js';
 import { SearchWorksQuery } from './queries/search-works.query.js';
 
 /** `Cache-Control` of the public answers (4.3). */
 export const PUBLIC_CACHE_CONTROL = 'public, s-maxage=300, stale-while-revalidate=3600';
 
+interface HeaderResponse {
+  setHeader(name: string, value: string): unknown;
+}
+
 @Controller('catalog')
 export class CatalogSearchController {
   constructor(@Inject(SearchWorksQuery) private readonly search: SearchWorksQuery) {}
 
+  /** A degraded answer (manga block without its source) is not kept by the CDN (NFR-RES-01). */
   @Get('search')
-  @Header('Cache-Control', PUBLIC_CACHE_CONTROL)
   async find(
     @Query({ schema: catalogSearchQuerySchema }) query: CatalogSearchQuery,
+    @Res({ passthrough: true }) response: HeaderResponse,
   ): Promise<CatalogSearchResponse> {
-    return this.search.execute(query);
+    const result = await this.search.execute(query);
+    response.setHeader(
+      'Cache-Control',
+      result.manga?.error === undefined ? PUBLIC_CACHE_CONTROL : 'no-store',
+    );
+    return result;
   }
 }
 
@@ -38,6 +61,32 @@ export class AnimeController {
     @Param('id', { schema: workIdSchema }) id: string,
     @Query({ schema: animeDetailsQuerySchema }) options: AnimeDetailsOptions,
   ): Promise<AnimeDetails> {
+    return resultToHttp(await this.details.execute(id, options));
+  }
+}
+
+@Controller('manga')
+export class MangaController {
+  constructor(
+    @Inject(MangaDetailsQuery) private readonly details: MangaDetailsQuery,
+    @Inject(MangaAuthorQuery) private readonly authors: MangaAuthorQuery,
+  ) {}
+
+  @Get('authors/:mangadexAuthorId')
+  @Header('Cache-Control', PUBLIC_CACHE_CONTROL)
+  async findAuthor(
+    @Param('mangadexAuthorId', { schema: mangadexIdSchema }) id: string,
+    @Query({ schema: mangaAuthorQuerySchema }) options: MangaAuthorOptions,
+  ): Promise<MangaAuthorResponse> {
+    return resultToHttp(await this.authors.execute(id, options));
+  }
+
+  @Get(':mangadexId')
+  @Header('Cache-Control', PUBLIC_CACHE_CONTROL)
+  async findOne(
+    @Param('mangadexId', { schema: mangadexIdSchema }) id: string,
+    @Query({ schema: mangaDetailsQuerySchema }) options: MangaDetailsOptions,
+  ): Promise<MangaDetails> {
     return resultToHttp(await this.details.execute(id, options));
   }
 }

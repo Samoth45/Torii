@@ -525,6 +525,7 @@ Avant toute tâche de ce jalon : lire le README du design system ([[design-front
 - **Exigences** : DISC-01, DISC-02, CAT-06, UI-11
 - **Réf.** : specs 7.1, 7.3.
 - **CA** : l'URL reproduit la recherche ; message explicite si aucun résultat ; clic sur un genre depuis une fiche → recherche filtrée.
+- **CA (deux blocs, T-306)** : les résultats s'affichent en deux sections, Anime et Manga, chacune avec son « voir plus » (pagination propre à son bloc, specs 4.3). Avec `type=anime` ou `type=manga`, une seule section. Un bloc manga en `SOURCE_UNAVAILABLE` affiche un message dans la section Manga seulement, la section Anime reste normale.
 - **Tests** : `[DISC-02] search state is shareable by URL` ; `[DISC-01] empty search shows an explicit message` ; `[CAT-06] clicking a tag opens filtered search` ; `[UI-11] discover shows an explicit offline state`.
 - **Dépend de** : T-304, T-306, T-206
 - **Taille** : M

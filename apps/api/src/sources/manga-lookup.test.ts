@@ -78,6 +78,10 @@ class InMemoryMangaSource implements MangaSource {
   ratings(ids: readonly string[]) {
     return Promise.resolve(ok(new Map(ids.map((id) => [id, 8.5] as const))));
   }
+
+  tags() {
+    return Promise.resolve(ok([]));
+  }
 }
 
 describe('MangaLookup', () => {

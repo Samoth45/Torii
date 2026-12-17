@@ -1,6 +1,7 @@
 export * from './cover-signature.js';
 export * from './dataset.js';
 export * from './errors.js';
+export * from './manga-id.js';
 export * from './result.js';
 export * from './scrub.js';
 export * from './security-headers.js';

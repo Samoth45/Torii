@@ -9,4 +9,5 @@ export const disabledMangaSource = (): MangaSource =>
     findByIds: [],
     findAuthor: null,
     ratings: new Map<string, number>(),
+    tags: [],
   });

@@ -1,4 +1,5 @@
-// Catalog read models (specs 3.2, 4.3): work summaries, anime details and the search query.
+// Catalog read models (specs 3.2, 4.3): work summaries, anime and manga details, the search
+// query and its response, the author page.
 import { z } from 'zod';
 
 import { timestampSchema, workIdSchema } from './common.js';
@@ -149,10 +150,115 @@ export const animeDetailsQuerySchema = z
   .transform(({ erotica }) => ({ erotica: erotica === '1' }));
 export type AnimeDetailsQuery = z.infer<typeof animeDetailsQuerySchema>;
 
-/** Response of `GET /catalog/search` (4.3). */
-export const catalogSearchResponseSchema = z.object({
+/** One block of `GET /catalog/search` (4.3): 24 results at most, in the block's own order. */
+export const searchBlockSchema = z.object({
   results: z.array(workSummarySchema),
+  hasMore: z.boolean(),
+});
+export type SearchBlock = z.infer<typeof searchBlockSchema>;
+
+/**
+ * Manga block: MangaDex down with no servable cache leaves it empty with `SOURCE_UNAVAILABLE`,
+ * the anime block is still answered (NFR-RES-01, T-306).
+ */
+export const mangaSearchBlockSchema = searchBlockSchema.extend({
+  error: z.literal('SOURCE_UNAVAILABLE').optional(),
+});
+export type MangaSearchBlock = z.infer<typeof mangaSearchBlockSchema>;
+
+/**
+ * Response of `GET /catalog/search` (4.3, T-306): one block per media type, each with its own
+ * order and pagination. A block is null when its type is not asked for (`type=anime|manga`).
+ */
+export const catalogSearchResponseSchema = z.object({
+  page: z.number().int().min(1),
+  anime: searchBlockSchema.nullable(),
+  manga: mangaSearchBlockSchema.nullable(),
+});
+export type CatalogSearchResponse = z.infer<typeof catalogSearchResponseSchema>;
+
+// --- Manga (T-306) ---
+
+/** A MangaDex id (path parameter of the manga routes). */
+export const mangadexIdSchema = z.uuid();
+
+/** MangaDex publication status. */
+export const mangaStatusSchema = z.enum(['ongoing', 'completed', 'hiatus', 'cancelled']);
+export type MangaStatus = z.infer<typeof mangaStatusSchema>;
+
+/** An author or artist of MangaDex: their page lists their works (CAT-05). */
+export const mangaPersonSchema = z.object({ id: z.uuid(), name: z.string() });
+export type MangaPerson = z.infer<typeof mangaPersonSchema>;
+
+/**
+ * Official "where to read" link (DISPO-03): https only, never mangadex.org. Entered by the
+ * MangaDex community, so the domain is shown with each link (CA1).
+ */
+export const officialLinkSchema = z.object({
+  /** Key of MangaDex `links` (`engtl`, `raw`, `amz`, `ebj`, `cdj`, `bw`) or of `officialLinks`. */
+  key: z.string(),
+  url: z.url({ protocol: /^https$/ }),
+  domain: z.string(),
+});
+export type OfficialLink = z.infer<typeof officialLinkSchema>;
+
+/**
+ * `GET /manga/:mangadexId` (specs 4.3, CAT-02). `tags` are the English MangaDex tag names in the
+ * form of `normalizeTag`, the form the `genres` filter takes. `total` is the chapter count of a
+ * completed work only (CAT-02 CA2, LIST-03 CA2). No chapter list, no scanlation group, no reading
+ * link other than the official ones. Missing values are omitted, never null.
+ */
+export const mangaDetailsSchema = workSummarySchema.extend({
+  mediaType: z.literal('manga'),
+  mangadexId: z.uuid(),
+  /** Description per language code of MangaDex (`en`, `fr`, `ja-ro`…). */
+  descriptions: z.record(z.string(), z.string()),
+  status: mangaStatusSchema.optional(),
+  demographic: mangaDemographicSchema.optional(),
+  originalLanguage: z.string().optional(),
+  /** Relative URL of the 512 px cover through the signed relay route (D-45). */
+  largeImageUrl: z.string().optional(),
+  authors: z.array(mangaPersonSchema),
+  artists: z.array(mangaPersonSchema),
+  /** MangaDex Bayesian rating, 2 decimals (DISC-05, E-49). */
+  rating: z.number().optional(),
+  officialLinks: z.array(officialLinkSchema),
+  /** Credit kept with the data (LEG-04). */
+  attribution: z.literal('mangadex'),
+});
+export type MangaDetails = z.infer<typeof mangaDetailsSchema>;
+
+/** Query string of `GET /manga/:mangadexId` (4.3): `erotica=1` serves an erotic work (DISC-07). */
+export const mangaDetailsQuerySchema = animeDetailsQuerySchema;
+export type MangaDetailsQuery = z.infer<typeof mangaDetailsQuerySchema>;
+
+export const authorSortSchema = z.enum(['year', 'rating']);
+export type AuthorSort = z.infer<typeof authorSortSchema>;
+
+/** Query string of `GET /manga/authors/:mangadexAuthorId` (4.3, CAT-05). */
+export const mangaAuthorQuerySchema = z
+  .object({
+    sort: authorSortSchema.default('year'),
+    page: boundedInt(1, SEARCH_MAX_PAGE).default(1),
+    erotica: z.enum(['0', '1']).optional(),
+  })
+  .transform(({ erotica, ...query }) => ({ ...query, erotica: erotica === '1' }));
+export type MangaAuthorQuery = z.infer<typeof mangaAuthorQuerySchema>;
+
+export const mangaRoleSchema = z.enum(['author', 'artist']);
+export type MangaRole = z.infer<typeof mangaRoleSchema>;
+
+/** A work of an author's page, with the person's roles in it. */
+export const mangaAuthorWorkSchema = workSummarySchema.extend({
+  roles: z.array(mangaRoleSchema).min(1),
+});
+export type MangaAuthorWork = z.infer<typeof mangaAuthorWorkSchema>;
+
+/** Response of `GET /manga/authors/:mangadexAuthorId` (4.3, CAT-05). */
+export const mangaAuthorResponseSchema = z.object({
+  author: mangaPersonSchema,
+  results: z.array(mangaAuthorWorkSchema),
   page: z.number().int().min(1),
   hasMore: z.boolean(),
 });
-export type CatalogSearchResponse = z.infer<typeof catalogSearchResponseSchema>;
+export type MangaAuthorResponse = z.infer<typeof mangaAuthorResponseSchema>;

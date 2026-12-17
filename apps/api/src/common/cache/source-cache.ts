@@ -19,6 +19,8 @@ const DAY = 24 * HOUR;
 /** ADR-015. */
 export const CACHE_DURATIONS = {
   mangadex: { freshSeconds: DAY, servableSeconds: 30 * DAY },
+  /** The MangaDex tag list barely changes: read once a week (T-306, specs 4.3). */
+  mangadexTags: { freshSeconds: 7 * DAY, servableSeconds: 30 * DAY },
   tmdbAvailability: { freshSeconds: DAY, servableSeconds: 7 * DAY },
   tmdbDetails: { freshSeconds: 7 * DAY, servableSeconds: 90 * DAY },
   jikan: { freshSeconds: 7 * DAY, servableSeconds: 30 * DAY },

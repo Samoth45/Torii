@@ -26,6 +26,7 @@ const STABLE_CODES = {
   OAUTH_STATE_INVALID: { httpStatus: null, perOperation: false, redirect: true },
   OAUTH_FAILED: { httpStatus: null, perOperation: false, redirect: true },
   INTERNAL_ERROR: { httpStatus: 500, perOperation: false, redirect: false },
+  AUTHOR_NOT_FOUND: { httpStatus: 404, perOperation: false, redirect: false },
 } as const;
 
 describe('error codes', () => {

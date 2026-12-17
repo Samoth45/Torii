@@ -2,11 +2,12 @@
 // works with their MangaDex rating (E-49) and the signed relay URLs of their cover (D-45). Knows
 // no source: any adapter of the port fits (NFR-RES-03). A cover URL is signed only for a work
 // that passed the content filter (SRC-05, D-45): our domain serves no other cover.
-import { coverRelayPath, ok, signCoverPath } from '@torii/shared';
+import { coverRelayPath, normalizeTag, ok, signCoverPath } from '@torii/shared';
 import type { Result } from '@torii/shared';
 
 import type {
   MangaContentFilter,
+  MangaPerson,
   MangaRecord,
   MangaSearchQuery,
   MangaSource,
@@ -31,6 +32,13 @@ export interface MangaViewPage {
   readonly total: number;
   readonly items: readonly MangaView[];
 }
+
+/**
+ * Works read for an author page: they are sorted and paged by the API (total order, CAT-05), so
+ * they are all read, up to this many (5 source pages of 100).
+ */
+export const AUTHOR_MAX_WORKS = 500;
+const AUTHOR_PAGE = 100;
 
 const isAccepted = (record: MangaRecord, filter: MangaContentFilter): boolean =>
   record.contentRating === 'safe' ||
@@ -62,6 +70,41 @@ export class MangaLookup {
     const page = await this.source.search(query, filter);
     if ('error' in page) return page;
     return ok({ total: page.value.total, items: await this.views(page.value.items, filter) });
+  }
+
+  /**
+   * Source tag ids by English name in the form of `normalizeTag`: how the `genres` and `exclude`
+   * filters reach the manga (4.3) until the tag classification of T-313.
+   */
+  async tagIdsByName(): Promise<Result<ReadonlyMap<string, string>, MangaSourceError>> {
+    const tags = await this.source.tags();
+    if ('error' in tags) return tags;
+    return ok(new Map(tags.value.map((tag) => [normalizeTag(tag.name), tag.id])));
+  }
+
+  /** An author or artist of the source; null when unknown. */
+  author(id: string): Promise<Result<MangaPerson | null, MangaSourceError>> {
+    return this.source.findAuthor(id);
+  }
+
+  /** Every work of an author or artist (CAT-05), up to `AUTHOR_MAX_WORKS`, in the source order. */
+  async authorWorks(
+    personId: string,
+    filter: MangaContentFilter,
+  ): Promise<Result<readonly MangaView[], MangaSourceError>> {
+    const records: MangaRecord[] = [];
+    for (let offset = 0; offset < AUTHOR_MAX_WORKS; offset += AUTHOR_PAGE) {
+      const page = await this.source.search(
+        { authorOrArtist: personId, order: 'year', limit: AUTHOR_PAGE, offset },
+        filter,
+      );
+      if ('error' in page) return page;
+      records.push(...page.value.items);
+      if (offset + AUTHOR_PAGE >= page.value.total) break;
+    }
+    const seen = new Set<string>();
+    const unique = records.filter((record) => !seen.has(record.id) && seen.add(record.id));
+    return ok(await this.views(unique, filter));
   }
 
   /** Rating and cover of each accepted work; a work the filter refuses is dropped, unsigned. */

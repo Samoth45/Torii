@@ -12,7 +12,7 @@
 | D-06 | Égalité d'horodatage | La valeur en base est conservée (déterministe grâce à D-07) | ADR-011 |
 | D-07 | Curseur de synchronisation | **Compteur de version par utilisateur** (`users.sync_version`), incrémenté sous **verrou transactionnel par utilisateur** | amende ADR-010 |
 | D-08 | État de l'import | Toujours dans le navigateur ; le serveur résout des lots d'identifiants, sans état (`POST /api/imports/resolve`) | amende ADR-017 |
-| D-09 | Identifiant d'un manga | **UUID v5** dérivé de l'identifiant MangaDex (espace de noms fixe) → ajout hors ligne possible | SRC-03 |
+| D-09 | Identifiant d'un manga | **UUID v5** dérivé de l'identifiant MangaDex (en minuscules) dans l'espace de noms fixe `41fda896-b25b-4e40-bc6d-4c6e216414a9` → ajout hors ligne possible. Fonction commune `mangaWorkId` (`packages/shared`, paquet `uuid`, T-306). L'espace de noms ne change jamais : tous les `works.id` des manga en dérivent | SRC-03 |
 | D-10 | Pondérations des recos | Section 6.4 | ADR-019 |
 | D-11 | Erreurs métier | Type `Result<T, E>` maison (`packages/shared`), sans `neverthrow` | ADR-027 |
 | D-12 | Règles de dépendances | **dependency-cruiser** | ADR-027, NFR-MAINT-04 |

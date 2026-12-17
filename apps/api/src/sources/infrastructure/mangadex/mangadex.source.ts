@@ -19,9 +19,11 @@ import type {
   MangaPage,
   MangaPerson,
   MangaRecord,
+  MangaOrder,
   MangaSearchQuery,
   MangaSource,
   MangaSourceError,
+  MangaTag,
 } from '../../application/ports/manga-source.js';
 import type { HttpGet, HttpReply } from '../http/http-get.js';
 import {
@@ -31,6 +33,9 @@ import {
   parseManga,
   roundRating,
   statisticsSchema,
+  tagListSchema,
+  tagSchema,
+  toMangaTag,
 } from './mangadex-parse.js';
 import type { MangaDexContentRating } from './mangadex-parse.js';
 
@@ -42,6 +47,14 @@ export const MANGADEX_MAX_LIMIT = 100;
 export const MANGADEX_MAX_WINDOW = 10_000;
 
 const DETAIL_INCLUDES = ['cover_art', 'author', 'artist'] as const;
+/** Titles read A to Z, every other order from the highest value (4.3). */
+const ORDER_DIRECTION: Readonly<Record<MangaOrder, 'asc' | 'desc'>> = {
+  relevance: 'desc',
+  rating: 'desc',
+  followedCount: 'desc',
+  year: 'desc',
+  title: 'asc',
+};
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 /** Ids in a path become `{id}` in reports: the journal keeps endpoint templates only. */
 const UUID_IN_PATH = /\/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/gi;
@@ -107,9 +120,22 @@ export class MangaDexMangaSource implements MangaSource {
     const params: Param[] = [];
     if (query.title !== undefined) params.push(['title', query.title]);
     if (query.authorOrArtist !== undefined) params.push(['authorOrArtist', query.authorOrArtist]);
-    params.push([`order[${query.order}]`, 'desc'], ['limit', String(limit)]);
+    if (query.year !== undefined) params.push(['year', String(query.year)]);
+    for (const status of query.statuses ?? []) params.push(['status[]', status]);
+    if (query.demographic !== undefined)
+      params.push(['publicationDemographic[]', query.demographic]);
+    const included = query.includedTags ?? [];
+    const excluded = query.excludedTags ?? [];
+    // Modes set explicitly: every included tag required, any excluded tag refused (4.3).
+    for (const tag of included) params.push(['includedTags[]', tag]);
+    if (included.length > 0) params.push(['includedTagsMode', 'AND']);
+    for (const tag of excluded) params.push(['excludedTags[]', tag]);
+    if (excluded.length > 0) params.push(['excludedTagsMode', 'OR']);
+    params.push([`order[${query.order}]`, ORDER_DIRECTION[query.order]], ['limit', String(limit)]);
     if (offset > 0) params.push(['offset', String(offset)]);
-    params.push(...this.listParams(filter, ['cover_art']));
+    // The works of a person carry their authors and artists: the roles on the author page.
+    const includes = query.authorOrArtist === undefined ? ['cover_art'] : DETAIL_INCLUDES;
+    params.push(...this.listParams(filter, includes));
     const key = this.key('search', digest(JSON.stringify(params)));
     const page = await readThrough(this.deps.cache, key, async () => {
       const reply = await this.call('/manga', params);
@@ -228,6 +254,23 @@ export class MangaDexMangaSource implements MangaSource {
       for (const [id, rating] of read.value) ratings.set(id, rating);
     }
     return ok(ratings);
+  }
+
+  async tags(): Promise<Result<readonly MangaTag[], MangaSourceError>> {
+    return readThrough(
+      this.deps.cache,
+      { source: 'mangadex', resource: 'tags', id: 'all', durations: CACHE_DURATIONS.mangadexTags },
+      async () => {
+        const reply = await this.call('/manga/tag', []);
+        if ('error' in reply) return reply;
+        const list = reply.value.found ? tagListSchema.safeParse(reply.value.json) : undefined;
+        const tags = (list?.success ? list.data.data : []).flatMap((item) => {
+          const tag = tagSchema.safeParse(item);
+          return tag.success ? [toMangaTag(tag.data)] : [];
+        });
+        return ok(tags);
+      },
+    );
   }
 
   // --- Source calls ---

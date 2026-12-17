@@ -45,7 +45,11 @@ export interface MangaRecord {
   readonly demographic: MangaDemographic | null;
   readonly year: number | null;
   readonly originalLanguage: string | null;
-  /** Last chapter number of the source, rounded down; null when unknown. */
+  /**
+   * Chapter count of a completed work: its last chapter number when it is a positive integer.
+   * Null for a work still running or an unusable value (CAT-02 CA2, LIST-03 CA2). Read from the
+   * work's attributes only, never from the chapter endpoints.
+   */
   readonly chapterCount: number | null;
   readonly tags: readonly MangaTag[];
   readonly authors: readonly MangaPerson[];
@@ -57,13 +61,24 @@ export interface MangaRecord {
   readonly coverFile: string | null;
 }
 
-/** Order of a list (specs 6.3, V-07): title search, DISC-05 ranking, DISC-06 most followed. */
-export type MangaOrder = 'relevance' | 'rating' | 'followedCount';
+/**
+ * Order of a list (specs 4.3, 6.3, V-07): title search, DISC-05 ranking, DISC-06 most followed,
+ * year (descending) and title (ascending). Where null values go is the source's choice.
+ */
+export type MangaOrder = 'relevance' | 'rating' | 'followedCount' | 'year' | 'title';
 
 export interface MangaSearchQuery {
   readonly title?: string;
-  /** Works of one author or artist (CAT-05). */
+  /** Works of one author or artist (CAT-05): their records then carry authors and artists. */
   readonly authorOrArtist?: string;
+  readonly year?: number;
+  /** Any of these statuses. */
+  readonly statuses?: readonly MangaStatus[];
+  readonly demographic?: MangaDemographic;
+  /** Source tag ids, all required. */
+  readonly includedTags?: readonly string[];
+  /** Source tag ids, none allowed. */
+  readonly excludedTags?: readonly string[];
   readonly order: MangaOrder;
   /** At most 100 (V-07). */
   readonly limit: number;
@@ -97,6 +112,8 @@ export interface MangaSource {
    * without a rating are absent from the map.
    */
   ratings(ids: readonly string[]): Promise<Result<ReadonlyMap<string, number>, MangaSourceError>>;
+  /** Every tag of the source, to match the `genres` filter by name (T-306, until T-313). */
+  tags(): Promise<Result<readonly MangaTag[], MangaSourceError>>;
 }
 
 export const MANGA_SOURCE = Symbol('MANGA_SOURCE');
