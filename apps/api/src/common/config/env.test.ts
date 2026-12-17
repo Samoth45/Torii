@@ -86,4 +86,19 @@ describe('environment', () => {
     expect(() => parseEnv(withoutAgent)).toThrow(/MANGADEX_USER_AGENT/);
     expect(parseEnv({ ...withoutAgent, APP_ENV: 'ci' }).MANGADEX_USER_AGENT).toBeUndefined();
   });
+
+  it('[ADR-029] Jikan is enabled by default and its instance is required only when called for real', () => {
+    expect(parseEnv(validEnv).SOURCE_JIKAN).toBe('enabled');
+    expect(parseEnv({ ...validEnv, SOURCE_JIKAN: 'disabled' }).SOURCE_JIKAN).toBe('disabled');
+    expect(() => parseEnv({ ...validEnv, SOURCE_JIKAN: 'off' })).toThrow(/SOURCE_JIKAN/);
+    const live = { ...validEnv, SOURCES_MODE: 'live' };
+    expect(() => parseEnv(live)).toThrow(/JIKAN_BASE_URL/);
+    expect(parseEnv({ ...live, SOURCE_JIKAN: 'disabled' }).JIKAN_BASE_URL).toBeUndefined();
+    expect(parseEnv({ ...live, JIKAN_BASE_URL: 'https://api.tenrai.org/v1' }).JIKAN_BASE_URL).toBe(
+      'https://api.tenrai.org/v1',
+    );
+    expect(() => parseEnv({ ...live, JIKAN_BASE_URL: 'http://api.tenrai.org/v1' })).toThrow(
+      /JIKAN_BASE_URL/,
+    );
+  });
 });

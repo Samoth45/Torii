@@ -12,9 +12,12 @@ import type { HttpGet, HttpReply } from './http-get.js';
 /** `apps/api/test/fixtures/`, from `src/sources/infrastructure/http/` as from `dist/…`. */
 export const FIXTURES_DIR = fileURLToPath(new URL('../../../../test/fixtures/', import.meta.url));
 
-/** Host, path and sorted query parameters: the key of a recorded response. */
+/**
+ * Host, path and sorted query parameters: the key of a recorded response. A leading `GET `, as
+ * the V-08 recordings write their request, is dropped.
+ */
 export const canonicalRequest = (url: string): string => {
-  const parsed = new URL(url);
+  const parsed = new URL(url.replace(/^GET\s+/, ''));
   const params = [...parsed.searchParams.entries()]
     .map(([key, value]) => `${encodeURIComponent(key)}=${encodeURIComponent(value)}`)
     .sort();

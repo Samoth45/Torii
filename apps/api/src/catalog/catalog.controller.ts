@@ -2,6 +2,7 @@
 import { Controller, Get, Header, Inject, Param, Query, Res } from '@nestjs/common';
 import {
   animeDetailsQuerySchema,
+  animeEnrichmentQuerySchema,
   catalogSearchQuerySchema,
   mangaAuthorQuerySchema,
   mangaDetailsQuerySchema,
@@ -11,6 +12,8 @@ import {
 import type {
   AnimeDetails,
   AnimeDetailsQuery as AnimeDetailsOptions,
+  AnimeEnrichment,
+  AnimeEnrichmentQuery as AnimeEnrichmentOptions,
   CatalogSearchQuery,
   CatalogSearchResponse,
   MangaAuthorQuery as MangaAuthorOptions,
@@ -21,6 +24,7 @@ import type {
 
 import { resultToHttp } from '../common/errors/result-to-http.js';
 import { AnimeDetailsQuery } from './queries/anime-details.query.js';
+import { AnimeEnrichmentQuery } from './queries/anime-enrichment.query.js';
 import { MangaAuthorQuery } from './queries/manga-author.query.js';
 import { MangaDetailsQuery } from './queries/manga-details.query.js';
 import { SearchWorksQuery } from './queries/search-works.query.js';
@@ -53,7 +57,22 @@ export class CatalogSearchController {
 
 @Controller('anime')
 export class AnimeController {
-  constructor(@Inject(AnimeDetailsQuery) private readonly details: AnimeDetailsQuery) {}
+  constructor(
+    @Inject(AnimeDetailsQuery) private readonly details: AnimeDetailsQuery,
+    @Inject(AnimeEnrichmentQuery) private readonly enrichment: AnimeEnrichmentQuery,
+  ) {}
+
+  /** An answer missing a block because the source failed is not kept by the CDN (NFR-RES-01). */
+  @Get(':id/enrichment')
+  async enrich(
+    @Param('id', { schema: workIdSchema }) id: string,
+    @Query({ schema: animeEnrichmentQuerySchema }) options: AnimeEnrichmentOptions,
+    @Res({ passthrough: true }) response: HeaderResponse,
+  ): Promise<AnimeEnrichment> {
+    const view = resultToHttp(await this.enrichment.execute(id, options));
+    response.setHeader('Cache-Control', view.complete ? PUBLIC_CACHE_CONTROL : 'no-store');
+    return view.enrichment;
+  }
 
   @Get(':id')
   @Header('Cache-Control', PUBLIC_CACHE_CONTROL)

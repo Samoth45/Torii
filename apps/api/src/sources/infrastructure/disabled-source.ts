@@ -1,6 +1,7 @@
 // "Disabled" variant of any source port (SRC-04, specs 6.3): every method answers its "absent"
 // value (null, empty list) without calling anything and without error, so the pages that use the
-// source still render. Generic: T-307 wires it for Jikan behind SOURCE_JIKAN.
+// source still render. For ports whose methods each answer a Result (MangaSource); the anime
+// enrichment port answers parts and has its own variant (T-307).
 import { ok } from '@torii/shared';
 import type { ErrorCode, Result } from '@torii/shared';
 

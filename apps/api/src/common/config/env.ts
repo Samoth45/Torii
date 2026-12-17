@@ -49,10 +49,28 @@ export const envSchema = z
       (value) => (value === '' ? undefined : value),
       nonEmpty.optional(),
     ),
+    /** Anime enrichment (SRC-04, ADR-029): `disabled` leaves its blocks null, nothing else changes. */
+    SOURCE_JIKAN: z.enum(['enabled', 'disabled']).default('enabled'),
+    /**
+     * Instance of the Jikan v4 contract (Tenrai API, `https://api.tenrai.org/v1`, ADR-029). Required
+     * when the source is called for real (`live` and `enabled`); in `fixtures` mode the recorded
+     * Tenrai responses answer.
+     */
+    JIKAN_BASE_URL: z.preprocess(
+      (value) => (value === '' ? undefined : value),
+      z.url({ protocol: /^https$/ }).optional(),
+    ),
   })
   .superRefine((env, context) => {
     if (env.APP_ENV !== 'ci' && env.MANGADEX_USER_AGENT === undefined) {
       context.addIssue({ code: 'custom', path: ['MANGADEX_USER_AGENT'], message: 'required' });
+    }
+    if (
+      env.SOURCES_MODE === 'live' &&
+      env.SOURCE_JIKAN === 'enabled' &&
+      env.JIKAN_BASE_URL === undefined
+    ) {
+      context.addIssue({ code: 'custom', path: ['JIKAN_BASE_URL'], message: 'required' });
     }
   });
 
