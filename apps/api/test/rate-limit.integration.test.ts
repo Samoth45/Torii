@@ -36,7 +36,7 @@ beforeAll(async () => {
       recommendations: { ...DEFAULT_INBOUND_POLICIES.recommendations, limit: 2 },
     },
   });
-}, 120_000);
+});
 
 afterAll(async () => {
   await testApp?.close();
