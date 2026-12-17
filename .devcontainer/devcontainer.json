@@ -27,6 +27,11 @@
   "containerEnv": {
     "CLAUDE_CONFIG_DIR": "/home/node/.claude",
     "TESTCONTAINERS_HOST_OVERRIDE": "host.docker.internal",
+    // Ryuk (Testcontainers' cleaner) mounts the host Docker socket. On a host with SELinux enforcing
+    // (Fedora), a container without `label=disable` is denied that socket and every integration
+    // suite fails at start ("Started" never logged). Privileged mode lifts the confinement for Ryuk
+    // only; the test containers themselves stay unprivileged.
+    "TESTCONTAINERS_RYUK_PRIVILEGED": "true",
     "TORII_FIREWALL": "off"
   },
   "forwardPorts": [3000, 4000],
