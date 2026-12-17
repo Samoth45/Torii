@@ -34,10 +34,12 @@ const descending =
     return a.id < b.id ? -1 : a.id > b.id ? 1 : 0;
   };
 
-const ORDERS: Readonly<Record<AuthorSort, (a: MangaView, b: MangaView) => number>> = {
-  year: descending((view) => view.year),
-  rating: descending((view) => view.rating),
-};
+const byYear = descending((view) => view.year);
+const byRating = descending((view) => view.rating);
+
+/** An explicit choice, not a lookup by a request value (CodeQL js/unvalidated-dynamic-method-call). */
+const orderOf = (sort: AuthorSort): ((a: MangaView, b: MangaView) => number) =>
+  sort === 'rating' ? byRating : byYear;
 
 export class MangaAuthorQuery {
   constructor(
@@ -65,7 +67,8 @@ export class MangaAuthorQuery {
       if (row?.state === 'excluded' || roles.length === 0) return [];
       return [{ view, work: { ...toMangaSummary(view, row, now), roles } }];
     });
-    works.sort((a, b) => ORDERS[options.sort](a.view, b.view));
+    const order = orderOf(options.sort);
+    works.sort((a, b) => order(a.view, b.view));
     const start = (options.page - 1) * SEARCH_PAGE_SIZE;
     return ok({
       author: { id: author.value.id, name: author.value.name },
