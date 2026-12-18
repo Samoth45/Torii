@@ -21,6 +21,7 @@ que Playwright lance sur le port 4000 avant l'app (T-309, specs D-53).
 | `1c2d3e4f-…4e5f` | données partielles : titre seul, enrichissement vide                                    |
 | `2d3e4f5a-…5f60` | œuvre fusionnée dans Frieren (`308`)                                                    |
 | `3e4f5a6b-…6a7b` | œuvre retirée du catalogue                                                              |
+| `4f5a6b7c-…6b7c` | listes longues (UI-12) : 20 tags, 5 producteurs, 7 personnages, 10 membres du staff     |
 
 Les images (`cdn.myanimelist.net`, `image.tmdb.org`) sont servies par les tests avec `page.route` :
 aucune requête ne sort vers Internet.

@@ -98,3 +98,25 @@ export const BackgroundChoice: Story = {
     await expect(canvas.getAllByRole('heading', { level: 1 })[0]).toHaveTextContent('Frieren');
   },
 };
+
+/** Facts taller than the cover (long lists unfolded, UI-12): the cover keeps its 2:3 ratio. */
+export const LongMeta: Story = {
+  name: '[UI-09] cover keeps its ratio beside facts taller than it',
+  args: {
+    meta: (
+      <ul className="flex flex-col gap-2 text-small text-text-muted">
+        {Array.from({ length: 16 }, (_, index) => (
+          <li key={index}>Producteur {index + 1}</li>
+        ))}
+      </ul>
+    ),
+  },
+  play: async ({ canvasElement }) => {
+    const cover = canvasElement.querySelector(
+      '[data-slot="work-header"] .aspect-\\(--cover-ratio\\)',
+    );
+    if (!(cover instanceof HTMLElement)) throw new Error('no cover');
+    const { width, height } = cover.getBoundingClientRect();
+    await expect(Math.abs(height / width - 3 / 2)).toBeLessThan(0.02);
+  },
+};

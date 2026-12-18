@@ -47,6 +47,12 @@
       "title": "Rien à afficher pour le moment"
     }
   },
+  "showMore": {
+    "more": "Voir plus ({count, number})",
+    "less": "Voir moins",
+    "others": "+{count, number}",
+    "othersHint": "voir tout"
+  },
   "status": {
     "anime": {
       "current": "En cours",

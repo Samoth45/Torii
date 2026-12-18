@@ -52,7 +52,8 @@ Read `packages/ui/README.md` (exact copy of `design/README.md`, the design syste
   `WorkCard`, `WorkRow`, `WorkGrid`, T-207: `Logo`, `TopBar`, `BottomTabBar`, `SearchField`, `Footer`,
   navigation types in `src/lib/nav.ts`, story data in `navigation.fixtures.ts`, T-208: `StateMessage`,
   `EmptyState`, `ErrorState`, `OfflineState`, `ScreenSkeleton`, T-309: `WorkHeader`, `WhereToWatch`,
-  `CountrySelect`, `RelationList`, `CharacterList`, `AttributionNote`, story data in `countries.fixtures.ts`). Both are exported
+  `CountrySelect`, `RelationList`, `CharacterList`, `AttributionNote`, story data in `countries.fixtures.ts`,
+  T-316: `ShowMoreButton`, `useShowMore`, `collapseItems`: long lists, UI-12, use them for any list that can grow). Both are exported
   from `src/index.ts`. Story data shared by several components goes in `*.fixtures.ts` (excluded from the build), e.g. `works.fixtures.ts`.
   Business types (`Status`, `SyncState`) come from `@torii/shared` (type imports, and the enum
   values in stories), never redefined here. Build business components from the
