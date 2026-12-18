@@ -1,6 +1,6 @@
 'use client';
 // Cover of a work (CAT-03 CA2, specs 7.6, design/components/WorkCard): 2:3 ratio, `radius-md`,
-// `border`. Native <img> (ADR-018), lazy, no referrer. Missing image, default picture of the
+// `border`. Native <img> (ADR-018), lazy unless `priority`, no referrer. Missing image, default picture of the
 // dataset, or load failure (blocked by the CSP, 404…): neutral `surface-2` fallback with the Lucide
 // `image` icon. Never a broken image. Decorative: the title next to it names the work.
 import { ImageIcon } from 'lucide-react';
@@ -15,9 +15,17 @@ export type CoverImageProps = Omit<ComponentProps<'div'>, 'children'> & {
   readonly src: string | null | undefined;
   /** `thumbnail`: 32 px wide rows (WorkRow), smaller icon and radius. */
   readonly size?: 'default' | 'thumbnail';
+  /** Above the fold (work page header): loaded at once with a high priority, for the LCP. */
+  readonly priority?: boolean;
 };
 
-export function CoverImage({ src, size = 'default', className, ...props }: CoverImageProps) {
+export function CoverImage({
+  src,
+  size = 'default',
+  priority = false,
+  className,
+  ...props
+}: CoverImageProps) {
   const url = coverSource(src);
   // The URL that failed to load: a new `src` gets its own attempt, without an effect.
   const [failedUrl, setFailedUrl] = useState<string | null>(null);
@@ -42,8 +50,9 @@ export function CoverImage({ src, size = 'default', className, ...props }: Cover
         <img
           src={url}
           alt=""
-          loading="lazy"
+          loading={priority ? 'eager' : 'lazy'}
           decoding="async"
+          fetchPriority={priority ? 'high' : 'auto'}
           referrerPolicy="no-referrer"
           className="absolute inset-0 size-full object-cover"
           onError={() => {

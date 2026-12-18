@@ -44,7 +44,7 @@
 | M2 | Design system en code | T-201 → T-209 |
 | M3 | Catalogue | T-301 → T-315 |
 | M4 | Listes et local-first (invité) | T-401 → T-410 |
-| M5 | Comptes et synchronisation | T-501 → T-512 |
+| M5 | Comptes et synchronisation | T-501 → T-513 |
 | M6 | Import / export | T-601 → T-606 |
 | M7 | Recommandations | T-701 → T-704 |
 | M8 | Statistiques | T-801 → T-802 |
@@ -619,7 +619,7 @@ Avant toute tâche de ce jalon : lire le README du design system ([[design-front
 - **Objectif** : `/settings` : pays, contenu érotique, langue, thème, densité (stockés dans Dexie, cookies `locale` et `theme`).
 - **Exigences** : PREF-01, PREF-02, PREF-03, PREF-04, PREF-05, DISPO-02
 - **Réf.** : D-13, D-14, specs 3, 7.1.
-- **CA** : contenu érotique désactivé par défaut, activable seulement après confirmation « 18 ans ou plus » (PREF-02 CA1, V-09 E-66) ; pays pré-sélectionné depuis la langue du navigateur, sans géolocalisation ; changements appliqués immédiatement.
+- **CA** : contenu érotique désactivé par défaut, activable seulement après confirmation « 18 ans ou plus » (PREF-02 CA1, V-09 E-66) ; pays pré-sélectionné depuis la langue du navigateur, sans géolocalisation ; changements appliqués immédiatement. Le pays de « Où regarder » se lit en un seul point, `useCountry` (`apps/web/src/features/catalog/country.ts`, T-309) : y brancher la préférence Dexie, sans toucher à la fiche. Sans préférence, la règle de T-309 reste (pays seulement si la langue du navigateur en porte un, `fr-FR` → FR, sinon sélecteur en attente d'un choix).
 - **Tests** : `[PREF-02] erotica is off by default` ; `[PREF-02] enabling erotica requires age confirmation` ; `[PREF-01] country can be changed at any time` ; `[PREF-03] language can be changed in settings` ; `[PREF-04] theme can be changed in settings` ; `[PREF-05] density can be changed in settings` ; `[DISPO-02] country is preselected from browser language without geolocation`.
 - **Dépend de** : T-402, T-203, T-111
 - **Taille** : M
@@ -762,7 +762,7 @@ Avant toute tâche de ce jalon : lire le README du design system ([[design-front
 - **Réf.** : ADR-026, specs 5.7.
 - **CA** : scénarios stables (pas de test intermittent sur 10 exécutions).
 - **Tests** : `[SYNC-02] change on device A appears on device B` ; `[SYNC-03] offline edits sync on reconnect` ; `[SYNC-04] concurrent edits on two devices keep both fields`.
-- **Dépend de** : T-509
+- **Dépend de** : T-509, T-513
 - **Taille** : M
 
 ### T-512 — Suppression de compte
@@ -773,6 +773,15 @@ Avant toute tâche de ce jalon : lire le README du design system ([[design-front
 - **Tests** : `[ACC-06] account deletion removes all server data` ; `[ACC-06] deletion requires explicit confirmation` ; `[NFR-RGPD-03] erasure leaves no user rows`.
 - **Dépend de** : T-503, T-504, T-602
 - **Taille** : S
+
+### T-513 — Tests de bout en bout avec la vraie API
+- **Objectif** : Playwright lance l'API NestJS en `SOURCES_MODE=fixtures`, avec Postgres et Redis par Testcontainers, à la place de la fausse API de T-309 (`apps/web/e2e/fake-api/`) pour les parcours qui écrivent (synchronisation, compte). La fausse API reste pour les pages publiques si elle suffit.
+- **Exigences** : NFR-MAINT-02
+- **Réf.** : ADR-026, D-53, specs 9, 10.
+- **CA** : base migrée et peuplée d'un catalogue de test au démarrage ; aucun appel réel à une source (`pnpm ci:fixtures-mode`) ; Docker requis et documenté pour `pnpm test:e2e` ; durée de la suite suivie dans la CI.
+- **Tests** : `[NFR-MAINT-02] end-to-end API runs in fixtures mode`.
+- **Dépend de** : T-105, T-110, T-309, T-502
+- **Taille** : M
 
 ---
 
@@ -1125,7 +1134,7 @@ Générée par script à partir du cahier v1.3 : chaque exigence MVP a au moins 
 | NFR-RES-03 | T-305 |
 | NFR-RES-04 | T-110 |
 | NFR-MAINT-01 | T-100, T-101, T-108, T-1003 |
-| NFR-MAINT-02 | T-105, T-109, T-305 |
+| NFR-MAINT-02 | T-105, T-109, T-305, T-513 |
 | NFR-MAINT-03 | T-601 |
 | NFR-MAINT-04 | T-102 |
 | NFR-MAINT-05 | T-103 |

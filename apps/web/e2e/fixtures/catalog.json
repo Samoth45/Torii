@@ -1,0 +1,241 @@
+{
+  "anime": {
+    "0b4a3d4e-5f00-4a5b-8b52-5f5f0d1f7a01": {
+      "details": {
+        "id": "0b4a3d4e-5f00-4a5b-8b52-5f5f0d1f7a01",
+        "mediaType": "anime",
+        "defaultTitle": "Sousou no Frieren",
+        "imageUrl": "https://cdn.myanimelist.net/images/anime/e2e/frieren.jpg",
+        "titles": {
+          "en": "Frieren: Beyond Journey's End"
+        },
+        "format": "tv",
+        "total": 28,
+        "durationSeconds": 1440,
+        "year": 2023,
+        "season": "fall",
+        "tags": ["adventure", "fantasy", "drama"],
+        "contentRating": "safe",
+        "state": "active",
+        "updatedAt": 1765000000000,
+        "synonyms": [],
+        "studios": ["Madhouse"],
+        "producers": ["Aniplex", "Toho"],
+        "relations": [
+          {
+            "type": null,
+            "work": {
+              "id": "6f1c2b3a-4d5e-4f60-8a7b-9c0d1e2f3a4b",
+              "mediaType": "anime",
+              "defaultTitle": "Sousou no Frieren 2nd Season",
+              "imageUrl": "https://cdn.myanimelist.net/images/anime/e2e/sequel.jpg",
+              "format": "tv",
+              "tags": [],
+              "contentRating": "safe",
+              "state": "active",
+              "updatedAt": 1765000000000
+            }
+          }
+        ],
+        "status": "finished",
+        "score": 9.1
+      },
+      "enrichment": {
+        "titles": {
+          "en": "Frieren: Beyond Journey's End",
+          "fr": "Frieren"
+        },
+        "synopsis": {
+          "text": "Après dix ans de quête, le héros Himmel et ses compagnons ont vaincu le Roi Démon. L'elfe Frieren, qui survit à ses amis, part comprendre ce qu'elle a vécu avec eux.",
+          "language": "fr"
+        },
+        "bannerUrl": null,
+        "typedRelations": [
+          {
+            "type": "sequel",
+            "mediaType": "anime",
+            "name": "Frieren Season 2",
+            "workId": "6f1c2b3a-4d5e-4f60-8a7b-9c0d1e2f3a4b"
+          },
+          {
+            "type": "adaptation",
+            "mediaType": "manga",
+            "name": "Sousou no Frieren",
+            "workId": null
+          }
+        ],
+        "characters": [
+          {
+            "name": "Frieren",
+            "role": "main"
+          },
+          {
+            "name": "Fern",
+            "role": "main"
+          },
+          {
+            "name": "Himmel",
+            "role": "supporting"
+          }
+        ],
+        "staff": [
+          {
+            "name": "Saitou, Keiichirou",
+            "positions": ["Director", "Storyboard"]
+          }
+        ],
+        "availability": {
+          "country": "FR",
+          "providers": [
+            {
+              "id": 283,
+              "name": "Crunchyroll",
+              "logoUrl": "https://image.tmdb.org/t/p/original/e2e-crunchyroll.png",
+              "offers": ["flatrate"]
+            },
+            {
+              "id": 2,
+              "name": "Apple TV",
+              "logoUrl": null,
+              "offers": ["rent", "buy"]
+            }
+          ],
+          "seriesFallback": false,
+          "link": "https://www.themoviedb.org/tv/209867/watch?locale=FR"
+        },
+        "availabilityStatus": "listed",
+        "attributions": [
+          {
+            "source": "myanimelist",
+            "via": "tenrai",
+            "blocks": ["titles", "typedRelations", "characters", "staff"]
+          },
+          {
+            "source": "tmdb",
+            "blocks": ["synopsis"]
+          },
+          {
+            "source": "justwatch",
+            "via": "tmdb",
+            "blocks": ["availability"]
+          }
+        ]
+      }
+    },
+    "6f1c2b3a-4d5e-4f60-8a7b-9c0d1e2f3a4b": {
+      "details": {
+        "id": "6f1c2b3a-4d5e-4f60-8a7b-9c0d1e2f3a4b",
+        "mediaType": "anime",
+        "defaultTitle": "Sousou no Frieren 2nd Season",
+        "imageUrl": "https://cdn.myanimelist.net/images/anime/e2e/sequel.jpg",
+        "format": "tv",
+        "tags": [],
+        "contentRating": "safe",
+        "state": "active",
+        "updatedAt": 1765000000000,
+        "synonyms": [],
+        "studios": [],
+        "producers": [],
+        "relations": []
+      },
+      "enrichment": {
+        "titles": null,
+        "synopsis": null,
+        "bannerUrl": "https://image.tmdb.org/t/p/original/e2e-banner.jpg",
+        "typedRelations": null,
+        "characters": null,
+        "staff": null,
+        "availability": null,
+        "availabilityStatus": "unknown",
+        "attributions": [
+          {
+            "source": "tmdb",
+            "blocks": ["bannerUrl"]
+          }
+        ]
+      }
+    },
+    "1c2d3e4f-5a6b-4c7d-8e9f-0a1b2c3d4e5f": {
+      "details": {
+        "id": "1c2d3e4f-5a6b-4c7d-8e9f-0a1b2c3d4e5f",
+        "mediaType": "anime",
+        "defaultTitle": "Obscure OVA",
+        "tags": [],
+        "contentRating": "safe",
+        "state": "active",
+        "updatedAt": 1765000000000,
+        "synonyms": [],
+        "studios": [],
+        "producers": [],
+        "relations": []
+      },
+      "enrichment": {
+        "titles": null,
+        "synopsis": null,
+        "bannerUrl": null,
+        "typedRelations": null,
+        "characters": null,
+        "staff": null,
+        "availability": null,
+        "availabilityStatus": "unknown",
+        "attributions": []
+      }
+    },
+    "2d3e4f5a-6b7c-4d8e-9f0a-1b2c3d4e5f60": {
+      "details": {
+        "id": "2d3e4f5a-6b7c-4d8e-9f0a-1b2c3d4e5f60",
+        "mediaType": "anime",
+        "defaultTitle": "Sousou no Frieren (old entry)",
+        "state": "merged",
+        "tags": [],
+        "contentRating": "safe",
+        "updatedAt": 1765000000000,
+        "synonyms": [],
+        "studios": [],
+        "producers": [],
+        "relations": [],
+        "mergedInto": "0b4a3d4e-5f00-4a5b-8b52-5f5f0d1f7a01"
+      },
+      "enrichment": {
+        "titles": null,
+        "synopsis": null,
+        "bannerUrl": null,
+        "typedRelations": null,
+        "characters": null,
+        "staff": null,
+        "availability": null,
+        "availabilityStatus": "unknown",
+        "attributions": []
+      }
+    },
+    "3e4f5a6b-7c8d-4e9f-8a1b-2c3d4e5f6a7b": {
+      "details": {
+        "id": "3e4f5a6b-7c8d-4e9f-8a1b-2c3d4e5f6a7b",
+        "mediaType": "anime",
+        "defaultTitle": "Retired Movie",
+        "imageUrl": "https://cdn.myanimelist.net/images/anime/e2e/retired.jpg",
+        "format": "movie",
+        "year": 2001,
+        "state": "retired",
+        "tags": [],
+        "contentRating": "safe",
+        "updatedAt": 1765000000000,
+        "synonyms": [],
+        "studios": [],
+        "producers": [],
+        "relations": []
+      },
+      "enrichment": {
+        "titles": null,
+        "synopsis": null,
+        "bannerUrl": null,
+        "typedRelations": null,
+        "characters": null,
+        "staff": null,
+        "availability": null,
+        "availabilityStatus": "unknown",
+        "attributions": []
+      }
+    }
+  }
+}

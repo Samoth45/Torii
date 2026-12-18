@@ -26,6 +26,25 @@ describe('message catalogs', () => {
     ]);
   });
 
+  it('[NFR-I18N-01] the texts of select and plural branches are not arguments', () => {
+    expect(
+      findCatalogProblems({
+        fr: {
+          a: '{kind, select, tv {Série TV} other {Autre {year}}} · {n, plural, one {# min} other {# min}}',
+        },
+        en: {
+          a: '{kind, select, tv {TV series} movie {Movie} other {{year}}} · {n, plural, other {# min}}',
+        },
+      }),
+    ).toEqual([]);
+    expect(
+      findCatalogProblems({
+        fr: { a: '{kind, select, tv {Série TV {year}} other {}}' },
+        en: { a: '{kind, select, tv {TV series} other {}}' },
+      }),
+    ).toEqual(['a: arguments differ (fr: kind, year, en: kind)']);
+  });
+
   it('[NFR-I18N-04] every error code has a translation', async () => {
     for (const locale of locales) {
       const keys = messageKeys(await loadMessages(locale));

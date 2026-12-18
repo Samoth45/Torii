@@ -51,7 +51,8 @@ Read `packages/ui/README.md` (exact copy of `design/README.md`, the design syste
   (T-203: `ThemeToggle`, T-205: `StatusBadge`, `SyncIndicator`, T-206: `WorkTitle`, `CoverImage`,
   `WorkCard`, `WorkRow`, `WorkGrid`, T-207: `Logo`, `TopBar`, `BottomTabBar`, `SearchField`, `Footer`,
   navigation types in `src/lib/nav.ts`, story data in `navigation.fixtures.ts`, T-208: `StateMessage`,
-  `EmptyState`, `ErrorState`, `OfflineState`, `ScreenSkeleton`). Both are exported
+  `EmptyState`, `ErrorState`, `OfflineState`, `ScreenSkeleton`, T-309: `WorkHeader`, `WhereToWatch`,
+  `CountrySelect`, `RelationList`, `CharacterList`, `AttributionNote`, story data in `countries.fixtures.ts`). Both are exported
   from `src/index.ts`. Story data shared by several components goes in `*.fixtures.ts` (excluded from the build), e.g. `works.fixtures.ts`.
   Business types (`Status`, `SyncState`) come from `@torii/shared` (type imports, and the enum
   values in stories), never redefined here. Build business components from the
@@ -66,7 +67,8 @@ Read `packages/ui/README.md` (exact copy of `design/README.md`, the design syste
   the app imports the `@torii/ui` barrel from Server Components too, and the build fails without it.
 - No English default text from a library: pass translated names (`closeLabel`, `labels`, cmdk `label`).
 - Radix run-time sizes (`--radix-…`) go through named utilities in `globals.css`
-  (`max-h-radix-select`), not arbitrary values. Same for the cover grid (`grid-cols-covers`).
+  (`max-h-radix-select`), not arbitrary values. Same for the cover grid (`grid-cols-covers`) and the
+  edge-to-edge strip that cancels the page margins (`mx-bleed`, WorkHeader).
 - Run Prettier from the repo root (`pnpm format`): from `packages/ui` it ignores `.prettierignore`
   and rewrites the generated `tokens.css`.
 - Tailwind only sees full class names: never build one (`text-${size}`), map to literal classes.

@@ -27,6 +27,12 @@ export const fakeCover = (letter: string, hue: number): string =>
     `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 300"><rect width="200" height="300" fill="hsl(${String(hue)} 45% 40%)"/><text x="100" y="175" font-family="sans-serif" font-size="96" font-weight="700" text-anchor="middle" fill="white">${letter}</text></svg>`,
   )}`;
 
+/** A made-up TMDB backdrop (16:9 SVG, no network in story tests). */
+export const fakeBanner = (hue: number): string =>
+  `data:image/svg+xml,${encodeURIComponent(
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720"><defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="hsl(${String(hue)} 50% 35%)"/><stop offset="1" stop-color="hsl(${String(hue + 60)} 50% 25%)"/></linearGradient></defs><rect width="1280" height="720" fill="url(#g)"/></svg>`,
+  )}`;
+
 /** An image that fails to load (invalid data). */
 export const brokenCover = 'data:image/png;base64,AAAA';
 

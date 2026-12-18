@@ -35,6 +35,13 @@ Since T-209: the root layout renders the single `<main>` (full width up to `cont
 `next.config.ts` (`src/config/load-root-env.ts`, dev phase only): never `node --env-file*` in the
 web scripts, `next dev` forwards it to NODE_OPTIONS where Node refuses it (specs 9).
 
+Since T-309: Server Components read the API through `src/features/catalog/catalog-api.ts` only
+(`server-only`, D-53): direct call to `API_ORIGIN` with `x-proxy-secret` (and the Vercel bypass on
+staging), never a visitor cookie, header or IP. A route that may 404 or redirect reads its data in
+its `layout.tsx`, above `loading.tsx` (real status codes). Work page in `src/app/anime/[id]/`, view and
+helpers in `src/features/catalog/`; the country of « Où regarder » only through `useCountry`. E2E
+tests read a fake API (`e2e/fake-api/`, fixtures in `e2e/fixtures/`, see its README).
+
 ## Before any screen
 
 Read the design system rules (`packages/ui/README.md` from T-201, `design/README.md` before)
@@ -49,7 +56,7 @@ and the screen's row in `specs/tech/07-frontend.md` (route, rendering mode, requ
 - API calls from the client go through TanStack Query hooks in `src/features/<domain>/`.
 - `proxy.ts` (Next.js 16 name for middleware) rewrites `/api/*` to the API with `x-proxy-secret`
   and `x-client-ip` (from `ipAddress()` of `@vercel/functions`, D-26), plus the Vercel protection
-  bypass on staging and previews; do not call the API origin directly. With `AUTH_ENABLED=false`
+  bypass on staging and previews; the browser never calls the API origin directly (server reads: D-53). With `AUTH_ENABLED=false`
   (PR previews), hide every sign-in entry point.
 
 ## Structure

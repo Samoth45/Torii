@@ -1,9 +1,22 @@
 // Entry point of the design system: shadcn/ui primitives restyled with the tokens (T-204) and
 // business components (T-203: ThemeToggle, T-205: StatusBadge, SyncIndicator, T-206: work
-// components, T-207: navigation and search, T-208: screen states).
+// components, T-207: navigation and search, T-208: screen states, T-309: work page).
 export const packageName = '@torii/ui';
 
 export { cn } from './lib/utils.js';
+export { AttributionNote } from './components/AttributionNote/AttributionNote.js';
+export type { AttributionNoteProps } from './components/AttributionNote/AttributionNote.js';
+export { CharacterList } from './components/CharacterList/CharacterList.js';
+export type {
+  CharacterListProps,
+  PersonGroup,
+  PersonItem,
+} from './components/CharacterList/CharacterList.js';
+export { CountrySelect } from './components/CountrySelect/CountrySelect.js';
+export type {
+  CountrySelectLabels,
+  CountrySelectProps,
+} from './components/CountrySelect/CountrySelect.js';
 export { CoverImage } from './components/CoverImage/CoverImage.js';
 export type { CoverImageProps } from './components/CoverImage/CoverImage.js';
 export { coverSource, PLACEHOLDER_COVER_URLS } from './components/CoverImage/cover-image.js';
@@ -60,6 +73,17 @@ export type {
   WorkRowListProps,
   WorkRowProps,
 } from './components/WorkRow/WorkRow.js';
+export { RelationList } from './components/RelationList/RelationList.js';
+export type { RelationItem, RelationListProps } from './components/RelationList/RelationList.js';
+export { WhereToWatch } from './components/WhereToWatch/WhereToWatch.js';
+export type {
+  WatchPlatform,
+  WhereToWatchLabels,
+  WhereToWatchProps,
+  WhereToWatchState,
+} from './components/WhereToWatch/WhereToWatch.js';
+export { WorkHeader } from './components/WorkHeader/WorkHeader.js';
+export type { WorkHeaderBackground, WorkHeaderProps } from './components/WorkHeader/WorkHeader.js';
 export { WorkTitle } from './components/WorkTitle/WorkTitle.js';
 export type { WorkTitleProps } from './components/WorkTitle/WorkTitle.js';
 export { resolveWorkTitle } from './components/WorkTitle/work-title.js';
