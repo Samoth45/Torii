@@ -61,6 +61,12 @@
 - Crédits (`AttributionNote`) : catalogue (anime-offline-database et manami-project) toujours, puis MyAnimeList via Tenrai et TMDB selon les `attributions` de l'enrichissement. JustWatch est crédité dans « Où regarder ».
 - Tests de bout en bout contre une fausse API (`apps/web/e2e/fake-api/`, fixtures `e2e/fixtures/catalog.json` validées par Zod au démarrage, 150 ms par réponse). La vraie API arrive avec T-513. LCP mesuré en profil mobile (Pixel 7, 150 ms de RTT, 1,6 Mbit/s, CPU × 4). La mesure sur la recette avec le vrai catalogue est celle de T-906.
 
+**Listes longues** (T-316, UI-12) :
+- `collapseItems` (pur, testé en Node) coupe une liste à son seuil. Une liste qui ne dépasse son seuil que d'un élément s'affiche en entier, jamais « Voir plus (1) ».
+- `useShowMore(items, limit)` garde l'état déplié, local et non mémorisé (liste repliée à chaque visite), et donne l'`id` de la liste. `ShowMoreButton` bascule « Voir plus (N) » / « Voir moins » avec `aria-expanded` et `aria-controls`, le focus reste sur le bouton. Variante `block` sous une liste, variante `inline` après une ligne de noms (« +N », suivi d'un texte masqué « voir tout » pour que le nom accessible contienne le texte visible).
+- `RelationList` et `CharacterList` (un bouton par groupe) prennent `limit` et `showMoreLabels`. Sans eux, toute la liste.
+- Seuils de l'app dans `apps/web/src/features/catalog/list-limits.ts` : 12 tags, 6 personnes par groupe, 6 œuvres liées, 3 noms de studios ou de producteurs. Libellés sous `showMore.*`. La fiche manga (T-310) et les pages suivantes les réutilisent.
+
 **Composants métier** (`packages/ui/src/domain`) — ★ = déjà dans le design system :
 | Composant | Rôle | Exigences |
 |---|---|---|
@@ -80,6 +86,7 @@
 | WhereToWatch, OfficialLinks | disponibilités + attribution JustWatch (T-309) ; liens officiels | DISPO-* |
 | RelationList, CharacterList | relations, personnages/staff (T-309) | CAT-04, CAT-07 |
 | AttributionNote | crédit de la source (T-309) | CAT-08 |
+| ShowMoreButton | « Voir plus » / « Voir moins » des listes longues (T-316) | UI-12 |
 | FilterBar, SearchField | filtres ; recherche (`/`) | DISC-02, UI-04 |
 | RecommendationCard | WorkCard + raison | RECO-03 |
 | StatTile, ActivityChart, GenreChart | mini-stats et graphiques | STAT-* |
