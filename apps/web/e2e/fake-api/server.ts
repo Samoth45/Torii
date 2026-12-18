@@ -12,8 +12,9 @@ import {
   animeEnrichmentSchema,
   availabilityCountrySchema,
   interfaceLocaleSchema,
+  mangaDetailsSchema,
 } from '@torii/shared';
-import type { AnimeDetails, AnimeEnrichment } from '@torii/shared';
+import type { AnimeDetails, AnimeEnrichment, MangaDetails } from '@torii/shared';
 
 /** Fixed latency of every answer (ms): a warm API call on Vercel, with margin. */
 const LATENCY_MS = 150;
@@ -24,7 +25,10 @@ type Entry = { details: AnimeDetails; enrichment: AnimeEnrichment };
 
 const raw = JSON.parse(
   readFileSync(new URL('../fixtures/catalog.json', import.meta.url), 'utf8'),
-) as { anime: Record<string, { details: unknown; enrichment: unknown }> };
+) as {
+  anime: Record<string, { details: unknown; enrichment: unknown }>;
+  manga: Record<string, unknown>;
+};
 
 const anime = new Map<string, Entry>(
   Object.entries(raw.anime).map(([id, entry]) => {
@@ -33,6 +37,19 @@ const anime = new Map<string, Entry>(
     return [id, { details, enrichment: animeEnrichmentSchema.parse(entry.enrichment) }];
   }),
 );
+
+const manga = new Map<string, MangaDetails>(
+  Object.entries(raw.manga).map(([mangadexId, entry]) => {
+    const details = mangaDetailsSchema.parse(entry);
+    if (details.mangadexId !== mangadexId) {
+      throw new Error(`fixture ${mangadexId}: mangadexId is ${details.mangadexId}`);
+    }
+    return [mangadexId, details];
+  }),
+);
+
+/** A manga whose read finds MangaDex down without a servable cache (4.3): `503`. */
+const MANGA_UNAVAILABLE = 'e3f4a5b6-c7d8-4e9f-8a0b-1c2d3e4f5a6b';
 
 /** The enrichment for the asked country: `country_required` without one (DISPO-02). */
 const enrichmentFor = (enrichment: AnimeEnrichment, country: string | null): AnimeEnrichment => {
@@ -50,6 +67,7 @@ const enrichmentFor = (enrichment: AnimeEnrichment, country: string | null): Ani
 };
 
 const ANIME = /^\/api\/anime\/([^/]+)(\/enrichment)?$/;
+const MANGA = /^\/api\/manga\/([^/]+)$/;
 
 const server = createServer((request, response) => {
   const send = (status: number, body: unknown) => {
@@ -66,6 +84,15 @@ const server = createServer((request, response) => {
     return;
   }
   const url = new URL(request.url ?? '/', 'http://fake-api');
+  const mangaMatch = MANGA.exec(url.pathname);
+  if (request.method === 'GET' && mangaMatch !== null) {
+    const mangadexId = mangaMatch[1] ?? '';
+    const details = manga.get(mangadexId);
+    if (mangadexId === MANGA_UNAVAILABLE) send(503, { error: 'SOURCE_UNAVAILABLE' });
+    else if (details === undefined) send(404, { error: 'WORK_NOT_FOUND' });
+    else send(200, details);
+    return;
+  }
   const match = ANIME.exec(url.pathname);
   const entry = match === null ? undefined : anime.get(match[1] ?? '');
   if (request.method !== 'GET' || match === null) {
@@ -88,6 +115,6 @@ const server = createServer((request, response) => {
 
 server.listen(PORT, '127.0.0.1', () => {
   process.stdout.write(
-    `fake API on http://127.0.0.1:${String(PORT)} (${String(anime.size)} anime)\n`,
+    `fake API on http://127.0.0.1:${String(PORT)} (${String(anime.size)} anime, ${String(manga.size)} manga)\n`,
   );
 });

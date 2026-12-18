@@ -11,13 +11,11 @@ import {
   CharacterList,
   CountrySelect,
   RelationList,
-  ShowMoreButton,
   WhereToWatch,
   WorkHeader,
   resolveWorkTitle,
-  useShowMore,
 } from '@torii/ui';
-import type { RelationItem, ShowMoreLabels, WatchPlatform, WorkTitles } from '@torii/ui';
+import type { RelationItem, WatchPlatform, WorkTitles } from '@torii/ui';
 import Link from 'next/link';
 import { useFormatter, useLocale, useTranslations } from 'next-intl';
 import { useMemo } from 'react';
@@ -31,76 +29,13 @@ import { animeRelations } from './anime-relations';
 import { countryOptions, useCountry } from './country';
 import { LIST_LIMITS } from './list-limits';
 import { useAnimeEnrichment } from './use-anime-enrichment';
+import { Names, Tags, useShowMoreLabels } from './work-sections';
 
 const titlesOf = (details: AnimeDetails, enrichment: AnimeEnrichment | undefined): WorkTitles => ({
   defaultTitle: details.defaultTitle,
   englishTitle: enrichment?.titles?.en ?? details.titles?.en ?? null,
   frenchTitle: enrichment?.titles?.fr ?? details.titles?.fr ?? null,
 });
-
-function useShowMoreLabels(): ShowMoreLabels {
-  const t = useTranslations('showMore');
-  return { more: (count) => t('more', { count }), less: t('less') };
-}
-
-/** Studios or producers: the first names, then « +N » (UI-12). */
-function Names({ names }: { names: readonly string[] }) {
-  const t = useTranslations('showMore');
-  const format = useFormatter();
-  const list = useShowMore(names, LIST_LIMITS.names);
-  return (
-    <>
-      <span id={list.listId}>{format.list(list.visible)}</span>
-      {list.collapsible ? (
-        <>
-          {' '}
-          <ShowMoreButton
-            variant="inline"
-            expanded={list.expanded}
-            hiddenCount={list.hiddenCount}
-            controls={list.listId}
-            onToggle={list.toggle}
-            labels={{
-              more: (count) => t('others', { count }),
-              less: t('less'),
-              moreHint: t('othersHint'),
-            }}
-          />
-        </>
-      ) : null}
-    </>
-  );
-}
-
-function Tags({ tags }: { tags: readonly string[] }) {
-  const t = useTranslations('anime');
-  const labels = useShowMoreLabels();
-  const list = useShowMore(tags, LIST_LIMITS.tags);
-  if (tags.length === 0) return null;
-  return (
-    <section aria-labelledby="tags" className="flex flex-col gap-2">
-      <h2 id="tags" className="text-h3 text-text">
-        {t('tags')}
-      </h2>
-      <ul id={list.listId} className="flex flex-wrap gap-2">
-        {list.visible.map((tag) => (
-          <li key={tag}>
-            <Badge variant="secondary">{tag}</Badge>
-          </li>
-        ))}
-      </ul>
-      {list.collapsible ? (
-        <ShowMoreButton
-          expanded={list.expanded}
-          hiddenCount={list.hiddenCount}
-          controls={list.listId}
-          onToggle={list.toggle}
-          labels={labels}
-        />
-      ) : null}
-    </section>
-  );
-}
 
 function Facts({ facts }: { facts: readonly AnimeFact[] }) {
   const t = useTranslations('anime');
@@ -120,7 +55,14 @@ function Facts({ facts }: { facts: readonly AnimeFact[] }) {
         return t('season', { season: fact.season ?? 'none', year: String(fact.year) });
       case 'studios':
       case 'producers':
-        return <Names names={fact.names} />;
+        return (
+          <Names
+            names={fact.names.map((name, index) => ({
+              key: `${String(index)}:${name}`,
+              label: name,
+            }))}
+          />
+        );
       case 'score':
         return t('score', { score: format.number(fact.score, 'decimal') });
     }
@@ -277,7 +219,7 @@ export function AnimeDetailsView({ details }: { readonly details: AnimeDetails }
               </p>
             </section>
           )}
-          <Tags tags={details.tags} />
+          <Tags title={t('anime.tags')} tags={details.tags} />
           <RelationList
             title={t('anime.relations.title')}
             items={relations}

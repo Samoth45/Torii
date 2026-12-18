@@ -24,7 +24,9 @@ description: Start or resume a backlog task (T-xxx or V-xx) - read only what the
 3. Read only the references of the "Réf." line: `D-xx` rows of `specs/tech/01-decisions.md`,
    `specs/adr/ADR-NNN.md`, the named sections of `specs/tech/NN-*.md`, `V-xx` notes in
    `docs/verifications/` (only the § cited).
-4. Check that every task of "Dépend de" is merged into `staging`:
+4. A task that builds or changes a screen: also read its mockup in `design/screens/` (README there),
+   even when the "Réf." line does not cite it. Mockup, task and specs disagree: stop and ask.
+5. Check that every task of "Dépend de" is merged into `staging`:
    `git log origin/staging --oneline --grep T-xxx`. If one is missing, stop and ask.
 
 ## 3. Branch

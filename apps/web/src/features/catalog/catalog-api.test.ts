@@ -1,7 +1,8 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { animeDetailsFixture } from './anime-details.fixtures';
-import { catalogApiHeaders, getAnimeDetails } from './catalog-api';
+import { catalogApiHeaders, getAnimeDetails, getMangaDetails } from './catalog-api';
+import { mangaDetailsFixture } from './manga-details.fixtures';
 
 vi.mock('server-only', () => ({}));
 
@@ -87,5 +88,43 @@ describe('catalog API client of the server', () => {
     for (let call = 0; call < 3; call += 1) {
       await expect(getAnimeDetails(ID)).resolves.toEqual({ ok: false, error: 'INTERNAL_ERROR' });
     }
+  });
+});
+
+describe('catalog API client of the server, manga', () => {
+  const MANGADEX_ID = mangaDetailsFixture.mangadexId;
+
+  it('[D-53] reads the manga details by MangaDex id with the proxy secret', async () => {
+    fetchMock.mockResolvedValue(Response.json(mangaDetailsFixture));
+
+    await expect(getMangaDetails(MANGADEX_ID)).resolves.toEqual({
+      ok: true,
+      value: mangaDetailsFixture,
+    });
+    const { url, headers } = sentRequest();
+    expect(url).toBe(`http://api.test:4000/api/manga/${MANGADEX_ID}`);
+    expect(headers.get('x-proxy-secret')).toBe(SECRET);
+    expect(headers.has('cookie')).toBe(false);
+  });
+
+  it('[D-53] unknown or malformed manga id reads as an unknown work', async () => {
+    await expect(getMangaDetails('not-a-uuid')).resolves.toEqual({
+      ok: false,
+      error: 'WORK_NOT_FOUND',
+    });
+    expect(fetchMock).not.toHaveBeenCalled();
+    fetchMock.mockResolvedValue(Response.json({ error: 'WORK_NOT_FOUND' }, { status: 404 }));
+    await expect(getMangaDetails(MANGADEX_ID)).resolves.toEqual({
+      ok: false,
+      error: 'WORK_NOT_FOUND',
+    });
+  });
+
+  it('[D-53] MangaDex unavailable reads as an error, not as an unknown work', async () => {
+    fetchMock.mockResolvedValue(Response.json({ error: 'SOURCE_UNAVAILABLE' }, { status: 503 }));
+    await expect(getMangaDetails(MANGADEX_ID)).resolves.toEqual({
+      ok: false,
+      error: 'INTERNAL_ERROR',
+    });
   });
 });

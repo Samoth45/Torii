@@ -108,13 +108,40 @@
       "characters": "Characters",
       "staff": "Staff",
       "role": "{role, select, main {Main} supporting {Supporting} other {}}"
+    }
+  },
+  "manga": {
+    "factsLabel": "Details",
+    "facts": {
+      "status": "Status",
+      "demographic": "Demographic",
+      "year": "Year",
+      "chapters": "Chapters",
+      "authors": "Authors",
+      "artists": "Artists",
+      "rating": "MangaDex rating"
     },
+    "status": "{status, select, ongoing {Ongoing} completed {Completed} hiatus {On hiatus} cancelled {Cancelled} other {}}",
+    "demographic": "{demographic, select, shounen {Shōnen} shoujo {Shōjo} seinen {Seinen} josei {Josei} other {}}",
+    "rating": "{rating} / 10",
+    "tags": "Genres and tags",
+    "description": "Description",
+    "descriptionLanguage": "{language, select, en {Description only available in English.} fr {Description only available in French.} other {}}",
+    "links": {
+      "title": "Where to read",
+      "loading": "Loading the links…",
+      "empty": "No official link known.",
+      "notice": "Official links entered by the MangaDex community. The domain of each link is shown.",
+      "site": "{key, select, engtl {Official English edition} raw {Official original edition} amz {Amazon} ebj {eBookJapan} cdj {CDJapan} bw {BookWalker} other {Official link}}"
+    }
+  },
+  "work": {
+    "loading": "Loading the work page…",
     "notFound": {
       "title": "Work not found",
       "description": "This work does not exist or is no longer in the catalog.",
       "action": "Discover works"
-    },
-    "loading": "Loading the work page…"
+    }
   },
   "availability": {
     "title": "Where to watch",
@@ -138,6 +165,7 @@
     "catalog": "Catalog: anime-offline-database (cedya77) and manami-project, ODbL 1.0",
     "myanimelist": "Titles, characters and staff: MyAnimeList (via Tenrai)",
     "tmdb": "Synopsis and images: TMDB",
+    "mangadex": "Data: MangaDex",
     "sources": "Sources and attributions"
   },
   "errors": {

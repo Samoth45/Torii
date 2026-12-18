@@ -1,9 +1,10 @@
 // Entry point of the design system: shadcn/ui primitives restyled with the tokens (T-204) and
 // business components (T-203: ThemeToggle, T-205: StatusBadge, SyncIndicator, T-206: work
-// components, T-207: navigation and search, T-208: screen states, T-309: work page, T-316: long lists).
+// components, T-207: navigation and search, T-208: screen states, T-309: work page, T-316: long lists, T-310: OfficialLinks).
 export const packageName = '@torii/ui';
 
 export { cn } from './lib/utils.js';
+export { focusRing } from './lib/focus.js';
 export { AttributionNote } from './components/AttributionNote/AttributionNote.js';
 export type { AttributionNoteProps } from './components/AttributionNote/AttributionNote.js';
 export { CharacterList } from './components/CharacterList/CharacterList.js';
@@ -81,6 +82,12 @@ export type {
 } from './components/ShowMore/ShowMore.js';
 export { collapseItems } from './components/ShowMore/show-more.js';
 export type { CollapsedItems } from './components/ShowMore/show-more.js';
+export { OfficialLinks } from './components/OfficialLinks/OfficialLinks.js';
+export type {
+  OfficialLinkItem,
+  OfficialLinksLabels,
+  OfficialLinksProps,
+} from './components/OfficialLinks/OfficialLinks.js';
 export { RelationList } from './components/RelationList/RelationList.js';
 export type { RelationItem, RelationListProps } from './components/RelationList/RelationList.js';
 export { WhereToWatch } from './components/WhereToWatch/WhereToWatch.js';

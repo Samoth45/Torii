@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Stats — desktop</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0;background:#0f0f11}
+a{color:#ff6a45;text-decoration:none}a:hover{color:#ff8a6b}
+</style>
+</helmet>
+<div style="min-height:100vh;background:#0f0f11;color:#ededef;font-family:Inter,system-ui,sans-serif;font-size:14px;line-height:20px">
+
+<header style="height:56px;display:flex;align-items:center;gap:24px;padding:0 32px;background:#17171a;border-bottom:1px solid #2a2a30">
+  <span style="display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:16px;letter-spacing:-0.01em;white-space:nowrap;color:#ededef"><svg viewBox="28 28 104 104" width="24" height="24" aria-hidden="true" style="flex:none"><defs><mask id="torii-cut-stats" maskUnits="userSpaceOnUse" x="0" y="0" width="160" height="160"><rect width="160" height="160" fill="#fff"></rect><g fill="#000"><path d="M42.88 51.28 Q80 57.68 117.12 51.28 L115.84 58.96 Q80 64.08 44.16 58.96 Z"></path><rect x="78.08" y="60" width="3.84" height="12"></rect><rect x="53.12" y="71.76" width="53.76" height="5.12"></rect><path d="M62.08 58.96 L67.2 58.96 L65.92 112.72 L59.52 112.72 Z"></path><path d="M92.8 58.96 L97.92 58.96 L100.48 112.72 L94.08 112.72 Z"></path></g></mask></defs><circle cx="80" cy="80" r="52" fill="#d63a1f" mask="url(#torii-cut-stats)"></circle></svg>Torii</span>
+  <nav style="display:flex;gap:4px">
+    <a href="Main.dc.html" style="padding:6px 12px;border-radius:6px;font-weight:500;color:#a1a1aa">Accueil</a>
+    <a href="#" style="padding:6px 12px;border-radius:6px;font-weight:500;color:#a1a1aa">Découvrir</a>
+    <a href="Liste.dc.html" style="padding:6px 12px;border-radius:6px;font-weight:500;color:#a1a1aa">Ma liste</a>
+    <a href="#" style="padding:6px 12px;border-radius:6px;font-weight:500;background:rgba(214,58,31,0.16);color:#ff6a45">Stats</a>
+  </nav>
+  <label style="flex:1;max-width:520px;height:34px;display:flex;align-items:center;gap:8px;padding:0 12px;border:1px solid #3a3a42;border-radius:6px;background:#1f1f23;color:#8b8b94">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8b8b94" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+    <input aria-label="Rechercher" placeholder="Rechercher un anime, un manga…" style="flex:1;min-width:0;background:transparent;border:0;outline:0;color:#ededef;font:inherit">
+  </label>
+  <div style="margin-left:auto;display:flex;align-items:center;gap:12px">
+    <span style="display:inline-flex;align-items:center;gap:8px;height:28px;padding:0 12px;border-radius:9999px;border:1px solid #2a2a30;font-size:12px;font-weight:500;color:#a1a1aa"><span style="width:8px;height:8px;border-radius:9999px;background:#3fb67a"></span>À jour</span>
+    <button aria-label="Compte et réglages" style="width:32px;height:32px;border-radius:9999px;background:#26262b;border:1px solid #3a3a42;cursor:pointer"></button>
+  </div>
+</header>
+
+<main style="max-width:2000px;margin:0 auto;padding:32px;display:flex;flex-direction:column;gap:24px">
+  <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap">
+    <h1 style="margin:0;font-size:28px;line-height:34px;font-weight:600;letter-spacing:-0.015em">Stats</h1>
+    <div style="display:flex;padding:3px;border:1px solid #2a2a30;border-radius:6px;background:#17171a">
+      <button style="height:28px;padding:0 12px;border:0;border-radius:4px;background:#26262b;color:#ededef;font:inherit;font-weight:500">Tout</button>
+      <button style="height:28px;padding:0 12px;border:0;border-radius:4px;background:transparent;color:#a1a1aa;font:inherit;font-weight:500">Anime</button>
+      <button style="height:28px;padding:0 12px;border:0;border-radius:4px;background:transparent;color:#a1a1aa;font:inherit;font-weight:500">Manga</button>
+    </div>
+    <button style="margin-left:auto;height:34px;padding:0 12px;border:1px solid #3a3a42;border-radius:6px;background:#17171a;color:#ededef;font:inherit;font-size:13px">Période : 12 derniers mois</button>
+  </div>
+
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px">
+    <sc-for list="{{kpis}}" as="k" hint-placeholder-count="5">
+      <div style="border:1px solid #2a2a30;border-radius:10px;background:#17171a;padding:16px">
+        <div style="font-size:12px;font-weight:500;color:#8b8b94">{{k.l}}</div>
+        <div style="margin-top:4px;font-size:28px;line-height:34px;font-weight:600;letter-spacing:-0.015em">{{k.v}}</div>
+        <div style="font-size:12px;color:#a1a1aa">{{k.s}}</div>
+      </div>
+    </sc-for>
+  </div>
+
+  <div style="display:flex;flex-wrap:wrap;gap:16px">
+    <section style="flex:2 1 640px;min-width:0;border:1px solid #2a2a30;border-radius:10px;background:#17171a;padding:16px;display:flex;flex-direction:column;gap:16px">
+      <div style="display:flex;align-items:baseline;gap:12px"><h2 style="margin:0;font-size:16px;line-height:24px;font-weight:600">Évolution</h2><span style="font-size:13px;color:#8b8b94">Épisodes vus par mois</span></div>
+      <div style="display:flex;align-items:flex-end;gap:10px;height:220px;border-bottom:1px solid #2a2a30" role="img" aria-label="Histogramme des épisodes vus par mois sur 12 mois">
+        <sc-for list="{{months}}" as="m" hint-placeholder-count="12">
+          <div style="flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px;height:100%">
+            <span style="font-size:11px;color:#8b8b94">{{m.v}}</span>
+            <div style="width:100%;border-radius:4px 4px 0 0;background:{{m.c}};height:{{m.h}}"></div>
+          </div>
+        </sc-for>
+      </div>
+      <div style="display:flex;gap:10px">
+        <sc-for list="{{months}}" as="m" hint-placeholder-count="12"><span style="flex:1;text-align:center;font-size:12px;color:#8b8b94">{{m.l}}</span></sc-for>
+      </div>
+    </section>
+
+    <section style="flex:1 1 320px;min-width:0;border:1px solid #2a2a30;border-radius:10px;background:#17171a;padding:16px;display:flex;flex-direction:column;gap:16px">
+      <h2 style="margin:0;font-size:16px;line-height:24px;font-weight:600">Statuts</h2>
+      <div style="display:flex;height:12px;border-radius:4px;overflow:hidden" role="img" aria-label="Répartition des statuts">
+        <sc-for list="{{statuses}}" as="s" hint-placeholder-count="5"><div style="background:{{s.c}};width:{{s.w}}"></div></sc-for>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:10px">
+        <sc-for list="{{statuses}}" as="s" hint-placeholder-count="5">
+          <div style="display:flex;align-items:center;gap:8px"><span style="width:8px;height:8px;border-radius:9999px;background:{{s.c}}"></span><span>{{s.l}}</span><span style="margin-left:auto;font-weight:600">{{s.n}}</span><span style="width:40px;text-align:right;font-size:12px;color:#8b8b94">{{s.w}}</span></div>
+        </sc-for>
+      </div>
+    </section>
+  </div>
+
+  <div style="display:flex;flex-wrap:wrap;gap:16px">
+    <section style="flex:1 1 480px;min-width:0;border:1px solid #2a2a30;border-radius:10px;background:#17171a;padding:16px;display:flex;flex-direction:column;gap:12px">
+      <div style="display:flex;align-items:baseline;gap:12px"><h2 style="margin:0;font-size:16px;line-height:24px;font-weight:600">Genres</h2><span style="font-size:13px;color:#8b8b94">Œuvres et note moyenne</span></div>
+      <sc-for list="{{genres}}" as="g" hint-placeholder-count="8">
+        <div style="display:grid;grid-template-columns:110px minmax(0,1fr) 40px 40px;gap:12px;align-items:center">
+          <span>{{g.l}}</span>
+          <div style="height:8px;border-radius:4px;background:#1f1f23"><div style="height:8px;border-radius:4px;background:#d63a1f;width:{{g.w}}"></div></div>
+          <span style="text-align:right;font-weight:600">{{g.n}}</span>
+          <span style="text-align:right;font-size:12px;color:#a1a1aa">{{g.s}}</span>
+        </div>
+      </sc-for>
+    </section>
+
+    <section style="flex:1 1 480px;min-width:0;border:1px solid #2a2a30;border-radius:10px;background:#17171a;padding:16px;display:flex;flex-direction:column;gap:16px">
+      <div style="display:flex;align-items:baseline;gap:12px"><h2 style="margin:0;font-size:16px;line-height:24px;font-weight:600">Notes</h2><span style="font-size:13px;color:#8b8b94">Répartition de vos notes</span></div>
+      <div style="display:flex;align-items:flex-end;gap:8px;height:180px;border-bottom:1px solid #2a2a30" role="img" aria-label="Histogramme des notes de 1 à 10">
+        <sc-for list="{{scores}}" as="n" hint-placeholder-count="10"><div style="flex:1;border-radius:4px 4px 0 0;background:#6b6b75;height:{{n.h}}"></div></sc-for>
+      </div>
+      <div style="display:flex;gap:8px">
+        <sc-for list="{{scores}}" as="n" hint-placeholder-count="10"><span style="flex:1;text-align:center;font-size:12px;color:#8b8b94">{{n.l}}</span></sc-for>
+      </div>
+    </section>
+  </div>
+  <p style="margin:0;font-size:12px;color:#8b8b94">Données d'exemple. Les listes importées depuis MAL n'ont pas d'historique : leur évolution repose sur les dates de début et de fin.</p>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1120}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const mv = [62, 48, 95, 120, 70, 38, 55, 140, 88, 76, 102, 41];
+    const ml = ['déc.', 'janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.'];
+    const max = Math.max(...mv);
+    const sv = [1, 0, 2, 3, 6, 12, 21, 30, 18, 7];
+    const smax = Math.max(...sv);
+    const st = [['Terminé', 164, '#3fb67a'], ['Prévu', 41, '#a78bfa'], ['En cours', 12, '#4c9aff'], ['Abandonné', 11, '#8b8b94'], ['En pause', 7, '#e5b84a']];
+    const tot = st.reduce((a, s) => a + s[1], 0);
+    const gn = [['Action', 72, '7,6'], ['Aventure', 58, '8,1'], ['Drame', 51, '8,4'], ['Fantasy', 47, '8,0'], ['Comédie', 39, '7,2'], ['Mystère', 24, '8,3'], ['Science-fiction', 21, '7,9'], ['Tranche de vie', 18, '8,2']];
+    return {
+      kpis: [
+        { l: 'Temps passé', v: '38 j 6 h', s: '+2 j 3 h ce mois-ci' },
+        { l: 'Épisodes vus', v: '2 340', s: '41 ce mois-ci' },
+        { l: 'Chapitres lus', v: '4 118', s: '96 ce mois-ci' },
+        { l: 'Œuvres terminées', v: '164', s: 'sur 235 dans la liste' },
+        { l: 'Note moyenne', v: '7,8', s: 'sur 10' }
+      ],
+      months: mv.map((v, i) => ({ v, l: ml[i], h: Math.round((v / max) * 88) + '%', c: i === mv.length - 1 ? '#d63a1f' : '#6b6b75' })),
+      statuses: st.map((s) => ({ l: s[0], n: s[1], c: s[2], w: Math.round((s[1] / tot) * 100) + '%' })),
+      genres: gn.map((g) => ({ l: g[0], n: g[1], s: g[2], w: Math.round((g[1] / 72) * 100) + '%' })),
+      scores: sv.map((v, i) => ({ l: String(i + 1), h: Math.max(2, Math.round((v / smax) * 100)) + '%' }))
+    };
+  }
+}
+</script>
+</body>
+</html>
