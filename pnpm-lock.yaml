@@ -523,8 +523,8 @@ importers:
         specifier: 11.0.2
         version: 11.0.2(storybook@11.0.2(@types/react@19.3.3)(prettier@3.10.2)(react@19.3.1))
       '@storybook/addon-vitest':
-        specifier: 11.0.2
-        version: 11.0.2(@vitest/browser-playwright@5.1.2)(@vitest/browser@5.1.2(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1))(vitest@5.1.2))(react@19.3.1)(storybook@11.0.2(@types/react@19.3.3)(prettier@3.10.2)(react@19.3.1))(vitest@5.1.2)
+        specifier: 11.0.3
+        version: 11.0.3(@vitest/browser-playwright@5.1.2)(@vitest/browser@5.1.2(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1))(vitest@5.1.2))(react@19.3.1)(storybook@11.0.2(@types/react@19.3.3)(prettier@3.10.2)(react@19.3.1))(vitest@5.1.2)
       '@storybook/react-vite':
         specifier: 11.0.2
         version: 11.0.2(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(storybook@11.0.2(@types/react@19.3.3)(prettier@3.10.2)(react@19.3.1))(typescript@6.0.3)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1))
@@ -3801,12 +3801,12 @@ packages:
     peerDependencies:
       storybook: ^11.0.2
 
-  '@storybook/addon-vitest@11.0.2':
-    resolution: {integrity: sha512-aTtDWeDFGYXbtCWDDX/beJl6O21lbkbKc3mokIgvKtEWTdMPdBPQ4DZhrf+b/QiI+o63EsUp+/NgMNGo3TE32g==}
+  '@storybook/addon-vitest@11.0.3':
+    resolution: {integrity: sha512-5DK8e6TyLspquHsDfx7FqIxn4nN+z0AcyRM7+Xjs8Y57E8h628Y0gKEfkY/EUk+OgVbDksogCWsuQNaxeEdSEQ==}
     peerDependencies:
       '@vitest/browser': ^4.0.0 || ^5.0.0
       '@vitest/browser-playwright': ^4.0.0 || ^5.0.0
-      storybook: ^11.0.2
+      storybook: ^11.0.3
       vitest: ^4.0.0 || ^5.0.0
     peerDependenciesMeta:
       '@vitest/browser':
@@ -9505,7 +9505,7 @@ snapshots:
       storybook: 11.0.2(@types/react@19.3.3)(prettier@3.10.2)(react@19.3.1)
       ts-dedent: 2.3.0
 
-  '@storybook/addon-vitest@11.0.2(@vitest/browser-playwright@5.1.2)(@vitest/browser@5.1.2(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1))(vitest@5.1.2))(react@19.3.1)(storybook@11.0.2(@types/react@19.3.3)(prettier@3.10.2)(react@19.3.1))(vitest@5.1.2)':
+  '@storybook/addon-vitest@11.0.3(@vitest/browser-playwright@5.1.2)(@vitest/browser@5.1.2(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1))(vitest@5.1.2))(react@19.3.1)(storybook@11.0.2(@types/react@19.3.3)(prettier@3.10.2)(react@19.3.1))(vitest@5.1.2)':
     dependencies:
       '@storybook/icons': 2.2.0(react@19.3.1)
       storybook: 11.0.2(@types/react@19.3.3)(prettier@3.10.2)(react@19.3.1)
