@@ -42,7 +42,7 @@
 | M0 | Dépôt et vérifications | T-100, V-01 → V-10 |
 | M1 | Socle technique | T-101 → T-113 |
 | M2 | Design system en code | T-201 → T-209 |
-| M3 | Catalogue | T-301 → T-316 |
+| M3 | Catalogue | T-301 → T-320, V-11 |
 | M4 | Listes et local-first (invité) | T-401 → T-410 |
 | M5 | Comptes et synchronisation | T-501 → T-513 |
 | M6 | Import / export | T-601 → T-606 |
@@ -515,10 +515,55 @@ Avant toute tâche de ce jalon : lire le README du design system ([[design-front
 - **Objectif** : page `/manga/[mangadexId]` avec auteurs, `OfficialLinks`, note MangaDex et crédit.
 - **Exigences** : CAT-02, CAT-08, DISPO-03
 - **Réf.** : specs 6.3, 7.1, 7.6, V-07.
-- **CA** : crédit MangaDex visible ; les listes longues (tags, auteurs, relations) suivent UI-12 (`useShowMore`, `ShowMoreButton`, seuils de `list-limits.ts`, T-316) ; note bayésienne présentée comme « note MangaDex » ; couverture en 512 px par la route relais ; aucun lien non officiel, domaine de chaque lien affiché ; quatre états d'écran.
+- **CA** : crédit MangaDex visible ; les listes longues (tags, auteurs et artistes) suivent UI-12 (`useShowMore`, `ShowMoreButton`, seuils de `list-limits.ts`, T-316 : les auteurs et les artistes sont des lignes de noms, 3 puis « +N », chacun mène à sa page auteur) ; les œuvres liées viennent avec T-317, car `MangaDetails` n'a pas encore de relations ; note bayésienne présentée comme « note MangaDex » ; couverture en 512 px par la route relais ; aucun lien non officiel, domaine de chaque lien affiché ; quatre états d'écran.
 - **Tests** : `[CAT-02] manga details page shows status, demographic and authors` ; `[CAT-08] manga details credit MangaDex` (Playwright) ; `[DISPO-03] official links render`.
 - **Dépend de** : T-306, T-206, T-208
 - **Taille** : S
+
+### T-317 — Relations manga (API et fiche)
+- **Objectif** : relations d'un manga sur `GET /manga/:mangadexId` et sur la fiche manga, avec `RelationList`.
+- **Exigences** : CAT-02, CAT-04
+- **Réf.** : specs 4.3, 6.3, V-07.
+- **CA** : `relationships` de type `manga` de `GET /manga/{id}`, avec leur type MangaDex (`sequel`, `prequel`, `adapted_from`…) ; résumés des manga liés lus en un seul appel groupé (`ids[]`), `contentRating[]` explicite, `erotica` selon DISC-07, œuvres `pornographic` jamais renvoyées, œuvres `excluded` omises ; `MangaDetails` gagne les relations (specs 3.2 et 4.3) ; la fiche les affiche avec `RelationList` et le seuil `relations` de `list-limits.ts` (UI-12), le bloc est omis quand il n'y en a pas.
+- **Tests** : `[CAT-04] manga relations keep their MangaDex type` ; `[CAT-02] related manga are read in one grouped call with explicit content rating` ; `[CAT-04] manga page lists related works` (Playwright).
+- **Dépend de** : T-306, T-310
+- **Taille** : M
+
+### T-318 — Lien d'un anime vers le manga adapté
+- **Objectif** : lier une relation manga de l'enrichissement anime (Jikan) même sans import MAL : l'API mémorise l'identifiant MAL de chaque manga qu'elle lit (`links.mal`), et une route de résolution au clic couvre les manga jamais lus.
+- **Exigences** : CAT-04
+- **Réf.** : ADR-017, V-07 § 3.5 et § 5 (E-47), specs 2.4, 4.3, 4.4.
+- **CA** : à la lecture d'une fiche manga acceptée (`GET /manga/:mangadexId`) dont `links.mal` est une chaîne de chiffres, la paire MangaDex ↔ MAL est enregistrée dans `external_ids` (`media_type = 'manga'`, sources `mangadex` et `mal`), sans appel supplémentaire. La ligne `works` du manga est créée si besoin, sans snapshot (à confirmer en début de tâche, specs 4.3 et 2.4). Un identifiant MAL déjà associé à un autre manga garde son association, l'écart est journalisé. Les résultats de recherche ne mémorisent rien (volume). Relation manga de l'enrichissement sans correspondance : `malId` dans `typedRelations` (3.2, 4.3), la fiche anime la lie à `/manga/by-mal/{malId}`. Cette route lit `GET /manga/by-mal/:malId?title=` : correspondance mémorisée, sinon recherche MangaDex selon ADR-017 (`order[relevance]=desc`, `limit=10`, `contentRating[]` explicite, `erotica` selon DISC-07, `links.mal` comparé sur toute la page), mémorisée si trouvée, puis redirection `307` vers `/manga/{mangadexId}`. Échec mis en cache (Redis, durée fixée dans la tâche) et page dédiée « manga introuvable sur MangaDex » avec une recherche du titre proposée, jamais un lien cassé (CAT-04 CA2).
+- **Tests** : `[CAT-04] manga read memorizes its MyAnimeList id` ; `[CAT-04] related manga without mapping links to the MyAnimeList resolver` ; `[CAT-04] resolver redirects to the manga page when links.mal matches` ; `[CAT-04] unresolved manga shows a dedicated page, never a broken link` (Playwright).
+- **Dépend de** : T-306, T-307, T-310
+- **Taille** : M
+
+### V-11 — Jikan : endpoints manga de Tenrai
+- **Objectif** : vérifier que Tenrai sert les endpoints manga du contrat Jikan v4 (`/manga/{id}/full`, `/manga/{id}/characters`), V-08 n'ayant vérifié que l'anime. Relever la forme des réponses, les relations typées (dont `Adaptation` vers l'anime), les personnages, les titres français et anglais, le synopsis, les limites et une éventuelle clé réservée.
+- **Exigences** : prépare CAT-04, CAT-07.
+- **Réf.** : V-08, ADR-029, specs 4.4, 6.3.
+- **CA** : compte rendu `docs/verifications/V-11.md` ; exemples de réponses dans `docs/verifications/fixtures/jikan/` ; couverture mesurée sur un échantillon d'œuvres populaires et récentes ayant `links.mal` ; décision pour T-319 (faire, adapter ou abandonner) ; specs 6.3 et 4.4 mises à jour.
+- **Tests** : —
+- **Dépend de** : —
+- **Taille** : S
+
+### T-319 — Enrichissement de la fiche manga par Jikan
+- **Objectif** : enrichir la fiche manga par Jikan (Tenrai) à partir de `links.mal` : relations typées, dont les adaptations anime, personnages et crédit MyAnimeList.
+- **Exigences** : CAT-04, CAT-07, CAT-08
+- **Réf.** : V-11, ADR-014, ADR-029, specs 4.3, 4.4, 6.3.
+- **CA** : `GET /manga/:mangadexId/enrichment`, de forme alignée sur l'enrichissement anime, chaque bloc `null` quand il manque. Sans `links.mal`, source désactivée, en pause ou en panne : blocs `null`, la fiche MangaDex reste intacte (CAT-07 CA1). Jeton sortant Jikan partagé avec l'anime, cache 7 j frais et 30 j servable (4.5). Relations : un anime est lié par son identifiant MAL dans `external_ids` (en suivant `mergedInto`), un manga par la correspondance de T-318 ou son résolveur. Fusion avec les relations MangaDex de T-317 sans doublon, œuvres exclues omises, `erotica` selon DISC-07. Affichage par `RelationList` et `CharacterList` avec les seuils de `list-limits.ts` (UI-12). Crédit « MyAnimeList (via Tenrai) » selon les `attributions`.
+- **Tests** : `[CAT-04] manga page links its anime adaptation` (Playwright) ; `[CAT-07] manga page renders without characters when Jikan is disabled` ; `[CAT-08] manga page credits MyAnimeList when enrichment is shown`.
+- **Dépend de** : V-11, T-317, T-318
+- **Taille** : M
+
+### T-320 — Mise en page des fiches selon la maquette
+- **Objectif** : reprendre la mise en page des fiches anime et manga d'après la maquette `design/screens/Fiche.dc.html`, que T-309 et T-310 n'avaient pas (maquettes exportées dans le dépôt le 18/12/2026).
+- **Exigences** : UI-09, UI-10
+- **Réf.** : maquette `design/screens/Fiche.dc.html`, `design/README.md`, specs 7.2 (« Fiche anime », « Fiche manga », « Listes longues »), 7.3.
+- **CA** : bannière d'environ 300 px qui se fond dans le fond de la page par un dégradé, couverture floutée en repli (UI-09) ; trois colonnes sur grand écran : couverture de 240 px avec l'emplacement des actions de liste (vide jusqu'à T-403, aucun bouton inactif), contenu, encadré latéral de 300 à 380 px ; sous le titre et le titre par défaut, une ligne de méta (format, épisodes ou chapitres, saison ou année, studio ou auteur, note) puis les tags ; synopsis ou résumé sans titre de section ; « Où regarder » (anime) ou « Où lire » (manga) dans la colonne centrale, plateformes et liens en cartes ; personnages en grille de cartes ; « Informations » (clé et valeur) et « Relations » en cartes dans l'encadré latéral. Seuils de `list-limits.ts` et « Voir plus » conservés (UI-12), quatre états d'écran inchangés. Sur mobile, une seule colonne dans l'ordre de lecture de la maquette, sans défilement horizontal à 360 px (UI-10). Composants de `packages/ui` adaptés (variantes en carte de `RelationList`, `CharacterList`, `WhereToWatch`, `OfficialLinks`), stories mises à jour. Écart entre la maquette et les specs (ex. « Changer de pays » en lien, specs 7.2 « le pays reste visible ») : demandé, pas deviné, puis specs 7.2 mises à jour.
+- **Tests** : `[UI-09] banner fades into the page background` (Playwright) ; `[UI-10] work pages have no horizontal scroll at 360px` (Playwright, anime et manga) ; tests de bout en bout des fiches adaptés à la nouvelle structure.
+- **Dépend de** : T-309, T-310, T-316
+- **Taille** : M
 
 ### T-311 — Page Découvrir
 - **Objectif** : `/discover` : recherche, `FilterBar`, résultats en grille, état dans l'URL, filtres réinitialisables.
@@ -609,7 +654,7 @@ Avant toute tâche de ce jalon : lire le README du design system ([[design-front
 ### T-404 — Panneau d'édition
 - **Objectif** : `EntryEditor` dans `EntryPanel` (desktop) et `EntrySheet` (mobile), avec `StatusSelect`, `ProgressInput`, `ScoreInput`, `DateField`, rewatch, favori, commentaire.
 - **Exigences** : UI-07, LIST-03, LIST-04, LIST-05, LIST-06, LIST-07, LIST-09, NFR-A11Y-03
-- **Réf.** : specs 7.2, design system (panneau).
+- **Réf.** : specs 7.2, design system (panneau), maquettes `design/screens/Liste.dc.html` et `ListeMobile.dc.html`.
 - **CA** : changer d'entrée met le panneau à jour sans le fermer ; Échap ferme et rend le focus ; dates proposées au passage à « en cours » et « terminé » ; favori uniquement pour une œuvre de la liste ; champs annoncés correctement aux lecteurs d'écran.
 - **Tests** : `[UI-07] clicking another entry updates the open panel` ; `[LIST-03] progress input refuses a value above the total` ; `[LIST-04] score input offers 1 to 10 and no score` ; `[LIST-06] rewatch counter can be edited in the panel` ; `[UI-07] escape closes the panel and restores focus` ; `[LIST-05] dates are suggested on status change` ; `[LIST-07] favorite stays when status changes` ; `[LIST-09] comment is saved privately` ; `[NFR-A11Y-03] editor fields have accessible names`.
 - **Dépend de** : T-402, T-204, T-205
@@ -618,7 +663,7 @@ Avant toute tâche de ce jalon : lire le README du design system ([[design-front
 ### T-405 — Page Ma liste
 - **Objectif** : `/list` : filtres par type et statut, tri, densité cartes / lignes, ouverture du panneau par `?entry=`.
 - **Exigences** : LIST-08, UI-08, PREF-05, UI-11
-- **Réf.** : specs 7.1, 7.3.
+- **Réf.** : specs 7.1, 7.3, maquettes `design/screens/Liste.dc.html` et `ListeMobile.dc.html`.
 - **CA** : tris titre, note, progression, dernière modification ; densité mémorisée ; état vide avec invitations ; fonctionne hors ligne.
 - **Tests** : `[LIST-08] list can be filtered and sorted` ; `[UI-08] density switches between cards and compact rows` ; `[PREF-05] chosen density is remembered` ; `[UI-11] list works offline`.
 - **Dépend de** : T-404, T-206, T-208
@@ -645,7 +690,7 @@ Avant toute tâche de ce jalon : lire le README du design system ([[design-front
 ### T-408 — Accueil tableau de bord
 - **Objectif** : `/` : En cours avec +1, Cette saison, Populaire, emplacement « Nouveaux épisodes cette semaine », mini-stats (placeholders branchés en T-802), Pour toi (branché en T-704) ; onboarding si liste vide.
 - **Exigences** : UI-06, LIST-03
-- **Réf.** : specs 7.1, 7.3.
+- **Réf.** : specs 7.1, 7.3, maquettes `design/screens/Main.dc.html` et `AccueilMobile.dc.html`.
 - **CA** : jamais vide ; liste vide → onboarding à la place des sections perso ; +1 immédiat ; rangée en erreur masquée sans casser les autres.
 - **Tests** : `[UI-06] empty list shows onboarding instead of personal sections` ; `[UI-06][LIST-03] plus one from home updates progress immediately`.
 - **Dépend de** : T-405, T-312
@@ -887,7 +932,7 @@ Avant toute tâche de ce jalon : lire le README du design system ([[design-front
 ### T-704 — Interface des recommandations et onboarding
 - **Objectif** : section « Pour toi » de l'accueil (`RecommendationCard` avec raison), page `/welcome` de notation d'un échantillon varié.
 - **Exigences** : RECO-03, RECO-04, RECO-01 (CA2)
-- **Réf.** : specs 7.1.
+- **Réf.** : specs 7.1, maquettes `design/screens/Main.dc.html` et `AccueilMobile.dc.html` (section « Pour toi »).
 - **CA** : liste vide → invitation à noter ou importer ; une œuvre notée pendant l'onboarding devient une entrée **terminée**, avec sa note, **sans date** et avec l'origine `import` (D-34) : aucune activité n'est créée.
 - **Tests** : `[RECO-04] onboarding scores become regular entries` ; `[RECO-04] onboarding entries are completed with no dates and add no activity` ; `[RECO-01] empty list invites to rate or import` ; `[RECO-03] reason is displayed on each card`.
 - **Dépend de** : T-703, T-408
@@ -909,7 +954,7 @@ Avant toute tâche de ce jalon : lire le README du design system ([[design-front
 ### T-802 — Page Stats et mini-stats
 - **Objectif** : `/stats` (`StatTile`, `ActivityChart`, `GenreChart`) et mini-stats de l'accueil. Ajoute d'abord la primitive Chart de shadcn/ui (Recharts, D-21), reportée de T-204.
 - **Exigences** : STAT-01, STAT-04, UI-06, NFR-A11Y-03
-- **Réf.** : D-21, specs 7.2, 7.3.
+- **Réf.** : D-21, specs 7.2, 7.3, maquette `design/screens/Stats.dc.html`.
 - **CA** : fonctionne hors ligne et en invité ; graphiques avec alternative textuelle ; état vide.
 - **Tests** : `[STAT-04] monthly chart shows episodes per month` ; `[STAT-01] stats page shows time spent and the count of excluded entries` ; `[UI-06] home mini stats show this month's activity` ; `[NFR-A11Y-03] charts have a text alternative`.
 - **Dépend de** : T-801, T-408
@@ -1022,13 +1067,13 @@ Générée par script à partir du cahier v1.3 : chaque exigence MVP a au moins 
 | Exigence | Tâches |
 |---|---|
 | CAT-01 | T-304, T-309, T-403 |
-| CAT-02 | T-306, T-310 |
+| CAT-02 | T-306, T-310, T-317 |
 | CAT-03 | T-107, T-206, T-309, T-315, T-401 |
-| CAT-04 | T-307, T-309 |
+| CAT-04 | T-307, T-309, T-317, T-318, T-319 |
 | CAT-05 | T-306, T-313 |
 | CAT-06 | T-311, T-313 |
-| CAT-07 | T-307 |
-| CAT-08 | T-309, T-310 |
+| CAT-07 | T-307, T-319 |
+| CAT-08 | T-309, T-310, T-319 |
 | CAT-09 | T-301 |
 | DISC-01 | T-304, T-311 |
 | DISC-02 | T-304, T-311 |
@@ -1095,8 +1140,8 @@ Générée par script à partir du cahier v1.3 : chaque exigence MVP a au moins 
 | UI-06 | T-408, T-802 |
 | UI-07 | T-404 |
 | UI-08 | T-206, T-405 |
-| UI-09 | T-308, T-309 |
-| UI-10 | T-209, T-906 |
+| UI-09 | T-308, T-309, T-320 |
+| UI-10 | T-209, T-320, T-906 |
 | UI-11 | T-208, T-311, T-405, T-410 |
 | UI-12 | T-316 |
 | LEG-01 | T-901 |

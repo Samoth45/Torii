@@ -61,6 +61,15 @@
 - Crédits (`AttributionNote`) : catalogue (anime-offline-database et manami-project) toujours, puis MyAnimeList via Tenrai et TMDB selon les `attributions` de l'enrichissement. JustWatch est crédité dans « Où regarder ».
 - Tests de bout en bout contre une fausse API (`apps/web/e2e/fake-api/`, fixtures `e2e/fixtures/catalog.json` validées par Zod au démarrage, 150 ms par réponse). La vraie API arrive avec T-513. LCP mesuré en profil mobile (Pixel 7, 150 ms de RTT, 1,6 Mbit/s, CPU × 4). La mesure sur la recette avec le vrai catalogue est celle de T-906.
 
+**Fiche manga** (T-310, `/manga/[mangadexId]`) :
+- Le layout lit `GET /manga/:mangadexId` par le client serveur (`getMangaDetails`, D-53). Œuvre inconnue, exclue, `erotica` ou identifiant invalide → 404 dédiée. MangaDex indisponible (`503`) → état d'erreur. La 404 et l'état d'erreur sont communs aux deux fiches (`WorkNotFound`, `WorkError` dans `src/features/catalog/`, textes `work.*`).
+- Page entièrement rendue sur le serveur (`MangaDetailsView`), sans îlot d'enrichissement. Couverture 512 px par la route relais (`largeImageUrl`, sinon `imageUrl`).
+- Champs : `mangaFacts` (statut, démographie, année, chapitres d'une œuvre terminée, auteurs, artistes, note) omet tout champ absent. La note est la note bayésienne, libellée « Note MangaDex ». Auteurs et artistes : lignes de noms (3 puis « +N », seuil `names`), chacun lié à `/authors/{id}` (CAT-05, page de T-313).
+- Résumé : `mangaDescription` prend la langue de l'interface, sinon l'autre langue de l'interface avec la mention de la langue (LANG-03). Aucune des deux : pas de bloc. Le texte de MangaDex est affiché tel quel (retours à la ligne gardés).
+- « Où lire » : `OfficialLinks` (`packages/ui`), nom traduit selon la clé (`engtl`, `raw`, `amz`, `ebj`, `cdj`, `bw`, « Lien officiel » pour une clé d'`officialLinks`) et domaine sous chaque lien, ouvert dans un nouvel onglet sans référent. Sans lien : « Aucun lien officiel connu. ».
+- Crédit `AttributionNote` : « Données : MangaDex », toujours (CAT-08).
+- Préférence `erotica` : pas encore envoyée (T-406), comme la fiche anime. Œuvres liées : T-317.
+
 **Listes longues** (T-316, UI-12) :
 - `collapseItems` (pur, testé en Node) coupe une liste à son seuil. Une liste qui ne dépasse son seuil que d'un élément s'affiche en entier, jamais « Voir plus (1) ».
 - `useShowMore(items, limit)` garde l'état déplié, local et non mémorisé (liste repliée à chaque visite), et donne l'`id` de la liste. `ShowMoreButton` bascule « Voir plus (N) » / « Voir moins » avec `aria-expanded` et `aria-controls`, le focus reste sur le bouton. Variante `block` sous une liste, variante `inline` après une ligne de noms (« +N », suivi d'un texte masqué « voir tout » pour que le nom accessible contienne le texte visible).
@@ -83,7 +92,7 @@
 | EntryPanel / EntrySheet | panneau desktop / feuille mobile | UI-07 |
 | ScoreInput, ProgressInput, DateField, StatusSelect | champs d'édition | LIST-03…05 |
 | WorkHeader | bannière TMDB ou fond flouté + voile (T-309) | UI-09 |
-| WhereToWatch, OfficialLinks | disponibilités + attribution JustWatch (T-309) ; liens officiels | DISPO-* |
+| WhereToWatch, OfficialLinks | disponibilités + attribution JustWatch (T-309) ; liens officiels avec leur domaine (T-310) | DISPO-* |
 | RelationList, CharacterList | relations, personnages/staff (T-309) | CAT-04, CAT-07 |
 | AttributionNote | crédit de la source (T-309) | CAT-08 |
 | ShowMoreButton | « Voir plus » / « Voir moins » des listes longues (T-316) | UI-12 |
