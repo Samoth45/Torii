@@ -1,0 +1,147 @@
+{
+  "_fixture": {
+    "source": "api.themoviedb.org",
+    "request": "https://api.themoviedb.org/3/tv/24835?language=fr-FR",
+    "status": 200,
+    "recorded": "2026-12-18",
+    "note": "réduite, voir README.md"
+  },
+  "adult": false,
+  "backdrop_path": "/f5bPghngEUWmdnpsNGuMKisAKx5.jpg",
+  "created_by": [],
+  "episode_run_time": [24],
+  "first_air_date": "2007-10-05",
+  "genres": [
+    {
+      "id": 16,
+      "name": "Animation"
+    },
+    {
+      "id": 35,
+      "name": "Comédie"
+    },
+    {
+      "id": 18,
+      "name": "Drame"
+    },
+    {
+      "id": 10765,
+      "name": "Science-Fiction & Fantastique"
+    }
+  ],
+  "homepage": "http://www.tbs.co.jp/clannad/clannad1/",
+  "id": 24835,
+  "in_production": false,
+  "languages": ["ja"],
+  "last_air_date": "2009-03-13",
+  "last_episode_to_air": {
+    "id": 647142,
+    "name": "La Paume d'une petite main",
+    "overview": "La tragédie frappe à nouveau Tomoya, qui cette fois, n'y survit pas. La famille Okazaki va-t-elle vraiment connaître une…",
+    "vote_average": 8.1,
+    "vote_count": 8,
+    "air_date": "2009-03-13",
+    "episode_number": 22,
+    "episode_type": "finale",
+    "production_code": "",
+    "runtime": 24,
+    "season_number": 2,
+    "show_id": 24835,
+    "still_path": "/eQ70EN4a3uQ3Adwx0ruX9HPMc1j.jpg"
+  },
+  "name": "Clannad",
+  "next_episode_to_air": null,
+  "networks": [
+    {
+      "id": 160,
+      "logo_path": "/lUACMATs6jcscXIrzNCQzbvNVN5.png",
+      "name": "TBS",
+      "origin_country": "JP"
+    }
+  ],
+  "number_of_episodes": 44,
+  "number_of_seasons": 2,
+  "origin_country": ["JP"],
+  "original_language": "ja",
+  "original_name": "CLANNAD",
+  "overview": "Clannad présente la vie d'un jeune lycéen, Tomoya Okazaki , qui s'avère être un recalé, également vu par les autres comm…",
+  "popularity": 46.5356,
+  "poster_path": "/cfhHgzzcpYjBzDGfiJJ3y6QBaUA.jpg",
+  "production_companies": [
+    {
+      "id": 5438,
+      "logo_path": "/leZ8GPCL0GneHHayPVnXtB3p0We.png",
+      "name": "Kyoto Animation",
+      "origin_country": "JP"
+    },
+    {
+      "id": 3466,
+      "logo_path": "/lmCg0zarmM52wrmsZRUY0QlPKLh.png",
+      "name": "movic",
+      "origin_country": "JP"
+    },
+    {
+      "id": 9148,
+      "logo_path": "/rtW3NadfF4kR5mTW00ahiFxw6k7.png",
+      "name": "Pony Canyon",
+      "origin_country": "JP"
+    },
+    {
+      "id": 1393,
+      "logo_path": "/lUACMATs6jcscXIrzNCQzbvNVN5.png",
+      "name": "TBS",
+      "origin_country": "JP"
+    }
+  ],
+  "production_countries": [
+    {
+      "iso_3166_1": "JP",
+      "name": "Japan"
+    }
+  ],
+  "seasons": [
+    {
+      "air_date": "2008-03-28",
+      "episode_count": 5,
+      "id": 35035,
+      "name": "Épisodes spéciaux",
+      "overview": "",
+      "poster_path": "/zHtvze7FOU6qBczKevPxrK4dTo6.jpg",
+      "season_number": 0,
+      "vote_average": 0
+    },
+    {
+      "air_date": "2007-10-05",
+      "episode_count": 22,
+      "id": 35033,
+      "name": "Saison 1",
+      "overview": "",
+      "poster_path": "/ktDb3XeZE2rRYP39Vf7EOAi87KX.jpg",
+      "season_number": 1,
+      "vote_average": 7.8
+    },
+    {
+      "air_date": "2008-10-03",
+      "episode_count": 22,
+      "id": 35034,
+      "name": "Saison 2",
+      "overview": "",
+      "poster_path": "/ZADNthMKjSf46Hmx3v0sQzpVb0.jpg",
+      "season_number": 2,
+      "vote_average": 8.8
+    }
+  ],
+  "softcore": false,
+  "spoken_languages": [
+    {
+      "english_name": "Japanese",
+      "iso_639_1": "ja",
+      "name": "日本語"
+    }
+  ],
+  "status": "Ended",
+  "tagline": "",
+  "type": "Scripted",
+  "vote_average": 8.3,
+  "vote_count": 504
+}

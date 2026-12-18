@@ -1,0 +1,199 @@
+{
+  "_fixture": {
+    "source": "api.themoviedb.org",
+    "request": "https://api.themoviedb.org/3/tv/1429?language=fr-FR",
+    "status": 200,
+    "recorded": "2026-12-18",
+    "note": "réduite, voir README.md"
+  },
+  "adult": false,
+  "backdrop_path": "/rqbCbjB19amtOtFQbb3K2lgm2zv.jpg",
+  "created_by": [],
+  "episode_run_time": [],
+  "first_air_date": "2013-04-07",
+  "genres": [
+    {
+      "id": 16,
+      "name": "Animation"
+    },
+    {
+      "id": 10765,
+      "name": "Science-Fiction & Fantastique"
+    },
+    {
+      "id": 10759,
+      "name": "Action & Adventure"
+    }
+  ],
+  "homepage": "https://shingeki.tv/",
+  "id": 1429,
+  "in_production": false,
+  "languages": ["ja"],
+  "last_air_date": "2022-04-04",
+  "last_episode_to_air": {
+    "id": 3508327,
+    "name": "L'aube de l'humanité",
+    "overview": "Sur le bateau qui la mène vers le Grand terrassement, Mikasa se remémore la découverte du continent mahr et les premiers…",
+    "vote_average": 9,
+    "vote_count": 54,
+    "air_date": "2022-04-04",
+    "episode_number": 28,
+    "episode_type": "finale",
+    "production_code": "",
+    "runtime": 23,
+    "season_number": 4,
+    "show_id": 1429,
+    "still_path": "/9IT29LxBTDd610r2XzzGZXeca0b.jpg"
+  },
+  "name": "L'Attaque des Titans",
+  "next_episode_to_air": null,
+  "networks": [
+    {
+      "id": 94,
+      "logo_path": "/7RNXnyiMbjgqtPAjja13wchcrGI.png",
+      "name": "MBS",
+      "origin_country": "JP"
+    },
+    {
+      "id": 469,
+      "logo_path": "/3E5bxm9VfOU9LkAX545jtpKAe6Z.png",
+      "name": "NHK G",
+      "origin_country": "JP"
+    },
+    {
+      "id": 614,
+      "logo_path": "/hSdroyVthq3CynxTIIY7lnS8w1.png",
+      "name": "TOKYO MX",
+      "origin_country": "JP"
+    }
+  ],
+  "number_of_episodes": 87,
+  "number_of_seasons": 4,
+  "origin_country": ["JP"],
+  "original_language": "ja",
+  "original_name": "進撃の巨人",
+  "overview": "Dans un monde ravagé par des titans mangeurs d’homme depuis plus d’un siècle, les rares survivants de l’Humanité n’ont d…",
+  "popularity": 50.9479,
+  "poster_path": "/cEnxvrGIGwLz7ZfCx3g8oULJxrr.jpg",
+  "production_companies": [
+    {
+      "id": 529,
+      "logo_path": "/rwB6w2aPENQbx756pBWSw44Ouk.png",
+      "name": "Production I.G",
+      "origin_country": "JP"
+    },
+    {
+      "id": 21444,
+      "logo_path": "/wSejGn3lAZdQ5muByxvzigwyDY6.png",
+      "name": "MAPPA",
+      "origin_country": "JP"
+    },
+    {
+      "id": 31058,
+      "logo_path": "/1vwZPG0zMVRvThCY8Lljh0ppxQo.png",
+      "name": "WIT STUDIO",
+      "origin_country": "JP"
+    },
+    {
+      "id": 9148,
+      "logo_path": "/rtW3NadfF4kR5mTW00ahiFxw6k7.png",
+      "name": "Pony Canyon",
+      "origin_country": "JP"
+    },
+    {
+      "id": 59118,
+      "logo_path": "/9nTCEBgGaaI5swkv8gy2vny0Mb5.png",
+      "name": "Kodansha",
+      "origin_country": "JP"
+    },
+    {
+      "id": 1778,
+      "logo_path": "/b5rT6VbYza3LyfltCmz1OcqzWJM.png",
+      "name": "dentsu",
+      "origin_country": "JP"
+    },
+    {
+      "id": 3363,
+      "logo_path": "/sj3vD7n63bTCih7bcf6GnWvRf1Q.png",
+      "name": "MBS",
+      "origin_country": "JP"
+    },
+    {
+      "id": 170262,
+      "logo_path": null,
+      "name": "Pony Canyon Enterprise",
+      "origin_country": "JP"
+    }
+  ],
+  "production_countries": [
+    {
+      "iso_3166_1": "JP",
+      "name": "Japan"
+    }
+  ],
+  "seasons": [
+    {
+      "air_date": "2013-07-07",
+      "episode_count": 37,
+      "id": 3789,
+      "name": "Épisodes spéciaux",
+      "overview": "",
+      "poster_path": "/6riX34mS6iYGw21zLlEd2aeY6Te.jpg",
+      "season_number": 0,
+      "vote_average": 0
+    },
+    {
+      "air_date": "2013-04-07",
+      "episode_count": 25,
+      "id": 3788,
+      "name": "Saison 1",
+      "overview": "Depuis l’apparition des géants, l’humanité vit recluse dans une cité-forteresse derrière d’immenses murs afin d’empêcher…",
+      "poster_path": "/lylYNfk1BGgKKO5esGBisQvHWGi.jpg",
+      "season_number": 1,
+      "vote_average": 8.4
+    },
+    {
+      "air_date": "2017-04-01",
+      "episode_count": 12,
+      "id": 84756,
+      "name": "Saison 2",
+      "overview": "L'humanité vit à nouveau son heure la plus sombre lorsqu'une dizaine de titans parvient à franchir le second mur d'encei…",
+      "poster_path": "/pEOCVsHoUgSLcU01YiJY73zv6gz.jpg",
+      "season_number": 2,
+      "vote_average": 8.6
+    },
+    {
+      "air_date": "2018-07-23",
+      "episode_count": 22,
+      "id": 98013,
+      "name": "Saison 3",
+      "overview": "Au cours de la dernière bataille l'Axe, le pouvoir de contrôler les titans, a été révélé au grand jour. Apprenant cela, …",
+      "poster_path": "/rkCQ1muFOjeDAnNJqtTIrrhPw8S.jpg",
+      "season_number": 3,
+      "vote_average": 8.8
+    },
+    {
+      "air_date": "2020-12-07",
+      "episode_count": 28,
+      "id": 126952,
+      "name": "Saison Finale",
+      "overview": "La vérité révélée par les souvenirs des journaux de Grisha ébranle toutes les croyances les plus profondes d'Eren. Il n'…",
+      "poster_path": "/kxk6ZOtPWuUk6VqnDH5tIzIcCcZ.jpg",
+      "season_number": 4,
+      "vote_average": 8.6
+    }
+  ],
+  "softcore": false,
+  "spoken_languages": [
+    {
+      "english_name": "Japanese",
+      "iso_639_1": "ja",
+      "name": "日本語"
+    }
+  ],
+  "status": "Ended",
+  "tagline": "",
+  "type": "Scripted",
+  "vote_average": 8.69,
+  "vote_count": 7889
+}

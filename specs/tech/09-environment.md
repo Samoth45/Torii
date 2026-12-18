@@ -34,7 +34,8 @@ Le front valide ses variables serveur au démarrage (`apps/web/src/config/env.ts
 | `PROXY_SECRET` | = web | = web | = web | = web |
 | `CRON_SECRET` | aléatoire | aléatoire | secret | secret |
 | `RATE_LIMIT_SALT` | aléatoire | aléatoire | secret | secret |
-| `TMDB_API_TOKEN` | jeton perso | — | jeton | jeton |
+| `TMDB_API_TOKEN` (jeton de lecture, en-tête `Authorization: Bearer`, exigé avec `SOURCES_MODE=live` et `SOURCE_TMDB=enabled`) | jeton perso | — | jeton | jeton |
+| `SOURCE_TMDB` (`disabled` : ni synopsis ni bannière TMDB, disponibilité inconnue, T-308) | `enabled` | `enabled` | `enabled` | `enabled` |
 | `MANGADEX_USER_AGENT` | `Torii-dev/0.1 (contact)` | — | `…-staging` | `…/1.0 (contact)` |
 | `IMAGE_PROXY_SECRET` (= web ; signature des URL de couverture, D-45) | valeur locale | valeur de test | secret recette | secret prod |
 | `SOURCES_MODE` | `live` ou `fixtures` | **`fixtures`** (obligatoire) | `live` | `live` |
@@ -44,7 +45,7 @@ Le front valide ses variables serveur au démarrage (`apps/web/src/config/env.ts
 | `DIAGNOSTICS_TOKEN` (route de diagnostic de l'IP, D-47) | — (route muette) | — (les tests posent le leur) | secret | **jamais défini** (route absente) |
 | `PORT` (facultatif, `node dist/main.js`) | `4000` (défaut) | — (tests : port libre) | — | — |
 
-L'API valide ses variables au démarrage (`apps/api/src/common/config/env.ts`) et refuse de démarrer si l'une manque ou est invalide. Le message nomme les variables, jamais leurs valeurs. Le schéma n'exige que les variables déjà utilisées par le code (T-104 : `APP_ENV`, `APP_ORIGIN`, `DATABASE_URL`, `JOBS_DATABASE_URL`, `UPSTASH_REDIS_REST_URL` / `_TOKEN`, `REDIS_PREFIX`, puis T-107 : `PROXY_SECRET`, `CRON_SECRET`, d'au moins 32 caractères, puis T-109 : `DIAGNOSTICS_TOKEN`, facultatif, d'au moins 32 caractères, puis T-305 : `SOURCES_MODE`, `IMAGE_PROXY_SECRET`, d'au moins 32 caractères, et `MANGADEX_USER_AGENT`, exigé partout sauf en CI). Chaque tâche ajoute les siennes au schéma et à `.env.example`.
+L'API valide ses variables au démarrage (`apps/api/src/common/config/env.ts`) et refuse de démarrer si l'une manque ou est invalide. Le message nomme les variables, jamais leurs valeurs. Le schéma n'exige que les variables déjà utilisées par le code (T-104 : `APP_ENV`, `APP_ORIGIN`, `DATABASE_URL`, `JOBS_DATABASE_URL`, `UPSTASH_REDIS_REST_URL` / `_TOKEN`, `REDIS_PREFIX`, puis T-107 : `PROXY_SECRET`, `CRON_SECRET`, d'au moins 32 caractères, puis T-109 : `DIAGNOSTICS_TOKEN`, facultatif, d'au moins 32 caractères, puis T-305 : `SOURCES_MODE`, `IMAGE_PROXY_SECRET`, d'au moins 32 caractères, et `MANGADEX_USER_AGENT`, exigé partout sauf en CI, puis T-307 : `SOURCE_JIKAN` et `JIKAN_BASE_URL`, puis T-308 : `SOURCE_TMDB` et `TMDB_API_TOKEN`). Chaque tâche ajoute les siennes au schéma et à `.env.example`.
 
 ### 9.3 apps/jobs et GitHub Actions (secrets)
 | Secret | Usage |

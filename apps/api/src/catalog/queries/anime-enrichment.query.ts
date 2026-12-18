@@ -1,18 +1,22 @@
-// GET /anime/:id/enrichment (specs 4.3, ADR-014, T-307): what the Jikan v4 source adds to an anime
-// of the catalog, read on demand and cached (ADR-015). Never blocking: a block the source cannot
-// give is null, and the page renders without it (CAT-07 CA1, SRC-04, LANG-02 CA3).
+// GET /anime/:id/enrichment (specs 4.3, ADR-014, T-307, T-308): what the Jikan v4 source and TMDB
+// add to an anime of the catalog, read on demand and cached (ADR-015). Never blocking: a block the
+// source cannot give is null, and the page renders without it (CAT-07 CA1, SRC-04, LANG-02 CA3).
 import { err, ok } from '@torii/shared';
 import type {
   AnimeEnrichment,
   AnimeEnrichmentQuery as AnimeEnrichmentOptions,
   Attribution,
-  EnrichmentBlock,
   InterfaceLocale,
   Result,
   TypedRelation,
 } from '@torii/shared';
 
-import type { AnimeEnrichmentSource, SourceRelation } from '../../sources/index.js';
+import type {
+  AnimeEnrichmentSource,
+  AnimeTmdbLookup,
+  SourceRelation,
+  TmdbSynopsis,
+} from '../../sources/index.js';
 import { refKey } from './anime-enrichment.sql.js';
 import type { AnimeEnrichmentWorks, RelationTarget } from './anime-enrichment.sql.js';
 
@@ -30,16 +34,14 @@ const EMPTY: AnimeEnrichment = {
   characters: null,
   staff: null,
   availability: null,
+  availabilityStatus: 'unknown',
   attributions: [],
 };
 
-/**
- * LANG-03: the synopsis in the interface language, otherwise in the other one, with its language.
- * Jikan gives English only; the French one comes from TMDB (T-308).
- */
+/** LANG-03: the synopsis in the interface language, otherwise in the other one, with its language. */
 export const synopsisFor = (
   locale: InterfaceLocale,
-  synopses: Partial<Record<InterfaceLocale, string>>,
+  synopses: { readonly [language in InterfaceLocale]?: string | undefined },
 ): AnimeEnrichment['synopsis'] => {
   const other: InterfaceLocale = locale === 'fr' ? 'en' : 'fr';
   for (const language of [locale, other]) {
@@ -78,9 +80,36 @@ const typedRelations = (
   });
 };
 
+/** The part of the TMDB lookup the read model needs (D-41, T-308). */
+export type TmdbLookup = Pick<AnimeTmdbLookup, 'resolve'>;
+
+/**
+ * LANG-03: TMDB's synopsis of a later season, in the interface language, then in the other one,
+ * then Jikan's English one, never the series' (CA1). Otherwise the interface language, then the
+ * other one: French from TMDB, English from Jikan (an entry per MAL work, ADR-014).
+ */
+export const combinedSynopsis = (
+  locale: InterfaceLocale,
+  tmdb: TmdbSynopsis | null,
+  jikanEnglish: string | null,
+): { synopsis: AnimeEnrichment['synopsis']; fromTmdb: boolean } => {
+  const english = jikanEnglish ?? undefined;
+  if (tmdb?.scope === 'season') {
+    const season = synopsisFor(locale, { fr: tmdb.fr, en: tmdb.en });
+    if (season !== null) return { synopsis: season, fromTmdb: true };
+    return { synopsis: synopsisFor(locale, { en: english }), fromTmdb: false };
+  }
+  const synopsis = synopsisFor(locale, { fr: tmdb?.fr, en: english });
+  return {
+    synopsis,
+    fromTmdb: synopsis !== null && synopsis.language === 'fr' && tmdb?.fr !== undefined,
+  };
+};
+
 export class AnimeEnrichmentQuery {
   constructor(
     private readonly source: AnimeEnrichmentSource,
+    private readonly tmdb: TmdbLookup,
     private readonly works: AnimeEnrichmentWorks,
   ) {}
 
@@ -90,41 +119,62 @@ export class AnimeEnrichmentQuery {
   ): Promise<Result<AnimeEnrichmentView, 'WORK_NOT_FOUND'>> {
     const anime = await this.works.animeOf(id);
     if (anime === null || anime.state === 'excluded') return err('WORK_NOT_FOUND');
-    if (anime.malId === null || !this.source.enabled) {
-      return ok({ enrichment: EMPTY, complete: true });
-    }
+    const jikan = anime.malId !== null && this.source.enabled;
+    const [parts, tmdb] = await Promise.all([
+      jikan && anime.malId !== null ? this.source.enrichment(anime.malId) : Promise.resolve(null),
+      this.tmdb.resolve(id, anime.matched, options.country),
+    ]);
 
-    const parts = await this.source.enrichment(anime.malId);
-    const record = 'error' in parts.anime ? null : parts.anime.value;
-    const characters = 'error' in parts.characters ? null : parts.characters.value;
-    const staff = 'error' in parts.staff ? null : parts.staff.value;
-    const complete = !(
-      'error' in parts.anime ||
-      'error' in parts.characters ||
-      'error' in parts.staff
-    );
+    const record = parts === null || 'error' in parts.anime ? null : parts.anime.value;
+    const characters =
+      parts === null || 'error' in parts.characters ? null : parts.characters.value;
+    const staff = parts === null || 'error' in parts.staff ? null : parts.staff.value;
+    const jikanComplete =
+      parts === null ||
+      !('error' in parts.anime || 'error' in parts.characters || 'error' in parts.staff);
 
     const targets =
       record === null || record.relations.length === 0
         ? new Map<string, RelationTarget>()
         : await this.works.targetsOf(record.relations);
+    const synopsis = combinedSynopsis(options.locale, tmdb.synopsis, record?.synopsis ?? null);
     const enrichment: AnimeEnrichment = {
       ...EMPTY,
       titles: record === null ? null : { ...record.titles },
-      synopsis:
-        record?.synopsis === null || record === null
-          ? null
-          : synopsisFor(options.locale, { en: record.synopsis }),
+      synopsis: synopsis.synopsis,
+      bannerUrl: tmdb.bannerUrl,
       typedRelations:
         record === null ? null : typedRelations(id, record.relations, targets, options.erotica),
       characters: characters === null ? null : [...characters],
       staff: staff === null ? null : [...staff],
+      availability: tmdb.availability,
+      availabilityStatus: tmdb.availabilityStatus,
     };
-    const blocks = (
+    const fromJikan = (
       ['titles', 'synopsis', 'typedRelations', 'characters', 'staff'] as const
-    ).filter((block): block is EnrichmentBlock => enrichment[block] !== null);
-    const attributions: Attribution[] =
-      blocks.length === 0 ? [] : [{ source: 'myanimelist', via: 'tenrai', blocks }];
-    return ok({ enrichment: { ...enrichment, attributions }, complete });
+    ).filter((block) => enrichment[block] !== null && !(block === 'synopsis' && synopsis.fromTmdb));
+    const fromTmdb = [
+      ...(synopsis.fromTmdb ? (['synopsis'] as const) : []),
+      ...(enrichment.bannerUrl === null ? [] : (['bannerUrl'] as const)),
+    ];
+    const attributions: Attribution[] = [
+      ...(fromJikan.length === 0
+        ? []
+        : [{ source: 'myanimelist' as const, via: 'tenrai' as const, blocks: fromJikan }]),
+      ...(fromTmdb.length === 0 ? [] : [{ source: 'tmdb' as const, blocks: fromTmdb }]),
+      ...(enrichment.availability === null
+        ? []
+        : [
+            {
+              source: 'justwatch' as const,
+              via: 'tmdb' as const,
+              blocks: ['availability' as const],
+            },
+          ]),
+    ];
+    return ok({
+      enrichment: { ...enrichment, attributions },
+      complete: jikanComplete && tmdb.complete,
+    });
   }
 }

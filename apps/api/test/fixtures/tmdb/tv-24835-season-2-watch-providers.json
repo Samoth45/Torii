@@ -1,0 +1,49 @@
+{
+  "_fixture": {
+    "source": "api.themoviedb.org",
+    "request": "https://api.themoviedb.org/3/tv/24835/season/2/watch/providers",
+    "status": 200,
+    "recorded": "2026-12-18",
+    "note": "réduite, voir README.md"
+  },
+  "id": 35034,
+  "results": {
+    "US": {
+      "link": "https://www.themoviedb.org/tv/24835-clannad/watch?locale=US",
+      "buy": [
+        {
+          "logo_path": "/jn6TLbtaTZntTRX9UYucHJvpQx1.png",
+          "provider_id": 10,
+          "provider_name": "Amazon Video",
+          "display_priority": 11
+        },
+        {
+          "logo_path": "/aZRENwYILujqs0RVOZutTh0BVGV.png",
+          "provider_id": 3,
+          "provider_name": "Google Play Movies",
+          "display_priority": 25
+        },
+        {
+          "logo_path": "/wpOt6x0dRxTrIzuBosto4LGd7E9.png",
+          "provider_id": 7,
+          "provider_name": "Fandango At Home",
+          "display_priority": 42
+        }
+      ],
+      "flatrate": [
+        {
+          "logo_path": "/1743zXk6Hn0afaarNtp6bXVMlsT.png",
+          "provider_id": 430,
+          "provider_name": "HiDive",
+          "display_priority": 79
+        },
+        {
+          "logo_path": "/63UDiSB2rJAEUaxUXTNZbGNnjRm.png",
+          "provider_id": 2390,
+          "provider_name": "Hidive Amazon Channel",
+          "display_priority": 245
+        }
+      ]
+    }
+  }
+}

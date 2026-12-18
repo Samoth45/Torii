@@ -1,14 +1,19 @@
-// What Postgres knows for the enrichment of an anime (specs 2.4, 4.3, T-307): the work's state and
-// MyAnimeList id, and the catalog works the typed relations point to. Direct SQL, no port (catalog
-// module, ADR-027): the object only lets the read model be tested without a database.
+// What Postgres knows for the enrichment of an anime (specs 2.4, 4.3, T-307, T-308): the work's
+// state, MyAnimeList id and dataset facts, and the catalog works the typed relations point to.
+// Direct SQL, no port (catalog module, ADR-027): the object only lets the read model be tested
+// without a database.
 import { sql } from 'drizzle-orm';
 import type { Db } from '@torii/db';
 import type { ContentRating, WorkState } from '@torii/shared';
+
+import type { MatchedWork } from '../../sources/index.js';
 
 export interface EnrichedAnime {
   readonly state: WorkState;
   /** Smallest MyAnimeList id of the work (a work may have two, 6.5); null without any. */
   readonly malId: number | null;
+  /** Dataset title, synonyms, year, type and episodes: the anime → TMDB search reads them (D-41). */
+  readonly matched: MatchedWork;
 }
 
 export interface RelationRef {
@@ -37,7 +42,15 @@ export const refKey = (ref: RelationRef): string => `${ref.mediaType}:${ref.malI
 /** MyAnimeList ids are positive integers (`external_ids.value` is text). */
 const MAL_ID = '^[1-9][0-9]{0,8}$';
 
-type AnimeRow = { readonly state: WorkState; readonly mal_id: number | null };
+type AnimeRow = {
+  readonly state: WorkState;
+  readonly mal_id: number | null;
+  readonly default_title: string | null;
+  readonly synonyms: string[] | null;
+  readonly year: number | null;
+  readonly type: string | null;
+  readonly episodes: number | null;
+};
 
 type TargetRow = {
   readonly media_type: 'anime' | 'manga';
@@ -54,10 +67,23 @@ export const sqlAnimeEnrichmentWorks = (db: Db): AnimeEnrichmentWorks => ({
       select w.state,
         (select min(x.value::int) from app.external_ids x
           where x.work_id = w.id and x.media_type = 'anime' and x.source = 'mal'
-            and x.value ~ ${MAL_ID}) as mal_id
+            and x.value ~ ${MAL_ID}) as mal_id,
+        e.default_title, e.synonyms, e.year, e.type, e.episodes
       from app.works w
+      left join app.anime_dataset_entries e on e.work_id = w.id
       where w.id = ${workId} and w.media_type = 'anime'`);
-    return row === undefined ? null : { state: row.state, malId: row.mal_id };
+    if (row === undefined) return null;
+    return {
+      state: row.state,
+      malId: row.mal_id,
+      matched: {
+        title: row.default_title ?? '',
+        synonyms: row.synonyms ?? [],
+        year: row.year,
+        type: row.type,
+        episodes: row.episodes,
+      },
+    };
   },
 
   async targetsOf(refs) {

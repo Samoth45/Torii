@@ -1,0 +1,99 @@
+{
+  "_fixture": {
+    "source": "api.themoviedb.org",
+    "request": "https://api.themoviedb.org/3/movie/120811?language=fr-FR",
+    "status": 200,
+    "recorded": "2026-12-18",
+    "note": "réduite, voir README.md"
+  },
+  "adult": false,
+  "backdrop_path": "/ydhtzzLouUZsMSnCiswAkaPQrB6.jpg",
+  "belongs_to_collection": null,
+  "budget": 0,
+  "genres": [
+    {
+      "id": 16,
+      "name": "Animation"
+    },
+    {
+      "id": 10751,
+      "name": "Familial"
+    },
+    {
+      "id": 12,
+      "name": "Aventure"
+    },
+    {
+      "id": 35,
+      "name": "Comédie"
+    },
+    {
+      "id": 10402,
+      "name": "Musique"
+    }
+  ],
+  "homepage": "",
+  "id": 120811,
+  "imdb_id": "tt1909796",
+  "origin_country": ["JP"],
+  "original_language": "ja",
+  "original_title": "映画 けいおん！",
+  "overview": "Les filles du club de musique légère ont obtenu leurs diplômes. Pour fêter ça, elles décident d'utiliser leurs économies…",
+  "popularity": 2.5281,
+  "poster_path": "/v3C7SEYQC7bV5nCFXpiTnISjMpU.jpg",
+  "production_companies": [
+    {
+      "id": 5438,
+      "logo_path": "/leZ8GPCL0GneHHayPVnXtB3p0We.png",
+      "name": "Kyoto Animation",
+      "origin_country": "JP"
+    },
+    {
+      "id": 192,
+      "logo_path": "/93eAKlnQecDdMtucfOprzcjMw9V.png",
+      "name": "Shochiku",
+      "origin_country": "JP"
+    },
+    {
+      "id": 1393,
+      "logo_path": "/lUACMATs6jcscXIrzNCQzbvNVN5.png",
+      "name": "TBS",
+      "origin_country": "JP"
+    },
+    {
+      "id": 3466,
+      "logo_path": "/lmCg0zarmM52wrmsZRUY0QlPKLh.png",
+      "name": "movic",
+      "origin_country": "JP"
+    },
+    {
+      "id": 9148,
+      "logo_path": "/rtW3NadfF4kR5mTW00ahiFxw6k7.png",
+      "name": "Pony Canyon",
+      "origin_country": "JP"
+    }
+  ],
+  "production_countries": [
+    {
+      "iso_3166_1": "JP",
+      "name": "Japan"
+    }
+  ],
+  "release_date": "2011-12-03",
+  "revenue": 21434003,
+  "runtime": 110,
+  "softcore": false,
+  "spoken_languages": [
+    {
+      "english_name": "Japanese",
+      "iso_639_1": "ja",
+      "name": "日本語"
+    }
+  ],
+  "status": "Released",
+  "tagline": "",
+  "title": "K-ON ! Le Film",
+  "video": false,
+  "vote_average": 7.912,
+  "vote_count": 125
+}

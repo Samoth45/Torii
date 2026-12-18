@@ -1,0 +1,13 @@
+{
+  "_fixture": {
+    "source": "api.themoviedb.org",
+    "request": "https://api.themoviedb.org/3/search/movie?query=Match+Shoujo+PV&primary_release_year=2016",
+    "status": 200,
+    "recorded": "2026-12-18",
+    "note": "réduite, voir README.md"
+  },
+  "page": 1,
+  "results": [],
+  "total_pages": 1,
+  "total_results": 0
+}

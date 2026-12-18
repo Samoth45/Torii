@@ -1,0 +1,12 @@
+{
+  "_fixture": {
+    "source": "api.themoviedb.org",
+    "request": "https://api.themoviedb.org/3/tv/999999999?language=fr-FR",
+    "status": 404,
+    "recorded": "synthetic",
+    "note": "synthétique, voir README.md : forme de l'erreur 404 documentée par TMDB (status_code 34)"
+  },
+  "success": false,
+  "status_code": 34,
+  "status_message": "The resource you requested could not be found."
+}
