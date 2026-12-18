@@ -20,7 +20,7 @@
     "@torii/config": "workspace:*",
     "@types/node": "26.6.11",
     "eslint": "10.16.0",
-    "postgres": "4.2.0",
+    "postgres": "4.3.0",
     "testcontainers": "12.2.2",
     "typescript": "catalog:",
     "vitest": "5.1.2"
