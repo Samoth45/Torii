@@ -9,6 +9,7 @@ const SEQUEL = '6f1c2b3a-4d5e-4f60-8a7b-9c0d1e2f3a4b';
 const PARTIAL = '1c2d3e4f-5a6b-4c7d-8e9f-0a1b2c3d4e5f';
 const MERGED = '2d3e4f5a-6b7c-4d8e-9f0a-1b2c3d4e5f60';
 const RETIRED = '3e4f5a6b-7c8d-4e9f-8a1b-2c3d4e5f6a7b';
+const LONG_LISTS = '4f5a6b7c-8d9e-4fa0-9b1c-2d3e4f5a6b7c';
 const UNKNOWN = '9f8e7d6c-5b4a-4398-8a7b-6c5d4e3f2a1b';
 
 /** A made-up image: a coloured SVG of the asked ratio. */
@@ -169,6 +170,39 @@ test.describe('anime page', () => {
       expect(response?.status()).toBe(404);
       await expect(page.getByRole('heading', { name: 'Œuvre introuvable' })).toBeVisible();
     }
+  });
+
+  test('[UI-12] long tag and staff lists collapse behind show more', async ({ page }) => {
+    await page.goto(`/anime/${LONG_LISTS}`);
+    const main = page.getByRole('main');
+
+    // Tags: 12 of 20, then everything, then collapsed again.
+    const tags = main.getByRole('region', { name: 'Genres et tags' });
+    await expect(tags.getByRole('listitem')).toHaveCount(12);
+    const moreTags = tags.getByRole('button', { name: 'Voir plus (8)' });
+    await expect(moreTags).toHaveAttribute('aria-expanded', 'false');
+    await moreTags.click();
+    await expect(tags.getByRole('listitem')).toHaveCount(20);
+    await expect(tags.getByRole('listitem').last()).toHaveText('revenge');
+    await tags.getByRole('button', { name: 'Voir moins' }).click();
+    await expect(tags.getByRole('listitem')).toHaveCount(12);
+
+    // Staff: 6 of 10. Characters: 7, only one over the limit, shown whole without a button (CA2).
+    const people = main.getByRole('region', { name: 'Personnages et staff' });
+    const staff = people.locator('[data-group="staff"]');
+    const characters = people.locator('[data-group="characters"]');
+    await expect(staff.getByRole('listitem')).toHaveCount(6);
+    await expect(characters.getByRole('listitem')).toHaveCount(7);
+    await expect(characters.getByRole('button')).toHaveCount(0);
+    await staff.getByRole('button', { name: 'Voir plus (4)' }).click();
+    await expect(staff.getByRole('listitem')).toHaveCount(10);
+
+    // Producers: 3 names, then « +2 ».
+    const producers = main.locator('dl div:has(dt:text-is("Producteurs")) dd');
+    await expect(producers).toHaveText('Producer One, Producer Two et Producer Three +2 voir tout');
+    await producers.getByRole('button', { name: '+2 voir tout' }).click();
+    await expect(producers).toContainText('Producer Four et Producer Five');
+    await expect(producers.getByRole('button', { name: 'Voir moins' })).toBeVisible();
   });
 });
 

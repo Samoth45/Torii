@@ -236,6 +236,137 @@
         "availabilityStatus": "unknown",
         "attributions": []
       }
+    },
+    "4f5a6b7c-8d9e-4fa0-9b1c-2d3e4f5a6b7c": {
+      "details": {
+        "id": "4f5a6b7c-8d9e-4fa0-9b1c-2d3e4f5a6b7c",
+        "mediaType": "anime",
+        "defaultTitle": "Long Lists Saga",
+        "format": "tv",
+        "year": 2024,
+        "tags": [
+          "action",
+          "adventure",
+          "comedy",
+          "drama",
+          "fantasy",
+          "magic",
+          "school",
+          "shounen",
+          "super power",
+          "martial arts",
+          "demons",
+          "military",
+          "time travel",
+          "survival",
+          "friendship",
+          "tragedy",
+          "coming of age",
+          "ensemble cast",
+          "gore",
+          "revenge"
+        ],
+        "contentRating": "safe",
+        "state": "active",
+        "updatedAt": 1765000000000,
+        "synonyms": [],
+        "studios": ["Studio Alpha"],
+        "producers": [
+          "Producer One",
+          "Producer Two",
+          "Producer Three",
+          "Producer Four",
+          "Producer Five"
+        ],
+        "relations": []
+      },
+      "enrichment": {
+        "titles": null,
+        "synopsis": null,
+        "bannerUrl": null,
+        "typedRelations": null,
+        "characters": [
+          {
+            "name": "Character 1",
+            "role": "main"
+          },
+          {
+            "name": "Character 2",
+            "role": "main"
+          },
+          {
+            "name": "Character 3",
+            "role": "supporting"
+          },
+          {
+            "name": "Character 4",
+            "role": "supporting"
+          },
+          {
+            "name": "Character 5",
+            "role": "supporting"
+          },
+          {
+            "name": "Character 6",
+            "role": "supporting"
+          },
+          {
+            "name": "Character 7",
+            "role": "supporting"
+          }
+        ],
+        "staff": [
+          {
+            "name": "Staff Member 1",
+            "positions": ["Key Animation"]
+          },
+          {
+            "name": "Staff Member 2",
+            "positions": ["Key Animation"]
+          },
+          {
+            "name": "Staff Member 3",
+            "positions": ["Key Animation"]
+          },
+          {
+            "name": "Staff Member 4",
+            "positions": ["Key Animation"]
+          },
+          {
+            "name": "Staff Member 5",
+            "positions": ["Key Animation"]
+          },
+          {
+            "name": "Staff Member 6",
+            "positions": ["Key Animation"]
+          },
+          {
+            "name": "Staff Member 7",
+            "positions": ["Key Animation"]
+          },
+          {
+            "name": "Staff Member 8",
+            "positions": ["Key Animation"]
+          },
+          {
+            "name": "Staff Member 9",
+            "positions": ["Key Animation"]
+          },
+          {
+            "name": "Staff Member 10",
+            "positions": ["Key Animation"]
+          }
+        ],
+        "availability": null,
+        "availabilityStatus": "unknown",
+        "attributions": [
+          {
+            "source": "myanimelist",
+            "via": "tenrai",
+            "blocks": ["characters", "staff"]
+          }
+        ]
+      }
     }
   }
 }
