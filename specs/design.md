@@ -26,6 +26,7 @@
 - Écrans : Accueil, Fiche d'une œuvre, Ma liste + panneau d'édition, Stats (desktop) ; Accueil et Ma liste + feuille d'édition (mobile). Thème sombre, données d'exemple.
 - Copie des tokens du canevas mise à jour le 28/11 (`brand-*`, `status-repeating`).
 - Statut : validées le 28/11.
+- **Export pour le dépôt** (18/12) : les écrans sont copiés dans **`design/screens/`** (un fichier par écran, voir son README). Avant, ils n'étaient pas dans le dépôt et les fiches T-309 et T-310 ont été codées sans eux (écart repris par T-320). Pour changer une maquette : modifier d'abord le canevas, puis recopier le fichier.
 
 ## Décisions validées
 - **Style** : sobre façon Notion / Linear ; anti-modèle : MyAnimeList ; AniList et Trakt appréciés.

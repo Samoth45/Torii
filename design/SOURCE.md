@@ -9,5 +9,7 @@ exportée le 28/11/2026, version 1795874999-6d23.
 - `components/<Composant>/preview.html` : aperçu statique de référence. Il utilise les variables CSS
   des tokens (`var(--brand)`…) et ne s'affiche correctement que dans la page du design system.
 
+- `screens/` : écrans du canevas « Torii — Maquettes », exportés le 18/12/2026 (voir `screens/README.md`).
+
 Ce dossier est la copie de référence dans le dépôt (`design/`). Pour changer un token : modifier
 d'abord le design system, puis recopier `tokens.json` ici et dans `packages/ui/tokens/`.

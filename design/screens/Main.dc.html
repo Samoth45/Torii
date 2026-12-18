@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Accueil — desktop</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0;background:#0f0f11}
+a{color:#ff6a45;text-decoration:none}a:hover{color:#ff8a6b}
+.t2{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.t1{overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+</style>
+</helmet>
+<div style="min-height:100vh;background:#0f0f11;color:#ededef;font-family:Inter,system-ui,sans-serif;font-size:14px;line-height:20px">
+
+<header style="height:56px;display:flex;align-items:center;gap:24px;padding:0 32px;background:#17171a;border-bottom:1px solid #2a2a30">
+  <span style="display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:16px;letter-spacing:-0.01em;white-space:nowrap;color:#ededef"><svg viewBox="28 28 104 104" width="24" height="24" aria-hidden="true" style="flex:none"><defs><mask id="torii-cut-main" maskUnits="userSpaceOnUse" x="0" y="0" width="160" height="160"><rect width="160" height="160" fill="#fff"></rect><g fill="#000"><path d="M42.88 51.28 Q80 57.68 117.12 51.28 L115.84 58.96 Q80 64.08 44.16 58.96 Z"></path><rect x="78.08" y="60" width="3.84" height="12"></rect><rect x="53.12" y="71.76" width="53.76" height="5.12"></rect><path d="M62.08 58.96 L67.2 58.96 L65.92 112.72 L59.52 112.72 Z"></path><path d="M92.8 58.96 L97.92 58.96 L100.48 112.72 L94.08 112.72 Z"></path></g></mask></defs><circle cx="80" cy="80" r="52" fill="#d63a1f" mask="url(#torii-cut-main)"></circle></svg>Torii</span>
+  <nav style="display:flex;gap:4px">
+    <a href="#" style="padding:6px 12px;border-radius:6px;font-weight:500;background:rgba(214,58,31,0.16);color:#ff6a45">Accueil</a>
+    <a href="#" style="padding:6px 12px;border-radius:6px;font-weight:500;color:#a1a1aa">Découvrir</a>
+    <a href="Liste.dc.html" style="padding:6px 12px;border-radius:6px;font-weight:500;color:#a1a1aa">Ma liste</a>
+    <a href="Stats.dc.html" style="padding:6px 12px;border-radius:6px;font-weight:500;color:#a1a1aa">Stats</a>
+  </nav>
+  <label style="flex:1;max-width:520px;height:34px;display:flex;align-items:center;gap:8px;padding:0 12px;border:1px solid #3a3a42;border-radius:6px;background:#1f1f23;color:#8b8b94">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8b8b94" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+    <input aria-label="Rechercher" placeholder="Rechercher un anime, un manga…" style="flex:1;min-width:0;background:transparent;border:0;outline:0;color:#ededef;font:inherit">
+    <kbd style="font:inherit;font-size:12px;padding:0 6px;border:1px solid #3a3a42;border-radius:4px;color:#a1a1aa">/</kbd>
+  </label>
+  <div style="margin-left:auto;display:flex;align-items:center;gap:12px">
+    <span style="display:inline-flex;align-items:center;gap:8px;height:28px;padding:0 12px;border-radius:9999px;border:1px solid #2a2a30;font-size:12px;font-weight:500;color:#a1a1aa"><span style="width:8px;height:8px;border-radius:9999px;background:#3fb67a"></span>À jour</span>
+    <button aria-label="Compte et réglages" style="width:32px;height:32px;border-radius:9999px;background:#26262b;border:1px solid #3a3a42;cursor:pointer"></button>
+  </div>
+</header>
+
+<main style="max-width:2000px;margin:0 auto;padding:32px;display:flex;flex-direction:column;gap:48px">
+
+  <section style="display:flex;flex-wrap:wrap;gap:32px;align-items:flex-start">
+    <div style="flex:999 1 640px;min-width:0;display:flex;flex-direction:column;gap:16px">
+      <div style="display:flex;align-items:baseline;gap:12px">
+        <h2 style="margin:0;font-size:20px;line-height:28px;font-weight:600">En cours</h2>
+        <span style="color:#8b8b94;font-size:13px">6 œuvres</span>
+        <a href="Liste.dc.html" style="margin-left:auto;font-size:13px;font-weight:500">Voir ma liste</a>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px">
+        <sc-for list="{{current}}" as="item" hint-placeholder-count="6">
+          <div style="display:flex;flex-direction:column;gap:8px;min-width:0">
+            <div style="position:relative;aspect-ratio:2/3;border-radius:6px;overflow:hidden;border:1px solid #2a2a30;background:{{item.c}}">
+              <span style="position:absolute;top:8px;left:8px;display:inline-flex;align-items:center;gap:6px;height:22px;padding:0 8px;border-radius:4px;background:#17171a;font-size:12px;font-weight:500">{{item.kind}}</span>
+              <button aria-label="Épisode ou chapitre suivant" style="position:absolute;right:8px;bottom:12px;height:28px;padding:0 12px;border:0;border-radius:6px;background:#d63a1f;color:#fff;font:inherit;font-size:13px;font-weight:600;cursor:pointer">+1</button>
+              <div style="position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(0,0,0,0.6)"><div style="height:3px;background:#d63a1f;width:{{item.pct}}"></div></div>
+            </div>
+            <div><div class="t1" style="font-weight:500">{{item.t1}}</div><div class="t2" style="font-size:13px;line-height:18px;color:#a1a1aa">{{item.t2}}</div></div>
+            <div style="font-size:12px;line-height:16px;color:#8b8b94">{{item.prog}}</div>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+
+    <aside style="flex:1 1 320px;max-width:420px;display:flex;flex-direction:column;gap:16px">
+      <div style="border:1px solid #2a2a30;border-radius:10px;background:#17171a;padding:16px;display:flex;flex-direction:column;gap:12px">
+        <div style="display:flex;align-items:baseline"><h3 style="margin:0;font-size:16px;line-height:24px;font-weight:600">Ce mois-ci</h3><a href="Stats.dc.html" style="margin-left:auto;font-size:13px">Stats</a></div>
+        <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px">
+          <div><div style="font-size:22px;font-weight:600">41</div><div style="font-size:12px;color:#8b8b94">épisodes</div></div>
+          <div><div style="font-size:22px;font-weight:600">96</div><div style="font-size:12px;color:#8b8b94">chapitres</div></div>
+          <div><div style="font-size:22px;font-weight:600">17 h</div><div style="font-size:12px;color:#8b8b94">passées</div></div>
+        </div>
+        <div style="display:flex;align-items:flex-end;gap:4px;height:48px" aria-hidden="true">
+          <sc-for list="{{bars}}" as="b" hint-placeholder-count="14"><div style="flex:1;border-radius:2px;background:#3a3a42;height:{{b.h}}"></div></sc-for>
+        </div>
+        <div style="font-size:12px;color:#8b8b94">Activité des 14 derniers jours</div>
+      </div>
+      <div style="border:1px dashed #3a3a42;border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:8px">
+        <span style="font-size:11px;line-height:16px;font-weight:600;letter-spacing:0.06em;color:#8b8b94">BIENTÔT</span>
+        <h3 style="margin:0;font-size:16px;line-height:24px;font-weight:600">Nouveaux épisodes cette semaine</h3>
+        <p style="margin:0;color:#a1a1aa">Emplacement réservé au suivi des sorties (fonctionnalité prévue plus tard).</p>
+      </div>
+    </aside>
+  </section>
+
+  <section style="display:flex;flex-direction:column;gap:16px">
+    <div style="display:flex;align-items:baseline;gap:12px">
+      <h2 style="margin:0;font-size:20px;line-height:28px;font-weight:600">Pour toi</h2>
+      <span style="color:#8b8b94;font-size:13px">D'après vos notes et vos genres préférés</span>
+      <a href="#" style="margin-left:auto;font-size:13px;font-weight:500">Plus de recommandations</a>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px">
+      <sc-for list="{{recos}}" as="item" hint-placeholder-count="8">
+        <div style="display:flex;flex-direction:column;gap:8px;min-width:0">
+          <div style="aspect-ratio:2/3;border-radius:6px;border:1px solid #2a2a30;background:{{item.c}}"></div>
+          <div><div class="t1" style="font-weight:500">{{item.t1}}</div><div class="t2" style="font-size:12px;line-height:16px;color:#ff6a45">{{item.why}}</div></div>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+  <section style="display:flex;flex-direction:column;gap:16px">
+    <div style="display:flex;align-items:baseline;gap:12px;flex-wrap:wrap">
+      <h2 style="margin:0;font-size:20px;line-height:28px;font-weight:600">Cette saison</h2>
+      <span style="color:#8b8b94;font-size:13px">Automne 2026</span>
+      <div style="display:flex;gap:8px;margin-left:auto">
+        <button style="height:28px;padding:0 12px;border-radius:6px;border:1px solid #3a3a42;background:rgba(214,58,31,0.16);color:#ff6a45;font:inherit;font-size:13px;font-weight:500">Tout</button>
+        <button style="height:28px;padding:0 12px;border-radius:6px;border:1px solid #3a3a42;background:#17171a;color:#ededef;font:inherit;font-size:13px">TV</button>
+        <button style="height:28px;padding:0 12px;border-radius:6px;border:1px solid #3a3a42;background:#17171a;color:#ededef;font:inherit;font-size:13px">Films</button>
+        <button style="height:28px;padding:0 12px;border-radius:6px;border:1px solid #3a3a42;background:#17171a;color:#ededef;font:inherit;font-size:13px">ONA</button>
+      </div>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px">
+      <sc-for list="{{season}}" as="item" hint-placeholder-count="8">
+        <a href="Fiche.dc.html" style="display:flex;flex-direction:column;gap:8px;min-width:0;color:#ededef">
+          <div style="aspect-ratio:2/3;border-radius:6px;border:1px solid #2a2a30;background:{{item.c}}"></div>
+          <div><div class="t1" style="font-weight:500">{{item.t1}}</div><div style="font-size:12px;line-height:16px;color:#8b8b94">{{item.meta}}</div></div>
+        </a>
+      </sc-for>
+    </div>
+  </section>
+
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1600}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const C = ['#2e3a4f','#4a2f2b','#2f4a3c','#463a2a','#3b2f4a','#2a4148','#4a3a2f','#33334a'];
+    const c = (i) => C[i % C.length];
+    return {
+      current: [
+        { t1: 'Frieren', t2: 'Sousou no Frieren', kind: 'Anime', prog: 'Ép. 18 / 28', pct: '64%' },
+        { t1: "L'Attaque des Titans", t2: 'Shingeki no Kyojin', kind: 'Anime', prog: 'Ép. 12 / 25', pct: '48%' },
+        { t1: 'One Piece', t2: 'One Piece', kind: 'Manga', prog: 'Ch. 1102 / ?', pct: '90%' },
+        { t1: 'Spy×Family', t2: 'Spy×Family', kind: 'Anime', prog: 'Ép. 5 / 12', pct: '42%' },
+        { t1: 'Vinland Saga', t2: 'Vinland Saga', kind: 'Manga', prog: 'Ch. 140 / 220', pct: '64%' },
+        { t1: 'Dandadan', t2: 'Dandadan', kind: 'Anime', prog: 'Ép. 3 / 12', pct: '25%' }
+      ].map((x, i) => ({ ...x, c: c(i) })),
+      bars: [30, 55, 20, 0, 70, 45, 90, 60, 15, 40, 80, 35, 65, 50].map((h) => ({ h: Math.max(h, 4) + '%' })),
+      recos: [
+        { t1: 'Mushishi', why: 'Proche de Frieren' },
+        { t1: 'Made in Abyss', why: 'Aventure, fantasy sombre' },
+        { t1: 'Pluto', why: 'Parce que vous avez noté Monster 9' },
+        { t1: 'Odd Taxi', why: 'Mystère, personnages adultes' },
+        { t1: 'Vagabond', why: 'Proche de Vinland Saga' },
+        { t1: 'Ping Pong the Animation', why: 'Studio que vous aimez' },
+        { t1: 'Natsume Yuujinchou', why: 'Tranche de vie, surnaturel' },
+        { t1: 'Planetes', why: 'Science-fiction réaliste' }
+      ].map((x, i) => ({ ...x, c: c(i + 3) })),
+      season: [
+        { t1: '[Titre de la saison 1]', meta: 'TV · 12 ép. · Studio' },
+        { t1: '[Titre de la saison 2]', meta: 'TV · 24 ép. · Studio' },
+        { t1: '[Titre de la saison 3]', meta: 'Film · Studio' },
+        { t1: '[Titre de la saison 4]', meta: 'ONA · 10 ép. · Studio' },
+        { t1: '[Titre de la saison 5]', meta: 'TV · 13 ép. · Studio' },
+        { t1: '[Titre de la saison 6]', meta: 'TV · 12 ép. · Studio' },
+        { t1: '[Titre de la saison 7]', meta: 'TV · 11 ép. · Studio' },
+        { t1: '[Titre de la saison 8]', meta: 'TV · 12 ép. · Studio' }
+      ].map((x, i) => ({ ...x, c: c(i + 5) }))
+    };
+  }
+}
+</script>
+</body>
+</html>
