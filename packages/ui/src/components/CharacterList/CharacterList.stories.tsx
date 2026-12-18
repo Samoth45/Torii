@@ -40,6 +40,24 @@ export const Light: Story = { globals: { theme: 'light' } };
 
 export const Desktop: Story = { globals: { viewport: { value: '100pct-100pct' } } };
 
+const manyStaff: PersonGroup = {
+  ...staff,
+  people: Array.from({ length: 10 }, (_, index) => ({
+    key: `staff-${String(index)}`,
+    name: `Staff member ${String(index + 1)}`,
+    detail: 'Key Animation',
+  })),
+};
+
+/** Over the limit (UI-12): each group shows its first people and its own « Voir plus ». */
+export const Many: Story = {
+  args: {
+    groups: [characters, manyStaff],
+    limit: 3,
+    showMoreLabels: { more: (count) => `Voir plus (${String(count)})`, less: 'Voir moins' },
+  },
+};
+
 /** The staff call failed: characters alone. */
 export const CharactersOnly: Story = { args: { groups: [characters, { ...staff, people: [] }] } };
 

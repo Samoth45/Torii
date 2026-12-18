@@ -50,6 +50,26 @@ export const Untyped: Story = {
   },
 };
 
+const many: RelationItem[] = Array.from({ length: 10 }, (_, index) => ({
+  key: `side-${String(index)}`,
+  title: `Frieren: Side Story ${String(index + 1)}`,
+  description: 'Histoire parallèle · Anime',
+  coverUrl: fakeCover(String(index + 1), index * 30),
+}));
+
+const showMoreLabels = {
+  more: (count: number) => `Voir plus (${String(count)})`,
+  less: 'Voir moins',
+};
+
+/** Over the limit (UI-12): the first 6 works and « Voir plus (4) ». */
+export const Many: Story = { args: { items: many, limit: 6, showMoreLabels } };
+
+export const ManyDesktop: Story = {
+  ...Many,
+  globals: { viewport: { value: '100pct-100pct' } },
+};
+
 /** No relation: nothing is rendered. */
 export const Empty: Story = { args: { items: [] } };
 

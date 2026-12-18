@@ -1,6 +1,8 @@
+'use client';
 // Related works of a work page (CAT-04): cover, title and kind of relation (« Suite · Anime »). A
 // work of the catalog links to its page (CA1). A work outside the catalog is plain text, never a
-// broken link (CA2). No relation: nothing is rendered (CAT-01 CA1, no empty block).
+// broken link (CA2). No relation: nothing is rendered (CAT-01 CA1, no empty block). Over `limit`,
+// the first works and « Voir plus » (UI-12).
 import type { ComponentProps } from 'react';
 import { useId } from 'react';
 
@@ -8,6 +10,8 @@ import { focusRing } from '../../lib/focus.js';
 import type { LinkComponent } from '../../lib/nav.js';
 import { cn } from '../../lib/utils.js';
 import { CoverImage } from '../CoverImage/CoverImage.js';
+import { ShowMoreButton, useShowMore } from '../ShowMore/ShowMore.js';
+import type { ShowMoreLabels } from '../ShowMore/ShowMore.js';
 
 export type RelationItem = {
   readonly key: string;
@@ -26,16 +30,23 @@ export type RelationListProps = Omit<ComponentProps<'section'>, 'title' | 'child
   readonly title: string;
   readonly items: readonly RelationItem[];
   readonly linkComponent?: LinkComponent;
+  /** Works shown before « Voir plus » (UI-12). Without it, all of them. */
+  readonly limit?: number;
+  /** Needed with `limit`. */
+  readonly showMoreLabels?: ShowMoreLabels;
 };
 
 export function RelationList({
   title,
   items,
   linkComponent: Link = 'a',
+  limit,
+  showMoreLabels,
   className,
   ...props
 }: RelationListProps) {
   const titleId = useId();
+  const list = useShowMore(items, showMoreLabels === undefined ? undefined : limit);
   if (items.length === 0) return null;
   return (
     <section
@@ -47,8 +58,8 @@ export function RelationList({
       <h2 id={titleId} className="text-h3 text-text">
         {title}
       </h2>
-      <ul className="grid gap-3 md:grid-cols-2">
-        {items.map((item) => (
+      <ul id={list.listId} className="grid gap-3 md:grid-cols-2">
+        {list.visible.map((item) => (
           <li key={item.key} className="flex min-w-0 items-center gap-3">
             <CoverImage src={item.coverUrl} size="thumbnail" />
             <div className="flex min-w-0 flex-col">
@@ -70,6 +81,15 @@ export function RelationList({
           </li>
         ))}
       </ul>
+      {list.collapsible && showMoreLabels !== undefined ? (
+        <ShowMoreButton
+          expanded={list.expanded}
+          hiddenCount={list.hiddenCount}
+          controls={list.listId}
+          onToggle={list.toggle}
+          labels={showMoreLabels}
+        />
+      ) : null}
     </section>
   );
 }
