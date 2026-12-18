@@ -52,7 +52,7 @@ Application web publique de suivi d'anime et de manga, inspirée d'AniList. Proj
 | Synchronisation | Local-first, fusion par champ, revalidation serveur, déconnexion | SYNC-01 → SYNC-08 |
 | Préférences | Pays, contenu érotique, langue, thème, densité | PREF-01 → PREF-05 |
 | Langue | Interface FR/EN, règles d'affichage des titres | LANG-01 → LANG-03 |
-| Interface | Thème, navigation, accueil, panneau d'édition, mise en page, mobile d'abord, états d'écran | UI-01 → UI-11 |
+| Interface | Thème, navigation, accueil, panneau d'édition, mise en page, mobile d'abord, états d'écran, listes longues | UI-01 → UI-12 |
 | Légal | Pages légales, attributions | LEG-01 → LEG-05 |
 | Sources | Mise à jour du socle, cache, adaptateurs, filtrage du contenu | SRC-01 → SRC-06 |
 | Exploitation | Supervision des jobs, sauvegardes avant lancement public | NFR-OPS-01 → NFR-OPS-03 |
@@ -451,6 +451,11 @@ Chaque écran est conçu et testé d'abord en largeur mobile, puis étendu aux g
 Chaque écran gère quatre états en plus du nominal : **chargement**, **vide**, **erreur**, **hors ligne**.
 - CA1 : Étant donné une perte de réseau, quand j'ouvre une page privée (liste, stats), alors elle s'affiche depuis les données locales avec une mention « hors ligne ».
 - CA2 : Étant donné une perte de réseau, quand j'ouvre une page publique non disponible localement, alors un état « hors ligne » explicite s'affiche (pas une page blanche ni une erreur technique).
+
+**UI-12 — Listes longues repliées** · **MVP**
+Sur une page, une liste qui dépasse son seuil (tags, personnages, staff, œuvres liées, noms de studios ou de producteurs) n'affiche que ses premiers éléments, suivis d'un bouton « Voir plus » qui affiche tout. Le seuil dépend de la liste (T-316).
+- CA1 : Étant donné une liste plus longue que son seuil, quand j'ouvre la page, alors seuls les premiers éléments sont affichés avec « Voir plus » et le nombre d'éléments cachés. Quand je clique, alors toute la liste s'affiche et le bouton devient « Voir moins », qui la replie.
+- CA2 : Étant donné une liste qui ne dépasse son seuil que d'un élément, alors elle est affichée en entier, sans bouton.
 
 ### 3.13 LEG — Pages légales et attributions
 

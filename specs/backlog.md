@@ -42,7 +42,7 @@
 | M0 | Dépôt et vérifications | T-100, V-01 → V-10 |
 | M1 | Socle technique | T-101 → T-113 |
 | M2 | Design system en code | T-201 → T-209 |
-| M3 | Catalogue | T-301 → T-315 |
+| M3 | Catalogue | T-301 → T-316 |
 | M4 | Listes et local-first (invité) | T-401 → T-410 |
 | M5 | Comptes et synchronisation | T-501 → T-513 |
 | M6 | Import / export | T-601 → T-606 |
@@ -515,7 +515,7 @@ Avant toute tâche de ce jalon : lire le README du design system ([[design-front
 - **Objectif** : page `/manga/[mangadexId]` avec auteurs, `OfficialLinks`, note MangaDex et crédit.
 - **Exigences** : CAT-02, CAT-08, DISPO-03
 - **Réf.** : specs 6.3, 7.1, 7.6, V-07.
-- **CA** : crédit MangaDex visible ; note bayésienne présentée comme « note MangaDex » ; couverture en 512 px par la route relais ; aucun lien non officiel, domaine de chaque lien affiché ; quatre états d'écran.
+- **CA** : crédit MangaDex visible ; les listes longues (tags, auteurs, relations) suivent UI-12 (`useShowMore`, `ShowMoreButton`, seuils de `list-limits.ts`, T-316) ; note bayésienne présentée comme « note MangaDex » ; couverture en 512 px par la route relais ; aucun lien non officiel, domaine de chaque lien affiché ; quatre états d'écran.
 - **Tests** : `[CAT-02] manga details page shows status, demographic and authors` ; `[CAT-08] manga details credit MangaDex` (Playwright) ; `[DISPO-03] official links render`.
 - **Dépend de** : T-306, T-206, T-208
 - **Taille** : S
@@ -564,6 +564,15 @@ Avant toute tâche de ce jalon : lire le README du design system ([[design-front
 - **CA** : 100 identifiants max ; identifiants inconnus ignorés ; manga indisponible → résumé partiel issu du snapshot ; les résumés de manga contiennent `mangadexId` et les tags (utilisés par les recos invité).
 - **Tests** : `[CAT-03] summaries tolerate missing fields` ; `[NFR-RES-01] summaries fall back to snapshots when MangaDex is down`.
 - **Dépend de** : T-304, T-306
+- **Taille** : S
+
+### T-316 — Listes longues repliées
+- **Objectif** : règle « Voir plus » des pages (UI-12) : composants `useShowMore` et `ShowMoreButton` dans `packages/ui`, appliqués à la fiche anime (tags, personnages, staff, œuvres liées, studios et producteurs). La fiche manga (T-310) et les pages suivantes les réutilisent.
+- **Exigences** : UI-12
+- **Réf.** : specs 7.2 (« Listes longues »).
+- **CA** : seuils dans `apps/web/src/features/catalog/list-limits.ts` : 12 tags, 6 personnages et 6 membres du staff (par groupe), 6 œuvres liées, 3 noms de studios ou de producteurs puis un bouton « +N ». Pas de repli si un seul élément serait caché. Le bouton bascule « Voir plus (N) » / « Voir moins » (`aria-expanded`, `aria-controls`), le focus reste dessus. La liste est repliée à chaque visite (état non mémorisé).
+- **Tests** : `[UI-12] collapses lists over the limit` ; `[UI-12] shows everything when only one item would be hidden` ; `[UI-12] show more expands and collapses` (story) ; `[UI-12] long tag and staff lists collapse behind show more` (Playwright).
+- **Dépend de** : T-309
 - **Taille** : S
 
 ---
@@ -1089,6 +1098,7 @@ Générée par script à partir du cahier v1.3 : chaque exigence MVP a au moins 
 | UI-09 | T-308, T-309 |
 | UI-10 | T-209, T-906 |
 | UI-11 | T-208, T-311, T-405, T-410 |
+| UI-12 | T-316 |
 | LEG-01 | T-901 |
 | LEG-02 | T-901, T-1002 |
 | LEG-03 | T-901 |
