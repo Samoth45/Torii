@@ -1,6 +1,6 @@
 // Entry point of the design system: shadcn/ui primitives restyled with the tokens (T-204) and
 // business components (T-203: ThemeToggle, T-205: StatusBadge, SyncIndicator, T-206: work
-// components, T-207: navigation and search, T-208: screen states, T-309: work page).
+// components, T-207: navigation and search, T-208: screen states, T-309: work page, T-316: long lists).
 export const packageName = '@torii/ui';
 
 export { cn } from './lib/utils.js';
@@ -73,6 +73,14 @@ export type {
   WorkRowListProps,
   WorkRowProps,
 } from './components/WorkRow/WorkRow.js';
+export { ShowMoreButton, useShowMore } from './components/ShowMore/ShowMore.js';
+export type {
+  ShowMoreButtonProps,
+  ShowMoreLabels,
+  ShowMoreState,
+} from './components/ShowMore/ShowMore.js';
+export { collapseItems } from './components/ShowMore/show-more.js';
+export type { CollapsedItems } from './components/ShowMore/show-more.js';
 export { RelationList } from './components/RelationList/RelationList.js';
 export type { RelationItem, RelationListProps } from './components/RelationList/RelationList.js';
 export { WhereToWatch } from './components/WhereToWatch/WhereToWatch.js';
