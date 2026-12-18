@@ -1,7 +1,7 @@
 'use client';
-// Error state of the work pages (UI-11, specs 7.3): the API is down or answered badly. Offline, the
-// page was never visited (otherwise the browser cache serves it): OfflineState. Retry reloads the
-// server data of the page.
+// Error state of the anime and manga pages (UI-11, specs 7.3): the API or the source is down, or the
+// answer is malformed. Offline, the page was never visited (otherwise the browser cache serves
+// it): OfflineState. Retry reloads the server data of the page.
 import { Button, ErrorState, OfflineState } from '@torii/ui';
 import { useRouter } from 'next/navigation';
 import { useTranslations } from 'next-intl';
@@ -16,7 +16,7 @@ const subscribe = (onChange: () => void) => {
   };
 };
 
-export default function AnimeError({ reset }: { readonly reset: () => void }) {
+export function WorkError({ reset }: { readonly reset: () => void }) {
   const t = useTranslations('states');
   const router = useRouter();
   const online = useSyncExternalStore(

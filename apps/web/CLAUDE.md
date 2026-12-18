@@ -42,10 +42,16 @@ its `layout.tsx`, above `loading.tsx` (real status codes). Work page in `src/app
 helpers in `src/features/catalog/`; the country of « Où regarder » only through `useCountry`. E2E
 tests read a fake API (`e2e/fake-api/`, fixtures in `e2e/fixtures/`, see its README).
 
+Since T-310: manga page in `src/app/manga/[mangadexId]/` (Server Component only, `getMangaDetails`).
+404 and error state shared by the work pages (`work-not-found.tsx`, `work-error.tsx`), name lines
+and tags in `work-sections.tsx`. Author links through `authorHref` (`navigation/routes.ts`).
+
 ## Before any screen
 
-Read the design system rules (`packages/ui/README.md` from T-201, `design/README.md` before)
-and the screen's row in `specs/tech/07-frontend.md` (route, rendering mode, required states).
+Read the design system rules (`packages/ui/README.md` from T-201, `design/README.md` before),
+the screen's mockup in `design/screens/` (see its README: layout, hierarchy and content of the screen,
+the nearest one when the screen has none) and the screen's row in `specs/tech/07-frontend.md`
+(route, rendering mode, required states). A gap between the mockup and the specs is asked, never guessed.
 
 ## Rendering
 
