@@ -71,6 +71,69 @@
     "offline": "Offline · {count} pending",
     "error": "Sync error"
   },
+  "anime": {
+    "retired": "Removed from the catalog",
+    "factsLabel": "Details",
+    "facts": {
+      "format": "Format",
+      "episodes": "Episodes",
+      "duration": "Duration",
+      "status": "Status",
+      "season": "Season",
+      "studios": "Studios",
+      "producers": "Producers",
+      "score": "Score"
+    },
+    "format": "{format, select, tv {TV series} movie {Movie} ova {OVA} ona {ONA} special {Special} other {}}",
+    "status": "{status, select, finished {Finished} ongoing {Airing} upcoming {Upcoming} other {}}",
+    "season": "{season, select, winter {Winter {year}} spring {Spring {year}} summer {Summer {year}} fall {Fall {year}} other {{year}}}",
+    "durationMinutes": "{minutes, number} min per episode",
+    "score": "{score} / 10",
+    "tags": "Genres and tags",
+    "synopsis": "Synopsis",
+    "synopsisLanguage": "{language, select, en {Synopsis only available in English.} fr {Synopsis only available in French.} other {}}",
+    "relations": {
+      "title": "Related works",
+      "typed": "{type, select, sequel {Sequel} prequel {Prequel} side_story {Side story} spin_off {Spin-off} adaptation {Adaptation} alternative_version {Alternative version} alternative_setting {Alternative setting} parent_story {Parent story} full_story {Full story} summary {Summary} character {Shared characters} other {Other}} · {media, select, anime {Anime} manga {Manga} other {}}",
+      "untyped": "{media, select, anime {Anime} manga {Manga} other {}}"
+    },
+    "people": {
+      "title": "Characters and staff",
+      "characters": "Characters",
+      "staff": "Staff",
+      "role": "{role, select, main {Main} supporting {Supporting} other {}}"
+    },
+    "notFound": {
+      "title": "Work not found",
+      "description": "This work does not exist or is no longer in the catalog.",
+      "action": "Discover works"
+    },
+    "loading": "Loading the work page…"
+  },
+  "availability": {
+    "title": "Where to watch",
+    "loading": "Loading availability…",
+    "countryRequired": "Choose a country to see the platforms.",
+    "unknown": "Availability unknown.",
+    "none": "No platform in this country.",
+    "seriesFallback": "Availability of the series",
+    "attribution": "Availability data: JustWatch",
+    "viewOnTmdb": "View on TMDB",
+    "offer": "{offer, select, flatrate {Subscription} free {Free} ads {Free with ads} rent {Rent} buy {Buy} other {}}",
+    "country": {
+      "label": "Country",
+      "placeholder": "Choose a country",
+      "search": "Search a country",
+      "empty": "No country found"
+    }
+  },
+  "credits": {
+    "label": "Data sources",
+    "catalog": "Catalog: anime-offline-database (cedya77) and manami-project, ODbL 1.0",
+    "myanimelist": "Titles, characters and staff: MyAnimeList (via Tenrai)",
+    "tmdb": "Synopsis and images: TMDB",
+    "sources": "Sources and attributions"
+  },
   "errors": {
     "AUTH_REQUIRED": "Sign in to continue.",
     "ORIGIN_REJECTED": "Request rejected.",

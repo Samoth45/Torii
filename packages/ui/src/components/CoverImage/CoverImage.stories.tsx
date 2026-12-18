@@ -62,3 +62,6 @@ export const NeutralFallback: Story = {
     await expect(loaded.querySelector('img')).toHaveAttribute('referrerpolicy', 'no-referrer');
   },
 };
+
+/** Above the fold (WorkHeader): loaded at once, high priority (NFR-PERF-02). */
+export const Priority: Story = { args: { priority: true } };

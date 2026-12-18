@@ -52,6 +52,15 @@
 - Un composant de `packages/ui` qui utilise un hook d'état (`useState`, `useEffect`, `useRef`…) porte `'use client'`. Sans la directive, importer `@torii/ui` depuis un Server Component casse le build (cas de `CoverImage`, corrigé par T-207).
 - Tant que les pages liées n'existent pas, le préchargement de `next/link` reçoit des 404 dont le routeur ne lit pas le corps : Chromium garde ces requêtes ouvertes et `networkidle` n'arrive jamais. Les tests Playwright attendent un signal de l'app (`window.next`), pas `networkidle`.
 
+**Fiche anime** (T-309, `/anime/[id]`) :
+- Le layout de la route lit `GET /anime/:id` par le client serveur (D-53) : œuvre inconnue, exclue ou identifiant invalide → 404 dédiée (`app/anime/not-found.tsx`), œuvre fusionnée → `308` vers `/anime/{mergedInto}`. La page relit la même réponse (fetch mémorisé) et rend `AnimeDetailsView` (`src/features/catalog/`) : en-tête et champs du socle au rendu serveur, puis îlot d'enrichissement (`useAnimeEnrichment`, TanStack Query par `/api`). Une œuvre retirée garde sa fiche, avec le badge « Retirée du catalogue ».
+- `WorkHeader` : bande de fond qui déborde des marges de page (utilitaire `mx-bleed`), bannière TMDB affichée telle quelle, sinon couverture floutée, sinon bande unie, sous le voile `overlay`. La couverture chevauche la bande, les titres sont sur le fond de la page (lisibles dans les deux thèmes). La couverture a `priority` (`loading="eager"`, `fetchpriority="high"`) : c'est l'image du LCP.
+- Champs du socle : `animeFacts` omet tout champ absent, liste vide ou valeur `unknown` (CAT-01 CA1). Une année sans saison est affichée seule, une saison sans année est omise.
+- Relations : `animeRelations` met d'abord les relations typées de l'enrichissement (avec le résumé du socle quand l'œuvre y est), puis les relations du socle qu'il ne cite pas, sans type. Lien vers `/anime/{id}` ou `/manga/{mangadexId}`, texte seul hors catalogue (CAT-04 CA2).
+- « Où regarder » : pays lu par `useCountry` seulement (T-406 y branchera la préférence). Avant T-406, pays pré-sélectionné si la langue du navigateur porte une région (`fr-FR` → FR), sinon le sélecteur attend un choix. Le pays reste visible au-dessus des plateformes. Bloc absent si TMDB est en panne ou si l'appel échoue (7.3).
+- Crédits (`AttributionNote`) : catalogue (anime-offline-database et manami-project) toujours, puis MyAnimeList via Tenrai et TMDB selon les `attributions` de l'enrichissement. JustWatch est crédité dans « Où regarder ».
+- Tests de bout en bout contre une fausse API (`apps/web/e2e/fake-api/`, fixtures `e2e/fixtures/catalog.json` validées par Zod au démarrage, 150 ms par réponse). La vraie API arrive avec T-513. LCP mesuré en profil mobile (Pixel 7, 150 ms de RTT, 1,6 Mbit/s, CPU × 4). La mesure sur la recette avec le vrai catalogue est celle de T-906.
+
 **Composants métier** (`packages/ui/src/domain`) — ★ = déjà dans le design system :
 | Composant | Rôle | Exigences |
 |---|---|---|
@@ -67,10 +76,10 @@
 | EntryEditor | statut, progression, note, dates, rewatch, favori, commentaire | LIST-*, UI-07 |
 | EntryPanel / EntrySheet | panneau desktop / feuille mobile | UI-07 |
 | ScoreInput, ProgressInput, DateField, StatusSelect | champs d'édition | LIST-03…05 |
-| WorkHeader | bannière TMDB ou fond flouté + voile | UI-09 |
-| WhereToWatch, OfficialLinks | disponibilités + attribution JustWatch ; liens officiels | DISPO-* |
-| RelationList, CharacterList | relations, personnages/staff | CAT-04, CAT-07 |
-| AttributionNote | crédit de la source | CAT-08 |
+| WorkHeader | bannière TMDB ou fond flouté + voile (T-309) | UI-09 |
+| WhereToWatch, OfficialLinks | disponibilités + attribution JustWatch (T-309) ; liens officiels | DISPO-* |
+| RelationList, CharacterList | relations, personnages/staff (T-309) | CAT-04, CAT-07 |
+| AttributionNote | crédit de la source (T-309) | CAT-08 |
 | FilterBar, SearchField | filtres ; recherche (`/`) | DISC-02, UI-04 |
 | RecommendationCard | WorkCard + raison | RECO-03 |
 | StatTile, ActivityChart, GenreChart | mini-stats et graphiques | STAT-* |
