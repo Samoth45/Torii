@@ -87,7 +87,8 @@ export function WorkHeader({
         ) : null}
         <div className="absolute inset-0 bg-overlay" />
       </div>
-      <div className="relative flex gap-4 md:gap-6">
+      {/* `items-start`: a column of facts taller than the cover never stretches it (2:3 ratio). */}
+      <div className="relative flex items-start gap-4 md:gap-6">
         <CoverImage
           src={coverUrl}
           priority
