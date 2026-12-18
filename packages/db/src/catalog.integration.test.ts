@@ -256,15 +256,28 @@ describe('anime_tmdb_links', () => {
     await expect(
       api`update app.anime_tmdb_links set tmdb_id = 1 where work_id = ${fromWikidata}`,
     ).rejects.toThrow(/may only convert/);
-    await expect(api`delete from app.anime_tmdb_links where work_id = ${searched}`).rejects.toThrow(
-      /permission denied/,
-    );
     const rows = await admin`select tmdb_id, tmdb_season from app.anime_tmdb_links
       where work_id in (${searched}, ${fromWikidata}) order by tmdb_id`;
     expect(rows).toEqual([
       { tmdb_id: 1429, tmdb_season: 3 },
       { tmdb_id: 1430, tmdb_season: null },
     ]);
+  });
+
+  it('[DISPO-01] the API deletes a search row whose TMDB record is gone, never another row', async () => {
+    const searched = await newAnime();
+    const fromWikidata = await newAnime();
+    const manual = await newAnime();
+    await admin`insert into app.anime_tmdb_links ${admin(link(searched, 'search'))}`;
+    await admin`insert into app.anime_tmdb_links ${admin(link(fromWikidata, 'wikidata'))}`;
+    await admin`insert into app.anime_tmdb_links ${admin(link(manual, 'manual'))}`;
+    const api = as('app_api');
+    const deleted = await api`delete from app.anime_tmdb_links
+      where work_id in (${searched}, ${fromWikidata}, ${manual})`;
+    expect(deleted.count).toBe(1);
+    const rows = await admin`select origin from app.anime_tmdb_links
+      where work_id in (${searched}, ${fromWikidata}, ${manual}) order by origin`;
+    expect(rows).toEqual([{ origin: 'manual' }, { origin: 'wikidata' }]);
   });
 
   it('[D-41] the import writes wikidata and mapping rows and never replaces a manual one', async () => {

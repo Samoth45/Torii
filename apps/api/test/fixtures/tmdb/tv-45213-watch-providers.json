@@ -1,0 +1,147 @@
+{
+  "_fixture": {
+    "source": "api.themoviedb.org",
+    "request": "https://api.themoviedb.org/3/tv/45213/watch/providers",
+    "status": 200,
+    "recorded": "2026-12-18",
+    "note": "réduite, voir README.md"
+  },
+  "id": 45213,
+  "results": {
+    "FR": {
+      "link": "https://www.themoviedb.org/tv/45213-usagidorotpu/watch?locale=FR",
+      "flatrate": [
+        {
+          "logo_path": "/uFL3c4Cq8M6WoLymlC5Y8bmGytV.png",
+          "provider_id": 283,
+          "provider_name": "Crunchyroll",
+          "display_priority": 8
+        },
+        {
+          "logo_path": "/qHLLmKo7udRgiSnIASVTwP2IxfJ.png",
+          "provider_id": 1968,
+          "provider_name": "Crunchyroll Amazon Channel",
+          "display_priority": 76
+        }
+      ]
+    },
+    "JP": {
+      "link": "https://www.themoviedb.org/tv/45213-usagidorotpu/watch?locale=JP",
+      "flatrate": [
+        {
+          "logo_path": "/44uAnmSqvA4yBOdbPWN8YgQHjWm.png",
+          "provider_id": 15,
+          "provider_name": "Hulu",
+          "display_priority": 7
+        },
+        {
+          "logo_path": "/3DGpCh83CR9lDzyKbNWlmUBexBF.png",
+          "provider_id": 84,
+          "provider_name": "U-NEXT",
+          "display_priority": 8
+        },
+        {
+          "logo_path": "/e4dDK8VBh4pbdPfwK9aeN9Rc7ar.png",
+          "provider_id": 2182,
+          "provider_name": "Anime Times Amazon Channel",
+          "display_priority": 35
+        },
+        {
+          "logo_path": "/znUEdjHzuxK2WrNDkKS2Xgv1ooW.png",
+          "provider_id": 2494,
+          "provider_name": "dAnime Amazon Channel",
+          "display_priority": 45
+        },
+        {
+          "logo_path": "/m0tkTiV5TN7NWfazDEYc8NoVXSd.png",
+          "provider_id": 2683,
+          "provider_name": "FOD",
+          "display_priority": 80
+        }
+      ],
+      "rent": [
+        {
+          "logo_path": "/jn6TLbtaTZntTRX9UYucHJvpQx1.png",
+          "provider_id": 10,
+          "provider_name": "Amazon Video",
+          "display_priority": 9
+        }
+      ]
+    },
+    "US": {
+      "link": "https://www.themoviedb.org/tv/45213-usagidorotpu/watch?locale=US",
+      "ads": [
+        {
+          "logo_path": "/pqXjcTVXpOVHF3IfWo9siRZkLXo.png",
+          "provider_id": 446,
+          "provider_name": "Retrocrush",
+          "display_priority": 83
+        },
+        {
+          "logo_path": "/AoNsevRecTdVv4xQEf1oLRGO2yh.png",
+          "provider_id": 344,
+          "provider_name": "Rakuten Viki",
+          "display_priority": 102
+        },
+        {
+          "logo_path": "/rqCIpmrCBpnL6oliak6E1mrq5DD.png",
+          "provider_id": 1957,
+          "provider_name": "Cineverse",
+          "display_priority": 165
+        },
+        {
+          "logo_path": "/9dEuvA8wg5TSeFBZlPxSVxFdimJ.png",
+          "provider_id": 73,
+          "provider_name": "Tubi TV",
+          "display_priority": 348
+        }
+      ],
+      "buy": [
+        {
+          "logo_path": "/jn6TLbtaTZntTRX9UYucHJvpQx1.png",
+          "provider_id": 10,
+          "provider_name": "Amazon Video",
+          "display_priority": 11
+        },
+        {
+          "logo_path": "/qdEGArH3lKfFnAtYXMkSYk5wxuG.png",
+          "provider_id": 2,
+          "provider_name": "Apple TV Store",
+          "display_priority": 12
+        },
+        {
+          "logo_path": "/aZRENwYILujqs0RVOZutTh0BVGV.png",
+          "provider_id": 3,
+          "provider_name": "Google Play Movies",
+          "display_priority": 25
+        }
+      ],
+      "flatrate": [
+        {
+          "logo_path": "/uFL3c4Cq8M6WoLymlC5Y8bmGytV.png",
+          "provider_id": 283,
+          "provider_name": "Crunchyroll",
+          "display_priority": 17
+        },
+        {
+          "logo_path": "/qHLLmKo7udRgiSnIASVTwP2IxfJ.png",
+          "provider_id": 1968,
+          "provider_name": "Crunchyroll Amazon Channel",
+          "display_priority": 27
+        },
+        {
+          "logo_path": "/AoNsevRecTdVv4xQEf1oLRGO2yh.png",
+          "provider_id": 344,
+          "provider_name": "Rakuten Viki",
+          "display_priority": 102
+        },
+        {
+          "logo_path": "/qtw1f8sXwc57wAY6l0RuYzMOg4t.png",
+          "provider_id": 295,
+          "provider_name": "RetroCrush Amazon Channel",
+          "display_priority": 334
+        }
+      ]
+    }
+  }
+}

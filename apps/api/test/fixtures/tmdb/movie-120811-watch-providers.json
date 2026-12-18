@@ -1,0 +1,126 @@
+{
+  "_fixture": {
+    "source": "api.themoviedb.org",
+    "request": "https://api.themoviedb.org/3/movie/120811/watch/providers",
+    "status": 200,
+    "recorded": "2026-12-18",
+    "note": "réduite, voir README.md"
+  },
+  "id": 120811,
+  "results": {
+    "JP": {
+      "link": "https://www.themoviedb.org/movie/120811-ying-hua-keion/watch?locale=JP",
+      "buy": [
+        {
+          "logo_path": "/jn6TLbtaTZntTRX9UYucHJvpQx1.png",
+          "provider_id": 10,
+          "provider_name": "Amazon Video",
+          "display_priority": 9
+        },
+        {
+          "logo_path": "/qdEGArH3lKfFnAtYXMkSYk5wxuG.png",
+          "provider_id": 2,
+          "provider_name": "Apple TV Store",
+          "display_priority": 10
+        }
+      ],
+      "flatrate": [
+        {
+          "logo_path": "/rK1KljqmbvO9HQa1PBFLILWah72.png",
+          "provider_id": 8,
+          "provider_name": "Netflix",
+          "display_priority": 0
+        },
+        {
+          "logo_path": "/3DGpCh83CR9lDzyKbNWlmUBexBF.png",
+          "provider_id": 84,
+          "provider_name": "U-NEXT",
+          "display_priority": 8
+        },
+        {
+          "logo_path": "/eGUwOOIxcazwEBxqJpSN5sWEu6V.png",
+          "provider_id": 1796,
+          "provider_name": "Netflix Standard with Ads",
+          "display_priority": 25
+        },
+        {
+          "logo_path": "/e4dDK8VBh4pbdPfwK9aeN9Rc7ar.png",
+          "provider_id": 2182,
+          "provider_name": "Anime Times Amazon Channel",
+          "display_priority": 35
+        },
+        {
+          "logo_path": "/znUEdjHzuxK2WrNDkKS2Xgv1ooW.png",
+          "provider_id": 2494,
+          "provider_name": "dAnime Amazon Channel",
+          "display_priority": 45
+        },
+        {
+          "logo_path": "/4kODbXQH5KChF2iIxYz80pmV6c1.png",
+          "provider_id": 2519,
+          "provider_name": "Toei Animation Channel  Amazon Channel",
+          "display_priority": 68
+        }
+      ],
+      "rent": [
+        {
+          "logo_path": "/jn6TLbtaTZntTRX9UYucHJvpQx1.png",
+          "provider_id": 10,
+          "provider_name": "Amazon Video",
+          "display_priority": 9
+        },
+        {
+          "logo_path": "/qdEGArH3lKfFnAtYXMkSYk5wxuG.png",
+          "provider_id": 2,
+          "provider_name": "Apple TV Store",
+          "display_priority": 10
+        },
+        {
+          "logo_path": "/m0tkTiV5TN7NWfazDEYc8NoVXSd.png",
+          "provider_id": 2683,
+          "provider_name": "FOD",
+          "display_priority": 80
+        }
+      ]
+    },
+    "US": {
+      "link": "https://www.themoviedb.org/movie/120811-ying-hua-keion/watch?locale=US",
+      "buy": [
+        {
+          "logo_path": "/aZRENwYILujqs0RVOZutTh0BVGV.png",
+          "provider_id": 3,
+          "provider_name": "Google Play Movies",
+          "display_priority": 25
+        },
+        {
+          "logo_path": "/5Maob4o5w8oZnNeYpCDyVFD3M7X.png",
+          "provider_id": 192,
+          "provider_name": "YouTube",
+          "display_priority": 26
+        }
+      ],
+      "flatrate": [
+        {
+          "logo_path": "/1743zXk6Hn0afaarNtp6bXVMlsT.png",
+          "provider_id": 430,
+          "provider_name": "HiDive",
+          "display_priority": 79
+        }
+      ],
+      "rent": [
+        {
+          "logo_path": "/aZRENwYILujqs0RVOZutTh0BVGV.png",
+          "provider_id": 3,
+          "provider_name": "Google Play Movies",
+          "display_priority": 25
+        },
+        {
+          "logo_path": "/5Maob4o5w8oZnNeYpCDyVFD3M7X.png",
+          "provider_id": 192,
+          "provider_name": "YouTube",
+          "display_priority": 26
+        }
+      ]
+    }
+  }
+}

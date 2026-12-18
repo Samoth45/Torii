@@ -4,6 +4,7 @@ import {
   SEARCH_MAX_PAGE,
   SEARCH_MAX_TAGS,
   animeDetailsSchema,
+  animeEnrichmentQuerySchema,
   catalogSearchQuerySchema,
   mangaAuthorQuerySchema,
   mangaDetailsSchema,
@@ -143,5 +144,22 @@ describe('mangaAuthorQuerySchema', () => {
     expect(mangaAuthorQuerySchema.safeParse({ page: String(SEARCH_MAX_PAGE + 1) }).success).toBe(
       false,
     );
+  });
+});
+
+describe('animeEnrichmentQuerySchema', () => {
+  const parseEnrichment = (query: Record<string, unknown>) =>
+    animeEnrichmentQuerySchema.safeParse(query);
+
+  it('[DISPO-01] the country is an ISO 3166-1 alpha-2 code, lower case upper cased', () => {
+    expect(parseEnrichment({ locale: 'fr', country: 'fr' }).data).toEqual({
+      locale: 'fr',
+      erotica: false,
+      country: 'FR',
+    });
+    expect(parseEnrichment({ locale: 'en' }).data?.country).toBeNull();
+    for (const country of ['XX', 'FRA', 'F', '', 'UK']) {
+      expect(parseEnrichment({ locale: 'fr', country }).success).toBe(false);
+    }
   });
 });

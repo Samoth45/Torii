@@ -1,6 +1,9 @@
 // Records real source responses as test fixtures (NFR-MAINT-02, T-305), into
 // `apps/api/test/fixtures/<source>/`. LOCAL ONLY: it calls the real source, which tests and CI
-// never do. Run on purpose: `pnpm --filter @torii/api record-fixtures mangadex|jikan`.
+// never do. Run on purpose: `pnpm --filter @torii/api record-fixtures mangadex|jikan|tmdb`.
+//
+// TMDB (T-308): `TMDB_API_TOKEN` in a header, never in the URL. Every `overview` cut to 120
+// characters, season episodes kept to 2, search results to 3, watch providers to FR, US and JP.
 //
 // Jikan (T-307): Tenrai API (ADR-029), same reduction as V-08 (`scripts/V-08/v08_fixtures.py`):
 // synopsis and background cut to 120 characters, 4 relation groups of 2 entries, 3 characters
@@ -236,9 +239,121 @@ const recordJikan = async (folder: string, userAgent: string): Promise<void> => 
   }
 };
 
+const TMDB_API = 'https://api.themoviedb.org/3';
+/** Our outbound quota is 20 calls per second (specs 4.4): one call every 250 ms is far below. */
+const TMDB_PAUSE_MS = 250;
+/** Countries kept in a watch providers answer (T-308 tests: FR, plus two others). */
+const KEPT_COUNTRIES = new Set(['FR', 'US', 'JP']);
+const KEPT_EPISODES = 2;
+const KEPT_SEARCH_RESULTS = 3;
+
+/** Every `overview` cut to 120 characters, at any depth (series, seasons, episodes). */
+const cutOverviews = (value: unknown): unknown => {
+  if (Array.isArray(value)) return value.map(cutOverviews);
+  if (!isObject(value)) return value;
+  return Object.fromEntries(
+    Object.entries(value).map(([key, item]) => [
+      key,
+      key === 'overview' ? cut(item) : cutOverviews(item),
+    ]),
+  );
+};
+
+const reduceTmdb = (body: Json): Json => {
+  const reduced = cutOverviews(body) as Json;
+  if (Array.isArray(reduced.episodes)) reduced.episodes = reduced.episodes.slice(0, KEPT_EPISODES);
+  if (Array.isArray(reduced.results)) {
+    reduced.results = reduced.results.slice(0, KEPT_SEARCH_RESULTS);
+  } else if (isObject(reduced.results)) {
+    reduced.results = Object.fromEntries(
+      Object.entries(reduced.results).filter(([country]) => KEPT_COUNTRIES.has(country)),
+    );
+  }
+  return reduced;
+};
+
+/**
+ * The requests the TMDB adapter makes, as its tests read them (T-308, fixtures README). Works
+ * taken from V-03 (`docs/verifications/V-03-data/`): Attack on Titan season 3 (sequel, season
+ * providers), Steel Ball Run season 6 (season without providers), Clannad After Story (no offer
+ * in France), Usagi Drop (TV search), K-On! Movie (film attached to season 0, movie search),
+ * Match Shoujo PV (search without result).
+ */
+const TMDB_REQUESTS: readonly { file: string; path: string }[] = [
+  { file: 'tv-1429-fr.json', path: '/tv/1429?language=fr-FR' },
+  { file: 'tv-1429-season-3-fr.json', path: '/tv/1429/season/3?language=fr-FR' },
+  { file: 'tv-1429-season-3-en.json', path: '/tv/1429/season/3?language=en-US' },
+  { file: 'tv-1429-watch-providers.json', path: '/tv/1429/watch/providers' },
+  { file: 'tv-1429-season-3-watch-providers.json', path: '/tv/1429/season/3/watch/providers' },
+  { file: 'tv-45790-fr.json', path: '/tv/45790?language=fr-FR' },
+  { file: 'tv-45790-watch-providers.json', path: '/tv/45790/watch/providers' },
+  { file: 'tv-45790-season-6-watch-providers.json', path: '/tv/45790/season/6/watch/providers' },
+  { file: 'tv-24835-fr.json', path: '/tv/24835?language=fr-FR' },
+  { file: 'tv-24835-watch-providers.json', path: '/tv/24835/watch/providers' },
+  { file: 'tv-24835-season-2-watch-providers.json', path: '/tv/24835/season/2/watch/providers' },
+  {
+    file: 'search-tv-usagi-drop.json',
+    path: '/search/tv?query=Usagi+Drop&first_air_date_year=2011',
+  },
+  { file: 'tv-45213-fr.json', path: '/tv/45213?language=fr-FR' },
+  { file: 'tv-45213-watch-providers.json', path: '/tv/45213/watch/providers' },
+  {
+    file: 'search-movie-k-on-movie.json',
+    path: '/search/movie?query=K-On%21+Movie&primary_release_year=2011',
+  },
+  { file: 'movie-120811-fr.json', path: '/movie/120811?language=fr-FR' },
+  { file: 'movie-120811-watch-providers.json', path: '/movie/120811/watch/providers' },
+  {
+    file: 'search-tv-match-shoujo-pv.json',
+    path: '/search/tv?query=Match+Shoujo+PV&first_air_date_year=2016',
+  },
+  {
+    file: 'search-movie-match-shoujo-pv.json',
+    path: '/search/movie?query=Match+Shoujo+PV&primary_release_year=2016',
+  },
+];
+
+const recordTmdb = async (folder: string, userAgent: string): Promise<void> => {
+  const token = process.env.TMDB_API_TOKEN;
+  if (token === undefined || token === '') {
+    throw new Error('TMDB_API_TOKEN is required (root .env): the API read access token');
+  }
+  for (const [index, request] of TMDB_REQUESTS.entries()) {
+    if (index > 0) await sleep(TMDB_PAUSE_MS);
+    const url = `${TMDB_API}${request.path}`;
+    // The token goes in a header only: it never appears in the recorded request (V-09 § 3.6).
+    const response = await fetch(url, {
+      headers: {
+        Authorization: `Bearer ${token}`,
+        'User-Agent': userAgent,
+        Accept: 'application/json',
+      },
+      redirect: 'error',
+      signal: AbortSignal.timeout(10_000),
+    });
+    if (response.status === 429) {
+      throw new Error('TMDB answered 429: stop, wait for Retry-After, retry later (specs 4.4)');
+    }
+    if (response.status === 401) throw new Error('TMDB answered 401: check TMDB_API_TOKEN');
+    const fixture = {
+      _fixture: {
+        source: 'api.themoviedb.org',
+        request: url,
+        status: response.status,
+        recorded: new Date().toISOString().slice(0, 10),
+        note: 'réduite, voir README.md',
+      },
+      ...reduceTmdb((await response.json()) as Json),
+    };
+    writeFileSync(join(folder, request.file), `${JSON.stringify(fixture, null, 2)}\n`);
+    console.log(`${response.status} ${request.file}`);
+  }
+};
+
 const RECORDERS: Readonly<Record<string, (folder: string, userAgent: string) => Promise<void>>> = {
   mangadex: recordMangaDex,
   jikan: recordJikan,
+  tmdb: recordTmdb,
 };
 
 const main = async (): Promise<void> => {

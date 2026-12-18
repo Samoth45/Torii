@@ -23,6 +23,13 @@ export const CACHE_DURATIONS = {
   mangadexTags: { freshSeconds: 7 * DAY, servableSeconds: 30 * DAY },
   tmdbAvailability: { freshSeconds: DAY, servableSeconds: 7 * DAY },
   tmdbDetails: { freshSeconds: 7 * DAY, servableSeconds: 90 * DAY },
+  /** A failed anime → TMDB search is not tried again for 7 days (T-308, D-41). */
+  tmdbMatchFailure: { freshSeconds: 7 * DAY, servableSeconds: 7 * DAY },
+  /** A match whose TMDB record is gone (404): no new call nor search for 24 h (T-308). */
+  tmdbDeadLink: { freshSeconds: DAY, servableSeconds: DAY },
+  /** Film found for a work attached to season 0 (T-308, V-03 § 6.2): kept 90 days, a miss 24 h. */
+  tmdbMovieMatch: { freshSeconds: 90 * DAY, servableSeconds: 90 * DAY },
+  tmdbMovieMiss: { freshSeconds: DAY, servableSeconds: DAY },
   jikan: { freshSeconds: 7 * DAY, servableSeconds: 30 * DAY },
 } as const satisfies Record<string, CacheDurations>;
 

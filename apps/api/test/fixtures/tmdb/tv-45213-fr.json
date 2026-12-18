@@ -1,0 +1,141 @@
+{
+  "_fixture": {
+    "source": "api.themoviedb.org",
+    "request": "https://api.themoviedb.org/3/tv/45213?language=fr-FR",
+    "status": 200,
+    "recorded": "2026-12-18",
+    "note": "réduite, voir README.md"
+  },
+  "adult": false,
+  "backdrop_path": "/zhtoRqfKVQH9jamySKn69VVAOAZ.jpg",
+  "created_by": [],
+  "episode_run_time": [23],
+  "first_air_date": "2011-07-08",
+  "genres": [
+    {
+      "id": 16,
+      "name": "Animation"
+    },
+    {
+      "id": 18,
+      "name": "Drame"
+    }
+  ],
+  "homepage": "http://www.usagi-drop.tv",
+  "id": 45213,
+  "in_production": false,
+  "languages": ["ja"],
+  "last_air_date": "2011-09-16",
+  "last_episode_to_air": {
+    "id": 897893,
+    "name": "Un pas en avant",
+    "overview": "Voilà un an que Daikichi a recueilli Rin. C'est l'occasion pour lui de faire un bilan.",
+    "vote_average": 5.8,
+    "vote_count": 4,
+    "air_date": "2011-09-16",
+    "episode_number": 11,
+    "episode_type": "finale",
+    "production_code": null,
+    "runtime": 23,
+    "season_number": 1,
+    "show_id": 45213,
+    "still_path": "/ugxVThREwul0tOtMMrxLOjhM2eI.jpg"
+  },
+  "name": "Un drôle de père",
+  "next_episode_to_air": null,
+  "networks": [
+    {
+      "id": 1,
+      "logo_path": "/4x4GsmRmSLLL0RVNKsoqAVH43tz.png",
+      "name": "Fuji TV",
+      "origin_country": "JP"
+    }
+  ],
+  "number_of_episodes": 11,
+  "number_of_seasons": 1,
+  "origin_country": ["JP"],
+  "original_language": "ja",
+  "original_name": "うさぎドロップ",
+  "overview": "Daikichi, 30 ans, est un jeune célibataire. Cet homme est choqué par la révélation qui lui est apporté lors de la mort d…",
+  "popularity": 14.3541,
+  "poster_path": "/acg0lag2hvGUcvUFdgDwVn4k8BB.jpg",
+  "production_companies": [
+    {
+      "id": 529,
+      "logo_path": "/rwB6w2aPENQbx756pBWSw44Ouk.png",
+      "name": "Production I.G",
+      "origin_country": "JP"
+    },
+    {
+      "id": 1778,
+      "logo_path": "/b5rT6VbYza3LyfltCmz1OcqzWJM.png",
+      "name": "dentsu",
+      "origin_country": "JP"
+    },
+    {
+      "id": 648,
+      "logo_path": "/s811As3dkcqSgl4nEWEVYfJVVxh.png",
+      "name": "Sony Music Entertainment (Japan)",
+      "origin_country": "JP"
+    },
+    {
+      "id": 3341,
+      "logo_path": "/dTG5dXE1kU2mpmL9BNnraffckLU.png",
+      "name": "Fuji Television Network",
+      "origin_country": "JP"
+    },
+    {
+      "id": 157406,
+      "logo_path": null,
+      "name": "Shodensha",
+      "origin_country": "JP"
+    },
+    {
+      "id": 882,
+      "logo_path": "/fRSWWjquvzcHjACbtF53utZFIll.png",
+      "name": "TOHO",
+      "origin_country": "JP"
+    }
+  ],
+  "production_countries": [
+    {
+      "iso_3166_1": "JP",
+      "name": "Japan"
+    }
+  ],
+  "seasons": [
+    {
+      "air_date": "2011-10-28",
+      "episode_count": 4,
+      "id": 53823,
+      "name": "Épisodes spéciaux",
+      "overview": "",
+      "poster_path": "/w4HL3kFaFeBj2zv9KFkxgift50z.jpg",
+      "season_number": 0,
+      "vote_average": 0
+    },
+    {
+      "air_date": "2011-07-08",
+      "episode_count": 11,
+      "id": 53822,
+      "name": "Saison 1",
+      "overview": "",
+      "poster_path": "/w4HL3kFaFeBj2zv9KFkxgift50z.jpg",
+      "season_number": 1,
+      "vote_average": 6
+    }
+  ],
+  "softcore": false,
+  "spoken_languages": [
+    {
+      "english_name": "Japanese",
+      "iso_639_1": "ja",
+      "name": "日本語"
+    }
+  ],
+  "status": "Ended",
+  "tagline": "",
+  "type": "Scripted",
+  "vote_average": 8.2,
+  "vote_count": 205
+}

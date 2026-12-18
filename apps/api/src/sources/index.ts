@@ -30,3 +30,6 @@ export type {
   MangaView,
   MangaViewPage,
 } from './application/queries/manga-lookup.query.js';
+export { ANIME_TMDB_LOOKUP, AnimeTmdbLookup } from './application/queries/anime-tmdb.query.js';
+export type { AnimeTmdbView, TmdbSynopsis } from './application/queries/anime-tmdb.query.js';
+export type { MatchedWork } from './application/tmdb-match.js';

@@ -60,6 +60,19 @@ export const envSchema = z
       (value) => (value === '' ? undefined : value),
       z.url({ protocol: /^https$/ }).optional(),
     ),
+    /**
+     * TMDB synopsis, banner and platforms (SRC-04, T-308): `disabled` leaves them out, availability
+     * is then unknown.
+     */
+    SOURCE_TMDB: z.enum(['enabled', 'disabled']).default('enabled'),
+    /**
+     * TMDB API read access token (V-09 § 3.6), sent as a Bearer header. Required when TMDB is called
+     * for real (`live` and `enabled`); in `fixtures` mode the recorded responses answer.
+     */
+    TMDB_API_TOKEN: z.preprocess(
+      (value) => (value === '' ? undefined : value),
+      nonEmpty.optional(),
+    ),
   })
   .superRefine((env, context) => {
     if (env.APP_ENV !== 'ci' && env.MANGADEX_USER_AGENT === undefined) {
@@ -71,6 +84,13 @@ export const envSchema = z
       env.JIKAN_BASE_URL === undefined
     ) {
       context.addIssue({ code: 'custom', path: ['JIKAN_BASE_URL'], message: 'required' });
+    }
+    if (
+      env.SOURCES_MODE === 'live' &&
+      env.SOURCE_TMDB === 'enabled' &&
+      env.TMDB_API_TOKEN === undefined
+    ) {
+      context.addIssue({ code: 'custom', path: ['TMDB_API_TOKEN'], message: 'required' });
     }
   });
 

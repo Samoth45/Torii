@@ -1,0 +1,12 @@
+{
+  "_fixture": {
+    "source": "api.themoviedb.org",
+    "request": "https://api.themoviedb.org/3/tv/999999998?language=fr-FR",
+    "status": 429,
+    "recorded": "synthetic",
+    "note": "synthétique, voir README.md : forme du 429 documentée par TMDB (status_code 25), sans Retry-After"
+  },
+  "success": false,
+  "status_code": 25,
+  "status_message": "Your request count (#) is over the allowed limit of (40)."
+}

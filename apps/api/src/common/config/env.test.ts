@@ -91,7 +91,7 @@ describe('environment', () => {
     expect(parseEnv(validEnv).SOURCE_JIKAN).toBe('enabled');
     expect(parseEnv({ ...validEnv, SOURCE_JIKAN: 'disabled' }).SOURCE_JIKAN).toBe('disabled');
     expect(() => parseEnv({ ...validEnv, SOURCE_JIKAN: 'off' })).toThrow(/SOURCE_JIKAN/);
-    const live = { ...validEnv, SOURCES_MODE: 'live' };
+    const live = { ...validEnv, SOURCES_MODE: 'live', TMDB_API_TOKEN: 'tmdb-read-token' };
     expect(() => parseEnv(live)).toThrow(/JIKAN_BASE_URL/);
     expect(parseEnv({ ...live, SOURCE_JIKAN: 'disabled' }).JIKAN_BASE_URL).toBeUndefined();
     expect(parseEnv({ ...live, JIKAN_BASE_URL: 'https://api.tenrai.org/v1' }).JIKAN_BASE_URL).toBe(
@@ -99,6 +99,19 @@ describe('environment', () => {
     );
     expect(() => parseEnv({ ...live, JIKAN_BASE_URL: 'http://api.tenrai.org/v1' })).toThrow(
       /JIKAN_BASE_URL/,
+    );
+  });
+
+  it('[SRC-04] TMDB may be disabled, its token is required only for live calls', () => {
+    expect(parseEnv(validEnv).SOURCE_TMDB).toBe('enabled');
+    expect(parseEnv({ ...validEnv, SOURCE_TMDB: 'disabled' }).SOURCE_TMDB).toBe('disabled');
+    expect(() => parseEnv({ ...validEnv, SOURCE_TMDB: 'off' })).toThrow(/SOURCE_TMDB/);
+    const live = { ...validEnv, SOURCES_MODE: 'live', JIKAN_BASE_URL: 'https://api.tenrai.org/v1' };
+    expect(() => parseEnv(live)).toThrow(/TMDB_API_TOKEN/);
+    expect(() => parseEnv({ ...live, TMDB_API_TOKEN: '' })).toThrow(/TMDB_API_TOKEN/);
+    expect(parseEnv({ ...live, SOURCE_TMDB: 'disabled' }).TMDB_API_TOKEN).toBeUndefined();
+    expect(parseEnv({ ...live, TMDB_API_TOKEN: 'tmdb-read-token' }).TMDB_API_TOKEN).toBe(
+      'tmdb-read-token',
     );
   });
 });

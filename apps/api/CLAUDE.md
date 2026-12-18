@@ -27,8 +27,11 @@ Since T-104: `main.ts` → `parseEnv` (`common/config/env.ts`, refuses to start 
   `readThrough`). Redis down: requests pass unlimited, cache reads are empty, no outbound token (SRC-06).
   The user of the request: `setCurrentUserId` / `currentUserIdOf` (`common/security/current-user.ts`).
   Tests: `startRateLimitTestApp` (`rate-limit.testing.ts`).
-- Sources (T-305): `sources/` exports `MANGA_SOURCE`, `MANGA_LOOKUP` and `ANIME_ENRICHMENT_SOURCE` (Jikan v4 on
-  Tenrai, T-307: `enrichment(malId)` answers three parts that fail alone; `SOURCE_JIKAN`, `JIKAN_BASE_URL`) (`index.ts`). Adapters take an
+- Sources (T-305): `sources/` exports `MANGA_SOURCE`, `MANGA_LOOKUP`, `ANIME_ENRICHMENT_SOURCE` (Jikan v4 on
+  Tenrai, T-307: `enrichment(malId)` answers three parts that fail alone; `SOURCE_JIKAN`, `JIKAN_BASE_URL`) and
+  `ANIME_TMDB_LOOKUP` (T-308: anime → TMDB match in `anime_tmdb_links`, search on demand, TMDB synopsis, banner and
+  platforms per country; `SOURCE_TMDB`, `TMDB_API_TOKEN`; matches to correct by hand logged as `tmdb_dead_link` and
+  `tmdb_movie_at_season_0`) (`index.ts`). Adapters take an
   `HttpGet` transport: `liveHttpGet`, or `fixtureHttpGet(source)` when `SOURCES_MODE=fixtures` (recorded
   files of `test/fixtures/<source>/`, re-recorded locally only with `pnpm --filter @torii/api record-fixtures`).
   Each call checks `SOURCE_PAUSE`, then takes an outbound token. `disabledSource()` gives the "absent" variant of

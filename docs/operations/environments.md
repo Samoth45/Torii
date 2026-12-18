@@ -89,6 +89,8 @@ Projet `torii-app-api`, environnement **Preview** (= la recette, le projet n'a p
 | `MANGADEX_USER_AGENT` | `Torii-staging/0.1 (https://github.com/Samoth45/Torii)` (T-305) |
 | `JIKAN_BASE_URL` | `https://api.tenrai.org/v1` (T-307, ADR-029). **Obligatoire** avec `SOURCES_MODE=live` : sans elle, l'API refuse de démarrer |
 | `SOURCE_JIKAN` | facultative, `enabled` par défaut. `disabled` coupe l'enrichissement des fiches anime (SRC-04) |
+| `TMDB_API_TOKEN` | jeton de lecture TMDB (« API Read Access Token », `themoviedb.org/settings/api`, V-09 § 3.6), en secret (T-308). **Obligatoire** avec `SOURCES_MODE=live` et `SOURCE_TMDB=enabled` : sans lui, l'API refuse de démarrer. À poser **avant** le déploiement de T-308 |
+| `SOURCE_TMDB` | facultative, `enabled` par défaut. `disabled` coupe le synopsis français, la bannière et « Où regarder » (SRC-04) |
 
 Environnement **Production** des deux projets : valeurs de prod de 9.1 et 9.2, posées par T-1004. **Ne jamais définir `DIAGNOSTICS_TOKEN` en production.**
 

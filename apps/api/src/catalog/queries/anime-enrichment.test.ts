@@ -7,8 +7,11 @@ import type {
   AnimeEnrichmentParts,
   AnimeEnrichmentRecord,
   AnimeEnrichmentSource,
+  AnimeTmdbView,
+  MatchedWork,
 } from '../../sources/index.js';
 import { AnimeEnrichmentQuery, synopsisFor } from './anime-enrichment.query.js';
+import type { TmdbLookup } from './anime-enrichment.query.js';
 import { refKey } from './anime-enrichment.sql.js';
 import type {
   AnimeEnrichmentWorks,
@@ -25,8 +28,8 @@ const MANGA_WORK = '0190a8b2-7c3e-7f00-8000-000000000005';
 const MANGADEX_ID = '304ceac3-8cdb-4fe7-acf7-2b6ff7a60613';
 const MAL_ID = 16498;
 
-const FR: AnimeEnrichmentOptions = { locale: 'fr', erotica: false };
-const EN: AnimeEnrichmentOptions = { locale: 'en', erotica: false };
+const FR: AnimeEnrichmentOptions = { locale: 'fr', erotica: false, country: null };
+const EN: AnimeEnrichmentOptions = { locale: 'en', erotica: false, country: null };
 
 const RECORD: AnimeEnrichmentRecord = {
   titles: { en: 'Attack on Titan', fr: "L'Attaque des Titans" },
@@ -79,7 +82,52 @@ const TARGETS = new Map<string, RelationTarget>([
   [refKey({ mediaType: 'manga', malId: 23391 }), target(MANGA_WORK)],
 ]);
 
-const fakeWorks = (anime: EnrichedAnime | null = { state: 'active', malId: MAL_ID }) => {
+const MATCHED: MatchedWork = {
+  title: 'Shingeki no Kyojin',
+  synonyms: [],
+  year: 2013,
+  type: 'TV',
+  episodes: 25,
+};
+
+const NO_TMDB: AnimeTmdbView = {
+  synopsis: null,
+  bannerUrl: null,
+  availability: null,
+  availabilityStatus: 'unknown',
+  complete: true,
+};
+
+const TMDB_FR = 'Dans un monde ravagé par des titans.';
+const BANNER = 'https://image.tmdb.org/t/p/w1280/rqbCbjB19amtOtFQbb3K2lgm2zv.jpg';
+
+const LISTED: AnimeTmdbView = {
+  synopsis: { scope: 'title', fr: TMDB_FR },
+  bannerUrl: BANNER,
+  availability: {
+    country: 'FR',
+    providers: [{ id: 8, name: 'Netflix', logoUrl: null, offers: ['flatrate'] }],
+    seriesFallback: false,
+    link: 'https://www.themoviedb.org/tv/1429-jin-ji-no-ju-ren/watch?locale=FR',
+  },
+  availabilityStatus: 'listed',
+  complete: true,
+};
+
+const fakeTmdb = (view: AnimeTmdbView = NO_TMDB): TmdbLookup & { asked: (string | null)[] } => {
+  const asked: (string | null)[] = [];
+  return {
+    asked,
+    resolve: (_workId, _work, country) => {
+      asked.push(country);
+      return Promise.resolve(view);
+    },
+  };
+};
+
+const fakeWorks = (
+  anime: EnrichedAnime | null = { state: 'active', malId: MAL_ID, matched: MATCHED },
+) => {
   const asked: RelationRef[][] = [];
   const works: AnimeEnrichmentWorks = {
     animeOf: () => Promise.resolve(anime),
@@ -95,8 +143,9 @@ const run = async (
   source: AnimeEnrichmentSource,
   options: AnimeEnrichmentOptions = EN,
   anime?: EnrichedAnime | null,
+  tmdb: TmdbLookup = fakeTmdb(),
 ) => {
-  const result = await new AnimeEnrichmentQuery(source, fakeWorks(anime).works).execute(
+  const result = await new AnimeEnrichmentQuery(source, tmdb, fakeWorks(anime).works).execute(
     WORK,
     options,
   );
@@ -118,6 +167,7 @@ describe('GET /anime/:id/enrichment read model', () => {
       characters: null,
       staff: null,
       availability: null,
+      availabilityStatus: 'unknown',
       attributions: [],
     });
     expect(complete).toBe(true);
@@ -154,9 +204,9 @@ describe('GET /anime/:id/enrichment read model', () => {
 
   it('[SRC-05] excluded related works are never listed, erotic ones only with erotica', async () => {
     const names = async (erotica: boolean) =>
-      (await run(fakeSource(), { locale: 'en', erotica })).enrichment.typedRelations?.map(
-        (relation) => relation.name,
-      );
+      (
+        await run(fakeSource(), { locale: 'en', erotica, country: null })
+      ).enrichment.typedRelations?.map((relation) => relation.name);
     expect(await names(true)).toContain('Erotic OVA');
     expect(await names(false)).not.toContain('Erotic OVA');
     expect(await names(true)).not.toContain('Excluded OVA');
@@ -172,7 +222,7 @@ describe('GET /anime/:id/enrichment read model', () => {
     expect(enrichment.titles).toBeNull();
     expect(enrichment.attributions).toEqual([]);
     expect(complete).toBe(false);
-    const noMalId = await run(fakeSource(), FR, { state: 'active', malId: null });
+    const noMalId = await run(fakeSource(), FR, { state: 'active', malId: null, matched: MATCHED });
     expect(noMalId.enrichment.titles).toBeNull();
   });
 
@@ -210,12 +260,94 @@ describe('GET /anime/:id/enrichment read model', () => {
   });
 
   it('[SRC-05] an unknown or excluded anime answers WORK_NOT_FOUND', async () => {
-    for (const anime of [null, { state: 'excluded' as const, malId: MAL_ID }]) {
-      const result = await new AnimeEnrichmentQuery(fakeSource(), fakeWorks(anime).works).execute(
-        WORK,
-        EN,
-      );
+    for (const anime of [null, { state: 'excluded' as const, malId: MAL_ID, matched: MATCHED }]) {
+      const tmdb = fakeTmdb();
+      const result = await new AnimeEnrichmentQuery(
+        fakeSource(),
+        tmdb,
+        fakeWorks(anime).works,
+      ).execute(WORK, EN);
       expect(result).toEqual({ ok: false, error: 'WORK_NOT_FOUND' });
+      expect(tmdb.asked).toEqual([]);
     }
+  });
+
+  it('[LANG-03] French synopsis comes from TMDB', async () => {
+    const { enrichment } = await run(fakeSource(), FR, undefined, fakeTmdb(LISTED));
+    expect(enrichment.synopsis).toEqual({ text: TMDB_FR, language: 'fr' });
+    // In English, the work's own English synopsis (Jikan) comes first.
+    const english = await run(fakeSource(), EN, undefined, fakeTmdb(LISTED));
+    expect(english.enrichment.synopsis).toEqual({
+      text: 'Centuries ago, mankind was slaughtered.',
+      language: 'en',
+    });
+  });
+
+  it('[LANG-03] sequel shows the season synopsis, never the series one', async () => {
+    const season = (synopsis: AnimeTmdbView['synopsis']) => fakeTmdb({ ...LISTED, synopsis });
+    const englishSeason = await run(
+      fakeSource(),
+      FR,
+      undefined,
+      season({ scope: 'season', en: 'The truth about the Titans.' }),
+    );
+    expect(englishSeason.enrichment.synopsis).toEqual({
+      text: 'The truth about the Titans.',
+      language: 'en',
+    });
+    // No season synopsis: Jikan's English one, still not the series' French one.
+    const none = await run(fakeSource(), FR, undefined, season({ scope: 'season' }));
+    expect(none.enrichment.synopsis).toEqual({
+      text: 'Centuries ago, mankind was slaughtered.',
+      language: 'en',
+    });
+  });
+
+  it('[DISPO-01] availability is credited to JustWatch, synopsis and banner to TMDB', async () => {
+    const tmdb = fakeTmdb(LISTED);
+    const { enrichment } = await run(
+      fakeSource(),
+      { locale: 'fr', erotica: false, country: 'FR' },
+      undefined,
+      tmdb,
+    );
+    expect(tmdb.asked).toEqual(['FR']);
+    expect(enrichment.availability).toEqual(LISTED.availability);
+    expect(enrichment.availabilityStatus).toBe('listed');
+    expect(enrichment.attributions).toEqual([
+      {
+        source: 'myanimelist',
+        via: 'tenrai',
+        blocks: ['titles', 'typedRelations', 'characters', 'staff'],
+      },
+      { source: 'tmdb', blocks: ['synopsis', 'bannerUrl'] },
+      { source: 'justwatch', via: 'tmdb', blocks: ['availability'] },
+    ]);
+  });
+
+  it('[UI-09] banner url is returned when TMDB has one', async () => {
+    const { enrichment } = await run(fakeSource(), FR, undefined, fakeTmdb(LISTED));
+    expect(enrichment.bannerUrl).toBe(BANNER);
+    const none = await run(fakeSource(), FR, undefined, fakeTmdb());
+    expect(none.enrichment.bannerUrl).toBeNull();
+  });
+
+  it('[DISPO-01] unmapped anime reports unknown availability, even without Jikan', async () => {
+    const { enrichment, complete } = await run(
+      fakeSource(fullParts(), false),
+      { locale: 'fr', erotica: false, country: 'FR' },
+      undefined,
+      fakeTmdb(),
+    );
+    expect(enrichment.availability).toBeNull();
+    expect(enrichment.availabilityStatus).toBe('unknown');
+    expect(complete).toBe(true);
+    const down = await run(
+      fakeSource(),
+      FR,
+      undefined,
+      fakeTmdb({ ...NO_TMDB, availabilityStatus: 'source_unavailable', complete: false }),
+    );
+    expect(down.complete).toBe(false);
   });
 });

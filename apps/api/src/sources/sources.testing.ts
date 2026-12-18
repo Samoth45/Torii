@@ -12,6 +12,8 @@ import {
 import type { JikanSourceDependencies } from './infrastructure/jikan/jikan.source.js';
 import { MangaDexMangaSource } from './infrastructure/mangadex/mangadex.source.js';
 import type { MangaDexSourceDependencies } from './infrastructure/mangadex/mangadex.source.js';
+import { TmdbHttpSource } from './infrastructure/tmdb/tmdb.source.js';
+import type { TmdbSourceDependencies } from './infrastructure/tmdb/tmdb.source.js';
 
 const entryOf = (key: CacheKey): string =>
   [key.source, key.resource, key.id, key.params].filter((part) => part !== undefined).join(':');
@@ -163,6 +165,36 @@ export const jikanTestRig = (
     cache,
     reporter,
     baseUrl: TENRAI_BASE_URL,
+    ...overrides,
+  });
+  return { source, urls: recorded.urls, cache, tokens, pause, reporter };
+};
+
+export interface TmdbTestRig {
+  readonly source: TmdbHttpSource;
+  readonly urls: string[];
+  readonly cache: MemorySourceCache;
+  readonly tokens: FakeOutboundTokens;
+  readonly pause: FakeSourcePause;
+  readonly reporter: FakeReporter;
+}
+
+export const tmdbTestRig = (
+  http: HttpGet,
+  overrides: Partial<TmdbSourceDependencies> = {},
+): TmdbTestRig => {
+  const recorded = recording(http);
+  const cache = new MemorySourceCache();
+  const tokens = new FakeOutboundTokens();
+  const pause = new FakeSourcePause();
+  const reporter = new FakeReporter();
+  const source = new TmdbHttpSource({
+    http: recorded.http,
+    tokens,
+    pause,
+    cache,
+    reporter,
+    token: 'test-token',
     ...overrides,
   });
   return { source, urls: recorded.urls, cache, tokens, pause, reporter };

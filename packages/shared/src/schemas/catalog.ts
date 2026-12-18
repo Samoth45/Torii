@@ -2,6 +2,7 @@
 // query and its response, the author page.
 import { z } from 'zod';
 
+import { ISO_COUNTRY_CODES } from '../countries.js';
 import { timestampSchema, workIdSchema } from './common.js';
 
 /** Anime format, the dataset `type` in lower case (V-01). */
@@ -157,12 +158,31 @@ export const interfaceLocaleSchema = z.enum(['fr', 'en']);
 export type InterfaceLocale = z.infer<typeof interfaceLocaleSchema>;
 
 /**
+ * Country of "Où regarder" (DISPO-01, PREF-01): ISO 3166-1 alpha-2, lower case accepted and upper
+ * cased. A code outside the ISO list fails with VALIDATION_FAILED, never a silent null. The server
+ * never guesses it (no IP geolocation, DISPO-02): the front sends the preference, or the country
+ * deduced from the browser language.
+ */
+export const availabilityCountrySchema = z
+  .string()
+  .transform((code) => code.toUpperCase())
+  .refine((code) => ISO_COUNTRY_CODES.has(code), { message: 'VALIDATION_FAILED' });
+
+/**
  * Query string of `GET /anime/:id/enrichment` (4.3). `erotica=1` lists erotic related works, as
- * on `GET /anime/:id` (DISC-07). `country` comes with the availability block (T-308).
+ * on `GET /anime/:id` (DISC-07). Without `country`, the availability block is `country_required`.
  */
 export const animeEnrichmentQuerySchema = z
-  .object({ locale: interfaceLocaleSchema, erotica: z.enum(['0', '1']).optional() })
-  .transform(({ locale, erotica }) => ({ locale, erotica: erotica === '1' }));
+  .object({
+    locale: interfaceLocaleSchema,
+    erotica: z.enum(['0', '1']).optional(),
+    country: availabilityCountrySchema.optional(),
+  })
+  .transform(({ locale, erotica, country }) => ({
+    locale,
+    erotica: erotica === '1',
+    country: country ?? null,
+  }));
 export type AnimeEnrichmentQuery = z.infer<typeof animeEnrichmentQuerySchema>;
 
 /** Relation types of the Jikan v4 contract (CAT-04); a type the contract adds reads `other`. */
@@ -214,37 +234,93 @@ export type AnimeStaffMember = z.infer<typeof animeStaffMemberSchema>;
 export const enrichmentBlockSchema = z.enum([
   'titles',
   'synopsis',
+  'bannerUrl',
   'typedRelations',
   'characters',
   'staff',
+  'availability',
 ]);
 export type EnrichmentBlock = z.infer<typeof enrichmentBlockSchema>;
 
 /**
- * Credit of the source of some blocks (CAT-08): `myanimelist` via `tenrai` reads "MyAnimeList
- * (via Tenrai)" (ADR-029, V-08 § 9.3). A code, never a text: the front writes it.
+ * Credit of the source of some blocks (CAT-08, LEG-04). A code, never a text: the front writes it.
+ * - `myanimelist` via `tenrai`: "MyAnimeList (via Tenrai)" (ADR-029, V-08 § 9.3);
+ * - `tmdb`: synopsis and banner from TMDB (V-09 § 3.1);
+ * - `justwatch` via `tmdb`: "Données de disponibilité : JustWatch", in text (DISPO-01 CA2, V-09 § 5.2).
  */
-export const attributionSchema = z.object({
-  source: z.literal('myanimelist'),
-  via: z.literal('tenrai'),
-  blocks: z.array(enrichmentBlockSchema),
-});
+export const attributionSchema = z.discriminatedUnion('source', [
+  z.object({
+    source: z.literal('myanimelist'),
+    via: z.literal('tenrai'),
+    blocks: z.array(enrichmentBlockSchema),
+  }),
+  z.object({
+    source: z.literal('tmdb'),
+    blocks: z.array(z.enum(['synopsis', 'bannerUrl'])),
+  }),
+  z.object({
+    source: z.literal('justwatch'),
+    via: z.literal('tmdb'),
+    blocks: z.array(z.literal('availability')),
+  }),
+]);
 export type Attribution = z.infer<typeof attributionSchema>;
+
+/** How an offer is made (TMDB watch providers): subscription, free, with ads, rent, buy. */
+export const offerTypeSchema = z.enum(['flatrate', 'free', 'ads', 'rent', 'buy']);
+export type OfferType = z.infer<typeof offerTypeSchema>;
+
+/** A legal platform (DISPO-01), with every way it offers the work. Logo on image.tmdb.org. */
+export const watchProviderSchema = z.object({
+  id: z.number().int(),
+  name: z.string(),
+  logoUrl: z.url({ protocol: /^https$/ }).nullable(),
+  offers: z.array(offerTypeSchema).min(1),
+});
+export type WatchProvider = z.infer<typeof watchProviderSchema>;
+
+/**
+ * "Où regarder" for one country (DISPO-01). `providers` may be empty: no offer in that country.
+ * `seriesFallback`: the work is a season whose own list is empty, these are the series' platforms,
+ * shown with "disponibilités de la série" (CA4). `link`: TMDB page of the offers, for "Voir sur
+ * TMDB" (V-09 § 3.3); null when TMDB gives none.
+ */
+export const availabilitySchema = z.object({
+  country: z.string().regex(/^[A-Z]{2}$/),
+  providers: z.array(watchProviderSchema),
+  seriesFallback: z.boolean(),
+  link: z.url({ protocol: /^https$/ }).nullable(),
+});
+export type Availability = z.infer<typeof availabilitySchema>;
+
+/**
+ * Why `availability` is or is not there: `listed` (block given), `country_required` (no `country`:
+ * the front shows the country selector, DISPO-02), `unknown` (no TMDB match, "disponibilité
+ * inconnue", DISPO-01 CA3), `source_unavailable` (TMDB down, paused or without token).
+ */
+export const availabilityStatusSchema = z.enum([
+  'listed',
+  'country_required',
+  'unknown',
+  'source_unavailable',
+]);
+export type AvailabilityStatus = z.infer<typeof availabilityStatusSchema>;
 
 /**
  * `GET /anime/:id/enrichment` (4.3, ADR-014). Every block may be null: source disabled, down or
  * paused, or the work unknown to it (CAT-07 CA1, SRC-04). Then the default title is shown alone
- * (LANG-02 CA3). `synopsis.language` tells which language it is in (LANG-03).
- * `bannerUrl` and `availability` come from TMDB (T-308): null until then.
+ * (LANG-02 CA3). `synopsis.language` tells which language it is in (LANG-03). `bannerUrl`: TMDB
+ * backdrop, loaded from image.tmdb.org, never copied (UI-09, V-09 § 3.2).
  */
 export const animeEnrichmentSchema = z.object({
   titles: z.object({ en: z.string().optional(), fr: z.string().optional() }).nullable(),
   synopsis: z.object({ text: z.string(), language: interfaceLocaleSchema }).nullable(),
-  bannerUrl: z.null(),
+  bannerUrl: z.url({ protocol: /^https$/ }).nullable(),
   typedRelations: z.array(typedRelationSchema).nullable(),
   characters: z.array(animeCharacterSchema).nullable(),
   staff: z.array(animeStaffMemberSchema).nullable(),
-  availability: z.null(),
+  availability: availabilitySchema.nullable(),
+  availabilityStatus: availabilityStatusSchema,
   attributions: z.array(attributionSchema),
 });
 export type AnimeEnrichment = z.infer<typeof animeEnrichmentSchema>;

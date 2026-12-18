@@ -1,0 +1,159 @@
+{
+  "_fixture": {
+    "source": "api.themoviedb.org",
+    "request": "https://api.themoviedb.org/3/tv/1429/season/3/watch/providers",
+    "status": 200,
+    "recorded": "2026-12-18",
+    "note": "réduite, voir README.md"
+  },
+  "id": 98013,
+  "results": {
+    "FR": {
+      "link": "https://www.themoviedb.org/tv/1429-jin-ji-no-ju-ren/watch?locale=FR",
+      "ads": [
+        {
+          "logo_path": "/lqW5wpRdZQrAPiHv1nZo3j8t4BW.png",
+          "provider_id": 415,
+          "provider_name": "Animation Digital Network",
+          "display_priority": 21
+        }
+      ],
+      "flatrate": [
+        {
+          "logo_path": "/rK1KljqmbvO9HQa1PBFLILWah72.png",
+          "provider_id": 8,
+          "provider_name": "Netflix",
+          "display_priority": 0
+        },
+        {
+          "logo_path": "/uFL3c4Cq8M6WoLymlC5Y8bmGytV.png",
+          "provider_id": 283,
+          "provider_name": "Crunchyroll",
+          "display_priority": 8
+        },
+        {
+          "logo_path": "/lqW5wpRdZQrAPiHv1nZo3j8t4BW.png",
+          "provider_id": 415,
+          "provider_name": "Animation Digital Network",
+          "display_priority": 21
+        },
+        {
+          "logo_path": "/eGUwOOIxcazwEBxqJpSN5sWEu6V.png",
+          "provider_id": 1796,
+          "provider_name": "Netflix Standard with Ads",
+          "display_priority": 52
+        },
+        {
+          "logo_path": "/xcrhIrntyI8Ljmt8ETGe6AofE8V.png",
+          "provider_id": 2173,
+          "provider_name": "Anime Digital Network Amazon Channel",
+          "display_priority": 74
+        },
+        {
+          "logo_path": "/qHLLmKo7udRgiSnIASVTwP2IxfJ.png",
+          "provider_id": 1968,
+          "provider_name": "Crunchyroll Amazon Channel",
+          "display_priority": 76
+        }
+      ]
+    },
+    "JP": {
+      "link": "https://www.themoviedb.org/tv/1429-jin-ji-no-ju-ren/watch?locale=JP",
+      "flatrate": [
+        {
+          "logo_path": "/rK1KljqmbvO9HQa1PBFLILWah72.png",
+          "provider_id": 8,
+          "provider_name": "Netflix",
+          "display_priority": 0
+        },
+        {
+          "logo_path": "/gMZdpavHmxFNnLpMHwVxfqeux2g.png",
+          "provider_id": 9,
+          "provider_name": "Amazon Prime Video",
+          "display_priority": 3
+        },
+        {
+          "logo_path": "/eGUwOOIxcazwEBxqJpSN5sWEu6V.png",
+          "provider_id": 1796,
+          "provider_name": "Netflix Standard with Ads",
+          "display_priority": 25
+        },
+        {
+          "logo_path": "/znUEdjHzuxK2WrNDkKS2Xgv1ooW.png",
+          "provider_id": 2494,
+          "provider_name": "dAnime Amazon Channel",
+          "display_priority": 45
+        },
+        {
+          "logo_path": "/jjXnZFeUc848snG5PHRQpbV3MMm.png",
+          "provider_id": 2498,
+          "provider_name": "FOD Channel Amazon Channel",
+          "display_priority": 48
+        },
+        {
+          "logo_path": "/tpwTT1FpWqLLhxUfAuDavIXDDfI.png",
+          "provider_id": 2100,
+          "provider_name": "Amazon Prime Video with Ads",
+          "display_priority": 71
+        },
+        {
+          "logo_path": "/m0tkTiV5TN7NWfazDEYc8NoVXSd.png",
+          "provider_id": 2683,
+          "provider_name": "FOD",
+          "display_priority": 80
+        }
+      ],
+      "rent": [
+        {
+          "logo_path": "/jn6TLbtaTZntTRX9UYucHJvpQx1.png",
+          "provider_id": 10,
+          "provider_name": "Amazon Video",
+          "display_priority": 9
+        }
+      ]
+    },
+    "US": {
+      "link": "https://www.themoviedb.org/tv/1429-jin-ji-no-ju-ren/watch?locale=US",
+      "buy": [
+        {
+          "logo_path": "/jn6TLbtaTZntTRX9UYucHJvpQx1.png",
+          "provider_id": 10,
+          "provider_name": "Amazon Video",
+          "display_priority": 12
+        },
+        {
+          "logo_path": "/qdEGArH3lKfFnAtYXMkSYk5wxuG.png",
+          "provider_id": 2,
+          "provider_name": "Apple TV Store",
+          "display_priority": 13
+        },
+        {
+          "logo_path": "/aZRENwYILujqs0RVOZutTh0BVGV.png",
+          "provider_id": 3,
+          "provider_name": "Google Play Movies",
+          "display_priority": 26
+        }
+      ],
+      "flatrate": [
+        {
+          "logo_path": "/44uAnmSqvA4yBOdbPWN8YgQHjWm.png",
+          "provider_id": 15,
+          "provider_name": "Hulu",
+          "display_priority": 10
+        },
+        {
+          "logo_path": "/uFL3c4Cq8M6WoLymlC5Y8bmGytV.png",
+          "provider_id": 283,
+          "provider_name": "Crunchyroll",
+          "display_priority": 18
+        },
+        {
+          "logo_path": "/qHLLmKo7udRgiSnIASVTwP2IxfJ.png",
+          "provider_id": 1968,
+          "provider_name": "Crunchyroll Amazon Channel",
+          "display_priority": 28
+        }
+      ]
+    }
+  }
+}

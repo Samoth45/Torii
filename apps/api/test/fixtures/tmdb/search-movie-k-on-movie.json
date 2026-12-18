@@ -1,0 +1,31 @@
+{
+  "_fixture": {
+    "source": "api.themoviedb.org",
+    "request": "https://api.themoviedb.org/3/search/movie?query=K-On%21+Movie&primary_release_year=2011",
+    "status": 200,
+    "recorded": "2026-12-18",
+    "note": "réduite, voir README.md"
+  },
+  "page": 1,
+  "results": [
+    {
+      "adult": false,
+      "backdrop_path": "/ydhtzzLouUZsMSnCiswAkaPQrB6.jpg",
+      "genre_ids": [16, 10751, 12, 35, 10402],
+      "id": 120811,
+      "title": "K-ON! The Movie",
+      "original_language": "ja",
+      "original_title": "映画 けいおん！",
+      "overview": "With graduation right around the corner, every member of the Light Music Club except for Azusa will be leaving for good.…",
+      "popularity": 2.5281,
+      "poster_path": "/aRe9m2K3IGhgruRc9yHUYxQIhI4.jpg",
+      "release_date": "2011-12-03",
+      "softcore": false,
+      "video": false,
+      "vote_average": 7.912,
+      "vote_count": 125
+    }
+  ],
+  "total_pages": 1,
+  "total_results": 1
+}

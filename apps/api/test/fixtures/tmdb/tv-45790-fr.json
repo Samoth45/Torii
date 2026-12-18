@@ -1,0 +1,203 @@
+{
+  "_fixture": {
+    "source": "api.themoviedb.org",
+    "request": "https://api.themoviedb.org/3/tv/45790?language=fr-FR",
+    "status": 200,
+    "recorded": "2026-12-18",
+    "note": "réduite, voir README.md"
+  },
+  "adult": false,
+  "backdrop_path": "/l2gc2dPRUPe3bAfYCRTjc6uAMmB.jpg",
+  "created_by": [],
+  "episode_run_time": [24],
+  "first_air_date": "2012-10-06",
+  "genres": [
+    {
+      "id": 16,
+      "name": "Animation"
+    },
+    {
+      "id": 10759,
+      "name": "Action & Adventure"
+    },
+    {
+      "id": 10765,
+      "name": "Science-Fiction & Fantastique"
+    }
+  ],
+  "homepage": "https://jojo-portal.com/anime/",
+  "id": 45790,
+  "in_production": true,
+  "languages": ["ja"],
+  "last_air_date": "2026-12-04",
+  "last_episode_to_air": {
+    "id": 7459383,
+    "name": "Arrivée De La 3e Étape : Cañon City",
+    "overview": "À l'approche de Cañon City, but de la 3e étape, Gyro risque la traversée d'un lac malgré les avertissements de Johnny. D…",
+    "vote_average": 9,
+    "vote_count": 2,
+    "air_date": "2026-12-04",
+    "episode_number": 12,
+    "episode_type": "mid_season",
+    "production_code": "",
+    "runtime": 25,
+    "season_number": 6,
+    "show_id": 45790,
+    "still_path": "/odzAaKyg54ParQOCWQGQQyidN5w.jpg"
+  },
+  "name": "JoJo's Bizarre Adventure",
+  "next_episode_to_air": {
+    "id": 8215216,
+    "name": "Épisode 13",
+    "overview": "",
+    "vote_average": 0,
+    "vote_count": 0,
+    "air_date": "2027-06-25",
+    "episode_number": 13,
+    "episode_type": "standard",
+    "production_code": "",
+    "runtime": null,
+    "season_number": 6,
+    "show_id": 45790,
+    "still_path": null
+  },
+  "networks": [
+    {
+      "id": 213,
+      "logo_path": "/wwemzKWzjKYJFfCeiB57q3r4Bcm.png",
+      "name": "Netflix",
+      "origin_country": ""
+    },
+    {
+      "id": 614,
+      "logo_path": "/hSdroyVthq3CynxTIIY7lnS8w1.png",
+      "name": "TOKYO MX",
+      "origin_country": "JP"
+    },
+    {
+      "id": 861,
+      "logo_path": "/JQ5bx6n7Qmdmyqz6sqjo5Fz2iR.png",
+      "name": "BS11",
+      "origin_country": "JP"
+    }
+  ],
+  "number_of_episodes": 214,
+  "number_of_seasons": 6,
+  "origin_country": ["JP"],
+  "original_language": "ja",
+  "original_name": "ジョジョの奇妙な冒険",
+  "overview": "L’histoire sur des décennies des aventures étranges de la famille Joestar, de leur destin lié à Dio, leur ennemi juré et…",
+  "popularity": 110.3689,
+  "poster_path": "/2Sc0veFPh9CcHMtNqMyiQqIW9ZF.jpg",
+  "production_companies": [
+    {
+      "id": 45188,
+      "logo_path": "/aPH68PzQDtz7QorAU369IlxwgnU.png",
+      "name": "David Production",
+      "origin_country": "JP"
+    },
+    {
+      "id": 2918,
+      "logo_path": "/gyEWUBWwqrm3H5T2hkERD9LxpOq.png",
+      "name": "Shueisha",
+      "origin_country": "JP"
+    },
+    {
+      "id": 3627,
+      "logo_path": "/pBfPYpzg5o3EoBPfrFKzTRi8MGr.png",
+      "name": "Warner Bros. Japan",
+      "origin_country": "JP"
+    }
+  ],
+  "production_countries": [
+    {
+      "iso_3166_1": "JP",
+      "name": "Japan"
+    }
+  ],
+  "seasons": [
+    {
+      "air_date": "2017-09-20",
+      "episode_count": 7,
+      "id": 62290,
+      "name": "Épisodes spéciaux",
+      "overview": "Courts épisodes qui se concentrent sur l’une des aventures de Rohan Kishibe, mangaka qui apparaît dans la 4ème saison de…",
+      "poster_path": "/i7Vga7DmmtOPx6FBtg0pAfdN4WE.jpg",
+      "season_number": 0,
+      "vote_average": 0
+    },
+    {
+      "air_date": "2012-10-06",
+      "episode_count": 26,
+      "id": 54261,
+      "name": "Phantom Blood & Battle Tendency",
+      "overview": "Angleterre 1868, Lord George Joestar, un noble anglais vient d'avoir un accident en calèche, les seuls survivants sont s…",
+      "poster_path": "/8ZigI2GqI8Kk6WsmoA8HjSLeAwc.jpg",
+      "season_number": 1,
+      "vote_average": 7.6
+    },
+    {
+      "air_date": "2014-04-05",
+      "episode_count": 48,
+      "id": 62288,
+      "name": "Stardust Crusaders",
+      "overview": "Joseph se rend au Japon pour retrouver son petit fils, Jotaro, qu'il n'a pas vu depuis des années. Ce dernier a développ…",
+      "poster_path": "/4nKwMFs5gkr5Zb1GxQUp0D2gfZq.jpg",
+      "season_number": 2,
+      "vote_average": 7.3
+    },
+    {
+      "air_date": "2016-04-02",
+      "episode_count": 39,
+      "id": 64407,
+      "name": "Diamond is Unbreakable",
+      "overview": "Des années se sont écoulées suite aux aventures de Jotaro et ses compagnons en Egypte. On se retrouve cette fois-ci au J…",
+      "poster_path": "/66FyZpTZ6s9Il12TJ2q4OV75Xrq.jpg",
+      "season_number": 3,
+      "vote_average": 6.9
+    },
+    {
+      "air_date": "2018-10-06",
+      "episode_count": 39,
+      "id": 105428,
+      "name": "Golden Wind",
+      "overview": "2001, Rome en Italie.\n\nLe jeune Giorno Bebino Giovana décide de gravir les échelons de la mafia pour qu'il puisse, une f…",
+      "poster_path": "/xGzZa20Bp2Qf6Ztb8RsX3TqzMTM.jpg",
+      "season_number": 4,
+      "vote_average": 8.6
+    },
+    {
+      "air_date": "2022-01-08",
+      "episode_count": 38,
+      "id": 189107,
+      "name": "Stone Ocean",
+      "overview": "2011, Jolyne Kujo est accusée d'un meurtre qu'elle n'a pas commis. Elle accepte d'en endosser la responsabilité pour voi…",
+      "poster_path": "/4wqWh3sMdxgtC3mM0SG8qrZKTgq.jpg",
+      "season_number": 5,
+      "vote_average": 8.4
+    },
+    {
+      "air_date": "2026-03-19",
+      "episode_count": 24,
+      "id": 451151,
+      "name": "Saison 6",
+      "overview": "Un ancien jockey paralysé. Un hors-la-loi doté d'un mystérieux pouvoir. Deux objectifs. L'improbable duo survivra-t-il à…",
+      "poster_path": "/p4bMRnq5bzGapP0cAlDqVOe2YOo.jpg",
+      "season_number": 6,
+      "vote_average": 8.3
+    }
+  ],
+  "softcore": false,
+  "spoken_languages": [
+    {
+      "english_name": "Japanese",
+      "iso_639_1": "ja",
+      "name": "日本語"
+    }
+  ],
+  "status": "Returning Series",
+  "tagline": "\"Deux hommes regardent au travers des mêmes barreaux; l'un voit de la boue, et l'autre, les étoiles.\"  Frédérick Langbridge",
+  "type": "Scripted",
+  "vote_average": 8.5,
+  "vote_count": 1735
+}
