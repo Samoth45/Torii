@@ -7,8 +7,16 @@
 // shape → INTERNAL_ERROR (the page shows its error state, UI-11).
 import 'server-only';
 
-import { animeDetailsSchema, err, ok, workIdSchema } from '@torii/shared';
-import type { AnimeDetails, Result } from '@torii/shared';
+import {
+  animeDetailsSchema,
+  err,
+  mangaDetailsSchema,
+  mangadexIdSchema,
+  ok,
+  workIdSchema,
+} from '@torii/shared';
+import type { AnimeDetails, MangaDetails, Result } from '@torii/shared';
+import type { z } from 'zod';
 
 import { serverEnv } from '../../config/env';
 import type { ServerEnv } from '../../config/env';
@@ -27,15 +35,16 @@ export const catalogApiHeaders = (env: ServerEnv): Headers => {
   return headers;
 };
 
-export type AnimeDetailsResult = Result<AnimeDetails, 'WORK_NOT_FOUND' | 'INTERNAL_ERROR'>;
+export type DetailsResult<T> = Result<T, 'WORK_NOT_FOUND' | 'INTERNAL_ERROR'>;
+export type AnimeDetailsResult = DetailsResult<AnimeDetails>;
+export type MangaDetailsResult = DetailsResult<MangaDetails>;
 
-/** `GET /api/anime/:id` (4.3). An id that is not a UUID is unknown, without a call. */
-export const getAnimeDetails = async (id: string): Promise<AnimeDetailsResult> => {
-  if (!workIdSchema.safeParse(id).success) return err('WORK_NOT_FOUND');
+/** One details read: 404 is an unknown work, anything else than a 200 of the right shape fails. */
+const readDetails = async <T>(path: string, schema: z.ZodType<T>): Promise<DetailsResult<T>> => {
   const env = serverEnv();
   let response: Response;
   try {
-    response = await fetch(new URL(`/api/anime/${id}`, env.API_ORIGIN), {
+    response = await fetch(new URL(path, env.API_ORIGIN), {
       headers: catalogApiHeaders(env),
       next: { revalidate: CATALOG_REVALIDATE_SECONDS },
       signal: AbortSignal.timeout(CATALOG_TIMEOUT_MS),
@@ -45,6 +54,22 @@ export const getAnimeDetails = async (id: string): Promise<AnimeDetailsResult> =
   }
   if (response.status === 404) return err('WORK_NOT_FOUND');
   if (!response.ok) return err('INTERNAL_ERROR');
-  const details = animeDetailsSchema.safeParse(await response.json().catch(() => null));
+  const details = schema.safeParse(await response.json().catch(() => null));
   return details.success ? ok(details.data) : err('INTERNAL_ERROR');
+};
+
+/** `GET /api/anime/:id` (4.3). An id that is not a UUID is unknown, without a call. */
+export const getAnimeDetails = async (id: string): Promise<AnimeDetailsResult> => {
+  if (!workIdSchema.safeParse(id).success) return err('WORK_NOT_FOUND');
+  return readDetails(`/api/anime/${id}`, animeDetailsSchema);
+};
+
+/**
+ * `GET /api/manga/:mangadexId` (4.3, T-306). An id that is not a UUID is unknown, without a call.
+ * MangaDex down without a servable cache (`503 SOURCE_UNAVAILABLE`) shows the error state.
+ * No `erotica`: the preference arrives with T-406, an erotic work answers 404 until then.
+ */
+export const getMangaDetails = async (mangadexId: string): Promise<MangaDetailsResult> => {
+  if (!mangadexIdSchema.safeParse(mangadexId).success) return err('WORK_NOT_FOUND');
+  return readDetails(`/api/manga/${mangadexId}`, mangaDetailsSchema);
 };
