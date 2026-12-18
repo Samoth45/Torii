@@ -2,7 +2,8 @@
 // Anime page (CAT-01, specs 7.1): rendered on the server from the dataset answer, so the header and
 // the facts paint at once (NFR-PERF-02), then enriched in the browser (titles, synopsis, banner,
 // typed relations, people, « Où regarder »). Each enrichment block is left out when its source has
-// nothing or fails (CAT-07 CA1, specs 7.3). Missing fields are omitted (CAT-01 CA1).
+// nothing or fails (CAT-07 CA1, specs 7.3). Missing fields are omitted (CAT-01 CA1). Long lists
+// show their first items and « Voir plus » (UI-12, limits in `list-limits.ts`).
 import type { AnimeDetails, AnimeEnrichment, WatchProvider } from '@torii/shared';
 import {
   AttributionNote,
@@ -10,14 +11,17 @@ import {
   CharacterList,
   CountrySelect,
   RelationList,
+  ShowMoreButton,
   WhereToWatch,
   WorkHeader,
   resolveWorkTitle,
+  useShowMore,
 } from '@torii/ui';
-import type { RelationItem, WatchPlatform, WorkTitles } from '@torii/ui';
+import type { RelationItem, ShowMoreLabels, WatchPlatform, WorkTitles } from '@torii/ui';
 import Link from 'next/link';
 import { useFormatter, useLocale, useTranslations } from 'next-intl';
 import { useMemo } from 'react';
+import type { ReactNode } from 'react';
 
 import { legalRoutes } from '../navigation/routes';
 import { animeCredits } from './anime-credits';
@@ -25,6 +29,7 @@ import { animeFacts } from './anime-facts';
 import type { AnimeFact } from './anime-facts';
 import { animeRelations } from './anime-relations';
 import { countryOptions, useCountry } from './country';
+import { LIST_LIMITS } from './list-limits';
 import { useAnimeEnrichment } from './use-anime-enrichment';
 
 const titlesOf = (details: AnimeDetails, enrichment: AnimeEnrichment | undefined): WorkTitles => ({
@@ -33,11 +38,75 @@ const titlesOf = (details: AnimeDetails, enrichment: AnimeEnrichment | undefined
   frenchTitle: enrichment?.titles?.fr ?? details.titles?.fr ?? null,
 });
 
+function useShowMoreLabels(): ShowMoreLabels {
+  const t = useTranslations('showMore');
+  return { more: (count) => t('more', { count }), less: t('less') };
+}
+
+/** Studios or producers: the first names, then « +N » (UI-12). */
+function Names({ names }: { names: readonly string[] }) {
+  const t = useTranslations('showMore');
+  const format = useFormatter();
+  const list = useShowMore(names, LIST_LIMITS.names);
+  return (
+    <>
+      <span id={list.listId}>{format.list(list.visible)}</span>
+      {list.collapsible ? (
+        <>
+          {' '}
+          <ShowMoreButton
+            variant="inline"
+            expanded={list.expanded}
+            hiddenCount={list.hiddenCount}
+            controls={list.listId}
+            onToggle={list.toggle}
+            labels={{
+              more: (count) => t('others', { count }),
+              less: t('less'),
+              moreHint: t('othersHint'),
+            }}
+          />
+        </>
+      ) : null}
+    </>
+  );
+}
+
+function Tags({ tags }: { tags: readonly string[] }) {
+  const t = useTranslations('anime');
+  const labels = useShowMoreLabels();
+  const list = useShowMore(tags, LIST_LIMITS.tags);
+  if (tags.length === 0) return null;
+  return (
+    <section aria-labelledby="tags" className="flex flex-col gap-2">
+      <h2 id="tags" className="text-h3 text-text">
+        {t('tags')}
+      </h2>
+      <ul id={list.listId} className="flex flex-wrap gap-2">
+        {list.visible.map((tag) => (
+          <li key={tag}>
+            <Badge variant="secondary">{tag}</Badge>
+          </li>
+        ))}
+      </ul>
+      {list.collapsible ? (
+        <ShowMoreButton
+          expanded={list.expanded}
+          hiddenCount={list.hiddenCount}
+          controls={list.listId}
+          onToggle={list.toggle}
+          labels={labels}
+        />
+      ) : null}
+    </section>
+  );
+}
+
 function Facts({ facts }: { facts: readonly AnimeFact[] }) {
   const t = useTranslations('anime');
   const format = useFormatter();
   if (facts.length === 0) return null;
-  const value = (fact: AnimeFact): string => {
+  const value = (fact: AnimeFact): ReactNode => {
     switch (fact.key) {
       case 'format':
         return t('format', { format: fact.format });
@@ -51,7 +120,7 @@ function Facts({ facts }: { facts: readonly AnimeFact[] }) {
         return t('season', { season: fact.season ?? 'none', year: String(fact.year) });
       case 'studios':
       case 'producers':
-        return format.list(fact.names);
+        return <Names names={fact.names} />;
       case 'score':
         return t('score', { score: format.number(fact.score, 'decimal') });
     }
@@ -144,6 +213,7 @@ export function AnimeDetailsView({ details }: { readonly details: AnimeDetails }
   const query = useAnimeEnrichment(details.id, locale, country);
   const enrichment = query.data;
   const enrichmentLoading = query.isPending || (query.isPlaceholderData && query.isFetching);
+  const showMoreLabels = useShowMoreLabels();
 
   const relations: RelationItem[] = animeRelations(
     details.relations,
@@ -207,23 +277,18 @@ export function AnimeDetailsView({ details }: { readonly details: AnimeDetails }
               </p>
             </section>
           )}
-          {details.tags.length === 0 ? null : (
-            <section aria-labelledby="tags" className="flex flex-col gap-2">
-              <h2 id="tags" className="text-h3 text-text">
-                {t('anime.tags')}
-              </h2>
-              <ul className="flex flex-wrap gap-2">
-                {details.tags.map((tag) => (
-                  <li key={tag}>
-                    <Badge variant="secondary">{tag}</Badge>
-                  </li>
-                ))}
-              </ul>
-            </section>
-          )}
-          <RelationList title={t('anime.relations.title')} items={relations} linkComponent={Link} />
+          <Tags tags={details.tags} />
+          <RelationList
+            title={t('anime.relations.title')}
+            items={relations}
+            linkComponent={Link}
+            limit={LIST_LIMITS.relations}
+            showMoreLabels={showMoreLabels}
+          />
           <CharacterList
             title={t('anime.people.title')}
+            limit={LIST_LIMITS.people}
+            showMoreLabels={showMoreLabels}
             groups={[
               {
                 key: 'characters',

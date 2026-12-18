@@ -47,6 +47,12 @@
       "title": "Nothing to show yet"
     }
   },
+  "showMore": {
+    "more": "Show more ({count, number})",
+    "less": "Show less",
+    "others": "+{count, number}",
+    "othersHint": "show all"
+  },
   "status": {
     "anime": {
       "current": "Watching",
