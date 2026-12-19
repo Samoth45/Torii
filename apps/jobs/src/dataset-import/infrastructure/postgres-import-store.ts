@@ -6,17 +6,20 @@ import { and, desc, eq, sql } from 'drizzle-orm';
 
 import type { AdultList } from '../application/adult-list.js';
 import type { LoadEntry } from '../application/dataset-line.js';
+import type { TagLabels } from '../application/tag-labels.js';
 import type {
   ApplyCounts,
   ClassificationCounts,
   ImportStore,
   LastImport,
+  ListCounts,
   RunOutcome,
 } from '../application/ports.js';
 import { classifyWorks, loadAdultList } from './adult-classification.js';
 import { applyDifferences, refreshTagFrequencies } from './apply.js';
 import { countDifferences, planDifferences } from './differences.js';
 import { importTransaction } from './import-transaction.js';
+import { countFrequentTagsUnlabeled, loadTagLabels } from './tag-labels-load.js';
 
 const { animeDatasetLoadDead, animeDatasetLoadEntries, jobRuns } = schema;
 
@@ -54,13 +57,18 @@ export class PostgresImportStore implements ImportStore {
       .select({
         release: sql<string | null>`${jobRuns.counters} ->> 'release'`,
         adultListVersion: sql<string | null>`${jobRuns.counters} ->> 'adult_list_version'`,
+        tagLabelsVersion: sql<string | null>`${jobRuns.counters} ->> 'tag_labels_version'`,
       })
       .from(jobRuns)
       .where(and(eq(jobRuns.job, DATASET_IMPORT_JOB), eq(jobRuns.status, 'succeeded')))
       .orderBy(desc(jobRuns.startedAt), desc(jobRuns.id))
       .limit(1);
     if (run?.release == null) return null;
-    return { release: run.release, adultListVersion: run.adultListVersion };
+    return {
+      release: run.release,
+      adultListVersion: run.adultListVersion,
+      tagLabelsVersion: run.tagLabelsVersion,
+    };
   }
 
   async clearWorkTables(): Promise<void> {
@@ -94,25 +102,39 @@ export class PostgresImportStore implements ImportStore {
     }
   }
 
-  async applyRelease(release: string, adultList: AdultList): Promise<ApplyCounts> {
+  async applyRelease(
+    release: string,
+    adultList: AdultList,
+    tagLabels: TagLabels,
+  ): Promise<ApplyCounts> {
     await this.db.execute(sql`analyze ${animeDatasetLoadEntries}, ${animeDatasetLoadDead}`);
     return importTransaction(this.db, async (tx) => {
       await planDifferences(tx);
       const differences = await countDifferences(tx);
       const scoresUpdated = await applyDifferences(tx, release);
+      await loadTagLabels(tx, tagLabels);
       await loadAdultList(tx, adultList);
       const classification = await classifyWorks(tx);
       await refreshTagFrequencies(tx);
-      return { ...differences, scoresUpdated, ...classification };
+      const frequentTagsUnlabeled = await countFrequentTagsUnlabeled(tx);
+      return { ...differences, scoresUpdated, ...classification, frequentTagsUnlabeled };
     });
   }
 
-  async reclassify(adultList: AdultList): Promise<ClassificationCounts> {
+  async reloadLists(
+    adultList: AdultList,
+    tagLabels: TagLabels,
+    reclassify: boolean,
+  ): Promise<ListCounts> {
     return importTransaction(this.db, async (tx) => {
+      await loadTagLabels(tx, tagLabels);
       await loadAdultList(tx, adultList);
-      const classification = await classifyWorks(tx);
-      await refreshTagFrequencies(tx);
-      return classification;
+      let classification: ClassificationCounts | null = null;
+      if (reclassify) {
+        classification = await classifyWorks(tx);
+        await refreshTagFrequencies(tx);
+      }
+      return { classification, frequentTagsUnlabeled: await countFrequentTagsUnlabeled(tx) };
     });
   }
 

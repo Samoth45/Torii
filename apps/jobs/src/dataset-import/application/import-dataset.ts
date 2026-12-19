@@ -1,7 +1,7 @@
 // Dataset import, steps 1 to 5 of specs 6.5 (ADR-013, D-29, D-38): load the release into the work
 // tables, then compute and apply the differences in one transaction, with the adult classification
-// of the versioned list (D-39). A release already imported is classified again when the list
-// changed, without loading anything.
+// of the versioned list (D-39) and the tag labels (T-313). A release already imported loads the
+// lists again when one of them changed, without loading anything of the release.
 import { parseEntryLine, parseMetadataLine } from './dataset-line.js';
 import type { LoadEntry } from './dataset-line.js';
 import { DEAD_ENTRIES_FILES } from './ports.js';
@@ -13,6 +13,7 @@ import type {
   DeadEntriesProvider,
   ImportStore,
   RunCounters,
+  TagLabelsSource,
 } from './ports.js';
 
 /** Above this share of unrecognized `sources` and `relatedAnime` URLs, the import fails (6.5). */
@@ -28,6 +29,7 @@ export interface ImportDatasetDependencies {
   readonly source: DatasetSource;
   readonly store: ImportStore;
   readonly adultList: AdultListSource;
+  readonly tagLabels: TagLabelsSource;
 }
 
 export interface ImportReport {
@@ -53,6 +55,7 @@ export const importDataset = async ({
   source,
   store,
   adultList,
+  tagLabels,
 }: ImportDatasetDependencies): Promise<ImportReport> => {
   const runId = await store.startRun();
   const counters: Record<string, RunCounters[string]> = {};
@@ -68,6 +71,10 @@ export const importDataset = async ({
     if (!listed.ok) throw new ImportFailure(listed.error);
     const list = listed.value;
     counters['adult_list_version'] = list.version;
+    const labelsRead = await tagLabels.read();
+    if (!labelsRead.ok) throw new ImportFailure(labelsRead.error);
+    const labels = labelsRead.value;
+    counters['tag_labels_version'] = labels.version;
 
     const opened = await source.openEntries();
     if (!opened.ok) throw new ImportFailure(opened.error);
@@ -91,14 +98,21 @@ export const importDataset = async ({
         counters['last_update'] = metadata.lastUpdate;
         const last = await store.lastImport();
         if (last?.release === metadata.release) {
-          if (last.adultListVersion === list.version) {
+          const adultChanged = last.adultListVersion !== list.version;
+          if (!adultChanged && last.tagLabelsVersion === labels.version) {
             counters['skipped'] = true;
             return await finish({ status: 'succeeded', counters });
           }
-          // Only the list changed: every work is classified again, nothing is loaded (D-39).
+          // Only the lists changed: nothing of the release is loaded. A new adult list classifies
+          // every work again (D-39), new tag labels alone do not.
           counters['skipped'] = false;
-          counters['adult_list_only'] = true;
-          Object.assign(counters, classificationCounters(await store.reclassify(list)));
+          counters['lists_only'] = true;
+          const reloaded = await store.reloadLists(list, labels, adultChanged);
+          if (reloaded.classification !== null) {
+            counters['adult_list_only'] = true;
+            Object.assign(counters, classificationCounters(reloaded.classification));
+          }
+          counters['frequent_tags_unlabeled'] = reloaded.frequentTagsUnlabeled;
           counters['db_size_bytes'] = await store.databaseSize();
           return await finish({ status: 'succeeded', counters });
         }
@@ -142,7 +156,7 @@ export const importDataset = async ({
     }
     counters['dead_entries'] = deadEntries;
 
-    const applied = await store.applyRelease(release, list);
+    const applied = await store.applyRelease(release, list, labels);
     Object.assign(counters, {
       added: applied.added,
       changed: applied.changed,
@@ -153,6 +167,7 @@ export const importDataset = async ({
       reactivated: applied.reactivated,
       scores_updated: applied.scoresUpdated,
       ...classificationCounters(applied),
+      frequent_tags_unlabeled: applied.frequentTagsUnlabeled,
     });
     await store.clearWorkTables();
     counters['db_size_bytes'] = await store.databaseSize();

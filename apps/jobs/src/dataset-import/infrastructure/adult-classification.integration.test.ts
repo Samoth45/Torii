@@ -7,6 +7,7 @@ import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 
 import type { AdultList, AdultOverride } from '../application/adult-list.js';
 import { parseEntryLine } from '../application/dataset-line.js';
+import type { TagLabels } from '../application/tag-labels.js';
 import { PostgresImportStore } from './postgres-import-store.js';
 
 let database: TestDatabase;
@@ -39,6 +40,13 @@ const override = (
   rule = 'M',
 ): AdultOverride => ({ source: 'mal', value, classification, rule, note: `Override ${value}.` });
 
+/** No tag labelled: the classification does not depend on the tag labels (T-313). */
+const NO_LABELS: TagLabels = { version: '1', groups: [], tags: [] };
+
+/** The adult list and the tag labels loaded alone, every work classified again (D-39). */
+const reclassify = async (adult: AdultList) =>
+  (await store.reloadLists(adult, NO_LABELS, true)).classification;
+
 /** The list of V-02, version 1, with these per-work overrides. */
 const list = (overrides: AdultOverride[] = [], version = '1'): AdultList => ({
   version,
@@ -64,7 +72,7 @@ const line = (lineNo: number, tags: string[], malIds: number[] = [900_000 + line
 const release = async (name: string, lines: ReturnType<typeof line>[], adult: AdultList) => {
   await store.clearWorkTables();
   await store.loadEntries(lines);
-  const counts = await store.applyRelease(name, adult);
+  const counts = await store.applyRelease(name, adult, NO_LABELS);
   await store.clearWorkTables();
   return counts;
 };
@@ -194,7 +202,7 @@ describe('adult classification of the dataset', () => {
       ...list([override('900002', 'erotica', 'R3')], '2'),
       tags: [...list().tags, { tag: 'borderline porn', classification: 'erotica' }],
     };
-    expect(await store.reclassify(v2)).toEqual({ reclassified: 2, unmatchedOverrides: 0 });
+    expect(await reclassify(v2)).toEqual({ reclassified: 2, unmatchedOverrides: 0 });
     expect(await rating(900_001)).toEqual(EROTICA);
     expect(await rating(900_002)).toEqual({ ...EROTICA, content_rating_source: 'mal' });
     expect(await admin`select tag, work_count from app.tag_frequencies order by tag`).toEqual([
@@ -244,7 +252,7 @@ describe('adult classification of the dataset', () => {
     const before = await rows();
 
     expect((await release('2026-48', lines, adult)).reclassified).toBe(0);
-    expect(await store.reclassify(adult)).toEqual({ reclassified: 0, unmatchedOverrides: 0 });
+    expect(await reclassify(adult)).toEqual({ reclassified: 0, unmatchedOverrides: 0 });
     expect(await rows()).toEqual(before);
   });
 
@@ -254,7 +262,7 @@ describe('adult classification of the dataset', () => {
       where id = (select work_id from app.external_ids where source = 'mal' and value = '900002')`;
     await release('2026-48', [line(1, ['romance'])], list());
     await admin`update app.anime_dataset_entries set tags = '{hentai}'`;
-    expect((await store.reclassify(list([], '2'))).reclassified).toBe(1);
+    expect((await reclassify(list([], '2')))?.reclassified).toBe(1);
     expect(await rating(900_001)).toEqual(EXCLUDED);
     expect(await rating(900_002)).toEqual({ ...SAFE, state: 'retired' });
   });

@@ -12,6 +12,7 @@ import { mapAnimeToTmdb } from './dataset-import/application/map-anime-to-tmdb.j
 import { runWeekly } from './dataset-import/application/weekly-run.js';
 import { AnimeListsXmlSource } from './dataset-import/infrastructure/anime-lists-source.js';
 import { FileAdultListSource } from './dataset-import/infrastructure/file-adult-list-source.js';
+import { FileTagLabelsSource } from './dataset-import/infrastructure/file-tag-labels-source.js';
 import { GithubReleaseSource } from './dataset-import/infrastructure/github-release-source.js';
 import { PostgresImportStore } from './dataset-import/infrastructure/postgres-import-store.js';
 import { PostgresTmdbLinkStore } from './dataset-import/infrastructure/postgres-tmdb-link-store.js';
@@ -41,6 +42,7 @@ const main = async (): Promise<number> => {
           }),
           store: new PostgresImportStore(client.db),
           adultList: new FileAdultListSource(),
+          tagLabels: new FileTagLabelsSource(),
         }),
       mapAnimeToTmdb: () =>
         mapAnimeToTmdb({
