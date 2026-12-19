@@ -97,6 +97,7 @@
   --content-max: 2000px;
   --measure-text: 68ch;
   --cover-min: 160px;
+  --cover-min-sm: 100px;
   --cover-ratio: 2 / 3;
   --panel-width: clamp(380px, 33vw, 520px);
   --breakpoint-md: 768px;

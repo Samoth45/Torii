@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Découvrir — desktop</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0;background:#0f0f11}
+a{color:#ff6a45;text-decoration:none}a:hover{color:#ff8a6b}
+.t1{overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.el{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+</style>
+</helmet>
+<div style="min-height:100vh;background:#0f0f11;color:#ededef;font-family:Inter,system-ui,sans-serif;font-size:14px;line-height:20px">
+
+<header style="height:56px;display:flex;align-items:center;gap:24px;padding:0 32px;background:#17171a;border-bottom:1px solid #2a2a30">
+  <span style="display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:16px;letter-spacing:-0.01em;white-space:nowrap;color:#ededef"><svg viewBox="28 28 104 104" width="24" height="24" aria-hidden="true" style="flex:none"><defs><mask id="torii-cut-decouvrir" maskUnits="userSpaceOnUse" x="0" y="0" width="160" height="160"><rect width="160" height="160" fill="#fff"></rect><g fill="#000"><path d="M42.88 51.28 Q80 57.68 117.12 51.28 L115.84 58.96 Q80 64.08 44.16 58.96 Z"></path><rect x="78.08" y="60" width="3.84" height="12"></rect><rect x="53.12" y="71.76" width="53.76" height="5.12"></rect><path d="M62.08 58.96 L67.2 58.96 L65.92 112.72 L59.52 112.72 Z"></path><path d="M92.8 58.96 L97.92 58.96 L100.48 112.72 L94.08 112.72 Z"></path></g></mask></defs><circle cx="80" cy="80" r="52" fill="#d63a1f" mask="url(#torii-cut-decouvrir)"></circle></svg>Torii</span>
+  <nav style="display:flex;gap:4px">
+    <a href="Main.dc.html" style="padding:6px 12px;border-radius:6px;font-weight:500;color:#a1a1aa">Accueil</a>
+    <a href="#" aria-current="page" style="padding:6px 12px;border-radius:6px;font-weight:500;background:rgba(214,58,31,0.16);color:#ff6a45">Découvrir</a>
+    <a href="Liste.dc.html" style="padding:6px 12px;border-radius:6px;font-weight:500;color:#a1a1aa">Ma liste</a>
+    <a href="Stats.dc.html" style="padding:6px 12px;border-radius:6px;font-weight:500;color:#a1a1aa">Stats</a>
+  </nav>
+  <div style="margin-left:auto;display:flex;align-items:center;gap:12px">
+    <span style="display:inline-flex;align-items:center;gap:8px;height:28px;padding:0 12px;border-radius:9999px;border:1px solid #2a2a30;font-size:12px;font-weight:500;color:#a1a1aa"><span style="width:8px;height:8px;border-radius:9999px;background:#3fb67a"></span>À jour</span>
+    <button aria-label="Compte et réglages" style="width:32px;height:32px;border-radius:9999px;background:#26262b;border:1px solid #3a3a42;cursor:pointer"></button>
+  </div>
+</header>
+
+<main style="max-width:2000px;margin:0 auto;padding:32px;display:flex;flex-direction:column;gap:40px">
+
+  <section style="display:flex;flex-direction:column;gap:16px">
+    <h1 style="margin:0;font-size:28px;line-height:36px;font-weight:600;letter-spacing:-0.01em">Découvrir</h1>
+
+    <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center">
+      <label style="flex:1 1 480px;max-width:720px;height:44px;display:flex;align-items:center;gap:10px;padding:0 14px;border:1px solid #3a3a42;border-radius:8px;background:#1f1f23;color:#8b8b94">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8b8b94" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+        <input aria-label="Rechercher un titre" placeholder="Rechercher un titre (romaji, anglais, français)…" style="flex:1;min-width:0;background:transparent;border:0;outline:0;color:#ededef;font:inherit;font-size:15px">
+        <kbd style="font:inherit;font-size:12px;padding:0 6px;border:1px solid #3a3a42;border-radius:4px;color:#a1a1aa">/</kbd>
+      </label>
+      <div role="group" aria-label="Type de média" style="display:inline-flex;padding:3px;border:1px solid #3a3a42;border-radius:8px;background:#17171a">
+        <button aria-pressed="true" style="height:36px;padding:0 16px;border:0;border-radius:6px;background:rgba(214,58,31,0.16);color:#ff6a45;font:inherit;font-weight:500;cursor:pointer">Tout</button>
+        <button aria-pressed="false" style="height:36px;padding:0 16px;border:0;border-radius:6px;background:transparent;color:#ededef;font:inherit;cursor:pointer">Anime</button>
+        <button aria-pressed="false" style="height:36px;padding:0 16px;border:0;border-radius:6px;background:transparent;color:#ededef;font:inherit;cursor:pointer">Manga</button>
+      </div>
+    </div>
+
+    <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
+      <button style="height:36px;display:inline-flex;align-items:center;gap:6px;padding:0 12px;border-radius:6px;border:1px solid #d63a1f;background:rgba(214,58,31,0.16);color:#ff6a45;font:inherit;font-size:13px;font-weight:500;cursor:pointer">Genres et tags : 2<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button>
+      <button style="height:36px;display:inline-flex;align-items:center;gap:6px;padding:0 12px;border-radius:6px;border:1px solid #d63a1f;background:rgba(214,58,31,0.16);color:#ff6a45;font:inherit;font-size:13px;font-weight:500;cursor:pointer">Exclure : 1<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button>
+      <button style="height:36px;display:inline-flex;align-items:center;gap:6px;padding:0 12px;border-radius:6px;border:1px solid #3a3a42;background:#17171a;color:#ededef;font:inherit;font-size:13px;cursor:pointer">Statut<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#a1a1aa" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button>
+      <button style="height:36px;display:inline-flex;align-items:center;gap:6px;padding:0 12px;border-radius:6px;border:1px solid #3a3a42;background:#17171a;color:#ededef;font:inherit;font-size:13px;cursor:pointer">Année<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#a1a1aa" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button>
+      <span aria-hidden="true" style="width:1px;height:24px;background:#2a2a30;margin:0 4px"></span>
+      <span style="font-size:12px;color:#8b8b94">Anime seulement</span>
+      <button style="height:36px;display:inline-flex;align-items:center;gap:6px;padding:0 12px;border-radius:6px;border:1px solid #3a3a42;background:#17171a;color:#ededef;font:inherit;font-size:13px;cursor:pointer">Format<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#a1a1aa" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button>
+      <button style="height:36px;display:inline-flex;align-items:center;gap:6px;padding:0 12px;border-radius:6px;border:1px solid #3a3a42;background:#17171a;color:#ededef;font:inherit;font-size:13px;cursor:pointer">Saison<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#a1a1aa" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button>
+      <button style="height:36px;display:inline-flex;align-items:center;gap:6px;padding:0 12px;border-radius:6px;border:1px solid #3a3a42;background:#17171a;color:#ededef;font:inherit;font-size:13px;cursor:pointer">Studio<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#a1a1aa" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button>
+      <span aria-hidden="true" style="width:1px;height:24px;background:#2a2a30;margin:0 4px"></span>
+      <span style="font-size:12px;color:#8b8b94">Manga seulement</span>
+      <button style="height:36px;display:inline-flex;align-items:center;gap:6px;padding:0 12px;border-radius:6px;border:1px solid #3a3a42;background:#17171a;color:#ededef;font:inherit;font-size:13px;cursor:pointer">Démographie<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#a1a1aa" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button>
+      <button style="margin-left:auto;height:36px;display:inline-flex;align-items:center;gap:6px;padding:0 12px;border-radius:6px;border:1px solid #3a3a42;background:#17171a;color:#ededef;font:inherit;font-size:13px;cursor:pointer"><span style="color:#a1a1aa">Trier par</span> Score<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#a1a1aa" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button>
+    </div>
+
+    <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
+      <sc-for list="{{chips}}" as="chip" hint-placeholder-count="3">
+        <button aria-label="Retirer le filtre {{chip.label}}" style="height:28px;display:inline-flex;align-items:center;gap:6px;padding:0 6px 0 10px;border-radius:9999px;border:1px solid #3a3a42;background:#1f1f23;color:#ededef;font:inherit;font-size:13px;cursor:pointer">{{chip.label}}<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#a1a1aa" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg></button>
+      </sc-for>
+      <button style="height:28px;padding:0 8px;border:0;background:transparent;color:#ff6a45;font:inherit;font-size:13px;font-weight:500;cursor:pointer">Réinitialiser</button>
+      <button style="margin-left:auto;height:28px;display:inline-flex;align-items:center;gap:6px;padding:0 10px;border-radius:6px;border:1px solid #3a3a42;background:#17171a;color:#ededef;font:inherit;font-size:13px;cursor:pointer"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#a1a1aa" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"></path><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"></path></svg>Copier le lien</button>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-anime" style="display:flex;flex-direction:column;gap:16px">
+    <div style="display:flex;align-items:baseline;gap:12px">
+      <h2 id="h-anime" style="margin:0;font-size:20px;line-height:28px;font-weight:600">Anime</h2>
+      <span style="color:#8b8b94;font-size:13px">Triés par score agrégé</span>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px">
+      <sc-for list="{{anime}}" as="item" hint-placeholder-count="12">
+        <a href="Fiche.dc.html" style="display:flex;flex-direction:column;gap:8px;min-width:0;color:#ededef">
+          <div style="aspect-ratio:2/3;border-radius:6px;border:1px solid #2a2a30;background:{{item.c}}"></div>
+          <div><div class="t1" style="font-weight:500">{{item.t1}}</div><div class="el" style="font-size:12px;line-height:16px;color:#8b8b94">{{item.meta}}</div></div>
+        </a>
+      </sc-for>
+    </div>
+    <button style="align-self:center;height:36px;padding:0 20px;border-radius:6px;border:1px solid #3a3a42;background:#17171a;color:#ededef;font:inherit;font-weight:500;cursor:pointer">Voir plus d'anime</button>
+  </section>
+
+  <section aria-labelledby="h-manga" style="display:flex;flex-direction:column;gap:16px">
+    <div style="display:flex;align-items:baseline;gap:12px">
+      <h2 id="h-manga" style="margin:0;font-size:20px;line-height:28px;font-weight:600">Manga</h2>
+      <span style="color:#8b8b94;font-size:13px">Triés par note MangaDex</span>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px">
+      <sc-for list="{{manga}}" as="item" hint-placeholder-count="6">
+        <a href="#" style="display:flex;flex-direction:column;gap:8px;min-width:0;color:#ededef">
+          <div style="aspect-ratio:2/3;border-radius:6px;border:1px solid #2a2a30;background:{{item.c}}"></div>
+          <div><div class="t1" style="font-weight:500">{{item.t1}}</div><div class="el" style="font-size:12px;line-height:16px;color:#8b8b94">{{item.meta}}</div></div>
+        </a>
+      </sc-for>
+    </div>
+    <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap">
+      <span style="font-size:12px;color:#8b8b94">Données manga : MangaDex</span>
+      <button style="margin:0 auto;height:36px;padding:0 20px;border-radius:6px;border:1px solid #3a3a42;background:#17171a;color:#ededef;font:inherit;font-weight:500;cursor:pointer">Voir plus de manga</button>
+    </div>
+  </section>
+
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1560}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const C = ['#2e3a4f','#4a2f2b','#2f4a3c','#463a2a','#3b2f4a','#2a4148','#4a3a2f','#33334a'];
+    const c = (i) => C[i % C.length];
+    return {
+      chips: [
+        { label: 'Fantasy' },
+        { label: 'Aventure' },
+        { label: 'Sans : Romance' }
+      ],
+      anime: [
+        { t1: 'Frieren', meta: 'TV, 28 ép., 2023' },
+        { t1: 'Fullmetal Alchemist: Brotherhood', meta: 'TV, 64 ép., 2009' },
+        { t1: 'Le Voyage de Chihiro', meta: 'Film, 2001' },
+        { t1: 'Made in Abyss', meta: 'TV, 13 ép., 2017' },
+        { t1: 'Mushishi', meta: 'TV, 26 ép., 2005' },
+        { t1: 'Princesse Mononoké', meta: 'Film, 1997' },
+        { t1: 'Gloutons et Dragons', meta: 'TV, 24 ép., 2024' },
+        { t1: 'Ranking of Kings', meta: 'TV, 23 ép., 2021' },
+        { t1: 'Moribito', meta: 'TV, 26 ép., 2007' },
+        { t1: 'Le Château dans le ciel', meta: 'Film, 1986' },
+        { t1: 'Spice and Wolf', meta: 'TV, 13 ép., 2008' },
+        { t1: 'Somali et l’Esprit de la forêt', meta: 'TV, 12 ép., 2020' }
+      ].map((x, i) => ({ ...x, c: c(i) })),
+      manga: [
+        { t1: 'L’Atelier des sorciers', meta: 'Seinen, en cours' },
+        { t1: 'Frieren', meta: 'Shōnen, en cours' },
+        { t1: 'Gloutons et Dragons', meta: 'Seinen, terminé' },
+        { t1: 'Fullmetal Alchemist', meta: 'Shōnen, terminé' },
+        { t1: 'Made in Abyss', meta: 'Seinen, en cours' },
+        { t1: 'Berserk', meta: 'Seinen, en cours' }
+      ].map((x, i) => ({ ...x, c: c(i + 4) }))
+    };
+  }
+}
+</script>
+</body>
+</html>

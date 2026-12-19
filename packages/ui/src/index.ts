@@ -1,6 +1,6 @@
 // Entry point of the design system: shadcn/ui primitives restyled with the tokens (T-204) and
 // business components (T-203: ThemeToggle, T-205: StatusBadge, SyncIndicator, T-206: work
-// components, T-207: navigation and search, T-208: screen states, T-309: work page, T-316: long lists, T-310: OfficialLinks).
+// components, T-207: navigation and search, T-208: screen states, T-309: work page, T-316: long lists, T-310: OfficialLinks, T-311: FilterBar).
 export const packageName = '@torii/ui';
 
 export { cn } from './lib/utils.js';
@@ -200,3 +200,22 @@ export {
   TooltipProvider,
   TooltipTrigger,
 } from './primitives/Tooltip/Tooltip.js';
+export {
+  FilterBar,
+  FilterGroupLabel,
+  FilterSelect,
+  FilterTagPicker,
+  FilterTextField,
+  SegmentedControl,
+} from './components/FilterBar/FilterBar.js';
+export type {
+  FilterBarLabels,
+  FilterBarProps,
+  FilterChip,
+  FilterOption,
+  FilterSelectProps,
+  FilterTagPickerProps,
+  FilterTextFieldProps,
+  SegmentedControlProps,
+  TagPickerGroup,
+} from './components/FilterBar/FilterBar.js';

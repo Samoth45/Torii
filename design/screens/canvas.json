@@ -1,23 +1,117 @@
 {
   "v": 3,
-  "createdOnFiles": { "v": 1, "at": "2026-11-28T11:08:00Z" },
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-11-28T11:08:00Z"
+  },
   "title": "Torii — Maquettes",
-  "launch": { "view": "canvas" },
+  "launch": {
+    "view": "canvas"
+  },
   "pages": [],
   "boards": {
-    "Main.dc.html": { "x": 0, "y": 0, "w": 1440, "h": 1600, "title": "Accueil — desktop", "expand": "fill", "is_interactive": true },
-    "Fiche.dc.html": { "x": 1520, "y": 0, "w": 1440, "h": 1280, "title": "Fiche d'une œuvre — desktop", "expand": "fill", "is_interactive": true },
-    "Liste.dc.html": { "x": 3040, "y": 0, "w": 1440, "h": 980, "title": "Ma liste + panneau d'édition — desktop", "expand": "fill", "is_interactive": true },
-    "Stats.dc.html": { "x": 4560, "y": 0, "w": 1440, "h": 1120, "title": "Stats — desktop", "expand": "fill", "is_interactive": true },
-    "AccueilMobile.dc.html": { "x": 0, "y": 2020, "w": 390, "h": 844, "title": "Accueil — mobile", "is_interactive": true },
-    "ListeMobile.dc.html": { "x": 470, "y": 2020, "w": 390, "h": 844, "title": "Ma liste + feuille d'édition — mobile" }
+    "Main.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 1600,
+      "title": "Accueil — desktop",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "Fiche.dc.html": {
+      "x": 1520,
+      "y": 0,
+      "w": 1440,
+      "h": 1280,
+      "title": "Fiche d'une œuvre — desktop",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "Liste.dc.html": {
+      "x": 3040,
+      "y": 0,
+      "w": 1440,
+      "h": 980,
+      "title": "Ma liste + panneau d'édition — desktop",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "Stats.dc.html": {
+      "x": 4560,
+      "y": 0,
+      "w": 1440,
+      "h": 1120,
+      "title": "Stats — desktop",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "AccueilMobile.dc.html": {
+      "x": 0,
+      "y": 2020,
+      "w": 390,
+      "h": 844,
+      "title": "Accueil — mobile",
+      "is_interactive": true
+    },
+    "ListeMobile.dc.html": {
+      "x": 470,
+      "y": 2020,
+      "w": 390,
+      "h": 844,
+      "title": "Ma liste + feuille d'édition — mobile"
+    },
+    "Decouvrir.dc.html": {
+      "x": 6080,
+      "y": 0,
+      "w": 1440,
+      "h": 1560,
+      "title": "Découvrir — desktop",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    "DecouvrirMobile.dc.html": {
+      "x": 940,
+      "y": 2020,
+      "w": 390,
+      "h": 844,
+      "title": "Découvrir — mobile",
+      "is_interactive": true
+    }
   },
-  "order": ["Main.dc.html", "Fiche.dc.html", "Liste.dc.html", "Stats.dc.html", "AccueilMobile.dc.html", "ListeMobile.dc.html"],
+  "order": [
+    "Main.dc.html",
+    "Fiche.dc.html",
+    "Liste.dc.html",
+    "Stats.dc.html",
+    "AccueilMobile.dc.html",
+    "ListeMobile.dc.html",
+    "Decouvrir.dc.html",
+    "DecouvrirMobile.dc.html"
+  ],
   "notes": {
-    "desktop": { "x": 0, "y": -300, "text": "Desktop", "kind": "title1", "maxW": 6000 },
-    "mobile": { "x": 0, "y": 1720, "text": "Mobile", "kind": "title1", "maxW": 860 }
+    "desktop": {
+      "x": 0,
+      "y": -300,
+      "text": "Desktop",
+      "kind": "title1",
+      "maxW": 7520
+    },
+    "mobile": {
+      "x": 0,
+      "y": 1720,
+      "text": "Mobile",
+      "kind": "title1",
+      "maxW": 1330
+    }
   },
   "designSystems": [
-    { "title": "Torii — Design System", "namespace": "remakeanilist", "artifact": "https://claude.ai/artifact/Jp5Yz7hsMPcAUy88tqEVSn", "version": null, "copiedAt": "2026-11-28T11:08:00Z" }
+    {
+      "title": "Torii — Design System",
+      "namespace": "remakeanilist",
+      "artifact": "https://claude.ai/artifact/Jp5Yz7hsMPcAUy88tqEVSn",
+      "version": null,
+      "copiedAt": "2026-11-28T11:08:00Z"
+    }
   ]
 }

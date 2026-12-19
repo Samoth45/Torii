@@ -4,7 +4,7 @@
 // the official links with their domain (DISPO-03). The MangaDex credit is always shown (CAT-08).
 // No chapter list, no scanlation group, no unofficial reading link (CAT-02 CA2): the API sends none.
 // Related works come with T-317.
-import type { MangaDetails } from '@torii/shared';
+import type { MangaDetails, TagGroup } from '@torii/shared';
 import { AttributionNote, OfficialLinks, WorkHeader } from '@torii/ui';
 import type { OfficialLinkItem, WorkTitles } from '@torii/ui';
 import Link from 'next/link';
@@ -14,6 +14,7 @@ import type { ReactNode } from 'react';
 import { authorHref, legalRoutes } from '../navigation/routes';
 import { mangaDescription, mangaFacts } from './manga-facts';
 import type { MangaFact } from './manga-facts';
+import { tagBadges } from './tag-links';
 import { Names, Tags } from './work-sections';
 
 const titlesOf = (details: MangaDetails): WorkTitles => ({
@@ -66,7 +67,14 @@ function Facts({ facts }: { readonly facts: readonly MangaFact[] }) {
   );
 }
 
-export function MangaDetailsView({ details }: { readonly details: MangaDetails }) {
+export function MangaDetailsView({
+  details,
+  tagGroups,
+}: {
+  readonly details: MangaDetails;
+  /** MangaDex tag groups (`GET /tags`), null when the list could not be read: raw tags then. */
+  readonly tagGroups: readonly TagGroup[] | null;
+}) {
   const t = useTranslations();
   const locale = useLocale();
   const description = mangaDescription(details.descriptions, locale);
@@ -105,7 +113,10 @@ export function MangaDetailsView({ details }: { readonly details: MangaDetails }
               </p>
             </section>
           )}
-          <Tags title={t('manga.tags')} tags={details.tags} />
+          <Tags
+            title={t('manga.tags')}
+            tags={tagBadges(details.tags, tagGroups, 'manga', locale)}
+          />
         </div>
         <OfficialLinks
           links={links}

@@ -1,7 +1,14 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { animeDetailsFixture } from './anime-details.fixtures';
-import { catalogApiHeaders, getAnimeDetails, getMangaDetails } from './catalog-api';
+import { parseDiscoverParams } from '../discover/discover-params';
+import {
+  catalogApiHeaders,
+  getAnimeDetails,
+  getMangaDetails,
+  getTagGroups,
+  searchCatalog,
+} from './catalog-api';
 import { mangaDetailsFixture } from './manga-details.fixtures';
 
 vi.mock('server-only', () => ({}));
@@ -126,5 +133,55 @@ describe('catalog API client of the server, manga', () => {
       ok: false,
       error: 'INTERNAL_ERROR',
     });
+  });
+});
+
+describe('catalog API client of the server, search and tags', () => {
+  const SEARCH = { page: 1, anime: { results: [], hasMore: false }, manga: null };
+
+  it('[DISC-02] the search reads the API with the state of the URL, never cached by Next', async () => {
+    fetchMock.mockResolvedValue(Response.json(SEARCH));
+    const state = { ...parseDiscoverParams({}), q: 'frieren', type: 'anime' as const };
+
+    await expect(searchCatalog(state)).resolves.toEqual({ ok: true, value: SEARCH });
+    const { url, headers, init } = sentRequest();
+    expect(url).toBe('http://api.test:4000/api/catalog/search?q=frieren&type=anime');
+    expect(headers.get('x-proxy-secret')).toBe(SECRET);
+    expect(headers.has('cookie')).toBe(false);
+    // A degraded answer (MangaDex down) is `no-store`: it must not stay in the Next cache.
+    expect(init?.cache).toBe('no-store');
+  });
+
+  it('[D-53] a search that fails or answers out of shape is an internal error', async () => {
+    fetchMock.mockResolvedValueOnce(Response.json({ error: 'VALIDATION_FAILED' }, { status: 400 }));
+    fetchMock.mockResolvedValueOnce(Response.json({ page: 1 }));
+    for (let call = 0; call < 2; call += 1) {
+      await expect(searchCatalog(parseDiscoverParams({}))).resolves.toEqual({
+        ok: false,
+        error: 'INTERNAL_ERROR',
+      });
+    }
+  });
+
+  it('[CAT-06] tag groups are read per source, a failure is an error the page can skip', async () => {
+    const groups = [
+      {
+        key: 'comedy',
+        category: 'genre',
+        labelFr: 'Comédie',
+        labelEn: 'Comedy',
+        tags: ['comedy'],
+        excludeOnly: false,
+      },
+    ];
+    fetchMock.mockResolvedValueOnce(Response.json({ source: 'anime_dataset', groups }));
+    await expect(getTagGroups('anime_dataset')).resolves.toEqual({ ok: true, value: groups });
+    expect(sentRequest().url).toBe('http://api.test:4000/api/tags?source=anime_dataset');
+    expect(sentRequest().init?.next).toEqual({ revalidate: 300 });
+
+    fetchMock.mockResolvedValueOnce(
+      Response.json({ error: 'SOURCE_UNAVAILABLE' }, { status: 503 }),
+    );
+    await expect(getTagGroups('mangadex')).resolves.toEqual({ ok: false, error: 'INTERNAL_ERROR' });
   });
 });

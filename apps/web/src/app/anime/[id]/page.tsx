@@ -4,7 +4,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 
 import { AnimeDetailsView } from '../../../features/catalog/anime-details-view';
-import { getAnimeDetails } from '../../../features/catalog/catalog-api';
+import { getAnimeDetails, getTagGroups } from '../../../features/catalog/catalog-api';
 
 type Props = { readonly params: Promise<{ id: string }> };
 
@@ -14,10 +14,16 @@ export const generateMetadata = async ({ params }: Props): Promise<Metadata> => 
 };
 
 export default async function AnimePage({ params }: Props) {
-  const details = await getAnimeDetails((await params).id);
+  const [details, tagGroups] = await Promise.all([
+    getAnimeDetails((await params).id),
+    getTagGroups('anime_dataset'),
+  ]);
   if (!details.ok) {
     if (details.error === 'WORK_NOT_FOUND') notFound();
     throw new Error(details.error);
   }
-  return <AnimeDetailsView details={details.value} />;
+  // Tag labels and group keys (CAT-06): without the list, the raw tags are shown and linked.
+  return (
+    <AnimeDetailsView details={details.value} tagGroups={tagGroups.ok ? tagGroups.value : null} />
+  );
 }

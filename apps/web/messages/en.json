@@ -143,6 +143,84 @@
       "action": "Discover works"
     }
   },
+  "discover": {
+    "title": "Discover",
+    "search": {
+      "label": "Search a title",
+      "placeholder": "Search a title (romaji, English, French)…"
+    },
+    "type": {
+      "label": "Media type",
+      "value": "{type, select, all {All} anime {Anime} manga {Manga} other {}}"
+    },
+    "filters": {
+      "genres": "Genres and tags",
+      "genresCount": "Genres and tags: {count, number}",
+      "exclude": "Exclude",
+      "excludeCount": "Exclude: {count, number}",
+      "tagSearch": "Search a tag",
+      "tagEmpty": "No tag found.",
+      "tagsUnavailable": "The tag list is not available right now.",
+      "tagSelected": "selected",
+      "genresHeading": "Genres",
+      "otherTagsHeading": "Other tags",
+      "status": "Status",
+      "statusAll": "All statuses",
+      "statusValue": "{status, select, finished {Finished} ongoing {Ongoing} upcoming {Upcoming} other {}}",
+      "year": "Year",
+      "format": "Format",
+      "formatAll": "All formats",
+      "season": "Season",
+      "seasonAll": "All seasons",
+      "seasonValue": "{season, select, winter {Winter} spring {Spring} summer {Summer} fall {Fall} other {}}",
+      "studio": "Studio",
+      "demographic": "Demographic",
+      "demographicAll": "All demographics",
+      "active": "{filter}: {value}",
+      "apply": "Apply",
+      "clear": "Clear",
+      "animeOnly": "Anime only",
+      "mangaOnly": "Manga only"
+    },
+    "sort": {
+      "label": "Sort by",
+      "trigger": "Sort by {sort}",
+      "value": "{sort, select, relevance {Relevance} score {Score} year {Year} title {Title} other {}}"
+    },
+    "bar": {
+      "filters": "{count, plural, =0 {Filters} other {Filters (#)}}",
+      "sheetTitle": "Filters",
+      "close": "Close",
+      "activeFilters": "Active filters",
+      "remove": "Remove the filter {label}",
+      "reset": "Reset",
+      "excludeChip": "Without: {label}",
+      "copyLink": "Copy link",
+      "linkCopied": "Link copied"
+    },
+    "results": {
+      "loading": "Loading results…",
+      "anime": "Anime",
+      "manga": "Manga",
+      "animeSorted": "{sort, select, relevance {Sorted by relevance} score {Sorted by aggregated score} year {Sorted by year} title {Sorted by title} other {}}",
+      "mangaSorted": "{sort, select, relevance {Sorted by relevance} score {Sorted by MangaDex rating} year {Sorted by year} title {Sorted by title} other {}}",
+      "moreAnime": "Show more anime",
+      "moreManga": "Show more manga",
+      "moreError": "The next results could not be loaded.",
+      "animeEmpty": "No anime matches this search.",
+      "mangaEmpty": "No manga matches this search.",
+      "mangaUnavailable": "MangaDex is not responding right now: manga cannot be shown. Try again in a moment.",
+      "mangaCredit": "Manga data: MangaDex",
+      "separator": ", ",
+      "episodes": "{count, plural, one {# ep.} other {# eps}}",
+      "chapters": "{count, plural, one {# ch.} other {# ch.}}"
+    },
+    "empty": {
+      "title": "No results",
+      "description": "No work matches this search. Try another title or remove some filters.",
+      "reset": "Reset filters"
+    }
+  },
   "availability": {
     "title": "Where to watch",
     "loading": "Loading availability…",

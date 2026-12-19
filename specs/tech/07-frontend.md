@@ -38,7 +38,7 @@
 **Composants d'œuvre** (T-206, `src/components/<Nom>/`) :
 - `WorkTitle` applique LANG-02 avec `resolveWorkTitle` (fonction pure, testée en Node). Les titres vides ou faits d'espaces comptent comme inconnus. « Identique » veut dire égal après suppression des espaces de début et de fin (sans ignorer la casse).
 - `CoverImage` affiche le repli neutre si l'URL manque, si c'est une image par défaut du socle (7.6, `PLACEHOLDER_COVER_URLS`) ou si l'image échoue (`onerror`). L'image est décorative (`alt=""`) : le titre voisin nomme l'œuvre.
-- `WorkGrid` utilise l'utilitaire `grid-cols-covers` (`globals.css`), plafonné à `content-max`.
+- `WorkGrid` utilise l'utilitaire `grid-cols-covers` (`globals.css`), plafonné à `content-max`. Largeur minimale d'une carte : `cover-min-sm` (100 px) sous `breakpoint-md`, soit trois colonnes à 360 px comme les maquettes mobiles, puis `cover-min` (160 px). Token ajouté par T-311 dans `design/tokens.json`, à reporter dans le design system de claude.ai.
 - `WorkCard` et `WorkRow` s'ouvrent par le titre principal, étendu à toute la carte ou la ligne : lien vers la fiche (`href`, avec le `Link` de l'app en `linkComponent`) ou bouton qui ouvre le panneau d'édition (`onOpen`). Le nom accessible du bouton **+1** est « +1 » suivi du libellé traduit (« Épisode suivant »), pour contenir le texte visible (règle axe `label-content-name-mismatch`).
 - Les textes formatés (métadonnées, note, progression « ch. 214 / ? ») viennent de l'appelant. `WorkRowList` porte l'en-tête des colonnes. Le tri arrive avec la page « Ma liste ».
 
@@ -64,11 +64,23 @@
 **Fiche manga** (T-310, `/manga/[mangadexId]`) :
 - Le layout lit `GET /manga/:mangadexId` par le client serveur (`getMangaDetails`, D-53). Œuvre inconnue, exclue, `erotica` ou identifiant invalide → 404 dédiée. MangaDex indisponible (`503`) → état d'erreur. La 404 et l'état d'erreur sont communs aux deux fiches (`WorkNotFound`, `WorkError` dans `src/features/catalog/`, textes `work.*`).
 - Page entièrement rendue sur le serveur (`MangaDetailsView`), sans îlot d'enrichissement. Couverture 512 px par la route relais (`largeImageUrl`, sinon `imageUrl`).
-- Champs : `mangaFacts` (statut, démographie, année, chapitres d'une œuvre terminée, auteurs, artistes, note) omet tout champ absent. La note est la note bayésienne, libellée « Note MangaDex ». Auteurs et artistes : lignes de noms (3 puis « +N », seuil `names`), chacun lié à `/authors/{id}` (CAT-05, page de T-313).
+- Champs : `mangaFacts` (statut, démographie, année, chapitres d'une œuvre terminée, auteurs, artistes, note) omet tout champ absent. La note est la note bayésienne, libellée « Note MangaDex ». Auteurs et artistes : lignes de noms (3 puis « +N », seuil `names`), chacun lié à `/authors/{id}` (CAT-05, page de T-321).
 - Résumé : `mangaDescription` prend la langue de l'interface, sinon l'autre langue de l'interface avec la mention de la langue (LANG-03). Aucune des deux : pas de bloc. Le texte de MangaDex est affiché tel quel (retours à la ligne gardés).
 - « Où lire » : `OfficialLinks` (`packages/ui`), nom traduit selon la clé (`engtl`, `raw`, `amz`, `ebj`, `cdj`, `bw`, « Lien officiel » pour une clé d'`officialLinks`) et domaine sous chaque lien, ouvert dans un nouvel onglet sans référent. Sans lien : « Aucun lien officiel connu. ».
 - Crédit `AttributionNote` : « Données : MangaDex », toujours (CAT-08).
 - Préférence `erotica` : pas encore envoyée (T-406), comme la fiche anime. Œuvres liées : T-317.
+
+**Page Découvrir** (T-311, `/discover`, maquettes `Decouvrir.dc.html` et `DecouvrirMobile.dc.html`) :
+- L'état de la recherche est dans l'URL seulement (`src/features/discover/discover-params.ts`, DISC-02 CA2) : chaque paramètre est lu à part, une valeur que l'API refuserait (URL retouchée à la main) est ignorée, jamais une page d'erreur. URL canonique : valeurs par défaut omises, ordre fixe, `genres` et `exclude` répétés. Les filtres de l'autre type sont retirés : `format`, `season` et `studio` avec `type=manga`, `demographic` avec `type=anime` (4.3). `sort=relevance` sans `q` est ignoré.
+- La page (Server Component) lit la recherche (`searchCatalog`, jamais mise en cache par Next : une réponse dégradée est `no-store`) et les groupes de tags des menus (`getTagGroups`, 300 s) en parallèle. Avec « Tout », les menus lisent la liste du socle (clés alignées sur MangaDex, T-313), avec « Manga » celle de MangaDex. `GET /tags` en échec : menus avec le seul message « liste indisponible », chips au tag brut. API de recherche en échec : `error.tsx` (`WorkError`).
+- Chaque changement de filtre navigue vers la nouvelle URL (`router.push` dans une transition, résultats atténués pendant le chargement). Recherche par titre à la validation du champ (Entrée), sans saisie à la volée.
+- `FilterBar` (`packages/ui`) : à partir de `breakpoint-md`, menus en ligne (« Anime seulement » et « Manga seulement » séparent les filtres propres à un type quand le type est « Tout »), tri à droite. En dessous, un bouton « Filtres (N) » ouvre les menus dans une feuille, à côté du tri. Filtres actifs en chips retirables, « Réinitialiser » garde la requête, le type et le tri. « Copier le lien » copie l'URL de la page.
+- Menus de tags (`FilterTagPicker`) : liste avec recherche intégrée (cmdk), section « Genres » (catégorie `genre`) puis « Autres tags », dans l'ordre de `GET /tags`, libellé de la langue de l'interface, clé du groupe sans libellé. 10 tags au plus par menu (4.3). Un groupe `excludeOnly` n'apparaît que dans « Exclure ». Statut : `finished`, `ongoing`, `upcoming` (`unknown` n'est pas proposé). Année et studio : champ libre appliqué par un bouton, année entre 1900 et 2100.
+- Deux sections, Anime et Manga, chacune avec sa première page rendue par le serveur et son « Voir plus » (`useSearchMore` : pages suivantes du même type lues par le navigateur via `/api`, ajoutées à la suite, rien n'est lu avant le premier clic). Carte : `WorkCard` (titre de LANG-02), métadonnées connues séparées par une virgule : format, épisodes (sauf film) et année pour l'anime, chapitres et année pour le manga (le résumé manga de 4.3 ne porte ni statut ni démographie, que la maquette montre). Bloc manga `SOURCE_UNAVAILABLE` : message dans la section Manga seulement. Section vide : « Aucun anime / manga ne correspond ». Crédit « Données manga : MangaDex » sous la section Manga.
+- Aucun résultat dans les deux blocs : `EmptyState` « Aucun résultat » (DISC-01 CA2), avec « Réinitialiser les filtres » quand un filtre est actif.
+- Hors ligne (UI-11 CA2) : la page suit `navigator.onLine` (`useOnline`, `src/features/network/`). Sans réseau, les résultats laissent place à `OfflineState` et un changement de filtre ne navigue pas (une navigation sans réseau finirait sur la page d'erreur du navigateur).
+- Préférence `erotica` : pas encore envoyée (T-406), ni à la recherche ni à `GET /tags`.
+- Fiches (CAT-06) : les tags sont des liens, un badge par groupe avec le libellé du groupe (`tag-links.ts`), vers `/discover?type=<type de la fiche>&genres=<clé du groupe>`. Sans la liste des tags, tag brut et lien sur le tag brut.
 
 **Listes longues** (T-316, UI-12) :
 - `collapseItems` (pur, testé en Node) coupe une liste à son seuil. Une liste qui ne dépasse son seuil que d'un élément s'affiche en entier, jamais « Voir plus (1) ».
@@ -87,7 +99,7 @@
 | ★ TopBar, ★ BottomTabBar | navigation | UI-03, UI-04 |
 | WorkTitle | titre principal + titre par défaut (LANG-02) | LANG-02 |
 | CoverImage | ratio 2:3, repli neutre | CAT-03 CA2 |
-| WorkGrid | grille auto-fill `cover-min` | UI-05 |
+| WorkGrid | grille auto-fill `cover-min-sm` sous `breakpoint-md`, `cover-min` au-dessus (T-311) | UI-05 |
 | EntryEditor | statut, progression, note, dates, rewatch, favori, commentaire | LIST-*, UI-07 |
 | EntryPanel / EntrySheet | panneau desktop / feuille mobile | UI-07 |
 | ScoreInput, ProgressInput, DateField, StatusSelect | champs d'édition | LIST-03…05 |
@@ -96,7 +108,7 @@
 | RelationList, CharacterList | relations, personnages/staff (T-309) | CAT-04, CAT-07 |
 | AttributionNote | crédit de la source (T-309) | CAT-08 |
 | ShowMoreButton | « Voir plus » / « Voir moins » des listes longues (T-316) | UI-12 |
-| FilterBar, SearchField | filtres ; recherche (`/`) | DISC-02, UI-04 |
+| FilterBar, SearchField | filtres de Découvrir : type, menus à choix unique, de tags avec recherche ou libres, chips (T-311) ; recherche (`/`) | DISC-02, UI-04 |
 | RecommendationCard | WorkCard + raison | RECO-03 |
 | StatTile, ActivityChart, GenreChart | mini-stats et graphiques | STAT-* |
 | ImportWizard, ImportReport | assistant et rapport | IO-01…03 |
