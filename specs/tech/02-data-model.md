@@ -170,13 +170,17 @@ create index anime_title_fts  on app.anime_title_search using gin (to_tsvector('
 **Tags (nos ajouts)** :
 ```sql
 create table app.tag_classifications (
-  source    text not null check (source in ('anime_dataset','mangadex')),
-  tag       text not null,            -- tel quel dans la source (MangaDex : identifiant du tag)
+  source    text not null check (source in ('anime_dataset','mangadex')),  -- 'anime_dataset' seul au MVP (T-313)
+  tag       text not null,            -- tel quel dans la source
   category  text not null check (category in ('genre','theme','demographic','format','other')),
   adult     text check (adult in ('erotica','pornographic')),
-  label_fr  text, label_en text,
+  label_fr  text, label_en text,      -- libellés du groupe (T-313)
+  group_key text,                     -- clé du groupe du tag (T-313) ; null = tag hors de la liste des libellés
+  hidden    boolean not null default false,  -- tag de structure : absent de GET /tags et des fiches (T-313)
+  exclude_only boolean not null default false, -- proposé seulement en exclusion, ignoré dans genres (T-313)
   primary key (source, tag)
 );
+create index on app.tag_classifications (source, group_key);
 create table app.tag_frequencies (     -- fréquence documentaire pour le TF-IDF des recos (ADR-019)
   source text not null, tag text not null, work_count int not null,
   primary key (source, tag)
@@ -186,6 +190,9 @@ create table app.tag_corpus (          -- taille du corpus N par source (D-35), 
 );
 ```
 - Au MVP, seules les lignes `anime_dataset` de `tag_frequencies` et `tag_corpus` sont alimentées ; les tags manga n'ont pas d'IDF (D-35).
+- **Classification et libellés des tags du socle** (T-313) : la liste versionnée `apps/jobs/data/tag-labels.json` (version, date, release du socle, seuil mesuré, puis `groups` et `tags`) est la seule source de `category`, `label_fr`, `label_en`, `group_key` et `hidden`. Chaque tag brut de la liste a un groupe (`group`) ou `hidden: true`. Un groupe porte sa clé (en anglais, alignée sur le nom du tag MangaDex de même sens : `sci-fi`, `magical girls`, `school life`…), sa catégorie et ses libellés. Un tag sans doublon forme son propre groupe, de clé égale au tag. Seuil de la liste : tags portés par au moins **1 % des œuvres actives** (`tag_frequencies` / `tag_corpus`). Mesuré sur la recette le 19/12/2026 (release `2026-50`, 37 048 œuvres actives) : 371 œuvres au moins, **300 tags** sur 3 045, soit 218 groupes visibles (22 genres, 4 démographies, 23 formats, 166 thèmes, 3 autres) et 32 tags masqués (nœuds parents de la hiérarchie AniDB : `japanese production`, `present`, `place`, `time`…). Un tag hors de la liste garde `group_key` nul, la catégorie `other` et aucun libellé.
+- La classification adulte reste portée par le **tag brut**, quel que soit son groupe : `adult-tags.json` et `tag-labels.json` écrivent des colonnes distinctes de la même ligne.
+- **Tags MangaDex** : aucune ligne `mangadex` au MVP (correction T-313 : le schéma les prévoyait par identifiant de tag). Les 77 tags viennent de `GET /manga/tag` (cache de l'API, 4.5) : catégorie depuis leur `group` (`genre` → `genre`, `theme` → `theme`, `format` → `format`, `content` → `other`), libellé anglais de MangaDex, libellé français de `apps/api/src/catalog/data/mangadex-tag-labels.json` (clé = nom anglais normalisé, `normalizeTag`). `exclude_only: true` (MangaDex : `loli`, `shota`) réserve un tag au menu « Exclure » (4.3). Le même champ facultatif existe sur les groupes de `tag-labels.json` (aucun au MVP). Voir 4.3, `GET /tags`.
 
 **Classement adulte du socle (D-39, V-02)** :
 ```sql
@@ -200,9 +207,9 @@ create table app.adult_overrides (     -- corrections par œuvre de la liste ver
 ```
 - La **liste versionnée** `apps/jobs/data/adult-tags.json` (issue de V-02) est la seule source des classements adultes : à chaque import, elle remplace les colonnes `adult` de `tag_classifications` (source `anime_dataset`) et le contenu de `adult_overrides`. Sa version est notée dans `job_runs`.
 - Au MVP, seuls deux tags sont classés : `hentai` → `pornographic`, `erotica` → `erotica`. Les autres tags « adultes » du socle (`pornography`, `adult audience only`, `borderline porn`…) sont écartés : trop bruités au regard du classement MAL (V-02 § 4).
-- **Aucune ligne `mangadex`** n'a de classement adulte : MangaDex n'a pas de tag érotique ou pornographique, son classement vient de `contentRating` (V-02 § 5).
+- **Aucune ligne `mangadex`** (T-313) : MangaDex n'a pas de tag érotique ou pornographique, son classement vient de `contentRating` (V-02 § 5).
 - Une correction s'applique par `external_ids` (`source`, `value`, `media_type = 'anime'`) ; une valeur qui ne correspond à aucune œuvre est comptée dans `job_runs` (`unmatched_overrides`). Deux corrections qui atteignent la même œuvre : la plus stricte l'emporte (`pornographic` > `erotica` > non marqué, T-303).
-- Un tag de la liste absent de `tag_classifications` y est ajouté avec la catégorie `other`, en attendant notre classement des tags.
+- Un tag de la liste adulte absent de `tag_classifications` y est ajouté avec la catégorie `other` et sans groupe, tant que `tag-labels.json` ne le classe pas.
 
 **Manga minimal durable (SRC-03, ADR-015)** :
 ```sql
