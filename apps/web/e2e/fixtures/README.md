@@ -5,7 +5,13 @@ que Playwright lance sur le port 4000 avant l'app (T-309, specs D-53).
 
 - `catalog.json` : `anime.<id>.details` (réponse de `GET /api/anime/:id`, `AnimeDetails`),
   `anime.<id>.enrichment` (réponse de `GET /api/anime/:id/enrichment`, `AnimeEnrichment`) et
-  `manga.<mangadexId>` (réponse de `GET /api/manga/:mangadexId`, `MangaDetails`, T-310).
+  `manga.<mangadexId>` (réponse de `GET /api/manga/:mangadexId`, `MangaDetails`, T-310) et
+  `tags.<source>` (groupes de `GET /api/tags?source=…`, T-311).
+- `GET /api/catalog/search` (T-311) applique la recherche de 4.3 aux fixtures, assez pour la page :
+  titre (sous-chaîne), groupes de tags (OU dans un groupe, ET entre groupes, exclusion de tout le
+  groupe, manga par nom), format, année, tri par titre ou ordre des fixtures, 24 par page. Seules les
+  œuvres `active` non érotiques. La requête `mangadex en panne` rend le bloc manga en
+  `SOURCE_UNAVAILABLE`.
 - Au démarrage, chaque réponse est validée par les schémas Zod de `@torii/shared`. Une fixture qui ne
   respecte plus le contrat arrête le serveur, donc fait échouer les tests.
 - Sans `country`, la fausse API renvoie `country_required`, comme l'API (DISPO-02). Avec un pays, elle

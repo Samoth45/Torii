@@ -5,25 +5,14 @@
 import { Button, ErrorState, OfflineState } from '@torii/ui';
 import { useRouter } from 'next/navigation';
 import { useTranslations } from 'next-intl';
-import { startTransition, useSyncExternalStore } from 'react';
+import { startTransition } from 'react';
 
-const subscribe = (onChange: () => void) => {
-  window.addEventListener('online', onChange);
-  window.addEventListener('offline', onChange);
-  return () => {
-    window.removeEventListener('online', onChange);
-    window.removeEventListener('offline', onChange);
-  };
-};
+import { useOnline } from '../network/use-online';
 
 export function WorkError({ reset }: { readonly reset: () => void }) {
   const t = useTranslations('states');
   const router = useRouter();
-  const online = useSyncExternalStore(
-    subscribe,
-    () => navigator.onLine,
-    () => true,
-  );
+  const online = useOnline();
   const retry = (
     <Button
       onClick={() => {

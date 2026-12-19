@@ -511,5 +511,155 @@
       "officialLinks": [],
       "attribution": "mangadex"
     }
+  },
+  "tags": {
+    "anime_dataset": [
+      {
+        "key": "action",
+        "category": "genre",
+        "labelFr": "Action",
+        "labelEn": "Action",
+        "tags": ["action"],
+        "excludeOnly": false
+      },
+      {
+        "key": "adventure",
+        "category": "genre",
+        "labelFr": "Aventure",
+        "labelEn": "Adventure",
+        "tags": ["adventure", "adventures"],
+        "excludeOnly": false
+      },
+      {
+        "key": "comedy",
+        "category": "genre",
+        "labelFr": "Comédie",
+        "labelEn": "Comedy",
+        "tags": ["comedy"],
+        "excludeOnly": false
+      },
+      {
+        "key": "drama",
+        "category": "genre",
+        "labelFr": "Drame",
+        "labelEn": "Drama",
+        "tags": ["drama"],
+        "excludeOnly": false
+      },
+      {
+        "key": "fantasy",
+        "category": "genre",
+        "labelFr": "Fantasy",
+        "labelEn": "Fantasy",
+        "tags": ["fantasy", "high fantasy"],
+        "excludeOnly": false
+      },
+      {
+        "key": "romance",
+        "category": "genre",
+        "labelFr": "Romance",
+        "labelEn": "Romance",
+        "tags": ["romance"],
+        "excludeOnly": false
+      },
+      {
+        "key": "magic",
+        "category": "theme",
+        "labelFr": "Magie",
+        "labelEn": "Magic",
+        "tags": ["magic"],
+        "excludeOnly": false
+      },
+      {
+        "key": "school",
+        "category": "theme",
+        "labelFr": "École",
+        "labelEn": "School",
+        "tags": ["school"],
+        "excludeOnly": false
+      },
+      {
+        "key": "revenge",
+        "category": "other",
+        "labelFr": null,
+        "labelEn": null,
+        "tags": ["revenge"],
+        "excludeOnly": false
+      }
+    ],
+    "mangadex": [
+      {
+        "key": "action",
+        "category": "genre",
+        "labelFr": "Action",
+        "labelEn": "Action",
+        "tags": ["action"],
+        "excludeOnly": false
+      },
+      {
+        "key": "adventure",
+        "category": "genre",
+        "labelFr": "Aventure",
+        "labelEn": "Adventure",
+        "tags": ["adventure"],
+        "excludeOnly": false
+      },
+      {
+        "key": "comedy",
+        "category": "genre",
+        "labelFr": "Comédie",
+        "labelEn": "Comedy",
+        "tags": ["comedy"],
+        "excludeOnly": false
+      },
+      {
+        "key": "drama",
+        "category": "genre",
+        "labelFr": "Drame",
+        "labelEn": "Drama",
+        "tags": ["drama"],
+        "excludeOnly": false
+      },
+      {
+        "key": "fantasy",
+        "category": "genre",
+        "labelFr": "Fantasy",
+        "labelEn": "Fantasy",
+        "tags": ["fantasy"],
+        "excludeOnly": false
+      },
+      {
+        "key": "romance",
+        "category": "genre",
+        "labelFr": "Romance",
+        "labelEn": "Romance",
+        "tags": ["romance"],
+        "excludeOnly": false
+      },
+      {
+        "key": "mystery",
+        "category": "genre",
+        "labelFr": "Mystère",
+        "labelEn": "Mystery",
+        "tags": ["mystery"],
+        "excludeOnly": false
+      },
+      {
+        "key": "horror",
+        "category": "genre",
+        "labelFr": "Horreur",
+        "labelEn": "Horror",
+        "tags": ["horror"],
+        "excludeOnly": false
+      },
+      {
+        "key": "loli",
+        "category": "theme",
+        "labelFr": "Loli",
+        "labelEn": "Loli",
+        "tags": ["loli"],
+        "excludeOnly": true
+      }
+    ]
   }
 }

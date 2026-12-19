@@ -4,7 +4,7 @@
 // typed relations, people, « Où regarder »). Each enrichment block is left out when its source has
 // nothing or fails (CAT-07 CA1, specs 7.3). Missing fields are omitted (CAT-01 CA1). Long lists
 // show their first items and « Voir plus » (UI-12, limits in `list-limits.ts`).
-import type { AnimeDetails, AnimeEnrichment, WatchProvider } from '@torii/shared';
+import type { AnimeDetails, AnimeEnrichment, TagGroup, WatchProvider } from '@torii/shared';
 import {
   AttributionNote,
   Badge,
@@ -29,6 +29,7 @@ import { animeRelations } from './anime-relations';
 import { countryOptions, useCountry } from './country';
 import { LIST_LIMITS } from './list-limits';
 import { useAnimeEnrichment } from './use-anime-enrichment';
+import { tagBadges } from './tag-links';
 import { Names, Tags, useShowMoreLabels } from './work-sections';
 
 const titlesOf = (details: AnimeDetails, enrichment: AnimeEnrichment | undefined): WorkTitles => ({
@@ -147,7 +148,14 @@ function Availability({
   );
 }
 
-export function AnimeDetailsView({ details }: { readonly details: AnimeDetails }) {
+export function AnimeDetailsView({
+  details,
+  tagGroups,
+}: {
+  readonly details: AnimeDetails;
+  /** Dataset tag groups (`GET /tags`), null when the list could not be read: raw tags then. */
+  readonly tagGroups: readonly TagGroup[] | null;
+}) {
   const t = useTranslations();
   const locale = useLocale();
   const format = useFormatter();
@@ -219,7 +227,10 @@ export function AnimeDetailsView({ details }: { readonly details: AnimeDetails }
               </p>
             </section>
           )}
-          <Tags title={t('anime.tags')} tags={details.tags} />
+          <Tags
+            title={t('anime.tags')}
+            tags={tagBadges(details.tags, tagGroups, 'anime', locale)}
+          />
           <RelationList
             title={t('anime.relations.title')}
             items={relations}

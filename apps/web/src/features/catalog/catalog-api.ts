@@ -9,17 +9,28 @@ import 'server-only';
 
 import {
   animeDetailsSchema,
+  catalogSearchResponseSchema,
   err,
   mangaDetailsSchema,
   mangadexIdSchema,
   ok,
+  tagListResponseSchema,
   workIdSchema,
 } from '@torii/shared';
-import type { AnimeDetails, MangaDetails, Result } from '@torii/shared';
+import type {
+  AnimeDetails,
+  CatalogSearchResponse,
+  MangaDetails,
+  Result,
+  TagGroup,
+  TagSource,
+} from '@torii/shared';
 import type { z } from 'zod';
 
 import { serverEnv } from '../../config/env';
 import type { ServerEnv } from '../../config/env';
+import { searchApiPath } from '../discover/discover-params';
+import type { DiscoverState } from '../discover/discover-params';
 
 /** `s-maxage` of the API's public answers (4.3, `PUBLIC_CACHE_CONTROL`). */
 export const CATALOG_REVALIDATE_SECONDS = 300;
@@ -39,23 +50,63 @@ export type DetailsResult<T> = Result<T, 'WORK_NOT_FOUND' | 'INTERNAL_ERROR'>;
 export type AnimeDetailsResult = DetailsResult<AnimeDetails>;
 export type MangaDetailsResult = DetailsResult<MangaDetails>;
 
-/** One details read: 404 is an unknown work, anything else than a 200 of the right shape fails. */
-const readDetails = async <T>(path: string, schema: z.ZodType<T>): Promise<DetailsResult<T>> => {
+type ReadResult<T> = Result<T, 'NOT_FOUND' | 'INTERNAL_ERROR'>;
+
+/**
+ * One read: 404 is `NOT_FOUND`, anything else than a 200 of the right shape fails. Revalidated like
+ * the API's `Cache-Control`, or never cached (`fresh`) when the API may answer `no-store`.
+ */
+const read = async <T>(
+  path: string,
+  schema: z.ZodType<T>,
+  options: { readonly fresh?: boolean } = {},
+): Promise<ReadResult<T>> => {
   const env = serverEnv();
   let response: Response;
   try {
     response = await fetch(new URL(path, env.API_ORIGIN), {
       headers: catalogApiHeaders(env),
-      next: { revalidate: CATALOG_REVALIDATE_SECONDS },
+      ...(options.fresh === true
+        ? { cache: 'no-store' as const }
+        : { next: { revalidate: CATALOG_REVALIDATE_SECONDS } }),
       signal: AbortSignal.timeout(CATALOG_TIMEOUT_MS),
     });
   } catch {
     return err('INTERNAL_ERROR');
   }
-  if (response.status === 404) return err('WORK_NOT_FOUND');
+  if (response.status === 404) return err('NOT_FOUND');
   if (!response.ok) return err('INTERNAL_ERROR');
-  const details = schema.safeParse(await response.json().catch(() => null));
-  return details.success ? ok(details.data) : err('INTERNAL_ERROR');
+  const body = schema.safeParse(await response.json().catch(() => null));
+  return body.success ? ok(body.data) : err('INTERNAL_ERROR');
+};
+
+const readDetails = async <T>(path: string, schema: z.ZodType<T>): Promise<DetailsResult<T>> => {
+  const details = await read(path, schema);
+  if (details.ok) return details;
+  return err(details.error === 'NOT_FOUND' ? 'WORK_NOT_FOUND' : 'INTERNAL_ERROR');
+};
+
+/**
+ * `GET /api/catalog/search` (4.3) for the state of the Discover page. Never cached by Next: an
+ * answer with MangaDex down is `no-store` (the CDN of the API caches the others). No `erotica`
+ * until the preference (T-406).
+ */
+export const searchCatalog = async (
+  state: DiscoverState,
+): Promise<Result<CatalogSearchResponse, 'INTERNAL_ERROR'>> => {
+  const result = await read(searchApiPath(state), catalogSearchResponseSchema, { fresh: true });
+  return result.ok ? result : err('INTERNAL_ERROR');
+};
+
+/**
+ * `GET /api/tags` (4.3, T-313): the tag groups of a source, for the menus and the tag labels of the
+ * work pages. A failure is an error the page skips (raw tags), never an error page.
+ */
+export const getTagGroups = async (
+  source: TagSource,
+): Promise<Result<TagGroup[], 'INTERNAL_ERROR'>> => {
+  const result = await read(`/api/tags?source=${source}`, tagListResponseSchema);
+  return result.ok ? ok(result.value.groups) : err('INTERNAL_ERROR');
 };
 
 /** `GET /api/anime/:id` (4.3). An id that is not a UUID is unknown, without a call. */

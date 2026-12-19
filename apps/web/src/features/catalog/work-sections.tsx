@@ -7,6 +7,7 @@ import Link from 'next/link';
 import { useFormatter, useTranslations } from 'next-intl';
 
 import { LIST_LIMITS } from './list-limits';
+import type { TagBadge } from './tag-links';
 
 export function useShowMoreLabels(): ShowMoreLabels {
   const t = useTranslations('showMore');
@@ -62,13 +63,16 @@ export function Names({ names }: { readonly names: readonly NameItem[] }) {
   );
 }
 
-/** Genres and tags, as badges. No tag: no block. */
+/**
+ * Genres and tags: one badge per tag group, each a link to the search on that group for the work's
+ * media type (CAT-06, `tag-links.ts`). No tag: no block.
+ */
 export function Tags({
   title,
   tags,
 }: {
   readonly title: string;
-  readonly tags: readonly string[];
+  readonly tags: readonly TagBadge[];
 }) {
   const labels = useShowMoreLabels();
   const list = useShowMore(tags, LIST_LIMITS.tags);
@@ -80,8 +84,15 @@ export function Tags({
       </h2>
       <ul id={list.listId} className="flex flex-wrap gap-2">
         {list.visible.map((tag) => (
-          <li key={tag}>
-            <Badge variant="secondary">{tag}</Badge>
+          <li key={tag.key}>
+            <Badge variant="secondary" asChild>
+              <Link
+                href={tag.href}
+                className={cn('relative touch-target hover:bg-surface-3', focusRing)}
+              >
+                {tag.label}
+              </Link>
+            </Badge>
           </li>
         ))}
       </ul>

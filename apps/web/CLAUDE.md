@@ -46,6 +46,11 @@ Since T-310: manga page in `src/app/manga/[mangadexId]/` (Server Component only,
 404 and error state shared by the work pages (`work-not-found.tsx`, `work-error.tsx`), name lines
 and tags in `work-sections.tsx`. Author links through `authorHref` (`navigation/routes.ts`).
 
+Since T-311: Discover page in `src/app/discover/` (`getTagGroups`, `searchCatalog`), state in the URL
+through `src/features/discover/discover-params.ts` (never in React state), view `discover-view.tsx`,
+« Voir plus » per block `use-search-more.ts`. Work-page tags link to the search through
+`catalog/tag-links.ts`. Network status: `useOnline` (`src/features/network/`).
+
 ## Before any screen
 
 Read the design system rules (`packages/ui/README.md` from T-201, `design/README.md` before),
