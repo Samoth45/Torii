@@ -1,4 +1,4 @@
-import { Module } from '@nestjs/common';
+import { Logger, Module } from '@nestjs/common';
 import type { DbClient } from '@torii/db';
 
 import { DB } from '../common/db/db.module.js';
@@ -9,7 +9,12 @@ import {
   MANGA_LOOKUP,
   SourcesModule,
 } from '../sources/index.js';
-import { AnimeController, CatalogSearchController, MangaController } from './catalog.controller.js';
+import {
+  AnimeController,
+  CatalogSearchController,
+  MangaController,
+  TagsController,
+} from './catalog.controller.js';
 import { AnimeDetailsQuery } from './queries/anime-details.query.js';
 import { AnimeEnrichmentQuery } from './queries/anime-enrichment.query.js';
 import { sqlAnimeEnrichmentWorks } from './queries/anime-enrichment.sql.js';
@@ -18,6 +23,7 @@ import { MangaDetailsQuery } from './queries/manga-details.query.js';
 import { sqlMangaWorks } from './queries/manga-works.sql.js';
 import { SearchMangaQuery } from './queries/search-manga.query.js';
 import { SearchWorksQuery } from './queries/search-works.query.js';
+import { TagGroupsQuery } from './queries/tags.query.js';
 
 /**
  * CQRS queries only, direct SQL read models without ports (ADR-027, specs 6.3). Manga come from
@@ -26,12 +32,23 @@ import { SearchWorksQuery } from './queries/search-works.query.js';
  */
 @Module({
   imports: [SourcesModule],
-  controllers: [CatalogSearchController, AnimeController, MangaController],
+  controllers: [CatalogSearchController, TagsController, AnimeController, MangaController],
   providers: [
     {
       provide: SearchWorksQuery,
       useFactory: (db: DbClient, lookup: MangaLookup) =>
         new SearchWorksQuery(db.db, new SearchMangaQuery(lookup, sqlMangaWorks(db.db))),
+      inject: [DB, MANGA_LOOKUP],
+    },
+    {
+      provide: TagGroupsQuery,
+      useFactory: (db: DbClient, lookup: MangaLookup) => {
+        // Tag name only, never personal data: the label file needs this tag (T-313).
+        const logger = new Logger('TagLabels');
+        return new TagGroupsQuery(db.db, lookup, (key) =>
+          logger.warn(`mangadex_tag_unlabelled tag=${key}`),
+        );
+      },
       inject: [DB, MANGA_LOOKUP],
     },
     {

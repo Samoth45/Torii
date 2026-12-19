@@ -6,6 +6,7 @@ import type { CatalogSearchQuery, MangaSearchBlock, SearchSort } from '@torii/sh
 
 import type { MangaLookup, MangaOrder, MangaSearchQuery } from '../../sources/index.js';
 import { toMangaSummary } from './manga-summary.js';
+import { isMangaExcludeOnly } from './mangadex-tag-labels.js';
 import type { MangaWorks } from './manga-works.sql.js';
 
 /** MangaDex never goes past its first 10 000 works (V-07 § 3.4). */
@@ -32,7 +33,8 @@ const STATUSES: Readonly<
 
 /**
  * The MangaDex query of a search, or null when no manga can match: a status without equivalent,
- * or a `genres` tag MangaDex does not have. An unknown `exclude` tag excludes nothing.
+ * or a `genres` tag MangaDex does not have. An unknown `exclude` tag excludes nothing. Group keys
+ * of the dataset follow the MangaDex names (T-313): they match by name like a MangaDex tag.
  */
 export const mangaQueryOf = (
   query: CatalogSearchQuery,
@@ -40,7 +42,10 @@ export const mangaQueryOf = (
 ): MangaSearchQuery | null => {
   const statuses = query.status === undefined ? undefined : STATUSES[query.status];
   if (statuses === null) return null;
-  const includedTags = query.genres.map((tag) => tagIds.get(tag));
+  // An exclude-only tag in `genres` (an URL edited by hand) is ignored, never filtered on (T-313).
+  const includedTags = query.genres
+    .filter((tag) => !isMangaExcludeOnly(tag))
+    .map((tag) => tagIds.get(tag));
   if (includedTags.some((id) => id === undefined)) return null;
   const excludedTags = query.exclude.flatMap((tag) => {
     const id = tagIds.get(tag);

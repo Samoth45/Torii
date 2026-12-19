@@ -12,7 +12,8 @@ import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import type { AdultList } from '../application/adult-list.js';
 import { parseEntryLine } from '../application/dataset-line.js';
 import { importDataset } from '../application/import-dataset.js';
-import type { AdultListSource, DatasetSource } from '../application/ports.js';
+import type { AdultListSource, DatasetSource, TagLabelsSource } from '../application/ports.js';
+import type { TagLabels } from '../application/tag-labels.js';
 import { countDifferences, planDifferences } from './differences.js';
 import { PostgresImportStore } from './postgres-import-store.js';
 
@@ -26,6 +27,13 @@ const ADULT_LIST: AdultList = {
   ],
   overrides: [],
 };
+/** No tag labelled: the dataset tests do not depend on the list (tag-labels tests do). */
+const TAG_LABELS: TagLabels = { version: '1', groups: [], tags: [] };
+
+const tagLabels: TagLabelsSource = {
+  read: () => Promise.resolve({ ok: true, value: TAG_LABELS }),
+};
+
 const adultList: AdultListSource = {
   read: () => Promise.resolve({ ok: true, value: ADULT_LIST }),
 };
@@ -96,7 +104,7 @@ const line = (lineNo: number, ids: readonly string[], fields: Record<string, unk
 const release = async (name: string, lines: ReturnType<typeof line>[]) => {
   await store.clearWorkTables();
   await store.loadEntries(lines);
-  const counts = await store.applyRelease(name, ADULT_LIST);
+  const counts = await store.applyRelease(name, ADULT_LIST, TAG_LABELS);
   await store.clearWorkTables();
   return counts;
 };
@@ -454,7 +462,12 @@ describe('dataset import run', () => {
 
   it('[NFR-OPS-01] import run is recorded in job_runs', async () => {
     const text = await readFile(FIXTURE, 'utf8');
-    const report = await importDataset({ source: fixtureSource(text), store, adultList });
+    const report = await importDataset({
+      source: fixtureSource(text),
+      store,
+      adultList,
+      tagLabels,
+    });
     expect(report).toMatchObject({ status: 'succeeded' });
     const runs =
       await admin`select job, status, error, finished_at is not null as finished, counters
@@ -480,6 +493,9 @@ describe('dataset import run', () => {
         adult_list_version: '1',
         reclassified: 0,
         unmatched_overrides: 0,
+        tag_labels_version: '1',
+        // `action`, the only tag of the 3 works, has no label in the empty list.
+        frequent_tags_unlabeled: 1,
       },
     });
     expect(runs[0]?.['counters']).toHaveProperty('db_size_bytes', expect.any(Number));
@@ -490,11 +506,16 @@ describe('dataset import run', () => {
       (select count(*)::int from app.anime_dataset_load_entries) as entries,
       (select count(*)::int from app.anime_dataset_load_dead) as dead`;
     expect(work).toEqual({ entries: 0, dead: 0 });
-    expect(await store.lastImport()).toEqual({ release: '2026-48', adultListVersion: '1' });
+    expect(await store.lastImport()).toEqual({
+      release: '2026-48',
+      adultListVersion: '1',
+      tagLabelsVersion: '1',
+    });
 
-    const again = await importDataset({ source: fixtureSource(text), store, adultList });
+    const again = await importDataset({ source: fixtureSource(text), store, adultList, tagLabels });
     expect(again.counters).toEqual({
       adult_list_version: '1',
+      tag_labels_version: '1',
       release: '2026-48',
       last_update: '2026-11-29',
       skipped: true,
@@ -509,6 +530,7 @@ describe('dataset import run', () => {
       },
       store,
       adultList,
+      tagLabels,
     });
     expect(report.status).toBe('failed');
     const runs = await admin`select status, error from app.job_runs`;
@@ -518,7 +540,7 @@ describe('dataset import run', () => {
 
   it('[SRC-01] failed import leaves the previous catalog intact', async () => {
     const text = await readFile(FIXTURE, 'utf8');
-    await importDataset({ source: fixtureSource(text), store, adultList });
+    await importDataset({ source: fixtureSource(text), store, adultList, tagLabels });
     const before = await catalog();
     const [, first = '', second = ''] = text.trimEnd().split('\n');
     // The next release changes a line, drops another and adds one the catalog cannot take: the
@@ -533,12 +555,21 @@ describe('dataset import run', () => {
         animeSeason: { season: 'SPRING', year: 'not a year' },
       }),
     ].join('\n');
-    const report = await importDataset({ source: fixtureSource(next), store, adultList });
+    const report = await importDataset({
+      source: fixtureSource(next),
+      store,
+      adultList,
+      tagLabels,
+    });
     expect(report).toMatchObject({ status: 'failed', error: 'DATASET_IMPORT_FAILED' });
     // It failed in the apply transaction, after the new works were written.
     expect((report.cause as Error).message).toMatch(/insert into app.anime_dataset_entries/);
     expect(await catalog()).toEqual(before);
-    expect(await store.lastImport()).toEqual({ release: '2026-48', adultListVersion: '1' });
+    expect(await store.lastImport()).toEqual({
+      release: '2026-48',
+      adultListVersion: '1',
+      tagLabelsVersion: '1',
+    });
     const [loaded] = await admin`select count(*)::int as count from app.anime_dataset_load_entries`;
     expect(loaded).toEqual({ count: 0 });
   });

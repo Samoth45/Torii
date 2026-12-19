@@ -1,0 +1,318 @@
+{
+  "version": "1",
+  "date": "2026-12-19",
+  "source": "GET https://api.mangadex.org/manga/tag (docs/verifications/V-02-data/mangadex-tags.json, 2026-11-29)",
+  "note": "French labels of the MangaDex tags. Key: English name normalised like normalizeTag (lower case, single spaces). English label and category come from MangaDex at run time. exclude_only: offered only in the « Exclure » menu, never in « Genres et tags » nor on work pages, and ignored in genres= of the search.",
+  "tags": [
+    {
+      "tag": "action",
+      "label_fr": "Action"
+    },
+    {
+      "tag": "adventure",
+      "label_fr": "Aventure"
+    },
+    {
+      "tag": "boys' love",
+      "label_fr": "Boys' love (BL)"
+    },
+    {
+      "tag": "comedy",
+      "label_fr": "Comédie"
+    },
+    {
+      "tag": "crime",
+      "label_fr": "Policier"
+    },
+    {
+      "tag": "drama",
+      "label_fr": "Drame"
+    },
+    {
+      "tag": "fantasy",
+      "label_fr": "Fantasy"
+    },
+    {
+      "tag": "girls' love",
+      "label_fr": "Girls' love (yuri)"
+    },
+    {
+      "tag": "historical",
+      "label_fr": "Historique"
+    },
+    {
+      "tag": "horror",
+      "label_fr": "Horreur"
+    },
+    {
+      "tag": "isekai",
+      "label_fr": "Isekai"
+    },
+    {
+      "tag": "magical girls",
+      "label_fr": "Magical girl"
+    },
+    {
+      "tag": "mecha",
+      "label_fr": "Mecha"
+    },
+    {
+      "tag": "medical",
+      "label_fr": "Médical"
+    },
+    {
+      "tag": "mystery",
+      "label_fr": "Mystère"
+    },
+    {
+      "tag": "philosophical",
+      "label_fr": "Philosophie"
+    },
+    {
+      "tag": "psychological",
+      "label_fr": "Psychologique"
+    },
+    {
+      "tag": "romance",
+      "label_fr": "Romance"
+    },
+    {
+      "tag": "sci-fi",
+      "label_fr": "Science-fiction"
+    },
+    {
+      "tag": "slice of life",
+      "label_fr": "Tranche de vie"
+    },
+    {
+      "tag": "sports",
+      "label_fr": "Sport"
+    },
+    {
+      "tag": "superhero",
+      "label_fr": "Super-héros"
+    },
+    {
+      "tag": "thriller",
+      "label_fr": "Thriller"
+    },
+    {
+      "tag": "tragedy",
+      "label_fr": "Tragédie"
+    },
+    {
+      "tag": "wuxia",
+      "label_fr": "Wuxia"
+    },
+    {
+      "tag": "4-koma",
+      "label_fr": "4-koma (yonkoma)"
+    },
+    {
+      "tag": "adaptation",
+      "label_fr": "Adaptation"
+    },
+    {
+      "tag": "anthology",
+      "label_fr": "Anthologie"
+    },
+    {
+      "tag": "award winning",
+      "label_fr": "Primé"
+    },
+    {
+      "tag": "doujinshi",
+      "label_fr": "Dōjinshi"
+    },
+    {
+      "tag": "fan colored",
+      "label_fr": "Colorisé par des fans"
+    },
+    {
+      "tag": "full color",
+      "label_fr": "En couleurs"
+    },
+    {
+      "tag": "long strip",
+      "label_fr": "Défilement vertical (webtoon)"
+    },
+    {
+      "tag": "official colored",
+      "label_fr": "Colorisation officielle"
+    },
+    {
+      "tag": "oneshot",
+      "label_fr": "One-shot"
+    },
+    {
+      "tag": "self-published",
+      "label_fr": "Autoédité"
+    },
+    {
+      "tag": "web comic",
+      "label_fr": "Webcomic"
+    },
+    {
+      "tag": "aliens",
+      "label_fr": "Extraterrestres"
+    },
+    {
+      "tag": "animals",
+      "label_fr": "Animaux"
+    },
+    {
+      "tag": "cooking",
+      "label_fr": "Cuisine"
+    },
+    {
+      "tag": "crossdressing",
+      "label_fr": "Travestissement"
+    },
+    {
+      "tag": "delinquents",
+      "label_fr": "Délinquants"
+    },
+    {
+      "tag": "demons",
+      "label_fr": "Démons"
+    },
+    {
+      "tag": "genderswap",
+      "label_fr": "Changement de sexe"
+    },
+    {
+      "tag": "ghosts",
+      "label_fr": "Fantômes"
+    },
+    {
+      "tag": "gyaru",
+      "label_fr": "Gyaru"
+    },
+    {
+      "tag": "harem",
+      "label_fr": "Harem"
+    },
+    {
+      "tag": "incest",
+      "label_fr": "Inceste"
+    },
+    {
+      "tag": "loli",
+      "label_fr": "Loli",
+      "exclude_only": true
+    },
+    {
+      "tag": "mafia",
+      "label_fr": "Mafia"
+    },
+    {
+      "tag": "magic",
+      "label_fr": "Magie"
+    },
+    {
+      "tag": "mahjong",
+      "label_fr": "Mahjong"
+    },
+    {
+      "tag": "martial arts",
+      "label_fr": "Arts martiaux"
+    },
+    {
+      "tag": "military",
+      "label_fr": "Militaire"
+    },
+    {
+      "tag": "monster girls",
+      "label_fr": "Monster girls"
+    },
+    {
+      "tag": "monsters",
+      "label_fr": "Monstres"
+    },
+    {
+      "tag": "music",
+      "label_fr": "Musique"
+    },
+    {
+      "tag": "ninja",
+      "label_fr": "Ninjas"
+    },
+    {
+      "tag": "office workers",
+      "label_fr": "Employés de bureau"
+    },
+    {
+      "tag": "police",
+      "label_fr": "Police"
+    },
+    {
+      "tag": "post-apocalyptic",
+      "label_fr": "Post-apocalyptique"
+    },
+    {
+      "tag": "reincarnation",
+      "label_fr": "Réincarnation"
+    },
+    {
+      "tag": "reverse harem",
+      "label_fr": "Harem inversé"
+    },
+    {
+      "tag": "samurai",
+      "label_fr": "Samouraïs"
+    },
+    {
+      "tag": "school life",
+      "label_fr": "Vie scolaire"
+    },
+    {
+      "tag": "shota",
+      "label_fr": "Shota",
+      "exclude_only": true
+    },
+    {
+      "tag": "supernatural",
+      "label_fr": "Surnaturel"
+    },
+    {
+      "tag": "survival",
+      "label_fr": "Survie"
+    },
+    {
+      "tag": "time travel",
+      "label_fr": "Voyage dans le temps"
+    },
+    {
+      "tag": "traditional games",
+      "label_fr": "Jeux traditionnels"
+    },
+    {
+      "tag": "vampires",
+      "label_fr": "Vampires"
+    },
+    {
+      "tag": "video games",
+      "label_fr": "Jeux vidéo"
+    },
+    {
+      "tag": "villainess",
+      "label_fr": "Villainess (méchante)"
+    },
+    {
+      "tag": "virtual reality",
+      "label_fr": "Réalité virtuelle"
+    },
+    {
+      "tag": "zombies",
+      "label_fr": "Zombies"
+    },
+    {
+      "tag": "gore",
+      "label_fr": "Gore"
+    },
+    {
+      "tag": "sexual violence",
+      "label_fr": "Violences sexuelles"
+    }
+  ]
+}

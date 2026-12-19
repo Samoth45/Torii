@@ -1,0 +1,2824 @@
+{
+  "version": "1",
+  "date": "2026-12-19",
+  "dataset_release": "2026-50",
+  "dataset_last_update": "2026-12-13",
+  "threshold": {
+    "rule": "tags carried by at least 1 % of active anime works (tag_frequencies / tag_corpus)",
+    "active_works": 37048,
+    "min_work_count": 371,
+    "tags": 300
+  },
+  "groups": [
+    {
+      "key": "comedy",
+      "category": "genre",
+      "label_fr": "Comédie",
+      "label_en": "Comedy"
+    },
+    {
+      "key": "fantasy",
+      "category": "genre",
+      "label_fr": "Fantasy",
+      "label_en": "Fantasy"
+    },
+    {
+      "key": "action",
+      "category": "genre",
+      "label_fr": "Action",
+      "label_en": "Action"
+    },
+    {
+      "key": "adventure",
+      "category": "genre",
+      "label_fr": "Aventure",
+      "label_en": "Adventure"
+    },
+    {
+      "key": "drama",
+      "category": "genre",
+      "label_fr": "Drame",
+      "label_en": "Drama"
+    },
+    {
+      "key": "slice of life",
+      "category": "genre",
+      "label_fr": "Tranche de vie",
+      "label_en": "Slice of life"
+    },
+    {
+      "key": "romance",
+      "category": "genre",
+      "label_fr": "Romance",
+      "label_en": "Romance"
+    },
+    {
+      "key": "sci-fi",
+      "category": "genre",
+      "label_fr": "Science-fiction",
+      "label_en": "Sci-fi"
+    },
+    {
+      "key": "supernatural",
+      "category": "genre",
+      "label_fr": "Surnaturel",
+      "label_en": "Supernatural"
+    },
+    {
+      "key": "historical",
+      "category": "genre",
+      "label_fr": "Historique",
+      "label_en": "Historical"
+    },
+    {
+      "key": "tragedy",
+      "category": "genre",
+      "label_fr": "Tragédie",
+      "label_en": "Tragedy"
+    },
+    {
+      "key": "mecha",
+      "category": "genre",
+      "label_fr": "Mecha",
+      "label_en": "Mecha"
+    },
+    {
+      "key": "psychological",
+      "category": "genre",
+      "label_fr": "Psychologique",
+      "label_en": "Psychological"
+    },
+    {
+      "key": "mystery",
+      "category": "genre",
+      "label_fr": "Mystère",
+      "label_en": "Mystery"
+    },
+    {
+      "key": "crime",
+      "category": "genre",
+      "label_fr": "Policier",
+      "label_en": "Crime"
+    },
+    {
+      "key": "sports",
+      "category": "genre",
+      "label_fr": "Sport",
+      "label_en": "Sports"
+    },
+    {
+      "key": "isekai",
+      "category": "genre",
+      "label_fr": "Isekai",
+      "label_en": "Isekai"
+    },
+    {
+      "key": "horror",
+      "category": "genre",
+      "label_fr": "Horreur",
+      "label_en": "Horror"
+    },
+    {
+      "key": "magical girls",
+      "category": "genre",
+      "label_fr": "Magical girl",
+      "label_en": "Magical girls"
+    },
+    {
+      "key": "thriller",
+      "category": "genre",
+      "label_fr": "Thriller",
+      "label_en": "Thriller"
+    },
+    {
+      "key": "girls' love",
+      "category": "genre",
+      "label_fr": "Girls' love (yuri)",
+      "label_en": "Girls' love"
+    },
+    {
+      "key": "boys' love",
+      "category": "genre",
+      "label_fr": "Boys' love (BL)",
+      "label_en": "Boys' love"
+    },
+    {
+      "key": "kids",
+      "category": "demographic",
+      "label_fr": "Jeunesse",
+      "label_en": "Kids"
+    },
+    {
+      "key": "shounen",
+      "category": "demographic",
+      "label_fr": "Shōnen",
+      "label_en": "Shōnen"
+    },
+    {
+      "key": "seinen",
+      "category": "demographic",
+      "label_fr": "Seinen",
+      "label_en": "Seinen"
+    },
+    {
+      "key": "shoujo",
+      "category": "demographic",
+      "label_fr": "Shōjo",
+      "label_en": "Shōjo"
+    },
+    {
+      "key": "based on a manga",
+      "category": "format",
+      "label_fr": "Adapté d'un manga",
+      "label_en": "Based on a manga"
+    },
+    {
+      "key": "short episodes",
+      "category": "format",
+      "label_fr": "Épisodes courts",
+      "label_en": "Short episodes"
+    },
+    {
+      "key": "chinese animation",
+      "category": "format",
+      "label_fr": "Animation chinoise",
+      "label_en": "Chinese animation"
+    },
+    {
+      "key": "original work",
+      "category": "format",
+      "label_fr": "Œuvre originale",
+      "label_en": "Original work"
+    },
+    {
+      "key": "cgi",
+      "category": "format",
+      "label_fr": "Images de synthèse",
+      "label_en": "CGI"
+    },
+    {
+      "key": "episodic",
+      "category": "format",
+      "label_fr": "Épisodique",
+      "label_en": "Episodic"
+    },
+    {
+      "key": "chibi",
+      "category": "format",
+      "label_fr": "Chibi",
+      "label_en": "Chibi"
+    },
+    {
+      "key": "based on a light novel",
+      "category": "format",
+      "label_fr": "Adapté d'un light novel",
+      "label_en": "Based on a light novel"
+    },
+    {
+      "key": "no dialogue",
+      "category": "format",
+      "label_fr": "Sans dialogue",
+      "label_en": "No dialogue"
+    },
+    {
+      "key": "based on a video game",
+      "category": "format",
+      "label_fr": "Adapté d'un jeu vidéo",
+      "label_en": "Based on a video game"
+    },
+    {
+      "key": "independent anime",
+      "category": "format",
+      "label_fr": "Animation indépendante",
+      "label_en": "Independent animation"
+    },
+    {
+      "key": "korean animation",
+      "category": "format",
+      "label_fr": "Animation coréenne",
+      "label_en": "Korean animation"
+    },
+    {
+      "key": "anime influenced",
+      "category": "format",
+      "label_fr": "Style anime hors Japon",
+      "label_en": "Anime influenced"
+    },
+    {
+      "key": "stop motion",
+      "category": "format",
+      "label_fr": "Stop motion",
+      "label_en": "Stop motion"
+    },
+    {
+      "key": "black and white",
+      "category": "format",
+      "label_fr": "Noir et blanc",
+      "label_en": "Black and white"
+    },
+    {
+      "key": "minna no uta",
+      "category": "format",
+      "label_fr": "Minna no Uta",
+      "label_en": "Minna no Uta"
+    },
+    {
+      "key": "based on a novel",
+      "category": "format",
+      "label_fr": "Adapté d'un roman",
+      "label_en": "Based on a novel"
+    },
+    {
+      "key": "recap",
+      "category": "format",
+      "label_fr": "Récapitulatif",
+      "label_en": "Recap"
+    },
+    {
+      "key": "advertisement",
+      "category": "format",
+      "label_fr": "Publicité",
+      "label_en": "Advertisement"
+    },
+    {
+      "key": "short movie",
+      "category": "format",
+      "label_fr": "Court métrage",
+      "label_en": "Short film"
+    },
+    {
+      "key": "based on a mobile game",
+      "category": "format",
+      "label_fr": "Adapté d'un jeu mobile",
+      "label_en": "Based on a mobile game"
+    },
+    {
+      "key": "based on a web novel",
+      "category": "format",
+      "label_fr": "Adapté d'un web novel",
+      "label_en": "Based on a web novel"
+    },
+    {
+      "key": "based on a visual novel",
+      "category": "format",
+      "label_fr": "Adapté d'un visual novel",
+      "label_en": "Based on a visual novel"
+    },
+    {
+      "key": "music",
+      "category": "theme",
+      "label_fr": "Musique",
+      "label_en": "Music"
+    },
+    {
+      "key": "male protagonist",
+      "category": "theme",
+      "label_fr": "Protagoniste masculin",
+      "label_en": "Male protagonist"
+    },
+    {
+      "key": "female protagonist",
+      "category": "theme",
+      "label_fr": "Protagoniste féminine",
+      "label_en": "Female protagonist"
+    },
+    {
+      "key": "school life",
+      "category": "theme",
+      "label_fr": "Vie scolaire",
+      "label_en": "School life"
+    },
+    {
+      "key": "magic",
+      "category": "theme",
+      "label_fr": "Magie",
+      "label_en": "Magic"
+    },
+    {
+      "key": "non-human protagonists",
+      "category": "theme",
+      "label_fr": "Protagonistes non humains",
+      "label_en": "Non-human protagonists"
+    },
+    {
+      "key": "japan",
+      "category": "theme",
+      "label_fr": "Japon",
+      "label_en": "Japan"
+    },
+    {
+      "key": "slapstick",
+      "category": "theme",
+      "label_fr": "Burlesque",
+      "label_en": "Slapstick"
+    },
+    {
+      "key": "violence",
+      "category": "theme",
+      "label_fr": "Violence",
+      "label_en": "Violence"
+    },
+    {
+      "key": "anthropomorphism",
+      "category": "theme",
+      "label_fr": "Anthropomorphisme",
+      "label_en": "Anthropomorphism"
+    },
+    {
+      "key": "superpowers",
+      "category": "theme",
+      "label_fr": "Super-pouvoirs",
+      "label_en": "Superpowers"
+    },
+    {
+      "key": "primarily female cast",
+      "category": "theme",
+      "label_fr": "Personnages surtout féminins",
+      "label_en": "Primarily female cast"
+    },
+    {
+      "key": "animal protagonists",
+      "category": "theme",
+      "label_fr": "Protagonistes animaux",
+      "label_en": "Animal protagonists"
+    },
+    {
+      "key": "coming of age",
+      "category": "theme",
+      "label_fr": "Récit initiatique",
+      "label_en": "Coming of age"
+    },
+    {
+      "key": "ensemble cast",
+      "category": "theme",
+      "label_fr": "Récit choral",
+      "label_en": "Ensemble cast"
+    },
+    {
+      "key": "swordplay",
+      "category": "theme",
+      "label_fr": "Combats à l'épée",
+      "label_en": "Swordplay"
+    },
+    {
+      "key": "contemporary fantasy",
+      "category": "theme",
+      "label_fr": "Fantasy contemporaine",
+      "label_en": "Contemporary fantasy"
+    },
+    {
+      "key": "parody",
+      "category": "theme",
+      "label_fr": "Parodie",
+      "label_en": "Parody"
+    },
+    {
+      "key": "ecchi",
+      "category": "theme",
+      "label_fr": "Ecchi",
+      "label_en": "Ecchi"
+    },
+    {
+      "key": "martial arts",
+      "category": "theme",
+      "label_fr": "Arts martiaux",
+      "label_en": "Martial arts"
+    },
+    {
+      "key": "alternative world",
+      "category": "theme",
+      "label_fr": "Monde alternatif",
+      "label_en": "Alternative world"
+    },
+    {
+      "key": "animals",
+      "category": "theme",
+      "label_fr": "Animaux",
+      "label_en": "Animals"
+    },
+    {
+      "key": "primarily adult cast",
+      "category": "theme",
+      "label_fr": "Personnages surtout adultes",
+      "label_en": "Primarily adult cast"
+    },
+    {
+      "key": "military",
+      "category": "theme",
+      "label_fr": "Militaire",
+      "label_en": "Military"
+    },
+    {
+      "key": "nudity",
+      "category": "theme",
+      "label_fr": "Nudité",
+      "label_en": "Nudity"
+    },
+    {
+      "key": "war",
+      "category": "theme",
+      "label_fr": "Guerre",
+      "label_en": "War"
+    },
+    {
+      "key": "idols",
+      "category": "theme",
+      "label_fr": "Idols",
+      "label_en": "Idols"
+    },
+    {
+      "key": "family life",
+      "category": "theme",
+      "label_fr": "Vie de famille",
+      "label_en": "Family life"
+    },
+    {
+      "key": "urban fantasy",
+      "category": "theme",
+      "label_fr": "Fantasy urbaine",
+      "label_en": "Urban fantasy"
+    },
+    {
+      "key": "guns",
+      "category": "theme",
+      "label_fr": "Armes à feu",
+      "label_en": "Guns"
+    },
+    {
+      "key": "friendship",
+      "category": "theme",
+      "label_fr": "Amitié",
+      "label_en": "Friendship"
+    },
+    {
+      "key": "kuudere",
+      "category": "theme",
+      "label_fr": "Kuudere",
+      "label_en": "Kuudere"
+    },
+    {
+      "key": "urban",
+      "category": "theme",
+      "label_fr": "Milieu urbain",
+      "label_en": "Urban"
+    },
+    {
+      "key": "demons",
+      "category": "theme",
+      "label_fr": "Démons",
+      "label_en": "Demons"
+    },
+    {
+      "key": "space",
+      "category": "theme",
+      "label_fr": "Espace",
+      "label_en": "Space"
+    },
+    {
+      "key": "primarily male cast",
+      "category": "theme",
+      "label_fr": "Personnages surtout masculins",
+      "label_en": "Primarily male cast"
+    },
+    {
+      "key": "primarily teen cast",
+      "category": "theme",
+      "label_fr": "Personnages surtout adolescents",
+      "label_en": "Primarily teen cast"
+    },
+    {
+      "key": "disaster",
+      "category": "theme",
+      "label_fr": "Catastrophe",
+      "label_en": "Disaster"
+    },
+    {
+      "key": "monsters",
+      "category": "theme",
+      "label_fr": "Monstres",
+      "label_en": "Monsters"
+    },
+    {
+      "key": "angst",
+      "category": "theme",
+      "label_fr": "Tourments",
+      "label_en": "Angst"
+    },
+    {
+      "key": "games",
+      "category": "theme",
+      "label_fr": "Jeux",
+      "label_en": "Games"
+    },
+    {
+      "key": "robots",
+      "category": "theme",
+      "label_fr": "Robots",
+      "label_en": "Robots"
+    },
+    {
+      "key": "avant garde",
+      "category": "theme",
+      "label_fr": "Avant-garde",
+      "label_en": "Avant-garde"
+    },
+    {
+      "key": "henshin",
+      "category": "theme",
+      "label_fr": "Transformation",
+      "label_en": "Transformation"
+    },
+    {
+      "key": "abstract",
+      "category": "theme",
+      "label_fr": "Abstrait",
+      "label_en": "Abstract"
+    },
+    {
+      "key": "aliens",
+      "category": "theme",
+      "label_fr": "Extraterrestres",
+      "label_en": "Aliens"
+    },
+    {
+      "key": "supernatural drama",
+      "category": "theme",
+      "label_fr": "Drame surnaturel",
+      "label_en": "Supernatural drama"
+    },
+    {
+      "key": "gore",
+      "category": "theme",
+      "label_fr": "Gore",
+      "label_en": "Gore"
+    },
+    {
+      "key": "conspiracy",
+      "category": "theme",
+      "label_fr": "Conspiration",
+      "label_en": "Conspiracy"
+    },
+    {
+      "key": "tsundere",
+      "category": "theme",
+      "label_fr": "Tsundere",
+      "label_en": "Tsundere"
+    },
+    {
+      "key": "harem",
+      "category": "theme",
+      "label_fr": "Harem",
+      "label_en": "Harem"
+    },
+    {
+      "key": "mythology",
+      "category": "theme",
+      "label_fr": "Mythologie",
+      "label_en": "Mythology"
+    },
+    {
+      "key": "cute girls doing cute things",
+      "category": "theme",
+      "label_fr": "Quotidien de filles mignonnes",
+      "label_en": "Cute girls doing cute things"
+    },
+    {
+      "key": "death",
+      "category": "theme",
+      "label_fr": "Mort",
+      "label_en": "Death"
+    },
+    {
+      "key": "detective",
+      "category": "theme",
+      "label_fr": "Enquête",
+      "label_en": "Detective"
+    },
+    {
+      "key": "revenge",
+      "category": "theme",
+      "label_fr": "Vengeance",
+      "label_en": "Revenge"
+    },
+    {
+      "key": "love triangle",
+      "category": "theme",
+      "label_fr": "Triangle amoureux",
+      "label_en": "Love triangle"
+    },
+    {
+      "key": "lgbtq+ themes",
+      "category": "theme",
+      "label_fr": "LGBTQ+",
+      "label_en": "LGBTQ+ themes"
+    },
+    {
+      "key": "ganbatte",
+      "category": "theme",
+      "label_fr": "Persévérance",
+      "label_en": "Perseverance"
+    },
+    {
+      "key": "gunfights",
+      "category": "theme",
+      "label_fr": "Fusillades",
+      "label_en": "Gunfights"
+    },
+    {
+      "key": "fantasy world",
+      "category": "theme",
+      "label_fr": "Monde de fantasy",
+      "label_en": "Fantasy world"
+    },
+    {
+      "key": "moe",
+      "category": "theme",
+      "label_fr": "Moe",
+      "label_en": "Moe"
+    },
+    {
+      "key": "politics",
+      "category": "theme",
+      "label_fr": "Politique",
+      "label_en": "Politics"
+    },
+    {
+      "key": "fanservice",
+      "category": "theme",
+      "label_fr": "Fanservice",
+      "label_en": "Fanservice"
+    },
+    {
+      "key": "calling your attacks",
+      "category": "theme",
+      "label_fr": "Attaques annoncées",
+      "label_en": "Calling your attacks"
+    },
+    {
+      "key": "psi-powers",
+      "category": "theme",
+      "label_fr": "Pouvoirs psychiques",
+      "label_en": "Psychic powers"
+    },
+    {
+      "key": "surreal comedy",
+      "category": "theme",
+      "label_fr": "Humour absurde",
+      "label_en": "Surreal comedy"
+    },
+    {
+      "key": "time skip",
+      "category": "theme",
+      "label_fr": "Ellipse temporelle",
+      "label_en": "Time skip"
+    },
+    {
+      "key": "school clubs",
+      "category": "theme",
+      "label_fr": "Clubs scolaires",
+      "label_en": "School clubs"
+    },
+    {
+      "key": "hero of strong character",
+      "category": "theme",
+      "label_fr": "Héros au caractère fort",
+      "label_en": "Hero of strong character"
+    },
+    {
+      "key": "police",
+      "category": "theme",
+      "label_fr": "Police",
+      "label_en": "Police"
+    },
+    {
+      "key": "romantic comedy",
+      "category": "theme",
+      "label_fr": "Comédie romantique",
+      "label_en": "Romantic comedy"
+    },
+    {
+      "key": "vocaloid",
+      "category": "theme",
+      "label_fr": "Vocaloid",
+      "label_en": "Vocaloid"
+    },
+    {
+      "key": "action comedy",
+      "category": "theme",
+      "label_fr": "Comédie d'action",
+      "label_en": "Action comedy"
+    },
+    {
+      "key": "unrequited love",
+      "category": "theme",
+      "label_fr": "Amour non partagé",
+      "label_en": "Unrequited love"
+    },
+    {
+      "key": "amnesia",
+      "category": "theme",
+      "label_fr": "Amnésie",
+      "label_en": "Amnesia"
+    },
+    {
+      "key": "collateral damage",
+      "category": "theme",
+      "label_fr": "Dégâts collatéraux",
+      "label_en": "Collateral damage"
+    },
+    {
+      "key": "fighting",
+      "category": "theme",
+      "label_fr": "Combats",
+      "label_en": "Fighting"
+    },
+    {
+      "key": "ghosts",
+      "category": "theme",
+      "label_fr": "Fantômes",
+      "label_en": "Ghosts"
+    },
+    {
+      "key": "post-apocalyptic",
+      "category": "theme",
+      "label_fr": "Post-apocalyptique",
+      "label_en": "Post-apocalyptic"
+    },
+    {
+      "key": "bionic powers",
+      "category": "theme",
+      "label_fr": "Pouvoirs bioniques",
+      "label_en": "Bionic powers"
+    },
+    {
+      "key": "murder",
+      "category": "theme",
+      "label_fr": "Meurtre",
+      "label_en": "Murder"
+    },
+    {
+      "key": "heroine of strong character",
+      "category": "theme",
+      "label_fr": "Héroïne au caractère fort",
+      "label_en": "Heroine of strong character"
+    },
+    {
+      "key": "philosophical",
+      "category": "theme",
+      "label_fr": "Philosophie",
+      "label_en": "Philosophical"
+    },
+    {
+      "key": "cats",
+      "category": "theme",
+      "label_fr": "Chats",
+      "label_en": "Cats"
+    },
+    {
+      "key": "gods",
+      "category": "theme",
+      "label_fr": "Dieux",
+      "label_en": "Gods"
+    },
+    {
+      "key": "funny expressions",
+      "category": "theme",
+      "label_fr": "Expressions comiques",
+      "label_en": "Funny expressions"
+    },
+    {
+      "key": "kemonomimi",
+      "category": "theme",
+      "label_fr": "Kemonomimi",
+      "label_en": "Kemonomimi"
+    },
+    {
+      "key": "time manipulation",
+      "category": "theme",
+      "label_fr": "Manipulation du temps",
+      "label_en": "Time manipulation"
+    },
+    {
+      "key": "primarily child cast",
+      "category": "theme",
+      "label_fr": "Personnages surtout enfants",
+      "label_en": "Primarily child cast"
+    },
+    {
+      "key": "psychological drama",
+      "category": "theme",
+      "label_fr": "Drame psychologique",
+      "label_en": "Psychological drama"
+    },
+    {
+      "key": "action drama",
+      "category": "theme",
+      "label_fr": "Drame d'action",
+      "label_en": "Action drama"
+    },
+    {
+      "key": "countryside",
+      "category": "theme",
+      "label_fr": "Campagne",
+      "label_en": "Countryside"
+    },
+    {
+      "key": "excessive violence",
+      "category": "theme",
+      "label_fr": "Violence extrême",
+      "label_en": "Excessive violence"
+    },
+    {
+      "key": "verbal comedy",
+      "category": "theme",
+      "label_fr": "Comique verbal",
+      "label_en": "Verbal comedy"
+    },
+    {
+      "key": "anti-hero",
+      "category": "theme",
+      "label_fr": "Antihéros",
+      "label_en": "Anti-hero"
+    },
+    {
+      "key": "cooking",
+      "category": "theme",
+      "label_fr": "Cuisine",
+      "label_en": "Cooking"
+    },
+    {
+      "key": "iyashikei",
+      "category": "theme",
+      "label_fr": "Iyashikei (apaisant)",
+      "label_en": "Iyashikei (healing)"
+    },
+    {
+      "key": "bullying",
+      "category": "theme",
+      "label_fr": "Harcèlement",
+      "label_en": "Bullying"
+    },
+    {
+      "key": "tournament",
+      "category": "theme",
+      "label_fr": "Tournoi",
+      "label_en": "Tournament"
+    },
+    {
+      "key": "meta",
+      "category": "theme",
+      "label_fr": "Méta",
+      "label_en": "Meta"
+    },
+    {
+      "key": "samurai",
+      "category": "theme",
+      "label_fr": "Samouraïs",
+      "label_en": "Samurai"
+    },
+    {
+      "key": "medieval",
+      "category": "theme",
+      "label_fr": "Médiéval",
+      "label_en": "Medieval"
+    },
+    {
+      "key": "travel",
+      "category": "theme",
+      "label_fr": "Voyage",
+      "label_en": "Travel"
+    },
+    {
+      "key": "human enhancement",
+      "category": "theme",
+      "label_fr": "Amélioration humaine",
+      "label_en": "Human enhancement"
+    },
+    {
+      "key": "crossdressing",
+      "category": "theme",
+      "label_fr": "Travestissement",
+      "label_en": "Crossdressing"
+    },
+    {
+      "key": "parental abandonment",
+      "category": "theme",
+      "label_fr": "Abandon parental",
+      "label_en": "Parental abandonment"
+    },
+    {
+      "key": "europe",
+      "category": "theme",
+      "label_fr": "Europe",
+      "label_en": "Europe"
+    },
+    {
+      "key": "super robot",
+      "category": "theme",
+      "label_fr": "Super robot",
+      "label_en": "Super robot"
+    },
+    {
+      "key": "time travel",
+      "category": "theme",
+      "label_fr": "Voyage dans le temps",
+      "label_en": "Time travel"
+    },
+    {
+      "key": "youkai",
+      "category": "theme",
+      "label_fr": "Yōkai",
+      "label_en": "Yōkai"
+    },
+    {
+      "key": "suicide",
+      "category": "theme",
+      "label_fr": "Suicide",
+      "label_en": "Suicide"
+    },
+    {
+      "key": "artificial intelligence",
+      "category": "theme",
+      "label_fr": "Intelligence artificielle",
+      "label_en": "Artificial intelligence"
+    },
+    {
+      "key": "reincarnation",
+      "category": "theme",
+      "label_fr": "Réincarnation",
+      "label_en": "Reincarnation"
+    },
+    {
+      "key": "visible aura",
+      "category": "theme",
+      "label_fr": "Aura visible",
+      "label_en": "Visible aura"
+    },
+    {
+      "key": "undead",
+      "category": "theme",
+      "label_fr": "Morts-vivants",
+      "label_en": "Undead"
+    },
+    {
+      "key": "suspense",
+      "category": "theme",
+      "label_fr": "Suspense",
+      "label_en": "Suspense"
+    },
+    {
+      "key": "dancing",
+      "category": "theme",
+      "label_fr": "Danse",
+      "label_en": "Dancing"
+    },
+    {
+      "key": "religion",
+      "category": "theme",
+      "label_fr": "Religion",
+      "label_en": "Religion"
+    },
+    {
+      "key": "bishounen",
+      "category": "theme",
+      "label_fr": "Bishōnen",
+      "label_en": "Bishōnen"
+    },
+    {
+      "key": "tomboy",
+      "category": "theme",
+      "label_fr": "Garçon manqué",
+      "label_en": "Tomboy"
+    },
+    {
+      "key": "dragons",
+      "category": "theme",
+      "label_fr": "Dragons",
+      "label_en": "Dragons"
+    },
+    {
+      "key": "real robot",
+      "category": "theme",
+      "label_fr": "Real robot",
+      "label_en": "Real robot"
+    },
+    {
+      "key": "beastman",
+      "category": "theme",
+      "label_fr": "Hommes-bêtes",
+      "label_en": "Beastmen"
+    },
+    {
+      "key": "tokyo",
+      "category": "theme",
+      "label_fr": "Tokyo",
+      "label_en": "Tokyo"
+    },
+    {
+      "key": "found family",
+      "category": "theme",
+      "label_fr": "Famille choisie",
+      "label_en": "Found family"
+    },
+    {
+      "key": "heart-warming",
+      "category": "theme",
+      "label_fr": "Réconfortant",
+      "label_en": "Heartwarming"
+    },
+    {
+      "key": "twins",
+      "category": "theme",
+      "label_fr": "Jumeaux",
+      "label_en": "Twins"
+    },
+    {
+      "key": "survival",
+      "category": "theme",
+      "label_fr": "Survie",
+      "label_en": "Survival"
+    },
+    {
+      "key": "body horror",
+      "category": "theme",
+      "label_fr": "Horreur corporelle",
+      "label_en": "Body horror"
+    },
+    {
+      "key": "social commentary",
+      "category": "theme",
+      "label_fr": "Critique sociale",
+      "label_en": "Social commentary"
+    },
+    {
+      "key": "cyberpunk",
+      "category": "theme",
+      "label_fr": "Cyberpunk",
+      "label_en": "Cyberpunk"
+    },
+    {
+      "key": "slice of life drama",
+      "category": "theme",
+      "label_fr": "Drame du quotidien",
+      "label_en": "Slice of life drama"
+    },
+    {
+      "key": "shapeshifting",
+      "category": "theme",
+      "label_fr": "Métamorphose",
+      "label_en": "Shapeshifting"
+    },
+    {
+      "key": "superhero",
+      "category": "theme",
+      "label_fr": "Super-héros",
+      "label_en": "Superhero"
+    },
+    {
+      "key": "otaku culture",
+      "category": "theme",
+      "label_fr": "Culture otaku",
+      "label_en": "Otaku culture"
+    },
+    {
+      "key": "ninja",
+      "category": "theme",
+      "label_fr": "Ninjas",
+      "label_en": "Ninja"
+    },
+    {
+      "key": "sex",
+      "category": "theme",
+      "label_fr": "Sexe",
+      "label_en": "Sex"
+    },
+    {
+      "key": "violent retribution for accidental infringement",
+      "category": "theme",
+      "label_fr": "Punition violente d'une maladresse",
+      "label_en": "Violent retribution for accidental infringement"
+    },
+    {
+      "key": "dialogue driven",
+      "category": "theme",
+      "label_fr": "Centré sur les dialogues",
+      "label_en": "Dialogue driven"
+    },
+    {
+      "key": "magic circles",
+      "category": "theme",
+      "label_fr": "Cercles magiques",
+      "label_en": "Magic circles"
+    },
+    {
+      "key": "cultivation",
+      "category": "theme",
+      "label_fr": "Cultivation",
+      "label_en": "Cultivation"
+    },
+    {
+      "key": "facial distortion",
+      "category": "theme",
+      "label_fr": "Grimaces comiques",
+      "label_en": "Facial distortion"
+    },
+    {
+      "key": "rivalry",
+      "category": "theme",
+      "label_fr": "Rivalité",
+      "label_en": "Rivalry"
+    },
+    {
+      "key": "dark fantasy",
+      "category": "theme",
+      "label_fr": "Dark fantasy",
+      "label_en": "Dark fantasy"
+    },
+    {
+      "key": "following one's dream",
+      "category": "theme",
+      "label_fr": "Poursuivre son rêve",
+      "label_en": "Following one's dream"
+    },
+    {
+      "key": "memory manipulation",
+      "category": "theme",
+      "label_fr": "Manipulation de la mémoire",
+      "label_en": "Memory manipulation"
+    },
+    {
+      "key": "alcohol",
+      "category": "theme",
+      "label_fr": "Alcool",
+      "label_en": "Alcohol"
+    },
+    {
+      "key": "age gap",
+      "category": "theme",
+      "label_fr": "Différence d'âge",
+      "label_en": "Age gap"
+    },
+    {
+      "key": "vampires",
+      "category": "theme",
+      "label_fr": "Vampires",
+      "label_en": "Vampires"
+    },
+    {
+      "key": "slow when it comes to love",
+      "category": "theme",
+      "label_fr": "Lent en amour",
+      "label_en": "Slow when it comes to love"
+    },
+    {
+      "key": "fighting-shounen",
+      "category": "theme",
+      "label_fr": "Shōnen de combat",
+      "label_en": "Fighting shōnen"
+    },
+    {
+      "key": "old asia",
+      "category": "theme",
+      "label_fr": "Asie d'autrefois",
+      "label_en": "Old Asia"
+    },
+    {
+      "key": "working life",
+      "category": "theme",
+      "label_fr": "Vie professionnelle",
+      "label_en": "Working life"
+    },
+    {
+      "key": "shipboard",
+      "category": "theme",
+      "label_fr": "À bord d'un vaisseau",
+      "label_en": "Shipboard"
+    },
+    {
+      "key": "dystopian",
+      "category": "theme",
+      "label_fr": "Dystopie",
+      "label_en": "Dystopian"
+    },
+    {
+      "key": "android",
+      "category": "theme",
+      "label_fr": "Androïdes",
+      "label_en": "Androids"
+    },
+    {
+      "key": "elf",
+      "category": "theme",
+      "label_fr": "Elfes",
+      "label_en": "Elves"
+    },
+    {
+      "key": "terrorism",
+      "category": "theme",
+      "label_fr": "Terrorisme",
+      "label_en": "Terrorism"
+    },
+    {
+      "key": "other planet",
+      "category": "theme",
+      "label_fr": "Autre planète",
+      "label_en": "Other planet"
+    },
+    {
+      "key": "fugitive",
+      "category": "theme",
+      "label_fr": "Fugitif",
+      "label_en": "Fugitive"
+    },
+    {
+      "key": "proxy battles",
+      "category": "theme",
+      "label_fr": "Combats par créatures interposées",
+      "label_en": "Proxy battles"
+    },
+    {
+      "key": "orphan",
+      "category": "theme",
+      "label_fr": "Orphelin",
+      "label_en": "Orphan"
+    },
+    {
+      "key": "teamwork",
+      "category": "theme",
+      "label_fr": "Esprit d'équipe",
+      "label_en": "Teamwork"
+    },
+    {
+      "key": "kaiju",
+      "category": "theme",
+      "label_fr": "Kaijū",
+      "label_en": "Kaiju"
+    },
+    {
+      "key": "satire",
+      "category": "theme",
+      "label_fr": "Satire",
+      "label_en": "Satire"
+    },
+    {
+      "key": "family friendly",
+      "category": "other",
+      "label_fr": "Tout public",
+      "label_en": "Family friendly"
+    },
+    {
+      "key": "educational",
+      "category": "other",
+      "label_fr": "Éducatif",
+      "label_en": "Educational"
+    },
+    {
+      "key": "open-ended",
+      "category": "other",
+      "label_fr": "Fin ouverte",
+      "label_en": "Open-ended"
+    }
+  ],
+  "tags": [
+    {
+      "tag": "comedy",
+      "work_count": 13149,
+      "group": "comedy"
+    },
+    {
+      "tag": "japanese production",
+      "work_count": 12843,
+      "hidden": true
+    },
+    {
+      "tag": "fantasy",
+      "work_count": 10806,
+      "group": "fantasy"
+    },
+    {
+      "tag": "action",
+      "work_count": 10353,
+      "group": "action"
+    },
+    {
+      "tag": "kids",
+      "work_count": 8175,
+      "group": "kids"
+    },
+    {
+      "tag": "adventure",
+      "work_count": 7950,
+      "group": "adventure"
+    },
+    {
+      "tag": "drama",
+      "work_count": 7890,
+      "group": "drama"
+    },
+    {
+      "tag": "music",
+      "work_count": 7034,
+      "group": "music"
+    },
+    {
+      "tag": "present",
+      "work_count": 6896,
+      "hidden": true
+    },
+    {
+      "tag": "slice of life",
+      "work_count": 6173,
+      "group": "slice of life"
+    },
+    {
+      "tag": "place",
+      "work_count": 5800,
+      "hidden": true
+    },
+    {
+      "tag": "based on a manga",
+      "work_count": 5519,
+      "group": "based on a manga"
+    },
+    {
+      "tag": "short episodes",
+      "work_count": 5249,
+      "group": "short episodes"
+    },
+    {
+      "tag": "speculative fiction",
+      "work_count": 5187,
+      "hidden": true
+    },
+    {
+      "tag": "male protagonist",
+      "work_count": 4867,
+      "group": "male protagonist"
+    },
+    {
+      "tag": "romance",
+      "work_count": 4832,
+      "group": "romance"
+    },
+    {
+      "tag": "time",
+      "work_count": 4708,
+      "hidden": true
+    },
+    {
+      "tag": "sci-fi",
+      "work_count": 4604,
+      "group": "sci-fi"
+    },
+    {
+      "tag": "earth",
+      "work_count": 4590,
+      "hidden": true
+    },
+    {
+      "tag": "female protagonist",
+      "work_count": 4393,
+      "group": "female protagonist"
+    },
+    {
+      "tag": "shounen",
+      "work_count": 4382,
+      "group": "shounen"
+    },
+    {
+      "tag": "family friendly",
+      "work_count": 4278,
+      "group": "family friendly"
+    },
+    {
+      "tag": "school",
+      "work_count": 4167,
+      "group": "school life"
+    },
+    {
+      "tag": "chinese animation",
+      "work_count": 3987,
+      "group": "chinese animation"
+    },
+    {
+      "tag": "science fiction",
+      "work_count": 3927,
+      "group": "sci-fi"
+    },
+    {
+      "tag": "asia",
+      "work_count": 3791,
+      "hidden": true
+    },
+    {
+      "tag": "magic",
+      "work_count": 3704,
+      "group": "magic"
+    },
+    {
+      "tag": "non-human protagonists",
+      "work_count": 3616,
+      "group": "non-human protagonists"
+    },
+    {
+      "tag": "japan",
+      "work_count": 3610,
+      "group": "japan"
+    },
+    {
+      "tag": "manga",
+      "work_count": 3534,
+      "hidden": true
+    },
+    {
+      "tag": "school life",
+      "work_count": 3523,
+      "group": "school life"
+    },
+    {
+      "tag": "shorts",
+      "work_count": 3512,
+      "group": "short episodes"
+    },
+    {
+      "tag": "supernatural",
+      "work_count": 3223,
+      "group": "supernatural"
+    },
+    {
+      "tag": "sci fi",
+      "work_count": 3194,
+      "group": "sci-fi"
+    },
+    {
+      "tag": "slapstick",
+      "work_count": 3186,
+      "group": "slapstick"
+    },
+    {
+      "tag": "historical",
+      "work_count": 3003,
+      "group": "historical"
+    },
+    {
+      "tag": "seinen",
+      "work_count": 2972,
+      "group": "seinen"
+    },
+    {
+      "tag": "science-fiction",
+      "work_count": 2910,
+      "group": "sci-fi"
+    },
+    {
+      "tag": "original work",
+      "work_count": 2875,
+      "group": "original work"
+    },
+    {
+      "tag": "tragedy",
+      "work_count": 2821,
+      "group": "tragedy"
+    },
+    {
+      "tag": "violence",
+      "work_count": 2779,
+      "group": "violence"
+    },
+    {
+      "tag": "anthropomorphic",
+      "work_count": 2521,
+      "group": "anthropomorphism"
+    },
+    {
+      "tag": "tropes",
+      "work_count": 2467,
+      "hidden": true
+    },
+    {
+      "tag": "cgi",
+      "work_count": 2412,
+      "group": "cgi"
+    },
+    {
+      "tag": "super power",
+      "work_count": 2281,
+      "group": "superpowers"
+    },
+    {
+      "tag": "primarily female cast",
+      "work_count": 2269,
+      "group": "primarily female cast"
+    },
+    {
+      "tag": "animal protagonists",
+      "work_count": 2154,
+      "group": "animal protagonists"
+    },
+    {
+      "tag": "heterosexual",
+      "work_count": 2078,
+      "hidden": true
+    },
+    {
+      "tag": "cg animation",
+      "work_count": 2066,
+      "group": "cgi"
+    },
+    {
+      "tag": "coming of age",
+      "work_count": 2055,
+      "group": "coming of age"
+    },
+    {
+      "tag": "mecha",
+      "work_count": 2000,
+      "group": "mecha"
+    },
+    {
+      "tag": "ensemble cast",
+      "work_count": 1978,
+      "group": "ensemble cast"
+    },
+    {
+      "tag": "episodic",
+      "work_count": 1958,
+      "group": "episodic"
+    },
+    {
+      "tag": "swordplay",
+      "work_count": 1957,
+      "group": "swordplay"
+    },
+    {
+      "tag": "contemporary fantasy",
+      "work_count": 1949,
+      "group": "contemporary fantasy"
+    },
+    {
+      "tag": "parody",
+      "work_count": 1903,
+      "group": "parody"
+    },
+    {
+      "tag": "ecchi",
+      "work_count": 1850,
+      "group": "ecchi"
+    },
+    {
+      "tag": "martial arts",
+      "work_count": 1836,
+      "group": "martial arts"
+    },
+    {
+      "tag": "alternative world",
+      "work_count": 1794,
+      "group": "alternative world"
+    },
+    {
+      "tag": "cg-anime",
+      "work_count": 1753,
+      "group": "cgi"
+    },
+    {
+      "tag": "plot continuity",
+      "work_count": 1712,
+      "hidden": true
+    },
+    {
+      "tag": "new",
+      "work_count": 1700,
+      "hidden": true
+    },
+    {
+      "tag": "animals",
+      "work_count": 1684,
+      "group": "animals"
+    },
+    {
+      "tag": "psychological",
+      "work_count": 1673,
+      "group": "psychological"
+    },
+    {
+      "tag": "mystery",
+      "work_count": 1631,
+      "group": "mystery"
+    },
+    {
+      "tag": "full cgi",
+      "work_count": 1610,
+      "group": "cgi"
+    },
+    {
+      "tag": "primarily adult cast",
+      "work_count": 1606,
+      "group": "primarily adult cast"
+    },
+    {
+      "tag": "military",
+      "work_count": 1605,
+      "group": "military"
+    },
+    {
+      "tag": "nudity",
+      "work_count": 1583,
+      "group": "nudity"
+    },
+    {
+      "tag": "war",
+      "work_count": 1566,
+      "group": "war"
+    },
+    {
+      "tag": "idol",
+      "work_count": 1544,
+      "group": "idols"
+    },
+    {
+      "tag": "family life",
+      "work_count": 1533,
+      "group": "family life"
+    },
+    {
+      "tag": "urban fantasy",
+      "work_count": 1532,
+      "group": "urban fantasy"
+    },
+    {
+      "tag": "swords & co",
+      "work_count": 1530,
+      "hidden": true
+    },
+    {
+      "tag": "sequel",
+      "work_count": 1519,
+      "hidden": true
+    },
+    {
+      "tag": "chinese production",
+      "work_count": 1496,
+      "group": "chinese animation"
+    },
+    {
+      "tag": "guns",
+      "work_count": 1489,
+      "group": "guns"
+    },
+    {
+      "tag": "high school",
+      "work_count": 1459,
+      "group": "school life"
+    },
+    {
+      "tag": "crime",
+      "work_count": 1456,
+      "group": "crime"
+    },
+    {
+      "tag": "the arts",
+      "work_count": 1446,
+      "hidden": true
+    },
+    {
+      "tag": "daily life",
+      "work_count": 1430,
+      "group": "slice of life"
+    },
+    {
+      "tag": "friendship",
+      "work_count": 1403,
+      "group": "friendship"
+    },
+    {
+      "tag": "novel",
+      "work_count": 1401,
+      "hidden": true
+    },
+    {
+      "tag": "kuudere",
+      "work_count": 1399,
+      "group": "kuudere"
+    },
+    {
+      "tag": "promotional",
+      "work_count": 1392,
+      "hidden": true
+    },
+    {
+      "tag": "urban",
+      "work_count": 1375,
+      "group": "urban"
+    },
+    {
+      "tag": "sports",
+      "work_count": 1361,
+      "group": "sports"
+    },
+    {
+      "tag": "demon",
+      "work_count": 1358,
+      "group": "demons"
+    },
+    {
+      "tag": "space",
+      "work_count": 1356,
+      "group": "space"
+    },
+    {
+      "tag": "primarily male cast",
+      "work_count": 1348,
+      "group": "primarily male cast"
+    },
+    {
+      "tag": "primarily teen cast",
+      "work_count": 1299,
+      "group": "primarily teen cast"
+    },
+    {
+      "tag": "demons",
+      "work_count": 1295,
+      "group": "demons"
+    },
+    {
+      "tag": "fictional location",
+      "work_count": 1276,
+      "hidden": true
+    },
+    {
+      "tag": "disaster",
+      "work_count": 1274,
+      "group": "disaster"
+    },
+    {
+      "tag": "isekai",
+      "work_count": 1268,
+      "group": "isekai"
+    },
+    {
+      "tag": "anthropomorphism",
+      "work_count": 1258,
+      "group": "anthropomorphism"
+    },
+    {
+      "tag": "chibi",
+      "work_count": 1237,
+      "group": "chibi"
+    },
+    {
+      "tag": "based on a light novel",
+      "work_count": 1224,
+      "group": "based on a light novel"
+    },
+    {
+      "tag": "monster",
+      "work_count": 1223,
+      "group": "monsters"
+    },
+    {
+      "tag": "angst",
+      "work_count": 1218,
+      "group": "angst"
+    },
+    {
+      "tag": "no dialogue",
+      "work_count": 1206,
+      "group": "no dialogue"
+    },
+    {
+      "tag": "game",
+      "work_count": 1177,
+      "group": "games"
+    },
+    {
+      "tag": "robot",
+      "work_count": 1171,
+      "group": "robots"
+    },
+    {
+      "tag": "avant garde",
+      "work_count": 1168,
+      "group": "avant garde"
+    },
+    {
+      "tag": "henshin",
+      "work_count": 1168,
+      "group": "henshin"
+    },
+    {
+      "tag": "horror",
+      "work_count": 1159,
+      "group": "horror"
+    },
+    {
+      "tag": "shoujo",
+      "work_count": 1156,
+      "group": "shoujo"
+    },
+    {
+      "tag": "abstract",
+      "work_count": 1151,
+      "group": "abstract"
+    },
+    {
+      "tag": "robots",
+      "work_count": 1118,
+      "group": "robots"
+    },
+    {
+      "tag": "future",
+      "work_count": 1116,
+      "hidden": true
+    },
+    {
+      "tag": "aliens",
+      "work_count": 1111,
+      "group": "aliens"
+    },
+    {
+      "tag": "supernatural drama",
+      "work_count": 1106,
+      "group": "supernatural drama"
+    },
+    {
+      "tag": "gore",
+      "work_count": 1075,
+      "group": "gore"
+    },
+    {
+      "tag": "past",
+      "work_count": 1068,
+      "hidden": true
+    },
+    {
+      "tag": "conspiracy",
+      "work_count": 1066,
+      "group": "conspiracy"
+    },
+    {
+      "tag": "tsundere",
+      "work_count": 1066,
+      "group": "tsundere"
+    },
+    {
+      "tag": "harem",
+      "work_count": 1041,
+      "group": "harem"
+    },
+    {
+      "tag": "mythology",
+      "work_count": 1032,
+      "group": "mythology"
+    },
+    {
+      "tag": "educational",
+      "work_count": 1031,
+      "group": "educational"
+    },
+    {
+      "tag": "cute girls doing cute things",
+      "work_count": 1009,
+      "group": "cute girls doing cute things"
+    },
+    {
+      "tag": "death",
+      "work_count": 992,
+      "group": "death"
+    },
+    {
+      "tag": "super deformed",
+      "work_count": 979,
+      "group": "chibi"
+    },
+    {
+      "tag": "magical girl",
+      "work_count": 974,
+      "group": "magical girls"
+    },
+    {
+      "tag": "storytelling",
+      "work_count": 970,
+      "hidden": true
+    },
+    {
+      "tag": "female harem",
+      "work_count": 963,
+      "group": "harem"
+    },
+    {
+      "tag": "predominantly female cast",
+      "work_count": 946,
+      "group": "primarily female cast"
+    },
+    {
+      "tag": "detective",
+      "work_count": 935,
+      "group": "detective"
+    },
+    {
+      "tag": "ending",
+      "work_count": 931,
+      "hidden": true
+    },
+    {
+      "tag": "revenge",
+      "work_count": 931,
+      "group": "revenge"
+    },
+    {
+      "tag": "stereotypes",
+      "work_count": 926,
+      "hidden": true
+    },
+    {
+      "tag": "superpowers",
+      "work_count": 914,
+      "group": "superpowers"
+    },
+    {
+      "tag": "foreign",
+      "work_count": 911,
+      "hidden": true
+    },
+    {
+      "tag": "love triangle",
+      "work_count": 896,
+      "group": "love triangle"
+    },
+    {
+      "tag": "alien",
+      "work_count": 884,
+      "group": "aliens"
+    },
+    {
+      "tag": "3d cg animation",
+      "work_count": 876,
+      "group": "cgi"
+    },
+    {
+      "tag": "adult cast",
+      "work_count": 856,
+      "group": "primarily adult cast"
+    },
+    {
+      "tag": "lgbtq+ themes",
+      "work_count": 850,
+      "group": "lgbtq+ themes"
+    },
+    {
+      "tag": "ganbatte",
+      "work_count": 837,
+      "group": "ganbatte"
+    },
+    {
+      "tag": "gunfights",
+      "work_count": 831,
+      "group": "gunfights"
+    },
+    {
+      "tag": "fantasy world",
+      "work_count": 823,
+      "group": "fantasy world"
+    },
+    {
+      "tag": "moe",
+      "work_count": 817,
+      "group": "moe"
+    },
+    {
+      "tag": "based on a video game",
+      "work_count": 809,
+      "group": "based on a video game"
+    },
+    {
+      "tag": "independent anime",
+      "work_count": 808,
+      "group": "independent anime"
+    },
+    {
+      "tag": "politics",
+      "work_count": 807,
+      "group": "politics"
+    },
+    {
+      "tag": "monsters",
+      "work_count": 805,
+      "group": "monsters"
+    },
+    {
+      "tag": "pantsu",
+      "work_count": 799,
+      "group": "fanservice"
+    },
+    {
+      "tag": "large breasts",
+      "work_count": 795,
+      "group": "fanservice"
+    },
+    {
+      "tag": "calling your attacks",
+      "work_count": 793,
+      "group": "calling your attacks"
+    },
+    {
+      "tag": "psi-powers",
+      "work_count": 783,
+      "group": "psi-powers"
+    },
+    {
+      "tag": "korean animation",
+      "work_count": 780,
+      "group": "korean animation"
+    },
+    {
+      "tag": "surreal comedy",
+      "work_count": 780,
+      "group": "surreal comedy"
+    },
+    {
+      "tag": "time skip",
+      "work_count": 774,
+      "group": "time skip"
+    },
+    {
+      "tag": "school club",
+      "work_count": 770,
+      "group": "school clubs"
+    },
+    {
+      "tag": "hero of strong character",
+      "work_count": 767,
+      "group": "hero of strong character"
+    },
+    {
+      "tag": "work",
+      "work_count": 760,
+      "hidden": true
+    },
+    {
+      "tag": "police",
+      "work_count": 755,
+      "group": "police"
+    },
+    {
+      "tag": "romantic comedy",
+      "work_count": 753,
+      "group": "romantic comedy"
+    },
+    {
+      "tag": "vocaloid",
+      "work_count": 746,
+      "group": "vocaloid"
+    },
+    {
+      "tag": "love polygon",
+      "work_count": 745,
+      "group": "love triangle"
+    },
+    {
+      "tag": "anime influenced",
+      "work_count": 735,
+      "group": "anime influenced"
+    },
+    {
+      "tag": "action comedy",
+      "work_count": 732,
+      "group": "action comedy"
+    },
+    {
+      "tag": "unrequited love",
+      "work_count": 732,
+      "group": "unrequited love"
+    },
+    {
+      "tag": "amnesia",
+      "work_count": 730,
+      "group": "amnesia"
+    },
+    {
+      "tag": "multi-anime projects",
+      "work_count": 730,
+      "hidden": true
+    },
+    {
+      "tag": "collateral damage",
+      "work_count": 727,
+      "group": "collateral damage"
+    },
+    {
+      "tag": "fighting",
+      "work_count": 719,
+      "group": "fighting"
+    },
+    {
+      "tag": "ghost",
+      "work_count": 711,
+      "group": "ghosts"
+    },
+    {
+      "tag": "post-apocalyptic",
+      "work_count": 711,
+      "group": "post-apocalyptic"
+    },
+    {
+      "tag": "skimpy clothing",
+      "work_count": 709,
+      "group": "fanservice"
+    },
+    {
+      "tag": "bionic powers",
+      "work_count": 708,
+      "group": "bionic powers"
+    },
+    {
+      "tag": "murder",
+      "work_count": 708,
+      "group": "murder"
+    },
+    {
+      "tag": "strong female lead",
+      "work_count": 705,
+      "group": "heroine of strong character"
+    },
+    {
+      "tag": "philosophy",
+      "work_count": 695,
+      "group": "philosophical"
+    },
+    {
+      "tag": "cats",
+      "work_count": 686,
+      "group": "cats"
+    },
+    {
+      "tag": "gods",
+      "work_count": 683,
+      "group": "gods"
+    },
+    {
+      "tag": "funny expressions",
+      "work_count": 678,
+      "group": "funny expressions"
+    },
+    {
+      "tag": "thriller",
+      "work_count": 677,
+      "group": "thriller"
+    },
+    {
+      "tag": "open-ended",
+      "work_count": 672,
+      "group": "open-ended"
+    },
+    {
+      "tag": "kemonomimi",
+      "work_count": 660,
+      "group": "kemonomimi"
+    },
+    {
+      "tag": "time manipulation",
+      "work_count": 659,
+      "group": "time manipulation"
+    },
+    {
+      "tag": "stop motion animation",
+      "work_count": 655,
+      "group": "stop motion"
+    },
+    {
+      "tag": "primarily child cast",
+      "work_count": 654,
+      "group": "primarily child cast"
+    },
+    {
+      "tag": "psychological drama",
+      "work_count": 648,
+      "group": "psychological drama"
+    },
+    {
+      "tag": "action drama",
+      "work_count": 645,
+      "group": "action drama"
+    },
+    {
+      "tag": "black and white",
+      "work_count": 645,
+      "group": "black and white"
+    },
+    {
+      "tag": "person in a strange world",
+      "work_count": 642,
+      "group": "isekai"
+    },
+    {
+      "tag": "season",
+      "work_count": 642,
+      "hidden": true
+    },
+    {
+      "tag": "gainax bounce",
+      "work_count": 635,
+      "group": "fanservice"
+    },
+    {
+      "tag": "rural",
+      "work_count": 632,
+      "group": "countryside"
+    },
+    {
+      "tag": "excessive violence",
+      "work_count": 629,
+      "group": "excessive violence"
+    },
+    {
+      "tag": "law and order",
+      "work_count": 622,
+      "hidden": true
+    },
+    {
+      "tag": "verbal comedy",
+      "work_count": 622,
+      "group": "verbal comedy"
+    },
+    {
+      "tag": "minna no uta",
+      "work_count": 620,
+      "group": "minna no uta"
+    },
+    {
+      "tag": "piloted robot",
+      "work_count": 618,
+      "group": "mecha"
+    },
+    {
+      "tag": "anti-hero",
+      "work_count": 613,
+      "group": "anti-hero"
+    },
+    {
+      "tag": "based on a novel",
+      "work_count": 611,
+      "group": "based on a novel"
+    },
+    {
+      "tag": "food",
+      "work_count": 603,
+      "group": "cooking"
+    },
+    {
+      "tag": "iyashikei",
+      "work_count": 603,
+      "group": "iyashikei"
+    },
+    {
+      "tag": "bullying",
+      "work_count": 602,
+      "group": "bullying"
+    },
+    {
+      "tag": "tournament",
+      "work_count": 602,
+      "group": "tournament"
+    },
+    {
+      "tag": "idols",
+      "work_count": 600,
+      "group": "idols"
+    },
+    {
+      "tag": "meta",
+      "work_count": 600,
+      "group": "meta"
+    },
+    {
+      "tag": "mahou shoujo",
+      "work_count": 598,
+      "group": "magical girls"
+    },
+    {
+      "tag": "samurai",
+      "work_count": 586,
+      "group": "samurai"
+    },
+    {
+      "tag": "food and beverage",
+      "work_count": 580,
+      "group": "cooking"
+    },
+    {
+      "tag": "medieval",
+      "work_count": 577,
+      "group": "medieval"
+    },
+    {
+      "tag": "travel",
+      "work_count": 577,
+      "group": "travel"
+    },
+    {
+      "tag": "human enhancement",
+      "work_count": 575,
+      "group": "human enhancement"
+    },
+    {
+      "tag": "dementia",
+      "work_count": 574,
+      "group": "avant garde"
+    },
+    {
+      "tag": "crossdressing",
+      "work_count": 568,
+      "group": "crossdressing"
+    },
+    {
+      "tag": "parental abandonment",
+      "work_count": 566,
+      "group": "parental abandonment"
+    },
+    {
+      "tag": "cooking",
+      "work_count": 562,
+      "group": "cooking"
+    },
+    {
+      "tag": "yuri",
+      "work_count": 562,
+      "group": "girls' love"
+    },
+    {
+      "tag": "recap",
+      "work_count": 559,
+      "group": "recap"
+    },
+    {
+      "tag": "absurdist humour",
+      "work_count": 557,
+      "group": "surreal comedy"
+    },
+    {
+      "tag": "europe",
+      "work_count": 557,
+      "group": "europe"
+    },
+    {
+      "tag": "super robot",
+      "work_count": 552,
+      "group": "super robot"
+    },
+    {
+      "tag": "time travel",
+      "work_count": 549,
+      "group": "time travel"
+    },
+    {
+      "tag": "youkai",
+      "work_count": 545,
+      "group": "youkai"
+    },
+    {
+      "tag": "suicide",
+      "work_count": 540,
+      "group": "suicide"
+    },
+    {
+      "tag": "artificial intelligence",
+      "work_count": 529,
+      "group": "artificial intelligence"
+    },
+    {
+      "tag": "reincarnation",
+      "work_count": 528,
+      "group": "reincarnation"
+    },
+    {
+      "tag": "visible aura",
+      "work_count": 525,
+      "group": "visible aura"
+    },
+    {
+      "tag": "robots & android",
+      "work_count": 524,
+      "group": "robots"
+    },
+    {
+      "tag": "undead",
+      "work_count": 524,
+      "group": "undead"
+    },
+    {
+      "tag": "suspense",
+      "work_count": 518,
+      "group": "suspense"
+    },
+    {
+      "tag": "dancing",
+      "work_count": 517,
+      "group": "dancing"
+    },
+    {
+      "tag": "religion",
+      "work_count": 512,
+      "group": "religion"
+    },
+    {
+      "tag": "school clubs",
+      "work_count": 502,
+      "group": "school clubs"
+    },
+    {
+      "tag": "bishounen",
+      "work_count": 501,
+      "group": "bishounen"
+    },
+    {
+      "tag": "tomboy",
+      "work_count": 501,
+      "group": "tomboy"
+    },
+    {
+      "tag": "dragons",
+      "work_count": 500,
+      "group": "dragons"
+    },
+    {
+      "tag": "real robot",
+      "work_count": 498,
+      "group": "real robot"
+    },
+    {
+      "tag": "indefinite",
+      "work_count": 494,
+      "hidden": true
+    },
+    {
+      "tag": "beastman",
+      "work_count": 489,
+      "group": "beastman"
+    },
+    {
+      "tag": "tokyo",
+      "work_count": 487,
+      "group": "tokyo"
+    },
+    {
+      "tag": "found family",
+      "work_count": 486,
+      "group": "found family"
+    },
+    {
+      "tag": "heart-warming",
+      "work_count": 484,
+      "group": "heart-warming"
+    },
+    {
+      "tag": "twins",
+      "work_count": 483,
+      "group": "twins"
+    },
+    {
+      "tag": "survival",
+      "work_count": 474,
+      "group": "survival"
+    },
+    {
+      "tag": "body horror",
+      "work_count": 471,
+      "group": "body horror"
+    },
+    {
+      "tag": "heroine of strong character",
+      "work_count": 471,
+      "group": "heroine of strong character"
+    },
+    {
+      "tag": "social commentary",
+      "work_count": 470,
+      "group": "social commentary"
+    },
+    {
+      "tag": "kodomo",
+      "work_count": 466,
+      "group": "kids"
+    },
+    {
+      "tag": "idols (female)",
+      "work_count": 463,
+      "group": "idols"
+    },
+    {
+      "tag": "cyberpunk",
+      "work_count": 462,
+      "group": "cyberpunk"
+    },
+    {
+      "tag": "slice of life drama",
+      "work_count": 462,
+      "group": "slice of life drama"
+    },
+    {
+      "tag": "predominantly adult cast",
+      "work_count": 461,
+      "group": "primarily adult cast"
+    },
+    {
+      "tag": "shapeshifting",
+      "work_count": 460,
+      "group": "shapeshifting"
+    },
+    {
+      "tag": "narration",
+      "work_count": 458,
+      "hidden": true
+    },
+    {
+      "tag": "performance",
+      "work_count": 455,
+      "hidden": true
+    },
+    {
+      "tag": "superhero",
+      "work_count": 453,
+      "group": "superhero"
+    },
+    {
+      "tag": "countryside",
+      "work_count": 452,
+      "group": "countryside"
+    },
+    {
+      "tag": "otaku culture",
+      "work_count": 449,
+      "group": "otaku culture"
+    },
+    {
+      "tag": "ninja",
+      "work_count": 442,
+      "group": "ninja"
+    },
+    {
+      "tag": "sex",
+      "work_count": 437,
+      "group": "sex"
+    },
+    {
+      "tag": "commercials",
+      "work_count": 436,
+      "group": "advertisement"
+    },
+    {
+      "tag": "violent retribution for accidental infringement",
+      "work_count": 436,
+      "group": "violent retribution for accidental infringement"
+    },
+    {
+      "tag": "dialogue driven",
+      "work_count": 435,
+      "group": "dialogue driven"
+    },
+    {
+      "tag": "magic circles",
+      "work_count": 435,
+      "group": "magic circles"
+    },
+    {
+      "tag": "cultivation",
+      "work_count": 434,
+      "group": "cultivation"
+    },
+    {
+      "tag": "facial distortion",
+      "work_count": 434,
+      "group": "facial distortion"
+    },
+    {
+      "tag": "short movie",
+      "work_count": 433,
+      "group": "short movie"
+    },
+    {
+      "tag": "rivalry",
+      "work_count": 432,
+      "group": "rivalry"
+    },
+    {
+      "tag": "dark fantasy",
+      "work_count": 423,
+      "group": "dark fantasy"
+    },
+    {
+      "tag": "following one's dream",
+      "work_count": 418,
+      "group": "following one's dream"
+    },
+    {
+      "tag": "memory manipulation",
+      "work_count": 418,
+      "group": "memory manipulation"
+    },
+    {
+      "tag": "stop motion",
+      "work_count": 417,
+      "group": "stop motion"
+    },
+    {
+      "tag": "advertisement",
+      "work_count": 416,
+      "group": "advertisement"
+    },
+    {
+      "tag": "alcohol",
+      "work_count": 415,
+      "group": "alcohol"
+    },
+    {
+      "tag": "age gap",
+      "work_count": 413,
+      "group": "age gap"
+    },
+    {
+      "tag": "based on a mobile game",
+      "work_count": 412,
+      "group": "based on a mobile game"
+    },
+    {
+      "tag": "vampire",
+      "work_count": 410,
+      "group": "vampires"
+    },
+    {
+      "tag": "slow when it comes to love",
+      "work_count": 409,
+      "group": "slow when it comes to love"
+    },
+    {
+      "tag": "fighting-shounen",
+      "work_count": 406,
+      "group": "fighting-shounen"
+    },
+    {
+      "tag": "old asia",
+      "work_count": 404,
+      "group": "old asia"
+    },
+    {
+      "tag": "boys' love",
+      "work_count": 401,
+      "group": "boys' love"
+    },
+    {
+      "tag": "working life",
+      "work_count": 401,
+      "group": "working life"
+    },
+    {
+      "tag": "outer space",
+      "work_count": 400,
+      "group": "space"
+    },
+    {
+      "tag": "shipboard",
+      "work_count": 398,
+      "group": "shipboard"
+    },
+    {
+      "tag": "cross-dressing",
+      "work_count": 396,
+      "group": "crossdressing"
+    },
+    {
+      "tag": "nonsense-comedy",
+      "work_count": 395,
+      "group": "surreal comedy"
+    },
+    {
+      "tag": "dystopian",
+      "work_count": 390,
+      "group": "dystopian"
+    },
+    {
+      "tag": "android",
+      "work_count": 389,
+      "group": "android"
+    },
+    {
+      "tag": "dragon",
+      "work_count": 388,
+      "group": "dragons"
+    },
+    {
+      "tag": "elf",
+      "work_count": 386,
+      "group": "elf"
+    },
+    {
+      "tag": "lingerie",
+      "work_count": 385,
+      "group": "fanservice"
+    },
+    {
+      "tag": "terrorism",
+      "work_count": 385,
+      "group": "terrorism"
+    },
+    {
+      "tag": "other planet",
+      "work_count": 383,
+      "group": "other planet"
+    },
+    {
+      "tag": "strategy game",
+      "work_count": 383,
+      "hidden": true
+    },
+    {
+      "tag": "based on a web novel",
+      "work_count": 382,
+      "group": "based on a web novel"
+    },
+    {
+      "tag": "fanservice",
+      "work_count": 380,
+      "group": "fanservice"
+    },
+    {
+      "tag": "fugitive",
+      "work_count": 379,
+      "group": "fugitive"
+    },
+    {
+      "tag": "predominantly male cast",
+      "work_count": 379,
+      "group": "primarily male cast"
+    },
+    {
+      "tag": "proxy battles",
+      "work_count": 376,
+      "group": "proxy battles"
+    },
+    {
+      "tag": "based on a visual novel",
+      "work_count": 375,
+      "group": "based on a visual novel"
+    },
+    {
+      "tag": "orphan",
+      "work_count": 375,
+      "group": "orphan"
+    },
+    {
+      "tag": "teamwork",
+      "work_count": 372,
+      "group": "teamwork"
+    },
+    {
+      "tag": "kaiju",
+      "work_count": 371,
+      "group": "kaiju"
+    },
+    {
+      "tag": "satire",
+      "work_count": 371,
+      "group": "satire"
+    }
+  ]
+}

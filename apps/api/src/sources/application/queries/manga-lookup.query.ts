@@ -12,6 +12,7 @@ import type {
   MangaSearchQuery,
   MangaSource,
   MangaSourceError,
+  MangaTag,
 } from '../ports/manga-source.js';
 
 /** Relay paths of a cover: 256 px for cards and lists, 512 px for the details page (D-45). */
@@ -72,9 +73,14 @@ export class MangaLookup {
     return ok({ total: page.value.total, items: await this.views(page.value.items, filter) });
   }
 
+  /** Every tag of the source with its group, for the tag menus (`GET /tags`, T-313). */
+  tags(): Promise<Result<readonly MangaTag[], MangaSourceError>> {
+    return this.source.tags();
+  }
+
   /**
    * Source tag ids by English name in the form of `normalizeTag`: how the `genres` and `exclude`
-   * filters reach the manga (4.3) until the tag classification of T-313.
+   * filters reach the manga (4.3). Group keys of the dataset tags follow the MangaDex names (T-313).
    */
   async tagIdsByName(): Promise<Result<ReadonlyMap<string, string>, MangaSourceError>> {
     const tags = await this.source.tags();

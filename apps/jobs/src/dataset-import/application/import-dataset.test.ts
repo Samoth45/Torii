@@ -3,9 +3,10 @@ import { describe, expect, it } from 'vitest';
 import type { AdultList } from './adult-list.js';
 import type { LoadEntry } from './dataset-line.js';
 import { importDataset } from './import-dataset.js';
+import type { TagLabels } from './tag-labels.js';
 import type {
   AdultListSource,
-  ClassificationCounts,
+  ListCounts,
   DatasetFile,
   DatasetSource,
   DeadEntriesProvider,
@@ -14,6 +15,7 @@ import type {
   LastImport,
   RunOutcome,
   SourceResult,
+  TagLabelsSource,
 } from './ports.js';
 
 const metadata = (release: string): string =>
@@ -42,15 +44,36 @@ const APPLIED: ApplyCounts = {
   scoresUpdated: 6,
   reclassified: 7,
   unmatchedOverrides: 1,
+  frequentTagsUnlabeled: 3,
 };
 
-const RECLASSIFIED: ClassificationCounts = { reclassified: 134, unmatchedOverrides: 0 };
+const RECLASSIFIED: ListCounts = {
+  classification: { reclassified: 134, unmatchedOverrides: 0 },
+  frequentTagsUnlabeled: 2,
+};
 
 const LIST: AdultList = {
   version: '2',
   tags: [{ tag: 'hentai', classification: 'pornographic' }],
   overrides: [],
 };
+
+const LABELS: TagLabels = {
+  version: '4',
+  groups: [
+    { key: 'comedy', category: 'genre', labelFr: 'Comédie', labelEn: 'Comedy', excludeOnly: false },
+  ],
+  tags: [{ tag: 'comedy', group: 'comedy', hidden: false }],
+};
+
+const tagLabels = (labels: TagLabels | null = LABELS): TagLabelsSource => ({
+  read: () =>
+    Promise.resolve(
+      labels === null
+        ? { ok: false, error: 'DATASET_TAG_LABELS_INVALID' }
+        : { ok: true, value: labels },
+    ),
+});
 
 const adultList = (list: AdultList | null = LIST): AdultListSource => ({
   read: () =>
@@ -70,7 +93,8 @@ class FakeStore implements ImportStore {
   diffs = 0;
   applied: string[] = [];
   lists: string[] = [];
-  reclassified: string[] = [];
+  labels: string[] = [];
+  reloads: { adult: string; labels: string; reclassify: boolean }[] = [];
   constructor(private readonly last: LastImport | null = null) {}
   startRun = () => Promise.resolve(1);
   finishRun = (_runId: number, outcome: RunOutcome) => {
@@ -91,15 +115,18 @@ class FakeStore implements ImportStore {
     this.dead.set(source, raws);
     return Promise.resolve();
   };
-  applyRelease = (release: string, list: AdultList) => {
+  applyRelease = (release: string, list: AdultList, labels: TagLabels) => {
     this.diffs += 1;
     this.applied.push(release);
     this.lists.push(list.version);
+    this.labels.push(labels.version);
     return Promise.resolve(APPLIED);
   };
-  reclassify = (list: AdultList) => {
-    this.reclassified.push(list.version);
-    return Promise.resolve(RECLASSIFIED);
+  reloadLists = (list: AdultList, labels: TagLabels, reclassify: boolean) => {
+    this.reloads.push({ adult: list.version, labels: labels.version, reclassify });
+    return Promise.resolve(
+      reclassify ? RECLASSIFIED : { classification: null, frequentTagsUnlabeled: 2 },
+    );
   };
   databaseSize = () => Promise.resolve(123_456);
 }
@@ -142,11 +169,16 @@ const source = (
 
 describe('dataset import run', () => {
   it('[NFR-OPS-01] import run is recorded in job_runs with its counters', async () => {
-    const store = new FakeStore({ release: '2026-46', adultListVersion: '2' });
+    const store = new FakeStore({
+      release: '2026-46',
+      adultListVersion: '2',
+      tagLabelsVersion: '4',
+    });
     const report = await importDataset({
       source: source([metadata('2026-47'), line(1), '', line(2), '']),
       store,
       adultList: adultList(),
+      tagLabels: tagLabels(),
     });
     expect(report.status).toBe('succeeded');
     expect(store.runs).toEqual([
@@ -154,6 +186,7 @@ describe('dataset import run', () => {
         status: 'succeeded',
         counters: {
           adult_list_version: '2',
+          tag_labels_version: '4',
           release: '2026-47',
           last_update: '2026-11-22',
           skipped: false,
@@ -173,24 +206,36 @@ describe('dataset import run', () => {
           scores_updated: 6,
           reclassified: 7,
           unmatched_overrides: 1,
+          frequent_tags_unlabeled: 3,
           db_size_bytes: 123_456,
         },
       },
     ]);
     expect(store.applied).toEqual(['2026-47']);
     expect(store.lists).toEqual(['2']);
+    expect(store.labels).toEqual(['4']);
     expect(store.dead.get('mal')).toEqual(['11']);
     expect(store.dead.get('ann')).toEqual(['16']);
     expect(store.clears).toBe(2);
   });
 
   it('[SRC-01] a release already imported writes nothing in the dataset', async () => {
-    const store = new FakeStore({ release: '2026-47', adultListVersion: '2' });
+    const store = new FakeStore({
+      release: '2026-47',
+      adultListVersion: '2',
+      tagLabelsVersion: '4',
+    });
     const fake = source([metadata('2026-47'), line(1), line(2)]);
-    const report = await importDataset({ source: fake, store, adultList: adultList() });
+    const report = await importDataset({
+      source: fake,
+      store,
+      adultList: adultList(),
+      tagLabels: tagLabels(),
+    });
     expect(report.status).toBe('succeeded');
     expect(store.runs[0]?.counters).toEqual({
       adult_list_version: '2',
+      tag_labels_version: '4',
       release: '2026-47',
       last_update: '2026-11-22',
       skipped: true,
@@ -198,26 +243,38 @@ describe('dataset import run', () => {
     expect(fake.read).toBe(1);
     expect(store.entries).toEqual([]);
     expect(store.diffs).toBe(0);
-    expect(store.reclassified).toEqual([]);
+    expect(store.reloads).toEqual([]);
   });
 
   it('[SRC-05] new list version reclassifies a release already imported', async () => {
     for (const previous of ['1', null]) {
-      const store = new FakeStore({ release: '2026-47', adultListVersion: previous });
+      const store = new FakeStore({
+        release: '2026-47',
+        adultListVersion: previous,
+        tagLabelsVersion: '4',
+      });
       const fake = source([metadata('2026-47'), line(1), line(2)]);
-      const report = await importDataset({ source: fake, store, adultList: adultList() });
+      const report = await importDataset({
+        source: fake,
+        store,
+        adultList: adultList(),
+        tagLabels: tagLabels(),
+      });
       expect(report.status).toBe('succeeded');
       expect(store.runs[0]?.counters).toEqual({
         adult_list_version: '2',
+        tag_labels_version: '4',
         release: '2026-47',
         last_update: '2026-11-22',
         skipped: false,
+        lists_only: true,
         adult_list_only: true,
         reclassified: 134,
         unmatched_overrides: 0,
+        frequent_tags_unlabeled: 2,
         db_size_bytes: 123_456,
       });
-      expect(store.reclassified).toEqual(['2']);
+      expect(store.reloads).toEqual([{ adult: '2', labels: '4', reclassify: true }]);
       expect(fake.read).toBe(1);
       expect(store.entries).toEqual([]);
       expect(store.clears).toBe(0);
@@ -225,10 +282,61 @@ describe('dataset import run', () => {
     }
   });
 
+  it('[CAT-06] import counts frequent tags without a label', async () => {
+    for (const previous of ['3', null]) {
+      const store = new FakeStore({
+        release: '2026-47',
+        adultListVersion: '2',
+        tagLabelsVersion: previous,
+      });
+      const fake = source([metadata('2026-47'), line(1)]);
+      const report = await importDataset({
+        source: fake,
+        store,
+        adultList: adultList(),
+        tagLabels: tagLabels(),
+      });
+      expect(report.status).toBe('succeeded');
+      // A new tag list alone loads the lists without classifying works again.
+      expect(store.runs[0]?.counters).toEqual({
+        adult_list_version: '2',
+        tag_labels_version: '4',
+        release: '2026-47',
+        last_update: '2026-11-22',
+        skipped: false,
+        lists_only: true,
+        frequent_tags_unlabeled: 2,
+        db_size_bytes: 123_456,
+      });
+      expect(store.reloads).toEqual([{ adult: '2', labels: '4', reclassify: false }]);
+      expect(fake.read).toBe(1);
+      expect(store.diffs).toBe(0);
+    }
+  });
+
+  it('[CAT-06] an invalid tag list fails the run before the release is read', async () => {
+    const store = new FakeStore();
+    const fake = source([metadata('2026-47'), line(1)]);
+    const report = await importDataset({
+      source: fake,
+      store,
+      adultList: adultList(),
+      tagLabels: tagLabels(null),
+    });
+    expect(report).toMatchObject({ status: 'failed', error: 'DATASET_TAG_LABELS_INVALID' });
+    expect(fake.read).toBe(0);
+    expect(store.diffs).toBe(0);
+  });
+
   it('[D-39] an invalid adult list fails the run before the release is read', async () => {
     const store = new FakeStore();
     const fake = source([metadata('2026-47'), line(1)]);
-    const report = await importDataset({ source: fake, store, adultList: adultList(null) });
+    const report = await importDataset({
+      source: fake,
+      store,
+      adultList: adultList(null),
+      tagLabels: tagLabels(),
+    });
     expect(report).toMatchObject({ status: 'failed', error: 'DATASET_ADULT_LIST_INVALID' });
     expect(store.runs).toMatchObject([{ status: 'failed', error: 'DATASET_ADULT_LIST_INVALID' }]);
     expect(fake.read).toBe(0);
@@ -242,6 +350,7 @@ describe('dataset import run', () => {
       source: source([metadata('2026-47'), ...lines]),
       store,
       adultList: adultList(),
+      tagLabels: tagLabels(),
     });
     expect(store.batches).toBe(3);
     expect(store.entries.map((entry) => entry.lineNo).slice(0, 2)).toEqual([1, 2]);
@@ -255,6 +364,7 @@ describe('dataset import run', () => {
       source: source([metadata('2026-47'), ...lines, line(1000, ['https://kitsu.io/anime/1'])]),
       store,
       adultList: adultList(),
+      tagLabels: tagLabels(),
     });
     expect(ok.status).toBe('succeeded');
     expect(store.runs[0]?.counters).toMatchObject({ urls: 1001, unmatched_urls: 1 });
@@ -268,6 +378,7 @@ describe('dataset import run', () => {
       ]),
       store: failing,
       adultList: adultList(),
+      tagLabels: tagLabels(),
     });
     expect(report).toMatchObject({ status: 'failed', error: 'DATASET_UNMATCHED_URLS' });
     expect(failing.runs[0]).toMatchObject({
@@ -288,7 +399,12 @@ describe('dataset import run', () => {
     ] as const;
     for (const [fake, error] of cases) {
       const store = new FakeStore();
-      const report = await importDataset({ source: fake, store, adultList: adultList() });
+      const report = await importDataset({
+        source: fake,
+        store,
+        adultList: adultList(),
+        tagLabels: tagLabels(),
+      });
       expect(report, error).toMatchObject({ status: 'failed', error });
       expect(store.runs, error).toMatchObject([{ status: 'failed', error }]);
       expect(store.diffs, error).toBe(0);

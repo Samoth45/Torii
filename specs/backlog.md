@@ -42,7 +42,7 @@
 | M0 | Dépôt et vérifications | T-100, V-01 → V-10 |
 | M1 | Socle technique | T-101 → T-113 |
 | M2 | Design system en code | T-201 → T-209 |
-| M3 | Catalogue | T-301 → T-320, V-11 |
+| M3 | Catalogue | T-301 → T-321, V-11 |
 | M4 | Listes et local-first (invité) | T-401 → T-410 |
 | M5 | Comptes et synchronisation | T-501 → T-513 |
 | M6 | Import / export | T-601 → T-606 |
@@ -570,9 +570,11 @@ Avant toute tâche de ce jalon : lire le README du design system ([[design-front
 - **Exigences** : DISC-01, DISC-02, CAT-06, UI-11
 - **Réf.** : specs 7.1, 7.3.
 - **CA** : l'URL reproduit la recherche ; message explicite si aucun résultat ; clic sur un genre depuis une fiche → recherche filtrée.
+- **CA (tags, T-313)** : les menus « Genres et tags » et « Exclure » lisent `GET /tags` : liste avec recherche intégrée (combobox), genres d'abord puis les autres tags, libellé FR ou EN selon la langue, tag brut quand aucun libellé n'existe. Les tags adultes n'y figurent que si la préférence de contenu érotique est activée (DISC-07). Un groupe `excludeOnly` n'apparaît que dans « Exclure ». L'URL porte les clés de groupe (`genres=`, `exclude=`). Le lien d'un tag sur une fiche garde le type de la fiche et la clé du groupe du tag : `/discover?type=anime&genres=<clé>` (tag du socle) ou `type=manga&genres=<clé>` (nom anglais normalisé du tag MangaDex, jamais son UUID).
+- **CA (maquettes)** : `Decouvrir.dc.html` et `DecouvrirMobile.dc.html` du canevas (version `1797689308-e9f9`) recopiées dans `design/screens/` (README, `canvas.json`).
 - **CA (deux blocs, T-306)** : les résultats s'affichent en deux sections, Anime et Manga, chacune avec son « voir plus » (pagination propre à son bloc, specs 4.3). Avec `type=anime` ou `type=manga`, une seule section. Un bloc manga en `SOURCE_UNAVAILABLE` affiche un message dans la section Manga seulement, la section Anime reste normale.
-- **Tests** : `[DISC-02] search state is shareable by URL` ; `[DISC-01] empty search shows an explicit message` ; `[CAT-06] clicking a tag opens filtered search` ; `[UI-11] discover shows an explicit offline state`.
-- **Dépend de** : T-304, T-306, T-206
+- **Tests** : `[DISC-02] search state is shareable by URL` ; `[DISC-01] empty search shows an explicit message` ; `[CAT-06] tag link from an anime page brings the work back in the results` ; `[CAT-06] tag link from a manga page brings the work back in the results` ; `[UI-11] discover shows an explicit offline state`.
+- **Dépend de** : T-304, T-306, T-206, T-313
 - **Taille** : M
 
 ### T-312 — Saisons, classements et populaire
@@ -584,14 +586,25 @@ Avant toute tâche de ce jalon : lire le README du design system ([[design-front
 - **Dépend de** : T-304, T-306, T-206
 - **Taille** : M
 
-### T-313 — Studios, auteurs et tags
-- **Objectif** : `GET /studios/:slug`, `GET /tags`, pages `/studios/[slug]` et `/authors/[mangadexId]`.
-- **Exigences** : CAT-05, CAT-06
-- **Réf.** : specs 4.3.
-- **CA** : œuvres d'un studio triables par année ; libellés des tags en FR/EN.
-- **Tests** : `[CAT-05] studio page lists its works sortable by year` ; `[CAT-06] tags have French and English labels`.
-- **Dépend de** : T-304, T-306
-- **Taille** : S
+### T-313 — Classification et libellés des tags
+- **Objectif** : `GET /tags` (tags du socle et de MangaDex, regroupés, avec catégorie et libellés FR/EN), groupes de tags dans la recherche (`genres`, `exclude`), tags masqués retirés de `GET /tags` et de `AnimeDetails`. Prérequis des menus de tags de T-311. Studios et auteurs : T-321.
+- **Exigences** : CAT-06, DISC-02, DISC-07
+- **Réf.** : specs 2.4 (tags), 4.3 (`GET /catalog/search`, `GET /tags`, `AnimeDetails`), 6.5 (étapes 4 et 5), D-39, V-01, V-02 § 5.
+- **CA (liste du socle)** : `apps/jobs/data/tag-labels.json` (version, date, release du socle, seuil mesuré, puis `groups` et `tags`) : chaque tag brut a un `group` ou `hidden: true`, catégorie et libellés FR/EN sont portés par le groupe. Seuil : tags portés par au moins 1 % des œuvres actives (`tag_frequencies` / `tag_corpus`), soit 300 tags sur la release `2026-50` (37 048 œuvres actives, 371 œuvres au moins) : 218 groupes visibles (22 genres, 4 démographies, 23 formats, 166 thèmes, 3 autres) et 32 tags masqués. Libellés relus avant la fusion. Le chargement échoue si un tag n'a ni groupe ni `hidden`, s'il cite un groupe inexistant, ou si un groupe n'est utilisé par aucun tag. L'import charge la liste dans `tag_classifications` (groupe, masquage, catégorie, libellés), ne réécrit que les lignes qui changent, et compte dans `job_runs` les tags au-dessus du seuil sans libellé ni masquage. La classification adulte (`adult-tags.json`, D-39) reste portée par le tag brut, quel que soit son groupe.
+- **CA (MangaDex)** : les 77 tags de `GET /manga/tag` (cache existant) ne sont pas stockés en base. Catégorie depuis leur `group` (genre → genre, theme → theme, format → format, content → other), libellé EN de MangaDex, libellé FR de `apps/api/src/catalog/data/mangadex-tag-labels.json` (même format, clé = nom anglais normalisé). Un tag absent du fichier garde son libellé EN et est signalé par un log sans donnée personnelle. `loli` et `shota` sont `exclude_only` : proposés seulement dans « Exclure », jamais dans « Genres et tags » ni sur les fiches, et ignorés s'ils arrivent dans `genres=`.
+- **CA (API)** : `GET /tags?source=anime_dataset|mangadex` renvoie une entrée par groupe (clé, catégorie, libellés, tags bruts), genres d'abord. Les tags adultes ne sont listés qu'avec `erotica=1` (DISC-07). Dans `GET /catalog/search`, `genres` et `exclude` portent des clés de groupe : OU dans un groupe, ET entre groupes pour `genres`, exclusion de toute œuvre qui porte un tag du groupe pour `exclude`. Un tag brut reste valide, puisqu'il est la clé de son groupe. Clés de groupe en anglais, alignées sur les noms MangaDex quand le sens est le même. Les tags masqués sont retirés des tags de `AnimeDetails`, côté API.
+- **Tests** : `[CAT-06] tag list loading fails on a tag without group, an unknown group or an unused group` ; `[CAT-06] import counts frequent tags without a label` ; `[CAT-06] tags have French and English labels` ; `[CAT-06] mangadex tag groups map to categories` ; `[CAT-06] mangadex tag missing from the label file falls back to English` ; `[CAT-06] hidden tag appears neither in the tag list nor in anime details` ; `[DISC-02] tags of one group match with OR` ; `[DISC-02] tag groups combine with AND` ; `[DISC-02] excluding a group excludes any of its tags` ; `[DISC-02] a raw tag alone stays a valid filter` ; `[DISC-02] exclude-only tags are offered and applied only as exclusions` ; `[DISC-07] adult tags are listed only with erotica`.
+- **Dépend de** : T-303, T-304, T-306
+- **Taille** : L (migration, chargement et compteur de l'import, endpoint, recherche par groupes, filtrage de `AnimeDetails`, deux fichiers de libellés à relire). Découpée une première fois : studios et auteurs dans T-321.
+
+### T-321 — Pages studio et auteur
+- **Objectif** : `GET /studios/:slug` et pages `/studios/[slug]` et `/authors/[mangadexId]` (l'endpoint auteur existe depuis T-306).
+- **Exigences** : CAT-05
+- **Réf.** : specs 4.3 (`GET /manga/authors/:mangadexAuthorId`), 7.1, 7.3.
+- **CA** : le segment `slug` est le nom du studio passé par `app.normalize` puis encodé pour l'URL (`encodeURIComponent` à la création du lien, décodage puis `app.normalize` côté API, comparaison sur l'index GIN existant). Studio inconnu → `404 STUDIO_NOT_FOUND` (nouveau code : `errors.ts`, table 4.2, traductions FR et EN). Œuvres du studio triables par année, 24 par page, règles de DISC-07 et des œuvres exclues comme la recherche. Page auteur sur `GET /manga/authors/:mangadexAuthorId` (`AUTHOR_NOT_FOUND`, `SOURCE_UNAVAILABLE`). Quatre états d'écran (UI-11). Format du segment écrit dans 4.3 et 7.1. **Nom affiché d'un studio : à trancher au début de la tâche** (le socle ne donne que des minuscules, une mise en majuscules automatique se trompe sur MAPPA, A-1 Pictures, J.C.Staff, ufotable…).
+- **Tests** : `[CAT-05] studio page lists its works sortable by year` ; `[CAT-05] studio slug survives a space, a slash, an apostrophe and an accent` ; `[CAT-05] unknown studio answers STUDIO_NOT_FOUND` ; `[CAT-05] author page lists the author's manga`.
+- **Dépend de** : T-304, T-306, T-206
+- **Taille** : M
 
 ### T-314 — Filtre du contenu érotique dans la découverte
 - **Objectif** : paramètre `erotica` propagé depuis la préférence vers toutes les requêtes de découverte et de recos ; indicateur de contenu sur les cartes.
@@ -1070,18 +1083,18 @@ Générée par script à partir du cahier v1.3 : chaque exigence MVP a au moins 
 | CAT-02 | T-306, T-310, T-317 |
 | CAT-03 | T-107, T-206, T-309, T-315, T-401 |
 | CAT-04 | T-307, T-309, T-317, T-318, T-319 |
-| CAT-05 | T-306, T-313 |
+| CAT-05 | T-306, T-321 |
 | CAT-06 | T-311, T-313 |
 | CAT-07 | T-307, T-319 |
 | CAT-08 | T-309, T-310, T-319 |
 | CAT-09 | T-301 |
 | DISC-01 | T-304, T-311 |
-| DISC-02 | T-304, T-311 |
+| DISC-02 | T-304, T-311, T-313 |
 | DISC-03 | T-312 |
 | DISC-04 | T-312 |
 | DISC-05 | T-312 |
 | DISC-06 | T-312 |
-| DISC-07 | T-314 |
+| DISC-07 | T-313, T-314 |
 | RECO-01 | T-701, T-702, T-703, T-704 |
 | RECO-02 | T-703 |
 | RECO-03 | T-701, T-704 |
