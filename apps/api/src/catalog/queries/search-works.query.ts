@@ -10,6 +10,8 @@ import { SEARCH_PAGE_SIZE } from '@torii/shared';
 import type { CatalogSearchQuery, CatalogSearchResponse, SearchBlock } from '@torii/shared';
 
 import type { SearchMangaQuery } from './search-manga.query.js';
+import { expansionOf, readTagExpansions } from './tag-groups.sql.js';
+import type { TagExpansions } from './tag-groups.sql.js';
 
 import { toWorkSummary, workSummaryColumns } from './work-summary.js';
 import type { WorkSummaryRow } from './work-summary.js';
@@ -20,11 +22,15 @@ const textArray = (values: readonly string[]): SQL =>
     sql`, `,
   )}]::text[]`;
 
+const NO_GROUPS: TagExpansions = new Map();
+
 /**
  * Anime filters of DISC-02, all combined (CA1). Only active works; erotica hidden by default.
  * `demographic` is a manga filter: it does not apply to this block (T-306).
+ * Tag keys are groups (T-313): OR inside a group, AND between groups for `genres`; `exclude` drops
+ * a work carrying any tag of its groups. An exclude-only group in `genres` is ignored.
  */
-const animeFilters = (query: CatalogSearchQuery): SQL => {
+const animeFilters = (query: CatalogSearchQuery, groups: TagExpansions): SQL => {
   const filters: SQL[] = [sql`w.media_type = 'anime'`, sql`w.state = 'active'`];
   if (!query.erotica) filters.push(sql`w.content_rating <> 'erotica'`);
   if (query.format !== undefined) filters.push(sql`e.type = ${query.format.toUpperCase()}`);
@@ -32,8 +38,12 @@ const animeFilters = (query: CatalogSearchQuery): SQL => {
   if (query.year !== undefined) filters.push(sql`e.year = ${query.year}`);
   if (query.season !== undefined) filters.push(sql`e.season = ${query.season.toUpperCase()}`);
   // The dataset tags are lower case: the normalised tags of the query hit the GIN index as is.
-  if (query.genres.length > 0) filters.push(sql`e.tags @> ${textArray(query.genres)}`);
-  if (query.exclude.length > 0) filters.push(sql`not (e.tags && ${textArray(query.exclude)})`);
+  for (const key of query.genres) {
+    const group = expansionOf(groups, key);
+    if (!group.excludeOnly) filters.push(sql`e.tags && ${textArray(group.tags)}`);
+  }
+  const excluded = query.exclude.flatMap((key) => expansionOf(groups, key).tags);
+  if (excluded.length > 0) filters.push(sql`not (e.tags && ${textArray(excluded)})`);
   if (query.studio !== undefined)
     filters.push(sql`app.normalize_array(e.studios) @> array[app.normalize(${query.studio})]`);
   return sql.join(filters, sql` and `);
@@ -83,7 +93,10 @@ const titleMatches = (q: string): SQL => {
 };
 
 /** The SQL of one page, also used by the EXPLAIN check of NFR-PERF-03. */
-export const searchAnimeSql = (query: CatalogSearchQuery): SQL => {
+export const searchAnimeSql = (
+  query: CatalogSearchQuery,
+  groups: TagExpansions = NO_GROUPS,
+): SQL => {
   const offset = (query.page - 1) * SEARCH_PAGE_SIZE;
   const from =
     query.q === undefined
@@ -94,7 +107,7 @@ export const searchAnimeSql = (query: CatalogSearchQuery): SQL => {
     from ${from}
     join app.anime_dataset_entries e on e.work_id = w.id
     left join app.anime_dataset_scores s on s.work_id = w.id
-    where ${animeFilters(query)}
+    where ${animeFilters(query, groups)}
     order by ${ORDER[query.sort]}
     limit ${SEARCH_PAGE_SIZE + 1} offset ${offset}`;
 };
@@ -129,12 +142,14 @@ export class SearchWorksQuery {
   }
 
   private async anime(query: CatalogSearchQuery): Promise<SearchBlock> {
+    const groups = await readTagExpansions(this.db, [...query.genres, ...query.exclude]);
+    const page = searchAnimeSql(query, groups);
     const rows =
       query.q === undefined
-        ? await this.db.execute<WorkSummaryRow>(searchAnimeSql(query))
+        ? await this.db.execute<WorkSummaryRow>(page)
         : await this.db.transaction(async (tx) => {
             await tx.execute(titleSearchSettings);
-            return tx.execute<WorkSummaryRow>(searchAnimeSql(query));
+            return tx.execute<WorkSummaryRow>(page);
           });
     return {
       results: rows.slice(0, SEARCH_PAGE_SIZE).map(toWorkSummary),

@@ -6,6 +6,7 @@ import type { MangaDetails, OfficialLink, WorkSummary } from '@torii/shared';
 
 import type { MangaView } from '../../sources/index.js';
 import type { MangaSnapshot, MangaWorkRow } from './manga-works.sql.js';
+import { isMangaExcludeOnly } from './mangadex-tag-labels.js';
 
 /** French and English titles, the ones a summary carries (LANG-02). */
 const summaryTitles = (view: MangaView): { fr?: string; en?: string } | undefined => {
@@ -33,7 +34,10 @@ export const toMangaSummary = (
     ...(view.chapterCount === null ? {} : { total: view.chapterCount }),
     ...(view.year === null ? {} : { year: view.year }),
     mangadexId: view.id,
-    tags: [...new Set(view.tags.map((tag) => normalizeTag(tag.name)))],
+    // Exclude-only tags (loli, shota) never show on a page or a card (T-313).
+    tags: [...new Set(view.tags.map((tag) => normalizeTag(tag.name)))].filter(
+      (tag) => !isMangaExcludeOnly(tag),
+    ),
     contentRating: view.contentRating,
     state: row?.state ?? 'active',
     updatedAt: row?.updatedAt ?? now,

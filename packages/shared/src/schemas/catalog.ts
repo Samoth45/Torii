@@ -437,3 +437,38 @@ export const mangaAuthorResponseSchema = z.object({
   hasMore: z.boolean(),
 });
 export type MangaAuthorResponse = z.infer<typeof mangaAuthorResponseSchema>;
+
+/** Source of `GET /tags` (4.3, T-313): the dataset tags or the MangaDex tags. */
+export const tagSourceSchema = z.enum(['anime_dataset', 'mangadex']);
+export type TagSource = z.infer<typeof tagSourceSchema>;
+
+export const tagCategorySchema = z.enum(['genre', 'demographic', 'format', 'theme', 'other']);
+export type TagCategory = z.infer<typeof tagCategorySchema>;
+
+/** Query string of `GET /tags` (4.3): `erotica=1` lists the erotic tags too (DISC-07). */
+export const tagListQuerySchema = z
+  .object({ source: tagSourceSchema, erotica: z.enum(['0', '1']).optional() })
+  .transform(({ source, erotica }) => ({ source, erotica: erotica === '1' }));
+export type TagListQuery = z.infer<typeof tagListQuerySchema>;
+
+/**
+ * One group of tags (2.4): its key is what `genres` and `exclude` take, its raw tags what the
+ * works carry. Labels are null for a dataset tag outside the list (the front shows the raw tag).
+ * `excludeOnly`: offered only in the « Exclure » menu, ignored in `genres` (T-313).
+ */
+export const tagGroupSchema = z.object({
+  key: z.string().min(1),
+  category: tagCategorySchema,
+  labelFr: z.string().nullable(),
+  labelEn: z.string().nullable(),
+  tags: z.array(z.string().min(1)).min(1),
+  excludeOnly: z.boolean(),
+});
+export type TagGroup = z.infer<typeof tagGroupSchema>;
+
+/** Response of `GET /tags` (4.3): the groups in their display order. */
+export const tagListResponseSchema = z.object({
+  source: tagSourceSchema,
+  groups: z.array(tagGroupSchema),
+});
+export type TagListResponse = z.infer<typeof tagListResponseSchema>;

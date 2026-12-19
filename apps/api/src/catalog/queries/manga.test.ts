@@ -196,6 +196,23 @@ describe('GET /manga/:mangadexId', () => {
     expect(found.value.largeImageUrl).toMatch(/\.512\.jpg$/);
   });
 
+  it('[DISC-02] exclude-only tags never show on manga pages or cards', async () => {
+    const tagged = {
+      ...SOLO_RECORD,
+      tags: [
+        TAGS[0]!,
+        { id: 'tag-loli', name: 'Loli', group: 'theme' },
+        { id: 'tag-shota', name: 'Shota', group: 'theme' },
+      ],
+    };
+    const { details, search } = rig([tagged]);
+    const found = await details.execute(SOLO, { erotica: false });
+    if (!('value' in found)) throw new Error('details expected');
+    expect(found.value.tags).toEqual(['action']);
+    const block = await search.execute(searchQuery({ q: 'solo' }));
+    expect(block.results.map((work) => work.tags)).toEqual([['action']]);
+  });
+
   it('[CAT-02] no chapter or scanlation data is exposed', async () => {
     const { details } = rig([SOLO_RECORD]);
     const found = await details.execute(SOLO, { erotica: false });

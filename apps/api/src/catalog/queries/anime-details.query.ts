@@ -22,6 +22,8 @@ type DetailsRow = WorkSummaryRow & {
   readonly producers: string[];
   readonly related_urls: string[];
   readonly score: number | null;
+  /** `e.tags` without the hidden structure tags (T-313). */
+  readonly visible_tags: string[];
 };
 
 type RelatedRow = WorkSummaryRow & {
@@ -38,7 +40,11 @@ export class AnimeDetailsQuery {
   async execute(id: string, options: AnimeDetailsOptions): Promise<Result<AnimeDetails>> {
     const [row] = await this.db.execute<DetailsRow>(sql`
       select ${workSummaryColumns}, e.synonyms, e.status, e.studios, e.producers, e.related_urls,
-        s.score::float8 as score
+        s.score::float8 as score,
+        array(select t.tag from unnest(e.tags) with ordinality t(tag, n)
+              where not exists (select 1 from app.tag_classifications c
+                                where c.source = 'anime_dataset' and c.tag = t.tag and c.hidden)
+              order by t.n) as visible_tags
       from app.works w
       join app.anime_dataset_entries e on e.work_id = w.id
       left join app.anime_dataset_scores s on s.work_id = w.id
@@ -49,6 +55,8 @@ export class AnimeDetailsQuery {
       row.status === null ? undefined : animeStatusSchema.safeParse(row.status.toLowerCase()).data;
     return ok({
       ...toWorkSummary(row),
+      // Hidden structure tags (`japanese production`, `present`…) never show on the page (T-313).
+      tags: row.visible_tags,
       mediaType: 'anime',
       synonyms: row.synonyms,
       ...(status === undefined ? {} : { status }),
