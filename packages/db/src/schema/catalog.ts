@@ -201,9 +201,16 @@ export const tagClassifications = app.table(
     adult: text('adult'),
     labelFr: text('label_fr'),
     labelEn: text('label_en'),
+    /** Key of the tag's group (T-313, `tag-labels.json`); null outside the list. */
+    groupKey: text('group_key'),
+    /** Structure tag: left out of `GET /tags` and of work pages (T-313). */
+    hidden: boolean('hidden').notNull().default(false),
+    /** Offered only as an exclusion, ignored in `genres` (T-313). */
+    excludeOnly: boolean('exclude_only').notNull().default(false),
   },
   (table) => [
     primaryKey({ columns: [table.source, table.tag] }),
+    index('tag_classifications_source_group_key_idx').on(table.source, table.groupKey),
     check(
       'tag_classifications_source_check',
       sql`${table.source} in ('anime_dataset', 'mangadex')`,
