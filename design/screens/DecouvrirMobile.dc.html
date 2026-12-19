@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Découvrir — mobile</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0}
+a{color:#ff6a45;text-decoration:none}
+.el{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+</style>
+</helmet>
+<div style="width:390px;height:844px;box-sizing:border-box;position:relative;overflow:hidden;background:#0f0f11;color:#ededef;font-family:Inter,system-ui,sans-serif;font-size:14px;line-height:20px;display:flex;flex-direction:column">
+
+  <header style="height:56px;flex:none;display:flex;align-items:center;gap:8px;padding:0 16px;background:#17171a;border-bottom:1px solid #2a2a30">
+    <span role="img" aria-label="Torii" style="display:inline-flex;align-items:center"><svg viewBox="28 28 104 104" width="24" height="24" aria-hidden="true" style="flex:none"><defs><mask id="torii-cut-decouvrirmobile" maskUnits="userSpaceOnUse" x="0" y="0" width="160" height="160"><rect width="160" height="160" fill="#fff"></rect><g fill="#000"><path d="M42.88 51.28 Q80 57.68 117.12 51.28 L115.84 58.96 Q80 64.08 44.16 58.96 Z"></path><rect x="78.08" y="60" width="3.84" height="12"></rect><rect x="53.12" y="71.76" width="53.76" height="5.12"></rect><path d="M62.08 58.96 L67.2 58.96 L65.92 112.72 L59.52 112.72 Z"></path><path d="M92.8 58.96 L97.92 58.96 L100.48 112.72 L94.08 112.72 Z"></path></g></mask></defs><circle cx="80" cy="80" r="52" fill="#d63a1f" mask="url(#torii-cut-decouvrirmobile)"></circle></svg></span>
+    <h1 style="margin:0;font-size:18px;line-height:24px;font-weight:600">Découvrir</h1>
+    <span aria-label="Synchronisé" style="margin-left:auto;width:8px;height:8px;border-radius:9999px;background:#3fb67a"></span>
+    <button aria-label="Compte et réglages" style="width:32px;height:32px;border-radius:9999px;background:#26262b;border:1px solid #3a3a42"></button>
+  </header>
+
+  <div style="flex:1;overflow:hidden;padding:16px 0;display:flex;flex-direction:column;gap:12px">
+    <label style="margin:0 16px;height:44px;flex:none;display:flex;align-items:center;gap:10px;padding:0 12px;border:1px solid #3a3a42;border-radius:8px;background:#1f1f23">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8b8b94" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+      <input aria-label="Rechercher un titre" placeholder="Rechercher un titre…" style="flex:1;min-width:0;background:transparent;border:0;outline:0;color:#ededef;font:inherit;font-size:15px">
+    </label>
+
+    <div role="group" aria-label="Type de média" style="margin:0 16px;flex:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:3px;border:1px solid #3a3a42;border-radius:8px;background:#17171a">
+      <button aria-pressed="true" style="height:38px;border:0;border-radius:6px;background:rgba(214,58,31,0.16);color:#ff6a45;font:inherit;font-weight:500">Tout</button>
+      <button aria-pressed="false" style="height:38px;border:0;border-radius:6px;background:transparent;color:#ededef;font:inherit">Anime</button>
+      <button aria-pressed="false" style="height:38px;border:0;border-radius:6px;background:transparent;color:#ededef;font:inherit">Manga</button>
+    </div>
+
+    <div style="margin:0 16px;flex:none;display:flex;gap:8px">
+      <button style="flex:1;height:44px;display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:6px;border:1px solid #d63a1f;background:rgba(214,58,31,0.16);color:#ff6a45;font:inherit;font-weight:500"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"></path></svg>Filtres (3)</button>
+      <button style="flex:1;height:44px;display:inline-flex;align-items:center;justify-content:center;gap:6px;border-radius:6px;border:1px solid #3a3a42;background:#17171a;color:#ededef;font:inherit"><span style="color:#a1a1aa">Trier :</span> Score</button>
+    </div>
+
+    <div style="flex:none;display:flex;gap:8px;padding:0 16px;overflow-x:auto;align-items:center">
+      <sc-for list="{{chips}}" as="chip" hint-placeholder-count="3">
+        <button aria-label="Retirer le filtre {{chip.label}}" style="flex:none;height:32px;display:inline-flex;align-items:center;gap:6px;padding:0 8px 0 12px;border-radius:9999px;border:1px solid #3a3a42;background:#1f1f23;color:#ededef;font:inherit;font-size:13px">{{chip.label}}<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#a1a1aa" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg></button>
+      </sc-for>
+      <button style="flex:none;height:32px;padding:0 8px;border:0;background:transparent;color:#ff6a45;font:inherit;font-size:13px;font-weight:500">Réinitialiser</button>
+    </div>
+
+    <section aria-labelledby="hm-anime" style="margin-top:8px;padding:0 16px;display:flex;flex-direction:column;gap:12px">
+      <h2 id="hm-anime" style="margin:0;font-size:20px;line-height:28px;font-weight:600">Anime</h2>
+      <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px">
+        <sc-for list="{{anime}}" as="item" hint-placeholder-count="6">
+          <a href="#" style="display:flex;flex-direction:column;gap:6px;min-width:0;color:#ededef">
+            <div style="aspect-ratio:2/3;border-radius:6px;border:1px solid #2a2a30;background:{{item.c}}"></div>
+            <div class="el" style="font-size:13px;line-height:18px;font-weight:500">{{item.t1}}</div>
+          </a>
+        </sc-for>
+      </div>
+      <button style="height:40px;border-radius:6px;border:1px solid #3a3a42;background:#17171a;color:#ededef;font:inherit;font-weight:500">Voir plus d'anime</button>
+    </section>
+
+    <section aria-labelledby="hm-manga" style="margin-top:8px;padding:0 16px;display:flex;flex-direction:column;gap:12px">
+      <h2 id="hm-manga" style="margin:0;font-size:20px;line-height:28px;font-weight:600">Manga</h2>
+      <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px">
+        <sc-for list="{{manga}}" as="item" hint-placeholder-count="3">
+          <a href="#" style="display:flex;flex-direction:column;gap:6px;min-width:0;color:#ededef">
+            <div style="aspect-ratio:2/3;border-radius:6px;border:1px solid #2a2a30;background:{{item.c}}"></div>
+            <div class="el" style="font-size:13px;line-height:18px;font-weight:500">{{item.t1}}</div>
+          </a>
+        </sc-for>
+      </div>
+    </section>
+  </div>
+
+  <nav style="height:64px;flex:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:#17171a;border-top:1px solid #2a2a30">
+    <a href="AccueilMobile.dc.html" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:11px;font-weight:500;color:#a1a1aa"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V21H3z"></path></svg>Accueil</a>
+    <a href="#" aria-current="page" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:11px;font-weight:500;color:#ff6a45"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="m15.5 8.5-2 5-5 2 2-5z"></path></svg>Découvrir</a>
+    <a href="ListeMobile.dc.html" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:11px;font-weight:500;color:#a1a1aa"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"></path></svg>Ma liste</a>
+    <a href="#" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:11px;font-weight:500;color:#a1a1aa"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"></path></svg>Stats</a>
+  </nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const C = ['#2e3a4f','#4a2f2b','#2f4a3c','#463a2a','#3b2f4a','#2a4148','#4a3a2f','#33334a'];
+    return {
+      chips: [{ label: 'Fantasy' }, { label: 'Aventure' }, { label: 'Sans : Romance' }],
+      anime: ['Frieren', 'Fullmetal Alchemist: Brotherhood', 'Le Voyage de Chihiro', 'Made in Abyss', 'Mushishi', 'Princesse Mononoké'].map((t1, i) => ({ t1, c: C[i % C.length] })),
+      manga: ['L’Atelier des sorciers', 'Frieren', 'Gloutons et Dragons'].map((t1, i) => ({ t1, c: C[(i + 4) % C.length] }))
+    };
+  }
+}
+</script>
+</body>
+</html>
