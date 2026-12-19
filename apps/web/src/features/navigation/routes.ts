@@ -33,3 +33,8 @@ export function currentNavKey(pathname: string): MainNavKey | undefined {
 export function searchHref(query: string): string {
   return `${navRoutes.discover}?${new URLSearchParams({ q: query }).toString()}`;
 }
+
+/** Works of a MangaDex author or artist (`/authors/[mangadexId]`, CAT-05, page of T-313). */
+export function authorHref(mangadexAuthorId: string): string {
+  return `/authors/${mangadexAuthorId}`;
+}

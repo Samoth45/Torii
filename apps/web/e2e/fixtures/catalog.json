@@ -368,5 +368,148 @@
         ]
       }
     }
+  },
+  "manga": {
+    "b0b721ff-c388-4486-aa0f-c2b0bb321512": {
+      "id": "5a6b7c8d-9e0f-5a1b-8c2d-3e4f5a6b7c8d",
+      "mangadexId": "b0b721ff-c388-4486-aa0f-c2b0bb321512",
+      "mediaType": "manga",
+      "defaultTitle": "Sousou no Frieren",
+      "titles": {
+        "en": "Frieren: Beyond Journey's End",
+        "fr": "Frieren"
+      },
+      "imageUrl": "/img/md/AAAAAAAAAAAAAAAAAAAAAA/b0b721ff-c388-4486-aa0f-c2b0bb321512/e2e-cover.jpg.256.jpg",
+      "largeImageUrl": "/img/md/AAAAAAAAAAAAAAAAAAAAAA/b0b721ff-c388-4486-aa0f-c2b0bb321512/e2e-cover.jpg.512.jpg",
+      "year": 2020,
+      "total": 140,
+      "tags": ["adventure", "drama", "fantasy"],
+      "contentRating": "safe",
+      "state": "active",
+      "updatedAt": 1765000000000,
+      "descriptions": {
+        "en": "An elf mage outlives the hero she travelled with.",
+        "fr": "Une mage elfe survit au héros avec qui elle a voyagé."
+      },
+      "status": "completed",
+      "demographic": "shounen",
+      "originalLanguage": "ja",
+      "authors": [
+        {
+          "id": "f5d2a6e1-3b4c-4d5e-8f6a-7b8c9d0e1f2a",
+          "name": "Yamada Kanehito"
+        }
+      ],
+      "artists": [
+        {
+          "id": "a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c5d",
+          "name": "Abe Tsukasa"
+        }
+      ],
+      "rating": 8.91,
+      "officialLinks": [
+        {
+          "key": "engtl",
+          "url": "https://www.viz.com/frieren",
+          "domain": "viz.com"
+        },
+        {
+          "key": "raw",
+          "url": "https://websunday.net/rensai/frieren/",
+          "domain": "websunday.net"
+        },
+        {
+          "key": "bw",
+          "url": "https://bookwalker.jp/series/228342/",
+          "domain": "bookwalker.jp"
+        },
+        {
+          "key": "cr",
+          "url": "https://www.crunchyroll.com/series/e2e/frieren",
+          "domain": "crunchyroll.com"
+        }
+      ],
+      "attribution": "mangadex"
+    },
+    "c1d2e3f4-a5b6-4c7d-8e9f-0a1b2c3d4e5f": {
+      "id": "6b7c8d9e-0f1a-5b2c-9d3e-4f5a6b7c8d9e",
+      "mangadexId": "c1d2e3f4-a5b6-4c7d-8e9f-0a1b2c3d4e5f",
+      "mediaType": "manga",
+      "defaultTitle": "Obscure Oneshot",
+      "tags": [],
+      "contentRating": "safe",
+      "state": "active",
+      "updatedAt": 1765000000000,
+      "descriptions": {},
+      "authors": [],
+      "artists": [],
+      "officialLinks": [],
+      "attribution": "mangadex"
+    },
+    "d2e3f4a5-b6c7-4d8e-9f0a-1b2c3d4e5f6a": {
+      "id": "7c8d9e0f-1a2b-5c3d-8e4f-5a6b7c8d9e0f",
+      "mangadexId": "d2e3f4a5-b6c7-4d8e-9f0a-1b2c3d4e5f6a",
+      "mediaType": "manga",
+      "defaultTitle": "Long Lists Manga",
+      "descriptions": {
+        "en": "English only."
+      },
+      "tags": [
+        "action",
+        "adventure",
+        "comedy",
+        "drama",
+        "fantasy",
+        "romance",
+        "mystery",
+        "horror",
+        "sports",
+        "music",
+        "school life",
+        "slice of life",
+        "historical",
+        "magic",
+        "mecha",
+        "medical",
+        "military",
+        "psychological",
+        "thriller",
+        "tragedy"
+      ],
+      "contentRating": "safe",
+      "state": "active",
+      "updatedAt": 1765000000000,
+      "status": "ongoing",
+      "authors": [
+        {
+          "id": "00000001-0000-4000-8000-000000000001",
+          "name": "Author One"
+        },
+        {
+          "id": "00000002-0000-4000-8000-000000000002",
+          "name": "Author Two"
+        },
+        {
+          "id": "00000003-0000-4000-8000-000000000003",
+          "name": "Author Three"
+        },
+        {
+          "id": "00000004-0000-4000-8000-000000000004",
+          "name": "Author Four"
+        },
+        {
+          "id": "00000005-0000-4000-8000-000000000005",
+          "name": "Author Five"
+        }
+      ],
+      "artists": [
+        {
+          "id": "00000006-0000-4000-8000-000000000006",
+          "name": "Artist One"
+        }
+      ],
+      "officialLinks": [],
+      "attribution": "mangadex"
+    }
   }
 }

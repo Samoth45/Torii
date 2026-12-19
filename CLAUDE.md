@@ -9,6 +9,7 @@ Spec-Driven Development: every change starts from a backlog task and its require
    `specs/requirements.md` (search by ID, e.g. `SYNC-04`). Do not read whole spec files.
 2. Read only the spec sections, decisions and ADRs named in the task's "Réf." line
    (`specs/tech/NN-*.md`, `D-xx` in `specs/tech/01-decisions.md`, `specs/adr/ADR-NNN.md`).
+   A task that builds or changes a screen also reads its mockup in `design/screens/`.
 3. If the task, the specs and the code disagree, stop and ask. Never guess a business rule.
 4. Work on a branch named `task/T-xxx-<slug>` (or `task/V-xx-<slug>`), opened as a PR to `staging`.
    A fix of a task already merged goes on `fix/T-xxx-<slug>` (no task check, specs 10);
@@ -56,7 +57,7 @@ Use the `start-task` skill for the full checklist.
 - `packages/config` shared TypeScript, ESLint, Prettier and Vitest configs
 - `specs/` requirements, glossary, technical specs (one file per section), ADRs (ADR-001 … ADR-029),
   backlog, design and legal docs — the source of truth
-- `design/` design system export (README, tokens, components)
+- `design/` design system export (README, tokens, components) and screen mockups (`design/screens/`)
 - `.devcontainer/` the dev container (D-46) · `.claude/` rules and skills for Claude Code
 
 Each app/package has its own CLAUDE.md, loaded when you work there.

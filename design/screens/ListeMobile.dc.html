@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Ma liste avec feuille d'édition — mobile</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0}
+a{color:#ff6a45;text-decoration:none}
+.el{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+</style>
+</helmet>
+<div style="width:390px;height:844px;box-sizing:border-box;position:relative;overflow:hidden;background:#0f0f11;color:#ededef;font-family:Inter,system-ui,sans-serif;font-size:14px;line-height:20px">
+
+  <header style="height:56px;display:flex;align-items:center;gap:8px;padding:0 16px;background:#17171a;border-bottom:1px solid #2a2a30">
+    <span style="font-size:20px;line-height:28px;font-weight:600">Ma liste</span>
+    <span aria-label="Synchronisation en cours" style="margin-left:auto;width:8px;height:8px;border-radius:9999px;background:#e5b84a"></span>
+    <button aria-label="Filtrer" style="height:32px;padding:0 12px;border:1px solid #3a3a42;border-radius:6px;background:#17171a;color:#ededef;font:inherit;font-size:13px">En cours · 6</button>
+  </header>
+
+  <div style="display:flex;flex-direction:column">
+    <sc-for list="{{rows}}" as="r" hint-placeholder-count="8">
+      <div style="display:flex;align-items:center;gap:12px;padding:10px 16px;border-bottom:1px solid #2a2a30">
+        <span style="width:40px;aspect-ratio:2/3;border-radius:4px;border:1px solid #2a2a30;background:{{r.c}};flex:none"></span>
+        <span style="flex:1;min-width:0"><span class="el" style="display:block;font-weight:500">{{r.t1}}</span><span style="display:block;font-size:12px;color:#8b8b94">{{r.prog}}</span></span>
+        <button style="height:36px;min-width:44px;padding:0 10px;border:1px solid #3a3a42;border-radius:6px;background:transparent;color:#ededef;font:inherit;font-size:13px;font-weight:600">+1</button>
+      </div>
+    </sc-for>
+  </div>
+
+  <div style="position:absolute;inset:0;background:rgba(0,0,0,0.6)"></div>
+
+  <section aria-label="Modifier l'entrée" style="position:absolute;left:0;right:0;bottom:0;height:560px;box-sizing:border-box;background:#26262b;border-top:1px solid #3a3a42;border-radius:10px 10px 0 0;padding:8px 16px 24px;display:flex;flex-direction:column;gap:18px">
+    <div style="width:40px;height:4px;border-radius:9999px;background:#3a3a42;align-self:center"></div>
+    <div style="display:flex;gap:12px;align-items:center">
+      <span style="width:44px;aspect-ratio:2/3;border-radius:4px;background:#2e3a4f;border:1px solid #3a3a42;flex:none"></span>
+      <div style="flex:1;min-width:0"><div style="font-size:16px;line-height:24px;font-weight:600">Frieren</div><div style="font-size:13px;color:#a1a1aa">Sousou no Frieren</div></div>
+      <button aria-label="Fermer" style="width:44px;height:44px;border:0;background:transparent;color:#a1a1aa;font-size:20px">×</button>
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:8px">
+      <span style="font-size:12px;font-weight:500;color:#a1a1aa">Statut</span>
+      <div style="display:flex;gap:6px;overflow-x:auto">
+        <sc-for list="{{statuses}}" as="s" hint-placeholder-count="5">
+          <button style="flex:none;display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 12px;border-radius:9999px;border:1px solid {{s.bd}};background:{{s.bg}};color:#ededef;font:inherit;font-size:13px;font-weight:500"><span style="width:8px;height:8px;border-radius:9999px;background:{{s.dot}}"></span>{{s.l}}</button>
+        </sc-for>
+      </div>
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:8px">
+      <span style="font-size:12px;font-weight:500;color:#a1a1aa">Progression</span>
+      <div style="display:flex;align-items:center;height:52px;border:1px solid #3a3a42;border-radius:6px;background:#1f1f23">
+        <button aria-label="Moins un" style="width:56px;height:50px;border:0;background:transparent;color:#ededef;font:inherit;font-size:20px">−</button>
+        <span style="flex:1;text-align:center;font-size:20px;font-weight:600">18 <span style="color:#8b8b94;font-weight:400">/ 28</span></span>
+        <button aria-label="Plus un" style="width:56px;height:50px;border:0;border-radius:0 5px 5px 0;background:#d63a1f;color:#fff;font:inherit;font-size:20px">+</button>
+      </div>
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:8px">
+      <span style="font-size:12px;font-weight:500;color:#a1a1aa">Note</span>
+      <div style="display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px">
+        <sc-for list="{{scores}}" as="n" hint-placeholder-count="10">
+          <button style="height:40px;border-radius:4px;border:1px solid {{n.bd}};background:{{n.bg}};color:#ededef;font:inherit;font-size:13px;font-weight:600">{{n.v}}</button>
+        </sc-for>
+      </div>
+    </div>
+
+    <button style="height:44px;border:1px solid #3a3a42;border-radius:6px;background:transparent;color:#ededef;font:inherit;font-weight:500">Dates, revisionnages, commentaire…</button>
+    <div style="margin-top:auto;font-size:12px;color:#8b8b94;text-align:center">Enregistré sur cet appareil · envoi en cours</div>
+  </section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const C = ['#2e3a4f','#4a2f2b','#2f4a3c','#463a2a','#3b2f4a','#2a4148'];
+    const S = [['En cours', '#4c9aff'], ['Terminé', '#3fb67a'], ['En pause', '#e5b84a'], ['Abandonné', '#8b8b94'], ['Prévu', '#a78bfa']];
+    return {
+      rows: [
+        ['Frieren', 'Ép. 18 / 28'], ["L'Attaque des Titans", 'Ép. 12 / 25'], ['One Piece', 'Ch. 1102 / ?'],
+        ['Spy×Family', 'Ép. 5 / 12'], ['Vinland Saga', 'Ch. 140 / 220'], ['Dandadan', 'Ép. 3 / 12']
+      ].map((r, i) => ({ t1: r[0], prog: r[1], c: C[i] })),
+      statuses: S.map((s, i) => ({ l: s[0], dot: s[1], bg: i === 0 ? 'rgba(214,58,31,0.16)' : '#1f1f23', bd: i === 0 ? '#ff6a45' : '#3a3a42' })),
+      scores: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((v) => ({ v, bg: v === 9 ? '#d63a1f' : '#1f1f23', bd: v === 9 ? '#d63a1f' : '#3a3a42' }))
+    };
+  }
+}
+</script>
+</body>
+</html>

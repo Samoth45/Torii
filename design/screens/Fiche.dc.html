@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Fiche d'une œuvre — desktop</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0;background:#0f0f11}
+a{color:#ff6a45;text-decoration:none}a:hover{color:#ff8a6b}
+</style>
+</helmet>
+<div style="min-height:100vh;background:#0f0f11;color:#ededef;font-family:Inter,system-ui,sans-serif;font-size:14px;line-height:20px">
+
+<header style="height:56px;display:flex;align-items:center;gap:24px;padding:0 32px;background:#17171a;border-bottom:1px solid #2a2a30">
+  <span style="display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:16px;letter-spacing:-0.01em;white-space:nowrap;color:#ededef"><svg viewBox="28 28 104 104" width="24" height="24" aria-hidden="true" style="flex:none"><defs><mask id="torii-cut-fiche" maskUnits="userSpaceOnUse" x="0" y="0" width="160" height="160"><rect width="160" height="160" fill="#fff"></rect><g fill="#000"><path d="M42.88 51.28 Q80 57.68 117.12 51.28 L115.84 58.96 Q80 64.08 44.16 58.96 Z"></path><rect x="78.08" y="60" width="3.84" height="12"></rect><rect x="53.12" y="71.76" width="53.76" height="5.12"></rect><path d="M62.08 58.96 L67.2 58.96 L65.92 112.72 L59.52 112.72 Z"></path><path d="M92.8 58.96 L97.92 58.96 L100.48 112.72 L94.08 112.72 Z"></path></g></mask></defs><circle cx="80" cy="80" r="52" fill="#d63a1f" mask="url(#torii-cut-fiche)"></circle></svg>Torii</span>
+  <nav style="display:flex;gap:4px">
+    <a href="Main.dc.html" style="padding:6px 12px;border-radius:6px;font-weight:500;color:#a1a1aa">Accueil</a>
+    <a href="#" style="padding:6px 12px;border-radius:6px;font-weight:500;background:rgba(214,58,31,0.16);color:#ff6a45">Découvrir</a>
+    <a href="Liste.dc.html" style="padding:6px 12px;border-radius:6px;font-weight:500;color:#a1a1aa">Ma liste</a>
+    <a href="Stats.dc.html" style="padding:6px 12px;border-radius:6px;font-weight:500;color:#a1a1aa">Stats</a>
+  </nav>
+  <label style="flex:1;max-width:520px;height:34px;display:flex;align-items:center;gap:8px;padding:0 12px;border:1px solid #3a3a42;border-radius:6px;background:#1f1f23;color:#8b8b94">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8b8b94" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+    <input aria-label="Rechercher" placeholder="Rechercher un anime, un manga…" style="flex:1;min-width:0;background:transparent;border:0;outline:0;color:#ededef;font:inherit">
+  </label>
+  <div style="margin-left:auto;display:flex;align-items:center;gap:12px">
+    <span style="display:inline-flex;align-items:center;gap:8px;height:28px;padding:0 12px;border-radius:9999px;border:1px solid #2a2a30;font-size:12px;font-weight:500;color:#a1a1aa"><span style="width:8px;height:8px;border-radius:9999px;background:#3fb67a"></span>À jour</span>
+    <button aria-label="Compte et réglages" style="width:32px;height:32px;border-radius:9999px;background:#26262b;border:1px solid #3a3a42;cursor:pointer"></button>
+  </div>
+</header>
+
+<div style="position:relative;height:300px;background:#26323f;overflow:hidden">
+  <div style="position:absolute;inset:0;display:grid;place-items:center;color:#8b8b94;font-size:13px">[Bannière TMDB, ou couverture floutée en repli]</div>
+  <div style="position:absolute;left:0;right:0;bottom:0;height:160px;background:linear-gradient(180deg,rgba(15,15,17,0) 0%,#0f0f11 100%)"></div>
+</div>
+
+<main style="max-width:2000px;margin:-140px auto 0;padding:0 32px 48px;position:relative;display:flex;flex-wrap:wrap;gap:32px;align-items:flex-start">
+
+  <div style="flex:0 0 240px;display:flex;flex-direction:column;gap:12px">
+    <div style="aspect-ratio:2/3;border-radius:6px;border:1px solid #3a3a42;background:#2e3a4f"></div>
+    <button style="height:40px;border:0;border-radius:6px;background:#d63a1f;color:#fff;font:inherit;font-weight:600;cursor:pointer">Ajouter à ma liste</button>
+    <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px">
+      <button style="height:36px;border:1px solid #3a3a42;border-radius:6px;background:#17171a;color:#ededef;font:inherit;font-weight:500">Prévu</button>
+      <button aria-label="Favori" style="height:36px;border:1px solid #3a3a42;border-radius:6px;background:#17171a;color:#ededef;font:inherit;font-weight:500">Favori</button>
+    </div>
+  </div>
+
+  <div style="flex:999 1 520px;min-width:0;display:flex;flex-direction:column;gap:24px;padding-top:96px">
+    <div>
+      <h1 style="margin:0;font-size:36px;line-height:40px;font-weight:700;letter-spacing:-0.02em">Frieren</h1>
+      <div style="margin-top:4px;font-size:16px;color:#a1a1aa">Sousou no Frieren</div>
+      <div style="margin-top:12px;display:flex;flex-wrap:wrap;gap:8px;color:#a1a1aa;font-size:13px">
+        <span>TV</span><span>·</span><span>28 épisodes</span><span>·</span><span>Automne 2023</span><span>·</span><span>Madhouse</span><span>·</span><span style="color:#ededef;font-weight:600">8,9</span><span>note moyenne</span>
+      </div>
+      <div style="margin-top:12px;display:flex;flex-wrap:wrap;gap:8px">
+        <span style="height:24px;padding:0 8px;display:inline-flex;align-items:center;border-radius:4px;background:#1f1f23;font-size:12px;font-weight:500">Aventure</span>
+        <span style="height:24px;padding:0 8px;display:inline-flex;align-items:center;border-radius:4px;background:#1f1f23;font-size:12px;font-weight:500">Fantasy</span>
+        <span style="height:24px;padding:0 8px;display:inline-flex;align-items:center;border-radius:4px;background:#1f1f23;font-size:12px;font-weight:500">Drame</span>
+        <span style="height:24px;padding:0 8px;display:inline-flex;align-items:center;border-radius:4px;background:#1f1f23;font-size:12px;font-weight:500">Elfes</span>
+        <span style="height:24px;padding:0 8px;display:inline-flex;align-items:center;border-radius:4px;background:#1f1f23;font-size:12px;font-weight:500">Voyage</span>
+      </div>
+    </div>
+
+    <p style="margin:0;max-width:68ch;font-size:16px;line-height:26px;color:#ededef">Après la victoire contre le Roi démon, la mage elfe Frieren voit ses anciens compagnons humains vieillir puis disparaître. Elle repart sur les routes pour comprendre ce qu'ils représentaient pour elle.</p>
+
+    <section style="display:flex;flex-direction:column;gap:12px">
+      <div style="display:flex;align-items:baseline;gap:12px"><h3 style="margin:0;font-size:16px;line-height:24px;font-weight:600">Où regarder</h3><span style="font-size:13px;color:#8b8b94">France</span><a href="#" style="margin-left:auto;font-size:13px">Changer de pays</a></div>
+      <div style="display:flex;flex-wrap:wrap;gap:12px">
+        <a href="#" style="display:flex;align-items:center;gap:12px;padding:12px 16px;border:1px solid #2a2a30;border-radius:10px;background:#17171a;color:#ededef;min-width:220px">
+          <span style="width:32px;height:32px;border-radius:6px;background:#3a3a42"></span>
+          <span><span style="display:block;font-weight:500">Crunchyroll</span><span style="display:block;font-size:12px;color:#8b8b94">Abonnement · VOSTFR</span></span>
+        </a>
+        <a href="#" style="display:flex;align-items:center;gap:12px;padding:12px 16px;border:1px solid #2a2a30;border-radius:10px;background:#17171a;color:#ededef;min-width:220px">
+          <span style="width:32px;height:32px;border-radius:6px;background:#3a3a42"></span>
+          <span><span style="display:block;font-weight:500">[Plateforme]</span><span style="display:block;font-size:12px;color:#8b8b94">Achat ou location</span></span>
+        </a>
+      </div>
+      <div style="font-size:12px;color:#8b8b94">Disponibilités : JustWatch via TMDB</div>
+    </section>
+
+    <section style="display:flex;flex-direction:column;gap:12px">
+      <h3 style="margin:0;font-size:16px;line-height:24px;font-weight:600">Personnages principaux</h3>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px">
+        <sc-for list="{{chars}}" as="ch" hint-placeholder-count="4">
+          <div style="display:flex;align-items:center;gap:12px;padding:8px;border:1px solid #2a2a30;border-radius:10px;background:#17171a">
+            <span style="width:40px;height:56px;border-radius:4px;background:#26262b;flex:none"></span>
+            <span style="min-width:0"><span style="display:block;font-weight:500">{{ch.n}}</span><span style="display:block;font-size:12px;color:#8b8b94">{{ch.r}}</span></span>
+          </div>
+        </sc-for>
+      </div>
+    </section>
+  </div>
+
+  <aside style="flex:1 1 300px;max-width:380px;display:flex;flex-direction:column;gap:16px;padding-top:96px">
+    <div style="border:1px solid #2a2a30;border-radius:10px;background:#17171a;padding:16px;display:flex;flex-direction:column;gap:10px">
+      <h3 style="margin:0 0 4px;font-size:16px;line-height:24px;font-weight:600">Informations</h3>
+      <sc-for list="{{infos}}" as="it" hint-placeholder-count="6">
+        <div style="display:flex;gap:12px;font-size:13px"><span style="width:96px;flex:none;color:#8b8b94">{{it.k}}</span><span>{{it.v}}</span></div>
+      </sc-for>
+    </div>
+    <div style="border:1px solid #2a2a30;border-radius:10px;background:#17171a;padding:16px;display:flex;flex-direction:column;gap:12px">
+      <h3 style="margin:0;font-size:16px;line-height:24px;font-weight:600">Relations</h3>
+      <a href="#" style="display:flex;gap:12px;align-items:center;color:#ededef">
+        <span style="width:40px;aspect-ratio:2/3;border-radius:4px;background:#2f4a3c;flex:none"></span>
+        <span><span style="display:block;font-size:12px;color:#8b8b94">Suite</span><span style="display:block;font-weight:500">Frieren, saison 2</span></span>
+      </a>
+      <a href="#" style="display:flex;gap:12px;align-items:center;color:#ededef">
+        <span style="width:40px;aspect-ratio:2/3;border-radius:4px;background:#463a2a;flex:none"></span>
+        <span><span style="display:block;font-size:12px;color:#8b8b94">Œuvre d'origine</span><span style="display:block;font-weight:500">Frieren (manga)</span></span>
+      </a>
+    </div>
+  </aside>
+
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1280}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      chars: [
+        { n: 'Frieren', r: 'Principal' },
+        { n: 'Fern', r: 'Principal' },
+        { n: 'Stark', r: 'Principal' },
+        { n: 'Himmel', r: 'Secondaire' }
+      ],
+      infos: [
+        { k: 'Format', v: 'TV' },
+        { k: 'Épisodes', v: '28 × 24 min' },
+        { k: 'Statut', v: 'Terminé' },
+        { k: 'Saison', v: 'Automne 2023' },
+        { k: 'Studio', v: 'Madhouse' },
+        { k: 'Source', v: 'Manga' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

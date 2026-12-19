@@ -108,13 +108,40 @@
       "characters": "Personnages",
       "staff": "Staff",
       "role": "{role, select, main {Principal} supporting {Secondaire} other {}}"
+    }
+  },
+  "manga": {
+    "factsLabel": "Informations",
+    "facts": {
+      "status": "Statut",
+      "demographic": "Démographie",
+      "year": "Année",
+      "chapters": "Chapitres",
+      "authors": "Auteurs",
+      "artists": "Artistes",
+      "rating": "Note MangaDex"
     },
+    "status": "{status, select, ongoing {En cours} completed {Terminé} hiatus {En pause} cancelled {Abandonné} other {}}",
+    "demographic": "{demographic, select, shounen {Shōnen} shoujo {Shōjo} seinen {Seinen} josei {Josei} other {}}",
+    "rating": "{rating} / 10",
+    "tags": "Genres et tags",
+    "description": "Résumé",
+    "descriptionLanguage": "{language, select, en {Résumé disponible en anglais seulement.} fr {Résumé disponible en français seulement.} other {}}",
+    "links": {
+      "title": "Où lire",
+      "loading": "Chargement des liens…",
+      "empty": "Aucun lien officiel connu.",
+      "notice": "Liens officiels saisis par la communauté MangaDex. Le domaine de chaque lien est indiqué.",
+      "site": "{key, select, engtl {Édition anglaise officielle} raw {Édition originale officielle} amz {Amazon} ebj {eBookJapan} cdj {CDJapan} bw {BookWalker} other {Lien officiel}}"
+    }
+  },
+  "work": {
+    "loading": "Chargement de la fiche…",
     "notFound": {
       "title": "Œuvre introuvable",
       "description": "Cette œuvre n'existe pas ou n'est plus au catalogue.",
       "action": "Découvrir des œuvres"
-    },
-    "loading": "Chargement de la fiche…"
+    }
   },
   "availability": {
     "title": "Où regarder",
@@ -138,6 +165,7 @@
     "catalog": "Catalogue : anime-offline-database (cedya77) et manami-project, ODbL 1.0",
     "myanimelist": "Titres, personnages et staff : MyAnimeList (via Tenrai)",
     "tmdb": "Synopsis et images : TMDB",
+    "mangadex": "Données : MangaDex",
     "sources": "Sources et attributions"
   },
   "errors": {
