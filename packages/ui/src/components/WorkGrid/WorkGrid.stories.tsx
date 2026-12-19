@@ -55,8 +55,24 @@ export default meta;
 
 type Story = StoryObj<typeof meta>;
 
-/** Two columns at 360 px. */
-export const Default: Story = {};
+const columnCount = (grid: HTMLElement): number =>
+  getComputedStyle(grid).gridTemplateColumns.split(' ').length;
+
+const gridIn = (root: HTMLElement): HTMLElement => {
+  const grid = root.querySelector<HTMLElement>('[data-slot="work-grid"]');
+  if (grid === null) throw new Error('grid missing');
+  return grid;
+};
+
+const desktop = { viewport: { value: '100pct-100pct' } } as const;
+
+/** Three columns at 360 px: below md a card is at least `cover-min-sm` (100 px) wide. */
+export const Default: Story = {
+  name: '[UI-05] three columns at 360 px',
+  play: async ({ canvasElement }) => {
+    await expect(columnCount(gridIn(canvasElement))).toBe(3);
+  },
+};
 
 export const Loading: Story = {
   render: () => (
@@ -70,13 +86,14 @@ export const Loading: Story = {
 
 export const Light: Story = { globals: { theme: 'light' } };
 
-const columnCount = (grid: HTMLElement): number =>
-  getComputedStyle(grid).gridTemplateColumns.split(' ').length;
+/** Wide screen: a card is at least `cover-min` (160 px) wide. */
+export const Desktop: Story = { globals: desktop };
 
 export const ColumnsGrow: Story = {
   name: '[UI-05] grid adds columns as width grows',
+  globals: desktop,
   render: () => (
-    // Clipped, not scrolled: the widths below exceed the 360 px viewport.
+    // Clipped, not scrolled: the widths below may exceed the viewport.
     <div className="overflow-hidden">
       <div data-testid="frame">
         <Cards />
@@ -85,15 +102,14 @@ export const ColumnsGrow: Story = {
   ),
   play: async ({ canvas }) => {
     const frame = canvas.getByTestId('frame');
-    const grid = frame.querySelector<HTMLElement>('[data-slot="work-grid"]');
-    if (grid === null) throw new Error('grid missing');
-    // cover-min 160 px, gap 12 px below md: n columns from 172 n − 12 px.
+    const grid = gridIn(frame);
+    // From md: cover-min 160 px, gap 16 px, so n columns from 176 n − 16 px.
     const expected: readonly (readonly [number, number])[] = [
       [160, 1],
       [340, 2],
       [700, 4],
-      [1200, 7],
-      [1720, 10],
+      [1200, 6],
+      [1720, 9],
       // Capped at content-max (2000 px): no more columns past it.
       [2600, 11],
     ];

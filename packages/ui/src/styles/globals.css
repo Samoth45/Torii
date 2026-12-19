@@ -61,9 +61,16 @@
   }
 }
 
-/* Grid of covers (UI-05, WorkGrid): a column is added each time `cover-min` fits. */
+/*
+ * Grid of covers (UI-05, WorkGrid): a column is added each time a card fits. Below `breakpoint-md`
+ * the minimum is `cover-min-sm` (three columns at 360 px, mobile mockups, T-311), from md `cover-min`.
+ */
 @utility grid-cols-covers {
-  grid-template-columns: repeat(auto-fill, minmax(var(--cover-min), 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(var(--cover-min-sm), 1fr));
+
+  @variant md {
+    grid-template-columns: repeat(auto-fill, minmax(var(--cover-min), 1fr));
+  }
 }
 
 /* Bottom safe area of the device (home indicator), under the BottomTabBar. */
