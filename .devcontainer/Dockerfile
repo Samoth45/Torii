@@ -1,7 +1,7 @@
 # Torii dev container (specs D-46): the reference development environment (Linux, like CI).
 # Base image: node:26.14.0-trixie (= tag 26-trixie, Debian 13), pinned by tag and multi-arch index digest.
 # Digest read on Docker Hub on 05/12/2026 (image rebuilt on 04/12/2026 23:40 UTC).
-FROM node:26.14.0-trixie@sha256:7cac8c49096be811e6fd4b965ace0998580f863837b09ad882cc236c461ac48a
+FROM node:26.15.1-trixie@sha256:92161bd46fb90ae229ff170d73c37f231bb152f52d2264b72b8ac5d00c760f21
 
 # pnpm 12: stable line published under the `latest-12` dist-tag (specs 0.1).
 ARG PNPM_VERSION=12.26.0
