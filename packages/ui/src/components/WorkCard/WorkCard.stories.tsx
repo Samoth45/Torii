@@ -88,6 +88,11 @@ export const OpensPanel: Story = {
   },
 };
 
+/** In a ranking: the place on the cover. */
+export const Ranked: Story = { args: { rank: '1', meta: '9,10 / 10, Série TV, 2013' } };
+
+export const RankedLight: Story = { ...Ranked, globals: { theme: 'light' } };
+
 /** Loading. */
 export const Loading: Story = { render: () => <WorkCardSkeleton /> };
 
