@@ -7,7 +7,7 @@
 |---|---|---|---|
 | `/` | Server (sections publiques) + Client (sections perso) | tableau de bord : En cours (+1), Pour toi, Cette saison, Populaire, mini-stats, emplacement « Nouveaux épisodes » ; onboarding si liste vide | UI-06, RECO-04 |
 | `/discover` | Server | recherche + filtres (état dans l'URL) | DISC-01, DISC-02 |
-| `/discover/seasons/[year]/[season]` | Server | saison | DISC-03 |
+| `/discover/seasons/[year]/[season]` | Server | saison, œuvres par format ; `/discover/seasons` redirige vers la saison en cours | DISC-03 |
 | `/discover/rankings/anime`, `/discover/rankings/manga` | Server | classements | DISC-04, DISC-05 |
 | `/discover/popular` | Server | populaire | DISC-06 |
 | `/anime/[id]`, `/manga/[mangadexId]` | Server + îlots Client | fiche | CAT-01…08, DISPO-* |
@@ -39,10 +39,12 @@
 - `WorkTitle` applique LANG-02 avec `resolveWorkTitle` (fonction pure, testée en Node). Les titres vides ou faits d'espaces comptent comme inconnus. « Identique » veut dire égal après suppression des espaces de début et de fin (sans ignorer la casse).
 - `CoverImage` affiche le repli neutre si l'URL manque, si c'est une image par défaut du socle (7.6, `PLACEHOLDER_COVER_URLS`) ou si l'image échoue (`onerror`). L'image est décorative (`alt=""`) : le titre voisin nomme l'œuvre.
 - `WorkGrid` utilise l'utilitaire `grid-cols-covers` (`globals.css`), plafonné à `content-max`. Largeur minimale d'une carte : `cover-min-sm` (100 px) sous `breakpoint-md`, soit trois colonnes à 360 px comme les maquettes mobiles, puis `cover-min` (160 px). Token ajouté par T-311 dans `design/tokens.json`, à reporter dans le design system de claude.ai.
+- `WorkCard` accepte un rang (`rank`, T-312), affiché en badge en bas à gauche de la couverture.
 - `WorkCard` et `WorkRow` s'ouvrent par le titre principal, étendu à toute la carte ou la ligne : lien vers la fiche (`href`, avec le `Link` de l'app en `linkComponent`) ou bouton qui ouvre le panneau d'édition (`onOpen`). Le nom accessible du bouton **+1** est « +1 » suivi du libellé traduit (« Épisode suivant »), pour contenir le texte visible (règle axe `label-content-name-mismatch`).
 - Les textes formatés (métadonnées, note, progression « ch. 214 / ? ») viennent de l'appelant. `WorkRowList` porte l'en-tête des colonnes. Le tri arrive avec la page « Ma liste ».
 
 **Navigation** (T-207, `src/components/<Nom>/`) :
+- `SectionNav` (T-312) : liens entre les pages d'une même section, un `<nav>` nommé avec `aria-current="page"`, pas des onglets ARIA. Variante `bar` (soulignée) sous le titre des pages de Découvrir, variante `segmented` pour un choix dans une page (Anime / Manga). Une seule ligne : trop étroit, la barre défile seule (UI-10). Liens de 40 px de haut.
 - `Logo` : variantes `lockup` et `mark`, symbole en SVG inline avec un masque par instance (`useId`), mot « Torii » en texte (`BRAND_NAME`, jamais traduit).
 - `TopBar` reçoit les entrées (`NavItem`), la page active, le champ de recherche et un emplacement `actions` à droite. Au MVP, `actions` porte la bascule de thème. L'indicateur de sync et le menu du compte (« Se connecter » en invité) y arrivent avec T-503. Sous `breakpoint-md` : symbole seul, navigation masquée, recherche en icône.
 - `BottomTabBar` : sous `breakpoint-md` seulement, fixée en bas, au-dessus de la zone de sécurité (`pb-safe-bottom`). Sa bordure est comprise dans `tabbar-height`. La page lui laisse la place avec `pb-tabbar` (`globals.css`).
@@ -80,6 +82,10 @@
 - Aucun résultat dans les deux blocs : `EmptyState` « Aucun résultat » (DISC-01 CA2), avec « Réinitialiser les filtres » quand un filtre est actif.
 - Hors ligne (UI-11 CA2) : la page suit `navigator.onLine` (`useOnline`, `src/features/network/`). Sans réseau, les résultats laissent place à `OfflineState` et un changement de filtre ne navigue pas (une navigation sans réseau finirait sur la page d'erreur du navigateur).
 - Préférence `erotica` : pas encore envoyée (T-406), ni à la recherche ni à `GET /tags`.
+- **Liens de Découvrir** (T-312, UI-03) : sous le titre des quatre pages, au même endroit, `SectionNav` mène à Recherche (`/discover`), Saisons (saison en cours), Classements (`/discover/rankings/anime`) et Populaire (`/discover/popular`). « Découvrir » reste l'entrée active des barres du haut et du bas. Les filtres d'une page ne sont pas transmis aux autres. **Écart avec les maquettes** `Decouvrir*.dc.html`, qui n'ont pas cette barre : canevas à mettre à jour. Le titre et la barre viennent du `layout.tsx` de chaque page (`DiscoverSection`) : ils restent en place pendant le chargement, une erreur ou hors ligne. La recherche est dans le groupe de routes `(search)`, pour que son `loading.tsx` ne couvre pas les autres pages.
+- **Saisons** (T-312, DISC-03) : une section par format (Séries TV, Films, ONA, OVA, Spéciaux, puis « Format inconnu »), chacune repliée à 24 œuvres avec « Voir plus » (UI-12, `LIST_LIMITS.seasonWorks`). Liens vers la saison précédente, la suivante et, ailleurs, la saison en cours. Une URL qui n'est pas une saison redirige (`307`) vers la saison en cours.
+- **Classements** (T-312) : choix Anime / Manga par deux liens (deux pages). Anime (DISC-04) : filtres format et année dans l'URL seulement (`ranking-params.ts`), valeur invalide ignorée. Rang sur la couverture, score à 2 décimales dans les métadonnées, « Voir plus » (`useMorePages`, partagé avec la recherche). La source du classement est écrite au-dessus des œuvres (DISC-05 CA1).
+- **Populaire** (T-312, DISC-06) : sections Anime et Manga lues à part, chacune avec sa source. Une source en panne : message dans sa section seulement, les deux en panne : `error.tsx`.
 - Fiches (CAT-06) : les tags sont des liens, un badge par groupe avec le libellé du groupe (`tag-links.ts`), vers `/discover?type=<type de la fiche>&genres=<clé du groupe>`. Sans la liste des tags, tag brut et lien sur le tag brut.
 
 **Listes longues** (T-316, UI-12) :

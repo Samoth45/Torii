@@ -5,7 +5,12 @@ import { parseDiscoverParams } from '../discover/discover-params';
 import {
   catalogApiHeaders,
   getAnimeDetails,
+  getAnimeRanking,
+  getAnimeSeason,
   getMangaDetails,
+  getMangaRanking,
+  getPopularAnime,
+  getPopularManga,
   getTagGroups,
   searchCatalog,
 } from './catalog-api';
@@ -183,5 +188,50 @@ describe('catalog API client of the server, search and tags', () => {
       Response.json({ error: 'SOURCE_UNAVAILABLE' }, { status: 503 }),
     );
     await expect(getTagGroups('mangadex')).resolves.toEqual({ ok: false, error: 'INTERNAL_ERROR' });
+  });
+});
+
+describe('catalog API client of the server, seasons, rankings and popular', () => {
+  it('[D-53] each view reads its own route, revalidated like the API', async () => {
+    const page = { page: 1, results: [], hasMore: false };
+    const views = [
+      {
+        path: '/api/anime/seasons/2026/fall',
+        body: [],
+        call: () => getAnimeSeason({ year: 2026, season: 'fall' }),
+      },
+      {
+        path: '/api/anime/rankings?format=movie',
+        body: { source: 'anime_dataset', ...page },
+        call: () => getAnimeRanking({ format: 'movie', year: undefined }),
+      },
+      {
+        path: '/api/manga/rankings',
+        body: { source: 'mangadex', ...page },
+        call: getMangaRanking,
+      },
+      {
+        path: '/api/popular?type=anime',
+        body: { type: 'anime', source: 'anime_dataset', seasons: [], results: [] },
+        call: getPopularAnime,
+      },
+      {
+        path: '/api/popular?type=manga',
+        body: { type: 'manga', source: 'mangadex', results: [] },
+        call: getPopularManga,
+      },
+    ];
+    for (const view of views) {
+      fetchMock.mockReset();
+      fetchMock.mockResolvedValueOnce(Response.json(view.body));
+      await expect(view.call()).resolves.toEqual({ ok: true, value: view.body });
+      expect(sentRequest().url).toBe(`http://api.test:4000${view.path}`);
+      expect(sentRequest().init?.next).toEqual({ revalidate: 300 });
+      // MangaDex down, or the API: an error of this view.
+      fetchMock.mockResolvedValueOnce(
+        Response.json({ error: { code: 'SOURCE_UNAVAILABLE' } }, { status: 503 }),
+      );
+      await expect(view.call()).resolves.toEqual({ ok: false, error: 'INTERNAL_ERROR' });
+    }
   });
 });

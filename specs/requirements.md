@@ -147,18 +147,18 @@ Filtres combinables : type de média, format, statut, année/saison (anime), gen
 - CA2 : Les filtres actifs sont visibles et réinitialisables ; l'état de la recherche est partageable par URL.
 
 **DISC-03 — Saisons anime** · **MVP**
-Vue par saison (hiver, printemps, été, automne + année), avec la saison en cours par défaut et navigation vers les saisons précédentes et suivantes (dont les œuvres « à venir »).
+Vue par saison (hiver, printemps, été, automne + année), avec la saison en cours par défaut et navigation vers les saisons précédentes et suivantes (dont les œuvres « à venir »). Les œuvres sont groupées par format, séries TV d'abord. Dans un groupe : œuvres au score fiable (règle de DISC-04) par score, puis les autres par titre.
 - CA1 : Quand j'ouvre la vue saison, alors la saison courante est affichée.
 
 **DISC-04 — Classements anime** · **MVP**
-Classement des anime selon le score agrégé du socle, filtrable par format et par année.
+Classement des anime selon le score agrégé du socle, filtrable par format et par année. Seules les œuvres sorties (terminées ou en cours) et référencées par au moins 7 des 10 catalogues du socle sont classées (D-54) : le socle ne donne pas de nombre de votes, et des œuvres à venir ou inconnues y ont 10/10.
 
 **DISC-05 — Classements manga** · **MVP** (PO-03 vérifié, R-05 écarté : V-07)
 Classement des manga selon la note MangaDex (note bayésienne, qui détermine l'ordre du tri MangaDex), limité aux 10 000 premières œuvres que l'API permet de parcourir.
 - CA1 : Le classement indique explicitement que la note provient de MangaDex.
 
 **DISC-06 — Tendances / populaire** · **MVP (révisable, R-12, PO-02)**
-Une vue met en avant des œuvres populaires du moment, aussi affichée sur l'accueil (UI-06) : anime = meilleur score agrégé du socle parmi les œuvres de la saison en cours et de la précédente ; manga = œuvres les plus suivies sur MangaDex, en follows cumulés (PO-02 ; MangaDex n'offre pas de tri par tendance, V-07). Le nombre de follows n'est pas affiché à côté du rang (l'ordre de MangaDex retarde jusqu'à 2,5 % sur ses statistiques).
+Une vue met en avant des œuvres populaires du moment, aussi affichée sur l'accueil (UI-06) : anime = meilleur score agrégé du socle parmi les œuvres classables (règle de DISC-04) de la saison en cours et de la précédente ; manga = œuvres les plus suivies sur MangaDex, en follows cumulés (PO-02 ; MangaDex n'offre pas de tri par tendance, V-07). Le nombre de follows n'est pas affiché à côté du rang (l'ordre de MangaDex retarde jusqu'à 2,5 % sur ses statistiques).
 - CA1 : La vue indique la source du classement (socle anime / MangaDex).
 
 **DISC-07 — Contenu adulte dans la découverte** · **MVP**

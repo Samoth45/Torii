@@ -4,10 +4,10 @@
 import type { Metadata } from 'next';
 import { getTranslations } from 'next-intl/server';
 
-import { getTagGroups, searchCatalog } from '../../features/catalog/catalog-api';
-import { parseDiscoverParams } from '../../features/discover/discover-params';
-import type { SearchParams } from '../../features/discover/discover-params';
-import { DiscoverView } from '../../features/discover/discover-view';
+import { getTagGroups, searchCatalog } from '../../../features/catalog/catalog-api';
+import { parseDiscoverParams } from '../../../features/discover/discover-params';
+import type { SearchParams } from '../../../features/discover/discover-params';
+import { DiscoverView } from '../../../features/discover/discover-view';
 
 type Props = { readonly searchParams: Promise<SearchParams> };
 

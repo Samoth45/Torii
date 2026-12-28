@@ -9,4 +9,6 @@ export const LIST_LIMITS = {
   relations: 6,
   /** Names of studios or producers in the facts, followed by « +N ». */
   names: 3,
+  /** Works of one format on the season page: one page of the search (T-312). */
+  seasonWorks: 24,
 } as const;

@@ -10,5 +10,7 @@ export const formats = {
   number: {
     integer: { maximumFractionDigits: 0 },
     decimal: { maximumFractionDigits: 1 },
+    // Rankings: neighbours often differ by the second decimal only (DISC-04, DISC-05).
+    score: { minimumFractionDigits: 2, maximumFractionDigits: 2 },
   },
 } as const satisfies Formats;

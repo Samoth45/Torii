@@ -7,23 +7,34 @@
 // shape → INTERNAL_ERROR (the page shows its error state, UI-11).
 import 'server-only';
 
+import type { AnimeSeason } from '@torii/domain';
 import {
   animeDetailsSchema,
+  animeRankingResponseSchema,
+  animeSeasonResponseSchema,
   catalogSearchResponseSchema,
   err,
   mangaDetailsSchema,
+  mangaRankingResponseSchema,
   mangadexIdSchema,
   ok,
+  popularAnimeSchema,
+  popularMangaSchema,
   tagListResponseSchema,
   workIdSchema,
 } from '@torii/shared';
 import type {
   AnimeDetails,
+  AnimeRankingResponse,
   CatalogSearchResponse,
   MangaDetails,
+  MangaRankingResponse,
+  PopularAnime,
+  PopularManga,
   Result,
   TagGroup,
   TagSource,
+  WorkSummary,
 } from '@torii/shared';
 import type { z } from 'zod';
 
@@ -31,6 +42,8 @@ import { serverEnv } from '../../config/env';
 import type { ServerEnv } from '../../config/env';
 import { searchApiPath } from '../discover/discover-params';
 import type { DiscoverState } from '../discover/discover-params';
+import { animeRankingApiPath, mangaRankingApiPath } from '../discover/ranking-params';
+import type { AnimeRankingState } from '../discover/ranking-params';
 
 /** `s-maxage` of the API's public answers (4.3, `PUBLIC_CACHE_CONTROL`). */
 export const CATALOG_REVALIDATE_SECONDS = 300;
@@ -108,6 +121,40 @@ export const getTagGroups = async (
   const result = await read(`/api/tags?source=${source}`, tagListResponseSchema);
   return result.ok ? ok(result.value.groups) : err('INTERNAL_ERROR');
 };
+
+/** A read whose every failure shows the error state of its page or block (UI-11). */
+const readList = async <T>(
+  path: string,
+  schema: z.ZodType<T>,
+): Promise<Result<T, 'INTERNAL_ERROR'>> => {
+  const result = await read(path, schema);
+  return result.ok ? result : err('INTERNAL_ERROR');
+};
+
+// Seasons, rankings and popular (4.3, T-312). No `erotica` until the preference (T-406).
+
+/** `GET /api/anime/seasons/:year/:season`: the whole season (DISC-03). */
+export const getAnimeSeason = ({
+  year,
+  season,
+}: AnimeSeason): Promise<Result<WorkSummary[], 'INTERNAL_ERROR'>> =>
+  readList(`/api/anime/seasons/${String(year)}/${season}`, animeSeasonResponseSchema);
+
+/** `GET /api/anime/rankings`: the first page for the filters of the URL (DISC-04). */
+export const getAnimeRanking = (
+  state: AnimeRankingState,
+): Promise<Result<AnimeRankingResponse, 'INTERNAL_ERROR'>> =>
+  readList(animeRankingApiPath(state), animeRankingResponseSchema);
+
+/** `GET /api/manga/rankings`, first page (DISC-05). MangaDex down is an error. */
+export const getMangaRanking = (): Promise<Result<MangaRankingResponse, 'INTERNAL_ERROR'>> =>
+  readList(mangaRankingApiPath(), mangaRankingResponseSchema);
+
+/** `GET /api/popular` per media type (DISC-06): one may fail without the other. */
+export const getPopularAnime = (): Promise<Result<PopularAnime, 'INTERNAL_ERROR'>> =>
+  readList('/api/popular?type=anime', popularAnimeSchema);
+export const getPopularManga = (): Promise<Result<PopularManga, 'INTERNAL_ERROR'>> =>
+  readList('/api/popular?type=manga', popularMangaSchema);
 
 /** `GET /api/anime/:id` (4.3). An id that is not a UUID is unknown, without a call. */
 export const getAnimeDetails = async (id: string): Promise<AnimeDetailsResult> => {

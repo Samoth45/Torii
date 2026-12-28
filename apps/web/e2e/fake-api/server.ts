@@ -7,14 +7,21 @@
 import { readFileSync } from 'node:fs';
 import { createServer } from 'node:http';
 
+import { previousSeason, seasonAt } from '@torii/domain';
 import {
   SEARCH_PAGE_SIZE,
   animeDetailsSchema,
   animeEnrichmentSchema,
+  animeRankingQuerySchema,
+  animeRankingResponseSchema,
+  animeSeasonResponseSchema,
   availabilityCountrySchema,
   catalogSearchQuerySchema,
   interfaceLocaleSchema,
   mangaDetailsSchema,
+  mangaRankingResponseSchema,
+  popularQuerySchema,
+  popularResponseSchema,
   tagGroupSchema,
   tagSourceSchema,
   workSummarySchema,
@@ -134,6 +141,82 @@ const search = (query: CatalogSearchQuery): CatalogSearchResponse => ({
         : searchBlock('manga', query),
 });
 
+// Seasons, rankings and popular (T-312): invented works, enough to fill more than a page.
+const invented = (index: number, title: string, overrides: Partial<WorkSummary> = {}) =>
+  workSummarySchema.parse({
+    id: `0190a8b2-7c3e-7f00-8000-${String(index).padStart(12, '0')}`,
+    mediaType: 'anime',
+    defaultTitle: title,
+    format: 'tv',
+    total: 12,
+    year: 2020,
+    tags: [],
+    contentRating: 'safe',
+    state: 'active',
+    updatedAt: 0,
+    ...overrides,
+  });
+
+/** The current season holds 30 TV series and 2 movies; any other one, the fixtures of that season. */
+const seasonWorks = (year: number, season: string): WorkSummary[] => {
+  const current = seasonAt(Date.now());
+  if (year !== current.year || season !== current.season) {
+    return summaries.anime.filter((work) => work.year === year && work.season === season);
+  }
+  return [
+    ...Array.from({ length: 30 }, (_, index) =>
+      invented(index + 1, `Season Series ${String(index + 1)}`, current),
+    ),
+    invented(41, 'Season Movie 1', { ...current, format: 'movie' }),
+    invented(42, 'Season Movie 2', { ...current, format: 'movie' }),
+  ];
+};
+
+/** 30 ranked works, the 5th and the 10th being movies. */
+const ranked = Array.from({ length: 30 }, (_, index) => ({
+  ...invented(index + 101, `Ranked Work ${String(index + 1)}`, {
+    format: index === 4 || index === 9 ? 'movie' : 'tv',
+  }),
+  score: 9.1 - index / 100,
+}));
+
+const animeRanking = (query: ReturnType<typeof animeRankingQuerySchema.parse>) => {
+  const found = ranked
+    .filter(
+      (work) =>
+        (query.format === undefined || work.format === query.format) &&
+        (query.year === undefined || work.year === query.year),
+    )
+    .map((work, index) => ({ ...work, rank: index + 1 }));
+  const start = (query.page - 1) * SEARCH_PAGE_SIZE;
+  return animeRankingResponseSchema.parse({
+    source: 'anime_dataset',
+    page: query.page,
+    results: found.slice(start, start + SEARCH_PAGE_SIZE),
+    hasMore: found.length > start + SEARCH_PAGE_SIZE,
+  });
+};
+
+const rankedManga = [...manga.values()].map((details, index) => ({
+  ...workSummarySchema.parse(details),
+  rank: index + 1,
+  ...(details.rating === undefined ? {} : { rating: details.rating }),
+}));
+
+const popular = (type: 'anime' | 'manga') => {
+  const current = seasonAt(Date.now());
+  return popularResponseSchema.parse(
+    type === 'anime'
+      ? {
+          type,
+          source: 'anime_dataset',
+          seasons: [current, previousSeason(current)],
+          results: animeRanking(animeRankingQuerySchema.parse({})).results,
+        }
+      : { type, source: 'mangadex', results: rankedManga },
+  );
+};
+
 /** Query parameters as the API reads them: a repeated parameter becomes a list. */
 const paramsOf = (url: URL): Record<string, string | string[]> => {
   const params: Record<string, string | string[]> = {};
@@ -163,6 +246,7 @@ const enrichmentFor = (enrichment: AnimeEnrichment, country: string | null): Ani
 };
 
 const ANIME = /^\/api\/anime\/([^/]+)(\/enrichment)?$/;
+const SEASON = /^\/api\/anime\/seasons\/(\d{4})\/(winter|spring|summer|fall)$/;
 const MANGA = /^\/api\/manga\/([^/]+)$/;
 
 const server = createServer((request, response) => {
@@ -189,6 +273,29 @@ const server = createServer((request, response) => {
   if (request.method === 'GET' && url.pathname === '/api/tags') {
     const source = tagSourceSchema.safeParse(url.searchParams.get('source'));
     if (source.success) send(200, { source: source.data, groups: tags.get(source.data) ?? [] });
+    else send(400, { error: 'VALIDATION_FAILED' });
+    return;
+  }
+  const seasonMatch = SEASON.exec(url.pathname);
+  if (request.method === 'GET' && seasonMatch !== null) {
+    const works = seasonWorks(Number(seasonMatch[1]), seasonMatch[2] ?? '');
+    send(200, animeSeasonResponseSchema.parse(works));
+    return;
+  }
+  if (request.method === 'GET' && url.pathname === '/api/anime/rankings') {
+    const query = animeRankingQuerySchema.safeParse(paramsOf(url));
+    if (query.success) send(200, animeRanking(query.data));
+    else send(400, { error: 'VALIDATION_FAILED' });
+    return;
+  }
+  if (request.method === 'GET' && url.pathname === '/api/manga/rankings') {
+    const page = { source: 'mangadex', page: 1, results: rankedManga, hasMore: false };
+    send(200, mangaRankingResponseSchema.parse(page));
+    return;
+  }
+  if (request.method === 'GET' && url.pathname === '/api/popular') {
+    const query = popularQuerySchema.safeParse(paramsOf(url));
+    if (query.success) send(200, popular(query.data.type));
     else send(400, { error: 'VALIDATION_FAILED' });
     return;
   }

@@ -145,6 +145,7 @@
   },
   "discover": {
     "title": "Discover",
+    "pages": "{page, select, search {Search} seasons {Seasons} rankings {Rankings} popular {Popular} other {}}",
     "search": {
       "label": "Search a title",
       "placeholder": "Search a title (romaji, English, French)…"
@@ -154,6 +155,7 @@
       "value": "{type, select, all {All} anime {Anime} manga {Manga} other {}}"
     },
     "filters": {
+      "label": "Search and filters",
       "genres": "Genres and tags",
       "genresCount": "Genres and tags: {count, number}",
       "exclude": "Exclude",
@@ -219,6 +221,32 @@
       "title": "No results",
       "description": "No work matches this search. Try another title or remove some filters.",
       "reset": "Reset filters"
+    },
+    "seasons": {
+      "navLabel": "Other seasons",
+      "previous": "Previous: {season}",
+      "next": "Next: {season}",
+      "current": "Current season",
+      "group": "{format, select, tv {TV series} movie {Movies} ova {OVA} ona {ONA} special {Specials} other {Unknown format}}",
+      "count": "{count, plural, one {# anime} other {# anime}}",
+      "emptyTitle": "No anime for this season",
+      "emptyDescription": "The catalog does not know any anime airing this season yet."
+    },
+    "rankings": {
+      "title": "Rankings",
+      "pageTitle": "{type, select, anime {Anime ranking} manga {Manga ranking} other {}}",
+      "filters": "Ranking filters",
+      "source": "{source, select, mangadex {Ranked by MangaDex rating.} anime_dataset {Ranked by the aggregated score of the anime-offline-database catalog, among released and well-known works.} other {}}",
+      "list": "{source, select, mangadex {Manga ranking} anime_dataset {Anime ranking} other {}}",
+      "empty": "No ranked work matches these filters."
+    },
+    "popular": {
+      "title": "Popular",
+      "animeOrder": "Best aggregated scores of the moment. Source: anime-offline-database.",
+      "animeOrderSeasons": "{seasons}: best aggregated scores. Source: anime-offline-database.",
+      "mangaOrder": "Most followed on MangaDex. The rating shown is the MangaDex one.",
+      "animeUnavailable": "Popular anime cannot be shown right now. Try again in a moment.",
+      "empty": "No work to show right now."
     }
   },
   "availability": {
