@@ -27,6 +27,7 @@
   "dependencies": {
     "@sentry/nextjs": "11.23.0",
     "@tanstack/react-query": "5.108.6",
+    "@torii/domain": "workspace:*",
     "@torii/shared": "workspace:*",
     "@torii/ui": "workspace:*",
     "@vercel/functions": "3.12.1",

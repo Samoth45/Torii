@@ -3,10 +3,16 @@ import { Controller, Get, Header, Inject, Param, Query, Res } from '@nestjs/comm
 import {
   animeDetailsQuerySchema,
   animeEnrichmentQuerySchema,
+  animeRankingQuerySchema,
+  animeSeasonQuerySchema,
   catalogSearchQuerySchema,
   mangaAuthorQuerySchema,
   mangaDetailsQuerySchema,
+  mangaRankingQuerySchema,
   mangadexIdSchema,
+  popularQuerySchema,
+  seasonSchema,
+  seasonYearSchema,
   tagListQuerySchema,
   workIdSchema,
 } from '@torii/shared';
@@ -15,21 +21,34 @@ import type {
   AnimeDetailsQuery as AnimeDetailsOptions,
   AnimeEnrichment,
   AnimeEnrichmentQuery as AnimeEnrichmentOptions,
+  AnimeRankingQuery as AnimeRankingOptions,
+  AnimeRankingResponse,
+  AnimeSeasonQuery as AnimeSeasonOptions,
   CatalogSearchQuery,
   CatalogSearchResponse,
   MangaAuthorQuery as MangaAuthorOptions,
   MangaAuthorResponse,
   MangaDetails,
   MangaDetailsQuery as MangaDetailsOptions,
+  MangaRankingQuery as MangaRankingOptions,
+  MangaRankingResponse,
+  PopularQuery as PopularOptions,
+  PopularResponse,
+  Season,
   TagListQuery as TagListOptions,
   TagListResponse,
+  WorkSummary,
 } from '@torii/shared';
 
 import { resultToHttp } from '../common/errors/result-to-http.js';
 import { AnimeDetailsQuery } from './queries/anime-details.query.js';
 import { AnimeEnrichmentQuery } from './queries/anime-enrichment.query.js';
+import { AnimeRankingQuery } from './queries/anime-ranking.query.js';
+import { AnimeSeasonQuery } from './queries/anime-season.query.js';
 import { MangaAuthorQuery } from './queries/manga-author.query.js';
 import { MangaDetailsQuery } from './queries/manga-details.query.js';
+import { MangaRankingQuery } from './queries/manga-ranking.query.js';
+import { PopularWorksQuery } from './queries/popular.query.js';
 import { SearchWorksQuery } from './queries/search-works.query.js';
 import { TagGroupsQuery } from './queries/tags.query.js';
 
@@ -78,7 +97,28 @@ export class AnimeController {
   constructor(
     @Inject(AnimeDetailsQuery) private readonly details: AnimeDetailsQuery,
     @Inject(AnimeEnrichmentQuery) private readonly enrichment: AnimeEnrichmentQuery,
+    @Inject(AnimeSeasonQuery) private readonly seasons: AnimeSeasonQuery,
+    @Inject(AnimeRankingQuery) private readonly rankings: AnimeRankingQuery,
   ) {}
+
+  @Get('seasons/:year/:season')
+  @Header('Cache-Control', PUBLIC_CACHE_CONTROL)
+  async findSeason(
+    @Param('year', { schema: seasonYearSchema }) year: number,
+    @Param('season', { schema: seasonSchema }) season: Season,
+    @Query({ schema: animeSeasonQuerySchema }) options: AnimeSeasonOptions,
+  ): Promise<WorkSummary[]> {
+    return this.seasons.execute({ year, season }, options);
+  }
+
+  /** Declared before `:id`, which would take `rankings` for an identifier. */
+  @Get('rankings')
+  @Header('Cache-Control', PUBLIC_CACHE_CONTROL)
+  async rank(
+    @Query({ schema: animeRankingQuerySchema }) query: AnimeRankingOptions,
+  ): Promise<AnimeRankingResponse> {
+    return this.rankings.execute(query);
+  }
 
   /** An answer missing a block because the source failed is not kept by the CDN (NFR-RES-01). */
   @Get(':id/enrichment')
@@ -107,7 +147,17 @@ export class MangaController {
   constructor(
     @Inject(MangaDetailsQuery) private readonly details: MangaDetailsQuery,
     @Inject(MangaAuthorQuery) private readonly authors: MangaAuthorQuery,
+    @Inject(MangaRankingQuery) private readonly rankings: MangaRankingQuery,
   ) {}
+
+  /** Declared before `:mangadexId`. MangaDex down: `503 SOURCE_UNAVAILABLE`. */
+  @Get('rankings')
+  @Header('Cache-Control', PUBLIC_CACHE_CONTROL)
+  async rank(
+    @Query({ schema: mangaRankingQuerySchema }) query: MangaRankingOptions,
+  ): Promise<MangaRankingResponse> {
+    return resultToHttp(await this.rankings.execute(query));
+  }
 
   @Get('authors/:mangadexAuthorId')
   @Header('Cache-Control', PUBLIC_CACHE_CONTROL)
@@ -125,5 +175,19 @@ export class MangaController {
     @Query({ schema: mangaDetailsQuerySchema }) options: MangaDetailsOptions,
   ): Promise<MangaDetails> {
     return resultToHttp(await this.details.execute(id, options));
+  }
+}
+
+@Controller('popular')
+export class PopularController {
+  constructor(@Inject(PopularWorksQuery) private readonly popular: PopularWorksQuery) {}
+
+  /** Popular works of one media type, with their source (DISC-06). */
+  @Get()
+  @Header('Cache-Control', PUBLIC_CACHE_CONTROL)
+  async find(
+    @Query({ schema: popularQuerySchema }) query: PopularOptions,
+  ): Promise<PopularResponse> {
+    return resultToHttp(await this.popular.execute(query));
   }
 }

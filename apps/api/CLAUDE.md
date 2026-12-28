@@ -39,6 +39,9 @@ Since T-104: `main.ts` → `parseEnv` (`common/config/env.ts`, refuses to start 
 - Manga routes (T-306): `catalog/` reads manga through `MANGA_LOOKUP`; `manga-works.sql.ts` reads their
   `works` rows and refreshes an existing `manga_snapshots` row (never creates one, T-506 does). A manga's
   `works.id` is `mangaWorkId(mangadexId)` (`@torii/shared`, D-09). `GET /catalog/search` answers two blocks.
+- Seasons, rankings, popular (T-312): which anime can be ordered by score is `isRankable`
+  (`catalog/queries/anime-ranking.sql.ts`, D-54), never the raw dataset score. Fixed routes (`rankings`) are
+  declared before `:id`. MangaDex orders go through `MangaRankingQuery`.
 - `GET /api/diagnostics/client-ip` (D-47): staging smoke test only, never registered when `APP_ENV=prod`,
   404 without `x-diagnostics-token`. Smoke tests: `test/smoke/*.smoke.test.ts` (`pnpm test:smoke`).
 

@@ -1,6 +1,14 @@
 // Manga read models of the catalog (T-306) on an in-memory MangaSource and in-memory `works` rows:
 // search block, details page with snapshot refresh, author page.
-import { catalogSearchQuerySchema, err, mangaDetailsSchema, mangaWorkId, ok } from '@torii/shared';
+import {
+  MANGA_RANKING_MAX_PAGE,
+  catalogSearchQuerySchema,
+  err,
+  mangaDetailsSchema,
+  mangaRankingResponseSchema,
+  mangaWorkId,
+  ok,
+} from '@torii/shared';
 import type { CatalogSearchQuery, Result } from '@torii/shared';
 import { describe, expect, it } from 'vitest';
 
@@ -17,6 +25,7 @@ import type {
 } from '../../sources/index.js';
 import { MangaAuthorQuery } from './manga-author.query.js';
 import { MangaDetailsQuery } from './manga-details.query.js';
+import { MangaRankingQuery } from './manga-ranking.query.js';
 import type { MangaSnapshot, MangaWorkRow, MangaWorks } from './manga-works.sql.js';
 import { SearchMangaQuery, mangaQueryOf } from './search-manga.query.js';
 
@@ -142,6 +151,7 @@ const rig = (works: readonly MangaRecord[], people: readonly MangaPerson[] = [])
     search: new SearchMangaQuery(lookup, store, () => NOW),
     details: new MangaDetailsQuery(lookup, store, () => NOW),
     author: new MangaAuthorQuery(lookup, store, () => NOW),
+    ranking: new MangaRankingQuery(lookup, store, () => NOW),
   };
 };
 
@@ -428,6 +438,79 @@ describe('GET /catalog/search, manga block', () => {
       hasMore: false,
       error: 'SOURCE_UNAVAILABLE',
     });
+  });
+});
+
+describe('GET /manga/rankings', () => {
+  const works = Array.from({ length: 30 }, (_, index) => record(mangaId(index + 1)));
+
+  it('[DISC-05] manga ranking credits MangaDex and gives its rating in its order', async () => {
+    const { ranking, source } = rig(works);
+    const first = await ranking.execute({ page: 1, erotica: false });
+    if (!('value' in first)) throw new Error('ranking expected');
+    expect(mangaRankingResponseSchema.parse(first.value)).toEqual(first.value);
+    expect(source.searches).toEqual([{ order: 'rating', limit: 24, offset: 0 }]);
+    expect(first.value.source).toBe('mangadex');
+    expect(first.value.hasMore).toBe(true);
+    // Even places of the group have a rating in the fake, the others none: omitted.
+    expect(
+      first.value.results.slice(0, 3).map((work) => [work.mangadexId, work.rank, work.rating]),
+    ).toEqual([
+      [mangaId(1), 1, 9],
+      [mangaId(2), 2, undefined],
+      [mangaId(3), 3, 8.8],
+    ]);
+
+    const second = await ranking.execute({ page: 2, erotica: false });
+    expect('value' in second && second.value.results.map((work) => work.rank)).toEqual([
+      25, 26, 27, 28, 29, 30,
+    ]);
+    expect('value' in second && second.value.hasMore).toBe(false);
+  });
+
+  it('[DISC-05] the ranking stops at the first 10 000 works of MangaDex', async () => {
+    const { ranking, source } = rig(works);
+    source.total = 86_544;
+    const hasMore = async (page: number) => {
+      const read = await ranking.execute({ page, erotica: false });
+      return 'value' in read && read.value.hasMore;
+    };
+    expect(await hasMore(MANGA_RANKING_MAX_PAGE - 1)).toBe(true);
+    expect(await hasMore(MANGA_RANKING_MAX_PAGE)).toBe(false);
+    expect(source.searches.at(-1)?.offset).toBeLessThan(10_000);
+  });
+
+  it('[DISC-06] most followed manga come in the MangaDex follow order, without the count', async () => {
+    const { ranking, source } = rig(works);
+    const page = await ranking.execute({ page: 1, erotica: false }, 'followedCount');
+    expect(source.searches[0]?.order).toBe('followedCount');
+    if (!('value' in page)) throw new Error('page expected');
+    expect(page.value.source).toBe('mangadex');
+    expect(Object.keys(page.value.results[0] ?? {})).not.toContain('follows');
+  });
+
+  it('[DISC-07] excluded manga leave the ranking and erotica needs erotica=1', async () => {
+    const { ranking, store } = rig([
+      record(mangaId(1)),
+      record(mangaId(2)),
+      record(mangaId(3), { contentRating: 'erotica' }),
+    ]);
+    store.setRow(mangaId(1), { state: 'excluded', updatedAt: 1 });
+    const ids = async (erotica: boolean) => {
+      const read = await ranking.execute({ page: 1, erotica });
+      return 'value' in read && read.value.results.map((work) => [work.mangadexId, work.rank]);
+    };
+    expect(await ids(false)).toEqual([[mangaId(2), 2]]);
+    expect(await ids(true)).toEqual([
+      [mangaId(2), 2],
+      [mangaId(3), 3],
+    ]);
+  });
+
+  it('[NFR-RES-02] MangaDex down without cache answers SOURCE_UNAVAILABLE', async () => {
+    const { ranking, source } = rig(works);
+    source.down = true;
+    expect(await ranking.execute({ page: 1, erotica: false })).toEqual(err('SOURCE_UNAVAILABLE'));
   });
 });
 

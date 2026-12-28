@@ -9,6 +9,10 @@ import {
   mangaAuthorQuerySchema,
   mangaDetailsSchema,
   officialLinkSchema,
+  animeRankingQuerySchema,
+  mangaRankingQuerySchema,
+  popularQuerySchema,
+  popularResponseSchema,
 } from './catalog.js';
 
 const parse = (query: Record<string, unknown>) => catalogSearchQuerySchema.safeParse(query);
@@ -161,5 +165,31 @@ describe('animeEnrichmentQuerySchema', () => {
     for (const country of ['XX', 'FRA', 'F', '', 'UK']) {
       expect(parseEnrichment({ locale: 'fr', country }).success).toBe(false);
     }
+  });
+});
+
+describe('ranking and popular queries', () => {
+  it('[DISC-04] the anime ranking filters by format and year', () => {
+    expect(animeRankingQuerySchema.parse({ format: 'movie', year: '2016' })).toEqual({
+      format: 'movie',
+      year: 2016,
+      page: 1,
+      erotica: false,
+    });
+    expect(animeRankingQuerySchema.safeParse({ format: 'vhs' }).success).toBe(false);
+    expect(animeRankingQuerySchema.safeParse({ page: '101' }).success).toBe(false);
+  });
+
+  it('[DISC-05] the manga ranking has pages for 10 000 works, no more', () => {
+    expect(mangaRankingQuerySchema.parse({ page: '417' })).toEqual({ page: 417, erotica: false });
+    expect(mangaRankingQuerySchema.safeParse({ page: '418' }).success).toBe(false);
+  });
+
+  it('[DISC-06] a popular answer always names its source', () => {
+    expect(popularQuerySchema.safeParse({}).success).toBe(false);
+    const anime = { type: 'anime', source: 'anime_dataset', seasons: [], results: [] };
+    expect(popularResponseSchema.safeParse(anime).success).toBe(true);
+    expect(popularResponseSchema.safeParse({ ...anime, source: 'mangadex' }).success).toBe(false);
+    expect(popularResponseSchema.safeParse({ type: 'manga', results: [] }).success).toBe(false);
   });
 });
