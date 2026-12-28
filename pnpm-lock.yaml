@@ -230,6 +230,9 @@ importers:
       '@torii/db':
         specifier: workspace:*
         version: link:../../packages/db
+      '@torii/domain':
+        specifier: workspace:*
+        version: link:../../packages/domain
       '@torii/shared':
         specifier: workspace:*
         version: link:../../packages/shared
@@ -322,6 +325,9 @@ importers:
       '@tanstack/react-query':
         specifier: 5.108.6
         version: 5.108.6(@types/react@19.3.3)(react@19.3.1)
+      '@torii/domain':
+        specifier: workspace:*
+        version: link:../../packages/domain
       '@torii/shared':
         specifier: workspace:*
         version: link:../../packages/shared
@@ -450,6 +456,10 @@ importers:
         version: 5.1.2(@edge-runtime/vm@3.2.0)(@opentelemetry/api@1.10.0)(@types/node@26.6.11)(@vitest/browser-playwright@5.1.2)(@vitest/ui@5.1.2)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1))
 
   packages/domain:
+    dependencies:
+      '@torii/shared':
+        specifier: workspace:*
+        version: link:../shared
     devDependencies:
       '@torii/config':
         specifier: workspace:*

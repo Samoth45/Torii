@@ -12,6 +12,9 @@ que Playwright lance sur le port 4000 avant l'app (T-309, specs D-53).
   groupe, manga par nom), format, année, tri par titre ou ordre des fixtures, 24 par page. Seules les
   œuvres `active` non érotiques. La requête `mangadex en panne` rend le bloc manga en
   `SOURCE_UNAVAILABLE`.
+- Saisons, classements et populaire (T-312) : œuvres inventées par la fausse API. La saison en cours a
+  30 séries TV et 2 films, une autre saison a les fixtures de cette saison (Frieren, automne 2023). Le
+  classement anime a 30 œuvres dont 2 films. Les classements manga reprennent les manga des fixtures.
 - Au démarrage, chaque réponse est validée par les schémas Zod de `@torii/shared`. Une fixture qui ne
   respecte plus le contrat arrête le serveur, donc fait échouer les tests.
 - Sans `country`, la fausse API renvoie `country_required`, comme l'API (DISPO-02). Avec un pays, elle

@@ -16,6 +16,9 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run"
   },
+  "dependencies": {
+    "@torii/shared": "workspace:*"
+  },
   "devDependencies": {
     "@torii/config": "workspace:*",
     "eslint": "10.16.0",

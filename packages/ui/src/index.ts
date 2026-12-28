@@ -1,6 +1,8 @@
 // Entry point of the design system: shadcn/ui primitives restyled with the tokens (T-204) and
 // business components (T-203: ThemeToggle, T-205: StatusBadge, SyncIndicator, T-206: work
-// components, T-207: navigation and search, T-208: screen states, T-309: work page, T-316: long lists, T-310: OfficialLinks, T-311: FilterBar).
+// components, T-207: navigation and search, T-208: screen states, T-309: work page, T-316: long
+// lists, T-310: OfficialLinks, T-311: FilterBar,
+// T-312: SectionNav).
 export const packageName = '@torii/ui';
 
 export { cn } from './lib/utils.js';
@@ -46,6 +48,8 @@ export { Footer } from './components/Footer/Footer.js';
 export type { FooterLink, FooterProps } from './components/Footer/Footer.js';
 export { BRAND_NAME, Logo, LogoMark } from './components/Logo/Logo.js';
 export type { LogoProps, LogoVariant } from './components/Logo/Logo.js';
+export { SectionNav } from './components/SectionNav/SectionNav.js';
+export type { SectionNavItem, SectionNavProps } from './components/SectionNav/SectionNav.js';
 export { SearchField } from './components/SearchField/SearchField.js';
 export type { SearchFieldLabels, SearchFieldProps } from './components/SearchField/SearchField.js';
 export { isTypingTarget, shouldFocusSearch } from './components/SearchField/search-shortcut.js';

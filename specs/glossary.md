@@ -13,6 +13,10 @@
 | identifiant externe | `external id` / `external_ids` | |
 | classement de contenu | `content_rating` | `safe`, `suggestive`, `erotica` (vocabulaire MangaDex) |
 | état d'une œuvre | `state` | `active`, `retired` (retirée), `merged` (fusionnée), `excluded` (exclue) |
+| saison | `season` | `winter`, `spring`, `summer`, `fall`, avec l'année : trimestres du calendrier en UTC (T-312) |
+| classement (des œuvres) | `ranking` / `rank` | rang d'une œuvre par score ou note, sans rapport avec `content_rating` (T-312) |
+| œuvre classable | `rankable` | D-54 |
+| populaire | `popular` | DISC-06 |
 | manga minimal | `manga snapshot` / `manga_snapshots` | SRC-03 |
 | entrée de liste | `list entry` / `list_entries` | |
 | statut | `status` | `current` (en cours), `completed` (terminé), `paused` (en pause), `dropped` (abandonné), `planning` (prévu), `repeating` (en revisionnage / en relecture) — mêmes noms que les tokens `status-*` du design system |

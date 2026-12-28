@@ -1,5 +1,7 @@
 // Routes of the main navigation (UI-03), of the legal pages in the footer (LEG-05) and of the
 // search (UI-04), from specs 7.1. URLs are English and do not depend on the locale (D-24).
+import { seasonAt } from '@torii/domain';
+import type { AnimeSeason } from '@torii/domain';
 import type { MainNavKey } from '@torii/ui';
 
 export const navRoutes = {
@@ -37,4 +39,42 @@ export function searchHref(query: string): string {
 /** Works of a MangaDex author or artist (`/authors/[mangadexId]`, CAT-05, page of T-313). */
 export function authorHref(mangadexAuthorId: string): string {
   return `/authors/${mangadexAuthorId}`;
+}
+
+/** A season of the anime catalog (`/discover/seasons/2026/fall`, DISC-03). */
+export function seasonHref({ year, season }: AnimeSeason): string {
+  return `${navRoutes.discover}/seasons/${String(year)}/${season}`;
+}
+
+/** The season of the given instant, the default of the season view (DISC-03 CA1). */
+export function currentSeasonHref(now: number): string {
+  return seasonHref(seasonAt(now));
+}
+
+export type RankingType = 'anime' | 'manga';
+
+/** Rankings (DISC-04, DISC-05). */
+export function rankingHref(type: RankingType): string {
+  return `${navRoutes.discover}/rankings/${type}`;
+}
+
+/** Popular works (DISC-06). */
+export const popularHref = `${navRoutes.discover}/popular`;
+
+/** Pages of « Découvrir », in the order of their links (UI-03). */
+export const discoverPages = ['search', 'seasons', 'rankings', 'popular'] as const;
+export type DiscoverPage = (typeof discoverPages)[number];
+
+/** Where each link leads: the filters of a page are never carried to another one. */
+export function discoverPageHref(page: DiscoverPage, now: number): string {
+  switch (page) {
+    case 'search':
+      return navRoutes.discover;
+    case 'seasons':
+      return currentSeasonHref(now);
+    case 'rankings':
+      return rankingHref('anime');
+    case 'popular':
+      return popularHref;
+  }
 }

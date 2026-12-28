@@ -51,6 +51,12 @@ through `src/features/discover/discover-params.ts` (never in React state), view 
 « Voir plus » per block `use-search-more.ts`. Work-page tags link to the search through
 `catalog/tag-links.ts`. Network status: `useOnline` (`src/features/network/`).
 
+Since T-312: pages under `/discover` share `DiscoverSection` (title, `SectionNav` links), rendered by each
+page's `layout.tsx`. The search lives in the route group `app/discover/(search)/`: never put a `loading.tsx`
+directly in `app/discover/`, it would cover the redirects of the other pages. Seasons, rankings and popular views in
+`features/discover/`; « Voir plus » of any paged list through `use-more-pages.ts`, cards through
+`catalog/catalog-card.tsx`, offline content through `network/offline-gate.tsx`.
+
 ## Before any screen
 
 Read the design system rules (`packages/ui/README.md` from T-201, `design/README.md` before),

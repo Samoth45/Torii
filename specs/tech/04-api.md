@@ -68,11 +68,11 @@ Un code n'est **jamais réutilisé** avec un autre sens (NFR-MAINT-05). Traducti
 | GET | `/catalog/search` `?q&type=anime|manga|all&format&status&year&season&genres&exclude&demographic&studio&sort&page&erotica` | `{ page, anime: { results: WorkSummary[], hasMore } \| null, manga: { results: WorkSummary[], hasMore, error? } \| null }` — anime : Postgres ; manga : MangaDex (proxy + cache) (T-306) |
 | GET | `/anime/:id` | `AnimeDetails` (socle + nos décisions, sans enrichissement), avec `state`, voir l'état de l'œuvre ci-dessous |
 | GET | `/anime/:id/enrichment?locale&country&erotica` | `AnimeEnrichment` : `{ titles, synopsis, bannerUrl, typedRelations, characters, staff, availability, availabilityStatus, attributions }` — chaque bloc peut être `null` (CAT-07, DISPO-01 CA3), voir ci-dessous (T-307, T-308) |
-| GET | `/anime/seasons/:year/:season` | `WorkSummary[]` (DISC-03) |
-| GET | `/anime/rankings?format&year&page` | DISC-04 |
+| GET | `/anime/seasons/:year/:season` `?erotica` | `WorkSummary[]`, toute la saison (DISC-03), voir ci-dessous (T-312) |
+| GET | `/anime/rankings` `?format&year&page&erotica` | `{ source: 'anime_dataset', page, results: (WorkSummary & { rank, score })[], hasMore }` (DISC-04, T-312) |
 | GET | `/manga/:mangadexId` `?erotica` | `MangaDetails` (auteurs, liens officiels, note MangaDex), voir ci-dessous (T-306) |
-| GET | `/manga/rankings?page` | DISC-05 (tri par note MangaDex, sous réserve de V-07) |
-| GET | `/popular?type=anime|manga` | DISC-06 |
+| GET | `/manga/rankings` `?page&erotica` | `{ source: 'mangadex', page, results: (WorkSummary & { rank, rating? })[], hasMore }` (DISC-05, T-312) |
+| GET | `/popular` `?type=anime\|manga&erotica` | `{ type: 'anime', source: 'anime_dataset', seasons, results }` ou `{ type: 'manga', source: 'mangadex', results }` (DISC-06, T-312) |
 | GET | `/studios/:slug` | CAT-05 |
 | GET | `/manga/authors/:mangadexAuthorId` `?sort=year|rating&page&erotica` | `{ author: { id, name }, results: (WorkSummary & { roles })[], page, hasMore }` (CAT-05, T-306) |
 | GET | `/tags?source=anime_dataset\|mangadex&erotica` | `{ source, groups: TagGroup[] }`, `TagGroup = { key, category, labelFr, labelEn, tags: string[], excludeOnly }` : classification et libellés des tags (T-313), voir ci-dessous |
@@ -127,6 +127,13 @@ Un code n'est **jamais réutilisé** avec un autre sens (NFR-MAINT-05). Traducti
     - `{ source: 'tmdb', blocks }` : `synopsis` quand il vient de TMDB, `bannerUrl` (V-09 § 3.1).
     - `{ source: 'justwatch', via: 'tmdb', blocks: ['availability'] }` quand `availability` est donné : texte « Données de disponibilité : JustWatch », sans logo (DISPO-01 CA2, V-09 § 5.2).
     - Liste vide quand aucune source n'a rien donné.
+- **Saisons, classements, populaire** (T-312) :
+  - **Œuvre classable** (D-54) : score connu, statut `finished` ou `ongoing`, au moins 7 des 10 catalogues du socle. Seules les œuvres `active` apparaissent, sans les `erotica` par défaut (DISC-07).
+  - **Saison** : trimestres du calendrier, en UTC (`seasonAt`, `packages/domain`) : l'hiver va de janvier à mars de son année.
+  - **`GET /anime/seasons/:year/:season`** : `year` de 1900 à 2100, `season` comme la recherche, sinon `400 VALIDATION_FAILED`. Toute la saison en une réponse (environ 350 œuvres au plus), œuvres à venir comprises : classables par score décroissant, puis les autres par titre (`app.normalize`), départage par identifiant. Saison sans œuvre : liste vide.
+  - **`GET /anime/rankings`** : œuvres classables par score décroissant, départage par identifiant. 24 par page, `page` de 1 à 100. `rank` est la place dans le classement filtré, sans ex æquo.
+  - **`GET /manga/rankings`** : `order[rating]=desc`, 24 par page, `page` de 1 à 417 (les 10 000 premières œuvres, V-07). 2 appels par page : la liste, puis les statistiques groupées. `rating` est la note bayésienne, absente si MangaDex ne la donne pas. `rank` est la place dans l'ordre de MangaDex : une œuvre `excluded` est retirée et sa place reste vide. MangaDex indisponible sans cache servable → `503 SOURCE_UNAVAILABLE`.
+  - **`GET /popular`** : `type` obligatoire. 24 œuvres, sans pagination. Anime : œuvres classables de la saison en cours et de la précédente (`seasons`, la saison en cours d'abord), par score. Manga : `order[followedCount]=desc`, avec la note, jamais le nombre de follows (V-07 § 3.3), mêmes erreurs que le classement manga.
 - Paramètre `?erotica=1` seulement si la préférence est activée ; sinon le contenu `erotica` est filtré (DISC-07). Le pornographique n'est jamais renvoyé.
 - Réponses publiques : `Cache-Control: public, s-maxage=300, stale-while-revalidate=3600`.
 

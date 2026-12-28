@@ -145,6 +145,7 @@
   },
   "discover": {
     "title": "Découvrir",
+    "pages": "{page, select, search {Recherche} seasons {Saisons} rankings {Classements} popular {Populaire} other {}}",
     "search": {
       "label": "Rechercher un titre",
       "placeholder": "Rechercher un titre (romaji, anglais, français)…"
@@ -154,6 +155,7 @@
       "value": "{type, select, all {Tout} anime {Anime} manga {Manga} other {}}"
     },
     "filters": {
+      "label": "Recherche et filtres",
       "genres": "Genres et tags",
       "genresCount": "Genres et tags : {count, number}",
       "exclude": "Exclure",
@@ -219,6 +221,32 @@
       "title": "Aucun résultat",
       "description": "Aucune œuvre ne correspond à cette recherche. Essayer un autre titre ou retirer des filtres.",
       "reset": "Réinitialiser les filtres"
+    },
+    "seasons": {
+      "navLabel": "Autres saisons",
+      "previous": "Précédente : {season}",
+      "next": "Suivante : {season}",
+      "current": "Saison en cours",
+      "group": "{format, select, tv {Séries TV} movie {Films} ova {OVA} ona {ONA} special {Spéciaux} other {Format inconnu}}",
+      "count": "{count, plural, one {# anime} other {# anime}}",
+      "emptyTitle": "Aucun anime pour cette saison",
+      "emptyDescription": "Le catalogue ne connaît encore aucun anime diffusé cette saison."
+    },
+    "rankings": {
+      "title": "Classements",
+      "pageTitle": "{type, select, anime {Classement anime} manga {Classement manga} other {}}",
+      "filters": "Filtres du classement",
+      "source": "{source, select, mangadex {Classement par note MangaDex.} anime_dataset {Classement par score agrégé du catalogue anime-offline-database, œuvres déjà sorties et assez connues.} other {}}",
+      "list": "{source, select, mangadex {Classement manga} anime_dataset {Classement anime} other {}}",
+      "empty": "Aucune œuvre classée ne correspond à ces filtres."
+    },
+    "popular": {
+      "title": "Populaire",
+      "animeOrder": "Meilleurs scores agrégés du moment. Source : anime-offline-database.",
+      "animeOrderSeasons": "{seasons} : meilleurs scores agrégés. Source : anime-offline-database.",
+      "mangaOrder": "Les plus suivis sur MangaDex. La note affichée est celle de MangaDex.",
+      "animeUnavailable": "Les anime populaires ne peuvent pas être affichés pour le moment. Réessayer dans un instant.",
+      "empty": "Aucune œuvre à afficher pour le moment."
     }
   },
   "availability": {

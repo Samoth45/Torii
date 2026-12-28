@@ -153,4 +153,34 @@ describe('MangaLookup', () => {
       ['w2', 8.5, true],
     ]);
   });
+
+  it('[DISC-05] a ranking page costs two calls: the list, then the grouped statistics', async () => {
+    const listed = [SOLO_LEVELING, '11111111-2222-4333-8444-555555555555'];
+    const entity = (id: string) => ({
+      id,
+      type: 'manga',
+      attributes: { title: { en: `Work ${id}` }, contentRating: 'safe', tags: [] },
+      relationships: [],
+    });
+    const { source, urls } = mangaDexTestRig((url) =>
+      Promise.resolve(
+        jsonReply(
+          200,
+          url.includes('/statistics/')
+            ? { result: 'ok', statistics: { [SOLO_LEVELING]: { rating: { bayesian: 9.714 } } } }
+            : { result: 'ok', data: listed.map(entity), limit: 24, offset: 0, total: 2 },
+        ),
+      ),
+    );
+    const page = await new MangaLookup(source, SECRET).search(
+      { order: 'rating', limit: 24, offset: 0 },
+      { allowErotica: false },
+    );
+    expect('value' in page && page.value.items.map((item) => item.rating)).toEqual([9.71, null]);
+    const calls = urls.map((url) => new URL(url));
+    expect(calls.map((url) => url.pathname)).toEqual(['/manga', '/statistics/manga']);
+    expect(calls[0]?.searchParams.get('order[rating]')).toBe('desc');
+    expect(calls[0]?.searchParams.getAll('contentRating[]')).toEqual(['safe', 'suggestive']);
+    expect(calls[1]?.searchParams.getAll('manga[]')).toEqual(listed);
+  });
 });

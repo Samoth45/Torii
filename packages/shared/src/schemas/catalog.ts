@@ -438,6 +438,108 @@ export const mangaAuthorResponseSchema = z.object({
 });
 export type MangaAuthorResponse = z.infer<typeof mangaAuthorResponseSchema>;
 
+// --- Seasons, rankings, popular (T-312) ---
+
+/** Path of `GET /anime/seasons/:year/:season` (4.3, DISC-03). */
+export const seasonYearSchema = boundedInt(1900, 2100);
+
+const eroticaQuery = { erotica: z.enum(['0', '1']).optional() };
+
+/** Query string of `GET /anime/seasons/:year/:season`: `erotica=1` shows erotic works (DISC-07). */
+export const animeSeasonQuerySchema = animeDetailsQuerySchema;
+export type AnimeSeasonQuery = z.infer<typeof animeSeasonQuerySchema>;
+
+/** Response of `GET /anime/seasons/:year/:season`: the whole season, in the API order. */
+export const animeSeasonResponseSchema = z.array(workSummarySchema);
+
+/** Query string of `GET /anime/rankings` (4.3, DISC-04). */
+export const animeRankingQuerySchema = z
+  .object({
+    format: animeFormatSchema.optional(),
+    year: boundedInt(1900, 2100).optional(),
+    page: boundedInt(1, SEARCH_MAX_PAGE).default(1),
+    ...eroticaQuery,
+  })
+  .transform(({ erotica, ...query }) => ({ ...query, erotica: erotica === '1' }));
+export type AnimeRankingQuery = z.infer<typeof animeRankingQuerySchema>;
+
+/** MangaDex serves the first 10 000 works of a ranking (V-07 § 3.4). */
+export const MANGA_RANKING_WINDOW = 10_000;
+export const MANGA_RANKING_MAX_PAGE = Math.ceil(MANGA_RANKING_WINDOW / SEARCH_PAGE_SIZE);
+
+/** Query string of `GET /manga/rankings` (4.3, DISC-05). */
+export const mangaRankingQuerySchema = z
+  .object({ page: boundedInt(1, MANGA_RANKING_MAX_PAGE).default(1), ...eroticaQuery })
+  .transform(({ erotica, ...query }) => ({ ...query, erotica: erotica === '1' }));
+export type MangaRankingQuery = z.infer<typeof mangaRankingQuerySchema>;
+
+/** Where an order comes from (DISC-05 CA1, DISC-06 CA1): a code, the front writes the credit. */
+export const rankingSourceSchema = z.enum(['anime_dataset', 'mangadex']);
+export type RankingSource = z.infer<typeof rankingSourceSchema>;
+
+export const rankedAnimeSchema = workSummarySchema.extend({
+  rank: z.number().int().min(1),
+  /** Aggregated score of the dataset, 1 to 10. */
+  score: z.number(),
+});
+export type RankedAnime = z.infer<typeof rankedAnimeSchema>;
+
+export const rankedMangaSchema = workSummarySchema.extend({
+  rank: z.number().int().min(1),
+  /** MangaDex Bayesian rating, 2 decimals (E-49); omitted when MangaDex gives none. */
+  rating: z.number().optional(),
+});
+export type RankedManga = z.infer<typeof rankedMangaSchema>;
+
+/** Response of `GET /anime/rankings` (DISC-04). */
+export const animeRankingResponseSchema = z.object({
+  source: z.literal('anime_dataset'),
+  page: z.number().int().min(1),
+  results: z.array(rankedAnimeSchema),
+  hasMore: z.boolean(),
+});
+export type AnimeRankingResponse = z.infer<typeof animeRankingResponseSchema>;
+
+/** Response of `GET /manga/rankings` (DISC-05). */
+export const mangaRankingResponseSchema = z.object({
+  source: z.literal('mangadex'),
+  page: z.number().int().min(1),
+  results: z.array(rankedMangaSchema),
+  hasMore: z.boolean(),
+});
+export type MangaRankingResponse = z.infer<typeof mangaRankingResponseSchema>;
+
+/** Query string of `GET /popular` (4.3, DISC-06). */
+export const popularQuerySchema = z
+  .object({ type: z.enum(['anime', 'manga']), ...eroticaQuery })
+  .transform(({ type, erotica }) => ({ type, erotica: erotica === '1' }));
+export type PopularQuery = z.infer<typeof popularQuerySchema>;
+
+/** Current and previous seasons, by dataset score. */
+export const popularAnimeSchema = z.object({
+  type: z.literal('anime'),
+  source: z.literal('anime_dataset'),
+  /** The current season first. */
+  seasons: z.array(z.object({ year: z.number().int(), season: seasonSchema })),
+  results: z.array(rankedAnimeSchema),
+});
+export type PopularAnime = z.infer<typeof popularAnimeSchema>;
+
+/** Most followed works of MangaDex, all time. The follow count is never given (V-07 § 3.3). */
+export const popularMangaSchema = z.object({
+  type: z.literal('manga'),
+  source: z.literal('mangadex'),
+  results: z.array(rankedMangaSchema),
+});
+export type PopularManga = z.infer<typeof popularMangaSchema>;
+
+/** Response of `GET /popular?type=anime|manga` (4.3, DISC-06). */
+export const popularResponseSchema = z.discriminatedUnion('type', [
+  popularAnimeSchema,
+  popularMangaSchema,
+]);
+export type PopularResponse = z.infer<typeof popularResponseSchema>;
+
 /** Source of `GET /tags` (4.3, T-313): the dataset tags or the MangaDex tags. */
 export const tagSourceSchema = z.enum(['anime_dataset', 'mangadex']);
 export type TagSource = z.infer<typeof tagSourceSchema>;

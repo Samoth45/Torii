@@ -3,6 +3,7 @@
 // filters and two result blocks. The state lives in the URL (`discover-params.ts`): every change
 // navigates to the new URL and the server renders the results. Tag menus read `GET /tags` (T-313):
 // genres first, labels of the interface language, exclude-only groups in « Exclure » only.
+// The title and the links to the other pages come from the layout (`DiscoverSection`).
 // Offline (UI-11): the results give way to OfflineState, and a change waits for the network rather
 // than failing on a browser error page.
 import type { CatalogSearchResponse, SearchSort, TagGroup } from '@torii/shared';
@@ -15,7 +16,6 @@ import {
   FilterTagPicker,
   FilterTextField,
   Input,
-  OfflineState,
   SegmentedControl,
   cn,
 } from '@torii/ui';
@@ -26,7 +26,7 @@ import { useState, useTransition } from 'react';
 import type { FormEvent } from 'react';
 
 import { tagLabel } from '../catalog/tag-links';
-import { useOnline } from '../network/use-online';
+import { OfflineGate } from '../network/offline-gate';
 import {
   chipsOf,
   discoverHref,
@@ -55,10 +55,8 @@ export function DiscoverView({ state, results, tagGroups }: DiscoverViewProps) {
   const t = useTranslations('discover');
   const tAnime = useTranslations('anime');
   const tManga = useTranslations('manga');
-  const tStates = useTranslations('states');
   const locale = useLocale();
   const router = useRouter();
-  const online = useOnline();
   const [pending, startTransition] = useTransition();
   const [copied, setCopied] = useState(false);
 
@@ -273,9 +271,8 @@ export function DiscoverView({ state, results, tagGroups }: DiscoverViewProps) {
   );
 
   return (
-    <div className="flex flex-col gap-8 py-6 md:gap-10 md:py-8">
-      <section className="flex flex-col gap-4">
-        <h1 className="text-h1 text-text">{t('title')}</h1>
+    <div className="flex flex-col gap-8 md:gap-10">
+      <section aria-label={t('filters.label')}>
         <FilterBar
           search={
             <form role="search" aria-label={t('search.label')} onSubmit={submitSearch}>
@@ -343,50 +340,38 @@ export function DiscoverView({ state, results, tagGroups }: DiscoverViewProps) {
         />
       </section>
 
-      {!online ? (
-        <OfflineState
-          title={tStates('offline.title')}
-          description={tStates('offline.description')}
-          action={
-            <Button
-              onClick={() => {
-                router.refresh();
-              }}
-            >
-              {tStates('retry')}
-            </Button>
-          }
-        />
-      ) : noResult ? (
-        <EmptyState
-          title={t('empty.title')}
-          description={t('empty.description')}
-          action={
-            chips.length > 0 ? (
-              <Button
-                variant="secondary"
-                onClick={() => {
-                  go(resetFilters(state));
-                }}
-              >
-                {t('empty.reset')}
-              </Button>
-            ) : undefined
-          }
-        />
-      ) : (
-        <div
-          aria-busy={pending || undefined}
-          className={cn('flex flex-col gap-10 transition-opacity', pending && 'opacity-60')}
-        >
-          {results.anime === null ? null : (
-            <SearchSection type="anime" block={results.anime} state={state} sort={sort} />
-          )}
-          {results.manga === null ? null : (
-            <SearchSection type="manga" block={results.manga} state={state} sort={sort} />
-          )}
-        </div>
-      )}
+      <OfflineGate>
+        {noResult ? (
+          <EmptyState
+            title={t('empty.title')}
+            description={t('empty.description')}
+            action={
+              chips.length > 0 ? (
+                <Button
+                  variant="secondary"
+                  onClick={() => {
+                    go(resetFilters(state));
+                  }}
+                >
+                  {t('empty.reset')}
+                </Button>
+              ) : undefined
+            }
+          />
+        ) : (
+          <div
+            aria-busy={pending || undefined}
+            className={cn('flex flex-col gap-10 transition-opacity', pending && 'opacity-60')}
+          >
+            {results.anime === null ? null : (
+              <SearchSection type="anime" block={results.anime} state={state} sort={sort} />
+            )}
+            {results.manga === null ? null : (
+              <SearchSection type="manga" block={results.manga} state={state} sort={sort} />
+            )}
+          </div>
+        )}
+      </OfflineGate>
     </div>
   );
 }

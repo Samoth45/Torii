@@ -13,14 +13,19 @@ import {
   AnimeController,
   CatalogSearchController,
   MangaController,
+  PopularController,
   TagsController,
 } from './catalog.controller.js';
 import { AnimeDetailsQuery } from './queries/anime-details.query.js';
 import { AnimeEnrichmentQuery } from './queries/anime-enrichment.query.js';
 import { sqlAnimeEnrichmentWorks } from './queries/anime-enrichment.sql.js';
+import { AnimeRankingQuery } from './queries/anime-ranking.query.js';
+import { AnimeSeasonQuery } from './queries/anime-season.query.js';
 import { MangaAuthorQuery } from './queries/manga-author.query.js';
 import { MangaDetailsQuery } from './queries/manga-details.query.js';
+import { MangaRankingQuery } from './queries/manga-ranking.query.js';
 import { sqlMangaWorks } from './queries/manga-works.sql.js';
+import { PopularWorksQuery } from './queries/popular.query.js';
 import { SearchMangaQuery } from './queries/search-manga.query.js';
 import { SearchWorksQuery } from './queries/search-works.query.js';
 import { TagGroupsQuery } from './queries/tags.query.js';
@@ -32,7 +37,13 @@ import { TagGroupsQuery } from './queries/tags.query.js';
  */
 @Module({
   imports: [SourcesModule],
-  controllers: [CatalogSearchController, TagsController, AnimeController, MangaController],
+  controllers: [
+    CatalogSearchController,
+    TagsController,
+    AnimeController,
+    MangaController,
+    PopularController,
+  ],
   providers: [
     {
       provide: SearchWorksQuery,
@@ -61,6 +72,27 @@ import { TagGroupsQuery } from './queries/tags.query.js';
       useFactory: (db: DbClient, source: AnimeEnrichmentSource, tmdb: AnimeTmdbLookup) =>
         new AnimeEnrichmentQuery(source, tmdb, sqlAnimeEnrichmentWorks(db.db)),
       inject: [DB, ANIME_ENRICHMENT_SOURCE, ANIME_TMDB_LOOKUP],
+    },
+    {
+      provide: AnimeSeasonQuery,
+      useFactory: (db: DbClient) => new AnimeSeasonQuery(db.db),
+      inject: [DB],
+    },
+    {
+      provide: AnimeRankingQuery,
+      useFactory: (db: DbClient) => new AnimeRankingQuery(db.db),
+      inject: [DB],
+    },
+    {
+      provide: MangaRankingQuery,
+      useFactory: (db: DbClient, lookup: MangaLookup) =>
+        new MangaRankingQuery(lookup, sqlMangaWorks(db.db)),
+      inject: [DB, MANGA_LOOKUP],
+    },
+    {
+      provide: PopularWorksQuery,
+      useFactory: (db: DbClient, manga: MangaRankingQuery) => new PopularWorksQuery(db.db, manga),
+      inject: [DB, MangaRankingQuery],
     },
     {
       provide: MangaDetailsQuery,

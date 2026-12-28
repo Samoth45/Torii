@@ -8,6 +8,7 @@ import type { ComponentProps } from 'react';
 import { renderOpenTarget } from '../../lib/open-target.js';
 import type { OpenTarget } from '../../lib/open-target.js';
 import { cn } from '../../lib/utils.js';
+import { Badge } from '../../primitives/Badge/Badge.js';
 import { Button } from '../../primitives/Button/Button.js';
 import { Skeleton } from '../../primitives/Skeleton/Skeleton.js';
 import { CoverImage } from '../CoverImage/CoverImage.js';
@@ -32,6 +33,8 @@ export type WorkCardProps = Omit<ComponentProps<'article'>, 'children'> & {
   readonly coverUrl: string | null | undefined;
   /** Formatted by the caller, e.g. « 12 / 25 ép. · TV · 2013 ». */
   readonly meta?: string;
+  /** Place in a ranking, formatted by the caller (« 1 », DISC-04): shown on the cover. */
+  readonly rank?: string;
   readonly entry?: WorkCardEntry;
   /** +1 for works in progress: writes locally first (Dexie), then syncs. */
   /** The accessible name is « +1 » then `label` (« Épisode suivant »), so it contains the visible text. */
@@ -45,6 +48,7 @@ export function WorkCard({
   mediaType,
   coverUrl,
   meta,
+  rank,
   entry,
   increment,
   open,
@@ -71,6 +75,15 @@ export function WorkCard({
             labels={entry.statusLabels}
             className="absolute top-2 left-2 bg-surface-1"
           />
+        )}
+        {rank === undefined ? null : (
+          <Badge
+            variant="secondary"
+            data-slot="work-card-rank"
+            className="absolute bottom-2 left-2 min-w-7 border-border-strong text-body-strong tabular-nums"
+          >
+            {rank}
+          </Badge>
         )}
         {ratio === null ? null : (
           <div
