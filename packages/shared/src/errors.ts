@@ -47,6 +47,7 @@ export const errorCodes = {
   OAUTH_FAILED: redirect,
   INTERNAL_ERROR: http(500),
   AUTHOR_NOT_FOUND: http(404),
+  STUDIO_NOT_FOUND: http(404),
 } as const satisfies Record<string, ErrorCodeDefinition>;
 
 export type ErrorCode = keyof typeof errorCodes;

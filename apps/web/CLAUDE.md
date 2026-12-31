@@ -57,6 +57,10 @@ directly in `app/discover/`, it would cover the redirects of the other pages. Se
 `features/discover/`; « Voir plus » of any paged list through `use-more-pages.ts`, cards through
 `catalog/catalog-card.tsx`, offline content through `network/offline-gate.tsx`.
 
+Since T-321: studio and author pages (`src/app/studios/`, `src/app/authors/`), shared view
+`catalog/creator-works-view.tsx`, order in the URL through `catalog/creator-params.ts`. Studio links through
+`studioHref(slug)`; Next.js gives page parameters encoded: read a studio slug with `studioSlugOf`.
+
 ## Before any screen
 
 Read the design system rules (`packages/ui/README.md` from T-201, `design/README.md` before),

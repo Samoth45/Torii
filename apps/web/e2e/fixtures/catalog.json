@@ -19,7 +19,7 @@
         "state": "active",
         "updatedAt": 1765000000000,
         "synonyms": [],
-        "studios": ["Madhouse"],
+        "studios": [{ "slug": "madhouse", "name": "Madhouse" }],
         "producers": ["Aniplex", "Toho"],
         "relations": [
           {
@@ -270,7 +270,10 @@
         "state": "active",
         "updatedAt": 1765000000000,
         "synonyms": [],
-        "studios": ["Studio Alpha"],
+        "studios": [
+          { "slug": "studio alpha", "name": "Studio Alpha" },
+          { "slug": "l'ete d/visual 100%", "name": "L'été D/visual 100%" }
+        ],
         "producers": [
           "Producer One",
           "Producer Two",

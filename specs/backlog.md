@@ -42,7 +42,7 @@
 | M0 | Dépôt et vérifications | T-100, V-01 → V-10 |
 | M1 | Socle technique | T-101 → T-113 |
 | M2 | Design system en code | T-201 → T-209 |
-| M3 | Catalogue | T-301 → T-321, V-11 |
+| M3 | Catalogue | T-301 → T-322, V-11 |
 | M4 | Listes et local-first (invité) | T-401 → T-410 |
 | M5 | Comptes et synchronisation | T-501 → T-513 |
 | M6 | Import / export | T-601 → T-606 |
@@ -601,7 +601,7 @@ Avant toute tâche de ce jalon : lire le README du design system ([[design-front
 - **Objectif** : `GET /studios/:slug` et pages `/studios/[slug]` et `/authors/[mangadexId]` (l'endpoint auteur existe depuis T-306).
 - **Exigences** : CAT-05
 - **Réf.** : specs 4.3 (`GET /manga/authors/:mangadexAuthorId`), 7.1, 7.3.
-- **CA** : le segment `slug` est le nom du studio passé par `app.normalize` puis encodé pour l'URL (`encodeURIComponent` à la création du lien, décodage puis `app.normalize` côté API, comparaison sur l'index GIN existant). Studio inconnu → `404 STUDIO_NOT_FOUND` (nouveau code : `errors.ts`, table 4.2, traductions FR et EN). Œuvres du studio triables par année, 24 par page, règles de DISC-07 et des œuvres exclues comme la recherche. Page auteur sur `GET /manga/authors/:mangadexAuthorId` (`AUTHOR_NOT_FOUND`, `SOURCE_UNAVAILABLE`). Quatre états d'écran (UI-11). Format du segment écrit dans 4.3 et 7.1. **Nom affiché d'un studio : à trancher au début de la tâche** (le socle ne donne que des minuscules, une mise en majuscules automatique se trompe sur MAPPA, A-1 Pictures, J.C.Staff, ufotable…).
+- **CA** : le segment `slug` est le nom du studio passé par `app.normalize` puis encodé pour l'URL (`encodeURIComponent` à la création du lien, décodage puis `app.normalize` côté API, comparaison sur l'index GIN existant). Studio inconnu → `404 STUDIO_NOT_FOUND` (nouveau code : `errors.ts`, table 4.2, traductions FR et EN). Œuvres du studio triables par année, 24 par page, règles de DISC-07 et des œuvres exclues comme la recherche. Page auteur sur `GET /manga/authors/:mangadexAuthorId` (`AUTHOR_NOT_FOUND`, `SOURCE_UNAVAILABLE`). Quatre états d'écran (UI-11). Format du segment écrit dans 4.3 et 7.1. Nom affiché d'un studio ou d'un producteur : règle de majuscules et liste relue des noms qu'elle écrit mal (tranché le 31/12/2026, règle en 4.3).
 - **Tests** : `[CAT-05] studio page lists its works sortable by year` ; `[CAT-05] studio slug survives a space, a slash, an apostrophe and an accent` ; `[CAT-05] unknown studio answers STUDIO_NOT_FOUND` ; `[CAT-05] author page lists the author's manga`.
 - **Dépend de** : T-304, T-306, T-206
 - **Taille** : M
@@ -632,6 +632,15 @@ Avant toute tâche de ce jalon : lire le README du design system ([[design-front
 - **Tests** : `[UI-12] collapses lists over the limit` ; `[UI-12] shows everything when only one item would be hidden` ; `[UI-12] show more expands and collapses` (story) ; `[UI-12] long tag and staff lists collapse behind show more` (Playwright).
 - **Dépend de** : T-309
 - **Taille** : S
+
+### T-322 — Regrouper les variantes de nom d'un studio
+- **Objectif** : une seule page par studio. Le socle donne plusieurs noms au même studio (« kyoto animation » et « kyoto animation co., ltd. »), donc plusieurs pages, et 1 340 œuvres actives en citent deux variantes (release `2026-50`).
+- **Exigences** : CAT-05
+- **Réf.** : specs 4.3 (`GET /studios/:slug`, « Limite connue » et « Nom affiché »), ADR-016.
+- **CA** : la page d'un studio réunit les œuvres de toutes ses variantes, sans doublon, et la fiche anime ne cite le studio qu'une fois. L'URL d'une variante mène à la page du studio. Les données du socle ne sont pas modifiées (ADR-016). **À trancher au début de la tâche** : règle de rapprochement (raison sociale retirée automatiquement, liste relue ou les deux, sans réunir deux studios distincts), nom retenu, et effet sur le filtre `studio` de la recherche. Règle écrite en 4.3.
+- **Tests** : `[CAT-05] company name variants lead to one studio page` ; `[CAT-05] a work with two variants of a studio lists it once` ; `[CAT-05] distinct studios are never merged`.
+- **Dépend de** : T-321
+- **Taille** : M
 
 ---
 
@@ -1083,7 +1092,7 @@ Générée par script à partir du cahier v1.3 : chaque exigence MVP a au moins 
 | CAT-02 | T-306, T-310, T-317 |
 | CAT-03 | T-107, T-206, T-309, T-315, T-401 |
 | CAT-04 | T-307, T-309, T-317, T-318, T-319 |
-| CAT-05 | T-306, T-321 |
+| CAT-05 | T-306, T-321, T-322 |
 | CAT-06 | T-311, T-313 |
 | CAT-07 | T-307, T-319 |
 | CAT-08 | T-309, T-310, T-319 |

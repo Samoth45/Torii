@@ -21,7 +21,7 @@ import { useFormatter, useLocale, useTranslations } from 'next-intl';
 import { useMemo } from 'react';
 import type { ReactNode } from 'react';
 
-import { legalRoutes } from '../navigation/routes';
+import { legalRoutes, studioHref } from '../navigation/routes';
 import { animeCredits } from './anime-credits';
 import { animeFacts } from './anime-facts';
 import type { AnimeFact } from './anime-facts';
@@ -55,6 +55,15 @@ function Facts({ facts }: { facts: readonly AnimeFact[] }) {
       case 'season':
         return t('season', { season: fact.season ?? 'none', year: String(fact.year) });
       case 'studios':
+        return (
+          <Names
+            names={fact.studios.map(({ slug, name }) => ({
+              key: slug,
+              label: name,
+              href: studioHref(slug),
+            }))}
+          />
+        );
       case 'producers':
         return (
           <Names

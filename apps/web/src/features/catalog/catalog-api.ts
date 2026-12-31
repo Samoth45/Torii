@@ -14,24 +14,30 @@ import {
   animeSeasonResponseSchema,
   catalogSearchResponseSchema,
   err,
+  mangaAuthorResponseSchema,
   mangaDetailsSchema,
   mangaRankingResponseSchema,
   mangadexIdSchema,
   ok,
   popularAnimeSchema,
   popularMangaSchema,
+  studioResponseSchema,
   tagListResponseSchema,
   workIdSchema,
 } from '@torii/shared';
 import type {
   AnimeDetails,
   AnimeRankingResponse,
+  AuthorSort,
   CatalogSearchResponse,
+  MangaAuthorResponse,
   MangaDetails,
   MangaRankingResponse,
   PopularAnime,
   PopularManga,
   Result,
+  StudioResponse,
+  StudioSort,
   TagGroup,
   TagSource,
   WorkSummary,
@@ -44,6 +50,7 @@ import { searchApiPath } from '../discover/discover-params';
 import type { DiscoverState } from '../discover/discover-params';
 import { animeRankingApiPath, mangaRankingApiPath } from '../discover/ranking-params';
 import type { AnimeRankingState } from '../discover/ranking-params';
+import { authorApiPath, studioApiPath, studioSlugOf } from './creator-params';
 
 /** `s-maxage` of the API's public answers (4.3, `PUBLIC_CACHE_CONTROL`). */
 export const CATALOG_REVALIDATE_SECONDS = 300;
@@ -170,4 +177,30 @@ export const getAnimeDetails = async (id: string): Promise<AnimeDetailsResult> =
 export const getMangaDetails = async (mangadexId: string): Promise<MangaDetailsResult> => {
   if (!mangadexIdSchema.safeParse(mangadexId).success) return err('WORK_NOT_FOUND');
   return readDetails(`/api/manga/${mangadexId}`, mangaDetailsSchema);
+};
+
+/** `GET /api/studios/:slug`, first page (4.3, T-321). `param`: the page parameter, encoded. */
+export const getStudio = async (
+  param: string,
+  sort: StudioSort,
+): Promise<Result<StudioResponse, 'STUDIO_NOT_FOUND' | 'INTERNAL_ERROR'>> => {
+  const slug = studioSlugOf(param);
+  if (slug === null) return err('STUDIO_NOT_FOUND');
+  const studio = await read(studioApiPath(slug, sort), studioResponseSchema);
+  if (studio.ok) return studio;
+  return err(studio.error === 'NOT_FOUND' ? 'STUDIO_NOT_FOUND' : 'INTERNAL_ERROR');
+};
+
+/**
+ * `GET /api/manga/authors/:mangadexAuthorId`, first page (4.3, T-306). An id that is not a UUID is
+ * unknown, without a call. MangaDex down (`503`) shows the error state.
+ */
+export const getAuthor = async (
+  id: string,
+  sort: AuthorSort,
+): Promise<Result<MangaAuthorResponse, 'AUTHOR_NOT_FOUND' | 'INTERNAL_ERROR'>> => {
+  if (!mangadexIdSchema.safeParse(id).success) return err('AUTHOR_NOT_FOUND');
+  const author = await read(authorApiPath(id, sort), mangaAuthorResponseSchema);
+  if (author.ok) return author;
+  return err(author.error === 'NOT_FOUND' ? 'AUTHOR_NOT_FOUND' : 'INTERNAL_ERROR');
 };

@@ -11,7 +11,7 @@
 | `/discover/rankings/anime`, `/discover/rankings/manga` | Server | classements | DISC-04, DISC-05 |
 | `/discover/popular` | Server | populaire | DISC-06 |
 | `/anime/[id]`, `/manga/[mangadexId]` | Server + îlots Client | fiche | CAT-01…08, DISPO-* |
-| `/studios/[slug]`, `/authors/[mangadexId]` | Server | œuvres d'un studio / auteur | CAT-05 |
+| `/studios/[slug]`, `/authors/[mangadexId]` | Server | œuvres d'un studio / auteur, `slug` = nom normalisé encodé (4.3) | CAT-05 |
 | `/list` | Client (Dexie) | liste + panneau d'édition (`?entry=<workId>`) ; `?type&status&sort` | LIST-*, UI-07, UI-08 |
 | `/stats` | Client (Dexie) | stats | STAT-* |
 | `/import` | Client | import MAL (assistant, reprise) | IO-01…04 |
@@ -87,6 +87,12 @@
 - **Classements** (T-312) : choix Anime / Manga par deux liens (deux pages). Anime (DISC-04) : filtres format et année dans l'URL seulement (`ranking-params.ts`), valeur invalide ignorée. Rang sur la couverture, score à 2 décimales dans les métadonnées, « Voir plus » (`useMorePages`, partagé avec la recherche). La source du classement est écrite au-dessus des œuvres (DISC-05 CA1).
 - **Populaire** (T-312, DISC-06) : sections Anime et Manga lues à part, chacune avec sa source. Une source en panne : message dans sa section seulement, les deux en panne : `error.tsx`.
 - Fiches (CAT-06) : les tags sont des liens, un badge par groupe avec le libellé du groupe (`tag-links.ts`), vers `/discover?type=<type de la fiche>&genres=<clé du groupe>`. Sans la liste des tags, tag brut et lien sur le tag brut.
+
+**Pages studio et auteur** (T-321, CAT-05) :
+- `/studios/[slug]` lit `GET /studios/:slug`, `/authors/[mangadexId]` lit `GET /manga/authors/:mangadexAuthorId`. Liens par `studioHref` (`encodeURIComponent` du nom normalisé, 4.3) et `authorHref`. Les studios de la fiche anime sont des liens, pas les producteurs.
+- Vue commune (`creator-works-view.tsx`) : nom en titre, tri dans l'URL seulement (`?sort=`, année par défaut, score pour un studio, note MangaDex pour un auteur), grille de cartes et « Voir plus ». La carte d'un auteur indique son rôle. Crédit « Données manga : MangaDex » sur la page auteur. Pas de maquette : la mise en page reprend celle de Découvrir.
+- États (UI-11) : chargement (squelette), vide (« Aucune œuvre à afficher »), erreur (`WorkError`, MangaDex en panne compris), hors ligne (`OfflineGate`). Studio ou auteur inconnu : 404 dédiée, statut réel décidé par le layout.
+- Préférence `erotica` : pas encore envoyée (T-406).
 
 **Listes longues** (T-316, UI-12) :
 - `collapseItems` (pur, testé en Node) coupe une liste à son seuil. Une liste qui ne dépasse son seuil que d'un élément s'affiche en entier, jamais « Voir plus (1) ».

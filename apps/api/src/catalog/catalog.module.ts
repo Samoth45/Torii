@@ -14,6 +14,7 @@ import {
   CatalogSearchController,
   MangaController,
   PopularController,
+  StudiosController,
   TagsController,
 } from './catalog.controller.js';
 import { AnimeDetailsQuery } from './queries/anime-details.query.js';
@@ -28,6 +29,7 @@ import { sqlMangaWorks } from './queries/manga-works.sql.js';
 import { PopularWorksQuery } from './queries/popular.query.js';
 import { SearchMangaQuery } from './queries/search-manga.query.js';
 import { SearchWorksQuery } from './queries/search-works.query.js';
+import { StudioQuery } from './queries/studio.query.js';
 import { TagGroupsQuery } from './queries/tags.query.js';
 
 /**
@@ -43,6 +45,7 @@ import { TagGroupsQuery } from './queries/tags.query.js';
     AnimeController,
     MangaController,
     PopularController,
+    StudiosController,
   ],
   providers: [
     {
@@ -81,6 +84,11 @@ import { TagGroupsQuery } from './queries/tags.query.js';
     {
       provide: AnimeRankingQuery,
       useFactory: (db: DbClient) => new AnimeRankingQuery(db.db),
+      inject: [DB],
+    },
+    {
+      provide: StudioQuery,
+      useFactory: (db: DbClient) => new StudioQuery(db.db),
       inject: [DB],
     },
     {

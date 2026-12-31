@@ -1,7 +1,7 @@
 // Facts of the anime page (CAT-01): the dataset fields that exist, in display order. A missing
 // field, an empty list or an `unknown` value of the dataset is left out, never shown as « null » or
 // as an empty line (CA1). The page translates and formats each fact.
-import type { AnimeDetails, AnimeFormat, AnimeStatus, Season } from '@torii/shared';
+import type { AnimeDetails, AnimeFormat, AnimeStatus, Season, Studio } from '@torii/shared';
 
 export type AnimeFact =
   | { readonly key: 'format'; readonly format: Exclude<AnimeFormat, 'unknown'> }
@@ -9,7 +9,8 @@ export type AnimeFact =
   | { readonly key: 'duration'; readonly minutes: number }
   | { readonly key: 'status'; readonly status: Exclude<AnimeStatus, 'unknown'> }
   | { readonly key: 'season'; readonly season?: Season; readonly year: number }
-  | { readonly key: 'studios' | 'producers'; readonly names: readonly string[] }
+  | { readonly key: 'studios'; readonly studios: readonly Studio[] }
+  | { readonly key: 'producers'; readonly names: readonly string[] }
   | { readonly key: 'score'; readonly score: number };
 
 export const animeFacts = (details: AnimeDetails): AnimeFact[] => {
@@ -31,7 +32,7 @@ export const animeFacts = (details: AnimeDetails): AnimeFact[] => {
         : { key: 'season', season: details.season, year: details.year },
     );
   }
-  if (details.studios.length > 0) facts.push({ key: 'studios', names: details.studios });
+  if (details.studios.length > 0) facts.push({ key: 'studios', studios: details.studios });
   if (details.producers.length > 0) facts.push({ key: 'producers', names: details.producers });
   if (details.score !== undefined) facts.push({ key: 'score', score: details.score });
   return facts;

@@ -30,7 +30,7 @@ export const animeDetailsFixture: AnimeDetails = {
   updatedAt: 1_765_000_000_000,
   synonyms: [],
   status: 'finished',
-  studios: ['Madhouse'],
+  studios: [{ slug: 'madhouse', name: 'Madhouse' }],
   producers: ['Aniplex', 'Toho'],
   score: 9.1,
   relations: [{ type: null, work: related }],

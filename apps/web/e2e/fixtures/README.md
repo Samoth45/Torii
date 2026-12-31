@@ -15,6 +15,9 @@ que Playwright lance sur le port 4000 avant l'app (T-309, specs D-53).
 - Saisons, classements et populaire (T-312) : œuvres inventées par la fausse API. La saison en cours a
   30 séries TV et 2 films, une autre saison a les fixtures de cette saison (Frieren, automne 2023). Le
   classement anime a 30 œuvres dont 2 films. Les classements manga reprennent les manga des fixtures.
+- Studio et auteur (T-321) : `l'ete d/visual 100%` a 30 œuvres inventées, `red studio` est connu mais
+  vide, un autre studio a les fixtures qui le citent. Un auteur a les manga des fixtures qui le citent,
+  l'auteur `e3f4a5b6-…5a6c` trouve MangaDex en panne (`503`).
 - Au démarrage, chaque réponse est validée par les schémas Zod de `@torii/shared`. Une fixture qui ne
   respecte plus le contrat arrête le serveur, donc fait échouer les tests.
 - Sans `country`, la fausse API renvoie `country_required`, comme l'API (DISPO-02). Avec un pays, elle

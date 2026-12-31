@@ -346,7 +346,7 @@ describe('GET /api/anime/:id', () => {
       total: 25,
       year: 2013,
       season: 'spring',
-      studios: ['Wit Studio'],
+      studios: [{ slug: 'wit studio', name: 'Wit Studio' }],
       producers: ['Production I.G'],
       tags: ['action', 'dark fantasy'],
       score: 8.5,

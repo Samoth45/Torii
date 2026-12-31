@@ -143,6 +143,20 @@
       "action": "Découvrir des œuvres"
     }
   },
+  "creators": {
+    "kind": "{kind, select, studio {Studio} author {Auteur ou artiste} other {}}",
+    "works": "Œuvres de {name}",
+    "sort": "{sort, select, year {Année} score {Score} rating {Note MangaDex} other {}}",
+    "role": "{role, select, author {Auteur} artist {Artiste} both {Auteur et artiste} other {}}",
+    "empty": {
+      "title": "Aucune œuvre à afficher",
+      "description": "{kind, select, studio {Aucun anime de ce studio ne peut être affiché.} author {Aucun manga de cette personne ne peut être affiché.} other {}}"
+    },
+    "notFound": {
+      "title": "{kind, select, studio {Studio introuvable} author {Auteur introuvable} other {}}",
+      "description": "{kind, select, studio {Aucun anime du catalogue ne porte ce nom de studio.} author {MangaDex ne connaît pas cette personne.} other {}}"
+    }
+  },
   "discover": {
     "title": "Découvrir",
     "pages": "{page, select, search {Recherche} seasons {Saisons} rankings {Classements} popular {Populaire} other {}}",
@@ -283,6 +297,7 @@
     "NOT_FOUND": "Page introuvable.",
     "WORK_NOT_FOUND": "Œuvre introuvable.",
     "AUTHOR_NOT_FOUND": "Auteur introuvable.",
+    "STUDIO_NOT_FOUND": "Studio introuvable.",
     "SCORE_OUT_OF_RANGE": "La note doit être un entier de 1 à 10.",
     "PROGRESS_INVALID": "Progression invalide.",
     "STATUS_INVALID": "Statut inconnu.",

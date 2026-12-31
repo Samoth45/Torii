@@ -143,6 +143,20 @@
       "action": "Discover works"
     }
   },
+  "creators": {
+    "kind": "{kind, select, studio {Studio} author {Author or artist} other {}}",
+    "works": "Works of {name}",
+    "sort": "{sort, select, year {Year} score {Score} rating {MangaDex rating} other {}}",
+    "role": "{role, select, author {Author} artist {Artist} both {Author and artist} other {}}",
+    "empty": {
+      "title": "No works to show",
+      "description": "{kind, select, studio {No anime of this studio can be shown.} author {No manga of this person can be shown.} other {}}"
+    },
+    "notFound": {
+      "title": "{kind, select, studio {Studio not found} author {Author not found} other {}}",
+      "description": "{kind, select, studio {No anime of the catalog has this studio name.} author {MangaDex does not know this person.} other {}}"
+    }
+  },
   "discover": {
     "title": "Discover",
     "pages": "{page, select, search {Search} seasons {Seasons} rankings {Rankings} popular {Popular} other {}}",
@@ -283,6 +297,7 @@
     "NOT_FOUND": "Page not found.",
     "WORK_NOT_FOUND": "Title not found.",
     "AUTHOR_NOT_FOUND": "Author not found.",
+    "STUDIO_NOT_FOUND": "Studio not found.",
     "SCORE_OUT_OF_RANGE": "The score must be a whole number from 1 to 10.",
     "PROGRESS_INVALID": "Invalid progress.",
     "STATUS_INVALID": "Unknown status.",

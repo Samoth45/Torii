@@ -12,6 +12,7 @@ import type {
   Result,
 } from '@torii/shared';
 
+import { companyDisplayName } from './company-names.js';
 import { toWorkSummary, workSummaryColumns } from './work-summary.js';
 import type { WorkSummaryRow } from './work-summary.js';
 
@@ -19,7 +20,9 @@ type DetailsRow = WorkSummaryRow & {
   readonly synonyms: string[];
   readonly status: string | null;
   readonly studios: string[];
+  readonly studio_slugs: string[];
   readonly producers: string[];
+  readonly producer_keys: string[];
   readonly related_urls: string[];
   readonly score: number | null;
   /** `e.tags` without the hidden structure tags (T-313). */
@@ -40,6 +43,8 @@ export class AnimeDetailsQuery {
   async execute(id: string, options: AnimeDetailsOptions): Promise<Result<AnimeDetails>> {
     const [row] = await this.db.execute<DetailsRow>(sql`
       select ${workSummaryColumns}, e.synonyms, e.status, e.studios, e.producers, e.related_urls,
+        app.normalize_array(e.studios) as studio_slugs,
+        app.normalize_array(e.producers) as producer_keys,
         s.score::float8 as score,
         array(select t.tag from unnest(e.tags) with ordinality t(tag, n)
               where not exists (select 1 from app.tag_classifications c
@@ -60,8 +65,16 @@ export class AnimeDetailsQuery {
       mediaType: 'anime',
       synonyms: row.synonyms,
       ...(status === undefined ? {} : { status }),
-      studios: row.studios,
-      producers: row.producers,
+      // Two spellings of one studio (accents) lead to one page: listed once.
+      studios: row.studios
+        .map((name, index) => {
+          const slug = row.studio_slugs[index] ?? name;
+          return { slug, name: companyDisplayName(name, slug) };
+        })
+        .filter(({ slug }, index) => row.studio_slugs.indexOf(slug) === index),
+      producers: row.producers.map((name, index) =>
+        companyDisplayName(name, row.producer_keys[index] ?? name),
+      ),
       ...(row.score === null ? {} : { score: row.score }),
       ...(row.merged_into === null ? {} : { mergedInto: row.merged_into }),
       relations: await this.relations(row.id, row.related_urls, options),
