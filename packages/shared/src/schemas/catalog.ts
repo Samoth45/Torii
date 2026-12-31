@@ -63,6 +63,13 @@ export const animeRelationSchema = z.object({
 export type AnimeRelation = z.infer<typeof animeRelationSchema>;
 
 /**
+ * A studio (CAT-05, T-321). `slug`: the dataset name through `app.normalize`, encoded with
+ * `encodeURIComponent` in URLs. `name`: the displayed spelling (4.3).
+ */
+export const studioSchema = z.object({ slug: z.string().min(1), name: z.string().min(1) });
+export type Studio = z.infer<typeof studioSchema>;
+
+/**
  * `GET /anime/:id` (specs 4.3): the dataset and our decisions, without enrichment. Missing values
  * are omitted, never null (CAT-01 CA1). `mergedInto` only for a merged work.
  */
@@ -70,7 +77,8 @@ export const animeDetailsSchema = workSummarySchema.extend({
   mediaType: z.literal('anime'),
   synonyms: z.array(z.string()),
   status: animeStatusSchema.optional(),
-  studios: z.array(z.string()),
+  studios: z.array(studioSchema),
+  /** Displayed names (4.3). */
   producers: z.array(z.string()),
   /** Aggregated score of the dataset, 1 to 10. */
   score: z.number().optional(),
@@ -144,6 +152,31 @@ export const catalogSearchQuerySchema = z
     erotica: erotica === '1',
   }));
 export type CatalogSearchQuery = z.infer<typeof catalogSearchQuerySchema>;
+
+/** `:slug` of `GET /studios/:slug` (4.3), once decoded. */
+export const studioSlugSchema = z.string().trim().min(1).max(200);
+
+export const studioSortSchema = z.enum(['year', 'score']);
+export type StudioSort = z.infer<typeof studioSortSchema>;
+
+/** Query string of `GET /studios/:slug` (4.3, CAT-05). */
+export const studioQuerySchema = z
+  .object({
+    sort: studioSortSchema.default('year'),
+    page: boundedInt(1, SEARCH_MAX_PAGE).default(1),
+    erotica: z.enum(['0', '1']).optional(),
+  })
+  .transform(({ erotica, ...query }) => ({ ...query, erotica: erotica === '1' }));
+export type StudioQuery = z.infer<typeof studioQuerySchema>;
+
+/** Response of `GET /studios/:slug` (4.3, CAT-05). */
+export const studioResponseSchema = z.object({
+  studio: studioSchema,
+  results: z.array(workSummarySchema),
+  page: z.number().int().min(1),
+  hasMore: z.boolean(),
+});
+export type StudioResponse = z.infer<typeof studioResponseSchema>;
 
 /** Query string of `GET /anime/:id` (4.3): `erotica=1` lists erotic related works (DISC-07). */
 export const animeDetailsQuerySchema = z

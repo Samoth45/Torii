@@ -13,6 +13,8 @@ import {
   popularQuerySchema,
   seasonSchema,
   seasonYearSchema,
+  studioQuerySchema,
+  studioSlugSchema,
   tagListQuerySchema,
   workIdSchema,
 } from '@torii/shared';
@@ -35,6 +37,8 @@ import type {
   PopularQuery as PopularOptions,
   PopularResponse,
   Season,
+  StudioQuery as StudioOptions,
+  StudioResponse,
   TagListQuery as TagListOptions,
   TagListResponse,
   WorkSummary,
@@ -50,6 +54,7 @@ import { MangaDetailsQuery } from './queries/manga-details.query.js';
 import { MangaRankingQuery } from './queries/manga-ranking.query.js';
 import { PopularWorksQuery } from './queries/popular.query.js';
 import { SearchWorksQuery } from './queries/search-works.query.js';
+import { StudioQuery } from './queries/studio.query.js';
 import { TagGroupsQuery } from './queries/tags.query.js';
 
 /** `Cache-Control` of the public answers (4.3). */
@@ -175,6 +180,21 @@ export class MangaController {
     @Query({ schema: mangaDetailsQuerySchema }) options: MangaDetailsOptions,
   ): Promise<MangaDetails> {
     return resultToHttp(await this.details.execute(id, options));
+  }
+}
+
+@Controller('studios')
+export class StudiosController {
+  constructor(@Inject(StudioQuery) private readonly studios: StudioQuery) {}
+
+  /** The anime of a studio (CAT-05). The router decodes the slug (`%2F` stays in one segment). */
+  @Get(':slug')
+  @Header('Cache-Control', PUBLIC_CACHE_CONTROL)
+  async findOne(
+    @Param('slug', { schema: studioSlugSchema }) slug: string,
+    @Query({ schema: studioQuerySchema }) options: StudioOptions,
+  ): Promise<StudioResponse> {
+    return resultToHttp(await this.studios.execute(slug, options));
   }
 }
 

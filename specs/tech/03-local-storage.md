@@ -63,7 +63,7 @@ type MetaKey = 'mode'|'userId'|'deviceId'|'cursor'|'lastSyncAt'|'syncState';
     ```ts
     interface AnimeDetails extends WorkSummary {
       mediaType: 'anime';
-      synonyms: string[]; status?: string; studios: string[]; producers: string[];
+      synonyms: string[]; status?: string; studios: { slug: string; name: string }[]; producers: string[];   // noms affichés (4.3, T-321)
       score?: number;                                        // score agrégé du socle
       mergedInto?: string;                                   // œuvre fusionnée seulement (4.3)
       relations: { type: null; work: WorkSummary }[];        // voir 4.3

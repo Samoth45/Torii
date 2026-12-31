@@ -11,7 +11,7 @@ describe('facts of the anime page', () => {
       { key: 'duration', minutes: 24 },
       { key: 'status', status: 'finished' },
       { key: 'season', season: 'fall', year: 2023 },
-      { key: 'studios', names: ['Madhouse'] },
+      { key: 'studios', studios: [{ slug: 'madhouse', name: 'Madhouse' }] },
       { key: 'producers', names: ['Aniplex', 'Toho'] },
       { key: 'score', score: 9.1 },
     ]);

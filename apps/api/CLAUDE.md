@@ -42,6 +42,8 @@ Since T-104: `main.ts` → `parseEnv` (`common/config/env.ts`, refuses to start 
 - Seasons, rankings, popular (T-312): which anime can be ordered by score is `isRankable`
   (`catalog/queries/anime-ranking.sql.ts`, D-54), never the raw dataset score. Fixed routes (`rankings`) are
   declared before `:id`. MangaDex orders go through `MangaRankingQuery`.
+- Studio and producer names (T-321): always shown through `companyDisplayName` (`catalog/queries/company-names.ts`,
+  list `catalog/data/company-names.json`: only the names its rule gets wrong). URLs and filters keep the normalized name.
 - `GET /api/diagnostics/client-ip` (D-47): staging smoke test only, never registered when `APP_ENV=prod`,
   404 without `x-diagnostics-token`. Smoke tests: `test/smoke/*.smoke.test.ts` (`pnpm test:smoke`).
 

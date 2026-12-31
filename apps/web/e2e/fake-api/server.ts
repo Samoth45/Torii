@@ -18,10 +18,14 @@ import {
   availabilityCountrySchema,
   catalogSearchQuerySchema,
   interfaceLocaleSchema,
+  mangaAuthorQuerySchema,
+  mangaAuthorResponseSchema,
   mangaDetailsSchema,
   mangaRankingResponseSchema,
   popularQuerySchema,
   popularResponseSchema,
+  studioQuerySchema,
+  studioResponseSchema,
   tagGroupSchema,
   tagSourceSchema,
   workSummarySchema,
@@ -217,6 +221,59 @@ const popular = (type: 'anime' | 'manga') => {
   );
 };
 
+// Studio and author pages (T-321).
+/** A studio with 30 invented works; another studio has the fixtures that name it. */
+const BUSY_STUDIO = "l'ete d/visual 100%";
+/** A studio whose works are all hidden (erotica): known, with an empty list. */
+const EMPTY_STUDIO = 'red studio';
+
+const studioPage = (slug: string, query: ReturnType<typeof studioQuerySchema.parse>) => {
+  const entries = [...anime.values()].map((entry) => entry.details);
+  const studio =
+    slug === EMPTY_STUDIO
+      ? { slug, name: 'Red Studio' }
+      : entries.flatMap((details) => details.studios).find((known) => known.slug === slug);
+  if (studio === undefined) return null;
+  // The score order is the reverse of the year order.
+  const found =
+    slug === BUSY_STUDIO
+      ? Array.from({ length: 30 }, (_, index) =>
+          invented(index + 201, `Studio Work ${String(index + 1)}`, { year: 2025 - index }),
+        )
+      : entries
+          .filter((details) => details.studios.some((known) => known.slug === slug))
+          .map((details) => workSummarySchema.parse(details));
+  if (query.sort === 'score') found.reverse();
+  const start = (query.page - 1) * SEARCH_PAGE_SIZE;
+  return studioResponseSchema.parse({
+    studio,
+    results: found.slice(start, start + SEARCH_PAGE_SIZE),
+    page: query.page,
+    hasMore: found.length > start + SEARCH_PAGE_SIZE,
+  });
+};
+
+/** An author whose read finds MangaDex down (4.3): `503`. */
+const AUTHOR_UNAVAILABLE = 'e3f4a5b6-c7d8-4e9f-8a0b-1c2d3e4f5a6c';
+
+const authorPage = (id: string, page: number) => {
+  const has = (people: MangaDetails['authors']) => people.some((person) => person.id === id);
+  const works = [...manga.values()].filter((work) => has(work.authors) || has(work.artists));
+  const author = works
+    .flatMap((work) => [...work.authors, ...work.artists])
+    .find((person) => person.id === id);
+  if (author === undefined) return null;
+  return mangaAuthorResponseSchema.parse({
+    author,
+    results: works.map((work) => ({
+      ...work,
+      roles: [...(has(work.authors) ? ['author'] : []), ...(has(work.artists) ? ['artist'] : [])],
+    })),
+    page,
+    hasMore: false,
+  });
+};
+
 /** Query parameters as the API reads them: a repeated parameter becomes a list. */
 const paramsOf = (url: URL): Record<string, string | string[]> => {
   const params: Record<string, string | string[]> = {};
@@ -247,6 +304,8 @@ const enrichmentFor = (enrichment: AnimeEnrichment, country: string | null): Ani
 
 const ANIME = /^\/api\/anime\/([^/]+)(\/enrichment)?$/;
 const SEASON = /^\/api\/anime\/seasons\/(\d{4})\/(winter|spring|summer|fall)$/;
+const STUDIO = /^\/api\/studios\/([^/]+)$/;
+const AUTHOR = /^\/api\/manga\/authors\/([^/]+)$/;
 const MANGA = /^\/api\/manga\/([^/]+)$/;
 
 const server = createServer((request, response) => {
@@ -297,6 +356,28 @@ const server = createServer((request, response) => {
     const query = popularQuerySchema.safeParse(paramsOf(url));
     if (query.success) send(200, popular(query.data.type));
     else send(400, { error: 'VALIDATION_FAILED' });
+    return;
+  }
+  const studioMatch = STUDIO.exec(url.pathname);
+  if (request.method === 'GET' && studioMatch !== null) {
+    const query = studioQuerySchema.safeParse(paramsOf(url));
+    const page = query.success
+      ? studioPage(decodeURIComponent(studioMatch[1] ?? ''), query.data)
+      : undefined;
+    if (page === undefined) send(400, { error: 'VALIDATION_FAILED' });
+    else if (page === null) send(404, { error: 'STUDIO_NOT_FOUND' });
+    else send(200, page);
+    return;
+  }
+  const authorMatch = AUTHOR.exec(url.pathname);
+  if (request.method === 'GET' && authorMatch !== null) {
+    const id = authorMatch[1] ?? '';
+    const query = mangaAuthorQuerySchema.safeParse(paramsOf(url));
+    const page = query.success ? authorPage(id, query.data.page) : undefined;
+    if (id === AUTHOR_UNAVAILABLE) send(503, { error: 'SOURCE_UNAVAILABLE' });
+    else if (page === undefined) send(400, { error: 'VALIDATION_FAILED' });
+    else if (page === null) send(404, { error: 'AUTHOR_NOT_FOUND' });
+    else send(200, page);
     return;
   }
   const mangaMatch = MANGA.exec(url.pathname);

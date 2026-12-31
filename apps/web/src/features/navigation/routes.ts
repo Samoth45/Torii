@@ -36,9 +36,14 @@ export function searchHref(query: string): string {
   return `${navRoutes.discover}?${new URLSearchParams({ q: query }).toString()}`;
 }
 
-/** Works of a MangaDex author or artist (`/authors/[mangadexId]`, CAT-05, page of T-313). */
+/** Works of a MangaDex author or artist (`/authors/[mangadexId]`, CAT-05, T-321). */
 export function authorHref(mangadexAuthorId: string): string {
   return `/authors/${mangadexAuthorId}`;
+}
+
+/** Works of a studio (`/studios/[slug]`, CAT-05): the slug is its normalized name (4.3). */
+export function studioHref(slug: string): string {
+  return `/studios/${encodeURIComponent(slug)}`;
 }
 
 /** A season of the anime catalog (`/discover/seasons/2026/fall`, DISC-03). */
